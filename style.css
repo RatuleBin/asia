@@ -1,0 +1,18 @@
+/*
+Theme Name: Denson Construction Services
+Theme URI: https://www.densonconstructionservices.com/
+Author: Denson Construction Services, LLC
+Author URI: https://www.densonconstructionservices.com/
+Description: Custom, fast, dependency-free WordPress theme for Denson Construction Services — Detroit's woman-owned, engineer-led general contractor. Includes native Custom Post Types for Services, Projects (with Before/During/After lightbox galleries), Press & Media, Quote Requests (with blueprint uploads), and Waitlist Signups, plus full Customizer controls and block-editor support via theme.json.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: denson-construction
+Tags: custom-logo, custom-menu, featured-images, full-width-template, block-styles, wide-blocks, accessibility-ready, portfolio, one-column, two-columns
+
+This stylesheet carries the required WordPress theme header.
+Core design styles are enqueued from assets/css/main.css via inc/enqueue.php.
+*/

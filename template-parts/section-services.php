@@ -1,0 +1,84 @@
+<?php
+/**
+ * 01 / Services section (populated from dcs_service CPT or defaults).
+ *
+ * @package Denson_Construction
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$services = dcs_get_services();
+$featured = array_values(
+	array_filter(
+		$services,
+		static function ( $svc ) {
+			return 'featured' === $svc['tier'];
+		}
+	)
+);
+$compact  = array_values(
+	array_filter(
+		$services,
+		static function ( $svc ) {
+			return 'compact' === $svc['tier'];
+		}
+	)
+);
+?>
+<!-- ================= 01 / SERVICES ================= -->
+<section class="section" id="services" aria-labelledby="servicesTitle">
+	<div class="container">
+		<div class="section-head reveal">
+			<p class="eyebrow"><?php echo esc_html( dcs_opt( 'services_eyebrow' ) ); ?></p>
+			<div class="section-head__row">
+				<h2 class="h2" id="servicesTitle"><?php echo esc_html( dcs_opt( 'services_title' ) ); ?></h2>
+				<p class="section-head__lede"><?php echo esc_html( dcs_opt( 'services_lede' ) ); ?></p>
+			</div>
+		</div>
+
+		<?php if ( ! empty( $featured ) ) : ?>
+			<div class="services-grid">
+				<?php foreach ( $featured as $svc ) : ?>
+					<button class="service-card reveal" type="button" data-service="<?php echo esc_attr( $svc['slug'] ); ?>">
+						<div class="service-card__media">
+							<?php if ( ! empty( $svc['img'] ) ) : ?>
+								<img
+									src="<?php echo esc_url( $svc['img'] ); ?>"
+									alt="<?php echo esc_attr( $svc['alt'] ); ?>"
+									width="900"
+									height="600"
+									loading="lazy"
+								>
+							<?php endif; ?>
+						</div>
+						<h3 class="service-card__title">
+							<?php echo esc_html( $svc['title'] ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
+						</h3>
+						<p class="service-card__desc"><?php echo esc_html( $svc['short_desc'] ); ?></p>
+					</button>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( ! empty( $compact ) ) : ?>
+			<div class="services-subgrid">
+				<?php foreach ( $compact as $svc ) : ?>
+					<button class="mini-service reveal" type="button" data-service="<?php echo esc_attr( $svc['slug'] ); ?>">
+						<span class="mini-service__num"><?php echo esc_html( $svc['num'] ); ?></span>
+						<span class="mini-service__title"><?php echo esc_html( $svc['title'] ); ?></span>
+						<span class="mini-service__desc"><?php echo esc_html( $svc['short_desc'] ); ?></span>
+					</button>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+
+		<div class="section-cta reveal">
+			<p><?php echo esc_html( dcs_opt( 'services_cta_text' ) ); ?></p>
+			<a class="link-arrow" href="<?php echo esc_url( dcs_opt( 'booking_url' ) ); ?>" target="_blank" rel="noopener">
+				<?php echo esc_html( dcs_opt( 'services_cta_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
+			</a>
+		</div>
+	</div>
+</section>
