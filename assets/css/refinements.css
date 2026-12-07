@@ -232,3 +232,31 @@
   .recognition { margin-top: 26px; }
   .service-card__body { padding: 22px; }
 }
+
+/* Supplied brand artwork: compact house mark, complete artwork in the footer. */
+.brand { min-width: 0; gap: 10px; }
+.brand__mark { width: 72px; height: 55px; flex-shrink: 0; object-fit: contain; }
+.footer__logo-tile { width: min(260px, 100%); height: auto; aspect-ratio: 1; padding: 8px; border-radius: 16px; box-shadow: none; }
+.footer__logo-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 10px; }
+/* Switch to the drawer before desktop navigation starts competing with branding. */
+@media (max-width: 1100px) {
+  .nav__links, .nav__actions { display: none; }
+  .nav__toggle { display: inline-flex; flex-shrink: 0; }
+}
+@media (max-width: 520px) {
+  .nav { gap: 12px; }
+  .brand__mark { width: 58px; height: 45px; }
+  .brand__name { font-size: 17px; }
+  .brand__sub { font-size: 7.8px; letter-spacing: .12em; }
+}
+@media (max-width: 360px) {
+  .brand__mark { width: 48px; height: 37px; }
+  .brand__name { font-size: 16px; }
+  .brand__sub { font-size: 7px; letter-spacing: .1em; }
+  .hero-reel__stat { gap: 6px; }
+  .hero-reel__stat span { max-width: 82px; }
+  .hero-reel__open { font-size: 10px; }
+}
+/* Keep long editorial content and uploaded media within their layout columns. */
+.entry-content { overflow-wrap: anywhere; }
+.entry-content :where(img, video, iframe) { max-width: 100%; }
