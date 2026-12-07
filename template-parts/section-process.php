@@ -44,6 +44,16 @@ for ( $i = 1; $i <= 4; $i++ ) {
 			</div>
 		</div>
 
+		<figure class="blueprint-film reveal">
+			<video id="blueprintFilm" data-motion-video data-motion-autoplay controls muted playsinline loop preload="none" width="960" height="540" poster="<?php echo esc_url( dcs_asset_url( 'assets/video/blueprint-poster.webp' ) ); ?>" aria-label="<?php esc_attr_e( 'Animated house blueprint concept', 'denson-construction' ); ?>" aria-describedby="blueprintDescription">
+				<source src="<?php echo esc_url( dcs_asset_url( 'assets/video/blueprint-build.mp4' ) ); ?>" type="video/mp4">
+				<?php esc_html_e( 'A house outline illustrates the move from initial scope to a completed build.', 'denson-construction' ); ?>
+			</video>
+			<figcaption>
+				<div><strong><?php esc_html_e( 'Every great build begins with a clear plan.', 'denson-construction' ); ?></strong><p id="blueprintDescription"><?php esc_html_e( 'An original animated concept illustration—not a technical drawing of a client property.', 'denson-construction' ); ?></p></div>
+				<button class="motion-toggle" type="button" data-motion-toggle="blueprintFilm" hidden aria-controls="blueprintFilm" aria-pressed="false" data-play-label="<?php esc_attr_e( 'Play blueprint animation', 'denson-construction' ); ?>" data-pause-label="<?php esc_attr_e( 'Pause blueprint animation', 'denson-construction' ); ?>"><?php esc_html_e( 'Play blueprint animation', 'denson-construction' ); ?></button>
+			</figcaption>
+		</figure>
 		<ol class="process-grid" id="processSteps">
 			<?php for ( $i = 1; $i <= 4; $i++ ) :
 				$pct = $i * 25;

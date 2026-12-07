@@ -65,3 +65,25 @@ Re-read all three chunks of the live homepage on December 7, 2026. The visible b
 - Visually inspected desktop hero, mobile hero and business pathways. Rebuilt and integrity-tested the theme ZIP.
 
 These revisions are local until committed and pushed; they do not change the client's deployed website.
+
+## Cinematic usability revision — 1.5.0
+
+This pass changes visual presentation and progressive enhancement, not the business's claims. The hero now integrates real project imagery with a dark gradient and readable white/pink typography; mobile separates the story and photograph. A large-plus-two project mosaic gives the portfolio stronger visual weight.
+
+Usability safeguards: 44px carousel controls at four tested widths, clear focus outlines, reduced-motion handling, real service/project link destinations with modifier-click support, visible no-JavaScript content, fallback navigation and direct-email inquiry fallback. The Balfour default cover was changed from the boarded exterior to the completed living room; the local preview's existing fallback metadata was synchronized without overriding other installations' selections.
+
+Re-ran the 93-assertion Chromium route/interaction suite. Additional browser checks confirmed control dimensions and service/project navigation with JavaScript disabled. Visually reviewed the desktop hero, mobile opening and project mosaic. This is still not a formal accessibility audit or a guarantee of client acceptance.
+
+## Original motion assets — 1.6.0
+
+Added a 12-second photo film (four real Denson project photographs, with slow zoom and fades) in the portfolio and an 8-second original blueprint illustration in the process section. The photo film is not represented as live-action footage; the blueprint is explicitly not a drawing of a client property. Assets are H.264 MP4 with static WebP posters, locally hosted with no audio or external embeds. Combined MP4 payload is approximately 1.23 MB, only fetched when playback is needed.
+
+The portfolio film is click-to-play. Only the small blueprint animation is eligible for in-view autoplay, and only without reduced-motion, data-saving or global stop-motion preferences. Native controls and visible play/pause buttons remain available; leaving the viewport or hiding the document pauses playback. JavaScript-disabled browsers retain native players and posters.
+
+Verification: all 38 PHP files parse; 93 browser regression assertions pass; dedicated browser checks confirm H.264 decoding, explicit play/pause, reduced-motion suppression, in-view blueprint playback, global stop-motion disabling and off-screen pause. No captured page exceptions in the dedicated motion test. Rendering sources are retained in scripts, but build tools and temporary frames are not packaged.
+
+## Modern hero replacement — 1.7.0
+
+In response to review feedback, replaced the dark overlay hero with a bright split layout. A separate photograph panel and a magenta italic serif headline accent provide contrast without obstructing project imagery. The headline and contact actions remain HTML, the chosen WordPress hero image/object positioning is preserved, and all carousel controls remain at least 44px at the four tested widths.
+
+Supporting retouch: pill-style desktop navigation, rounded pathway/service cards and refined inquiry/media surfaces. The two motion films remain unchanged. Re-ran 93 route/viewport/interaction assertions, the dedicated video playback/preference tests and no-JavaScript navigation/touch-target checks; visually inspected the desktop/mobile hero and pathway cards. Updated the browser-captured screenshot. Changes remain local pending GitHub push instructions.

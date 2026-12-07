@@ -39,6 +39,8 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 			</div>
 		</div>
 
+		<?php get_template_part( 'template-parts/motion-project-film' ); ?>
+
 		<?php if ( $slider_enabled && $first_pair ) : ?>
 			<div class="ba-showcase reveal" id="baShowcase">
 				<div class="ba-showcase__bar">
@@ -142,10 +144,10 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 					$proj['badge_label']
 				);
 				?>
-				<button
+				<a
 					class="work-card reveal"
 					style="--reveal-delay: <?php echo esc_attr( (string) ( $idx * 85 ) ); ?>ms;"
-					type="button"
+					href="<?php echo esc_url( $proj['permalink'] ); ?>"
 					data-gallery="<?php echo esc_attr( $proj['slug'] ); ?>"
 					aria-label="<?php echo esc_attr( sprintf( __( 'View %s project gallery', 'denson-construction' ), $proj['title'] ) ); ?>"
 				>
@@ -170,7 +172,7 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 							<span class="arrow-circle" aria-hidden="true"><span class="arrow">&#8599;</span></span>
 						</h3>
 					</div>
-				</button>
+				</a>
 			<?php endforeach; ?>
 		</div>
 

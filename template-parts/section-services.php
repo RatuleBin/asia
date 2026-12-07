@@ -41,10 +41,10 @@ $compact  = array_values(
 		<?php if ( ! empty( $featured ) ) : ?>
 			<div class="services-grid">
 				<?php foreach ( $featured as $idx => $svc ) : ?>
-					<button
+					<a
 						class="service-card reveal"
 						style="--reveal-delay: <?php echo esc_attr( (string) ( $idx * 80 ) ); ?>ms;"
-						type="button"
+						href="<?php echo esc_url( $svc['permalink'] ); ?>"
 						data-service="<?php echo esc_attr( $svc['slug'] ); ?>"
 					>
 						<div class="service-card__media">
@@ -67,7 +67,7 @@ $compact  = array_values(
 							</h3>
 							<p class="service-card__desc"><?php echo esc_html( $svc['short_desc'] ); ?></p>
 						</div>
-					</button>
+					</a>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
@@ -75,10 +75,10 @@ $compact  = array_values(
 		<?php if ( ! empty( $compact ) ) : ?>
 			<div class="services-subgrid">
 				<?php foreach ( $compact as $idx => $svc ) : ?>
-					<button
+					<a
 						class="mini-service reveal"
 						style="--reveal-delay: <?php echo esc_attr( (string) ( $idx * 65 ) ); ?>ms;"
-						type="button"
+						href="<?php echo esc_url( $svc['permalink'] ); ?>"
 						data-service="<?php echo esc_attr( $svc['slug'] ); ?>"
 					>
 						<span class="mini-service__top">
@@ -87,7 +87,7 @@ $compact  = array_values(
 						</span>
 						<span class="mini-service__title"><?php echo esc_html( $svc['title'] ); ?></span>
 						<span class="mini-service__desc"><?php echo esc_html( $svc['short_desc'] ); ?></span>
-					</button>
+					</a>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>

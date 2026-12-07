@@ -26,13 +26,13 @@ Visitors can send plans, start with an address and photos, call, text, or book t
 The custom WordPress theme includes editable services, projects, galleries, press items and contact settings. Quote inquiries are saved in a private admin inbox. There are no required page-builder subscriptions.
 
 ## Visual direction in this revision
-A large, centered headline and panoramic project photography give the opening more presence. Quieter borders, fewer shadows and a static credentials row make the rest of the page easier to scan. Real project transformations now appear before the longer service catalog, so visitors see the work before reading the full list of capabilities.
+A bright editorial opening gives the headline and real project photography their own space. The serif italic accent, curved architectural photo frame and pill-shaped actions introduce personality without putting body copy over a busy photograph. Consistent rounded surfaces connect navigation, service cards and the inquiry area. The cinematic project photo film and blueprint concept remain in their supporting sections, with accessible playback controls.
 
 ## Suggested five-minute demonstration
 1. Open the homepage: explain the brand direction and real-project reel.
 2. Show Build / Invest / Learn and choose an investor inquiry to demonstrate project-type selection.
-3. Open a before/after comparison, then a project journal and its stage filters.
-4. Open a service page and its project-planning sidebar.
+3. Play the 12-second project photo film, then open a before/after comparison and a project journal. The film uses real photographs, not simulated construction footage.
+4. Show the animated blueprint concept in the process section, then open a service page and its project-planning sidebar.
 5. Show Asia's profile and procurement downloads.
 6. Switch to a phone-width screen and demonstrate navigation and the inquiry form.
 

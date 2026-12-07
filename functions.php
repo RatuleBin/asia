@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DCS_THEME_VERSION', '1.4.0' );
+define( 'DCS_THEME_VERSION', '1.7.0' );
 define( 'DCS_THEME_DIR', get_template_directory() );
 define( 'DCS_THEME_URI', get_template_directory_uri() );
 
