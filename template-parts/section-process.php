@@ -1,6 +1,6 @@
 <?php
 /**
- * 03 / Process section (dark band).
+ * 03 / Process section (dark band) with interactive Build Progress indicator.
  *
  * @package Denson_Construction
  */
@@ -8,21 +8,57 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$deliverables = array();
+for ( $i = 1; $i <= 4; $i++ ) {
+	$deliverables[ $i ] = dcs_opt( "process_{$i}_deliverable" );
+}
 ?>
 <!-- ================= 03 / PROCESS ================= -->
 <section class="section section--dark" id="process" aria-labelledby="processTitle">
 	<div class="container">
-		<div class="section-head reveal">
-			<p class="eyebrow"><?php echo esc_html( dcs_opt( 'process_eyebrow' ) ); ?></p>
-			<h2 class="h2" id="processTitle"><?php echo esc_html( dcs_opt( 'process_title' ) ); ?></h2>
+		<div class="process-head reveal">
+			<div class="section-head">
+				<p class="eyebrow"><?php echo esc_html( dcs_opt( 'process_eyebrow' ) ); ?></p>
+				<h2 class="h2" id="processTitle"><?php echo esc_html( dcs_opt( 'process_title' ) ); ?></h2>
+			</div>
+
+			<div class="process-meter" id="processMeter" aria-live="polite">
+				<div class="process-meter__row">
+					<span class="process-meter__label"><?php esc_html_e( 'Build progress', 'denson-construction' ); ?></span>
+					<strong class="process-meter__pct" id="processPct">25%</strong>
+				</div>
+				<div class="process-meter__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="processTrack" aria-label="<?php esc_attr_e( 'Four-step project progress', 'denson-construction' ); ?>">
+					<div class="process-meter__fill" id="processFill" style="width: 25%;"></div>
+				</div>
+				<p class="process-meter__deliverable">
+					<span><?php esc_html_e( 'Milestone:', 'denson-construction' ); ?></span>
+					<strong id="processDeliverable"><?php echo esc_html( $deliverables[1] ); ?></strong>
+				</p>
+			</div>
 		</div>
 
-		<ol class="process-grid">
-			<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
-				<li class="process-step reveal">
-					<div class="process-step__num"><?php echo esc_html( sprintf( '%02d', $i ) ); ?></div>
+		<ol class="process-grid" id="processSteps">
+			<?php for ( $i = 1; $i <= 4; $i++ ) :
+				$pct = $i * 25;
+				?>
+				<li
+					class="process-step reveal<?php echo 1 === $i ? ' is-active' : ''; ?>"
+					style="--reveal-delay: <?php echo esc_attr( (string) ( ( $i - 1 ) * 80 ) ); ?>ms;"
+					data-step="<?php echo esc_attr( (string) $i ); ?>"
+					data-pct="<?php echo esc_attr( (string) $pct ); ?>"
+					data-deliverable="<?php echo esc_attr( $deliverables[ $i ] ); ?>"
+					tabindex="0"
+				>
+					<div class="process-step__num">
+						<span><?php echo esc_html( sprintf( '%02d', $i ) ); ?></span>
+						<span class="process-step__pct"><?php echo esc_html( $pct . '%' ); ?></span>
+					</div>
 					<h3 class="process-step__title"><?php echo esc_html( dcs_opt( "process_{$i}_title" ) ); ?></h3>
 					<p class="process-step__desc"><?php echo esc_html( dcs_opt( "process_{$i}_desc" ) ); ?></p>
+					<?php if ( ! empty( $deliverables[ $i ] ) ) : ?>
+						<p class="process-step__chip"><?php echo esc_html( $deliverables[ $i ] ); ?></p>
+					<?php endif; ?>
 				</li>
 			<?php endfor; ?>
 		</ol>

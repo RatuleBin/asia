@@ -72,6 +72,183 @@ function dcs_phone_href( $phone ) {
 }
 
 /**
+ * Build an sms: href from a display phone string.
+ *
+ * @param string $phone Display phone number.
+ * @return string
+ */
+function dcs_sms_href( $phone ) {
+	$tel = dcs_phone_href( $phone );
+	if ( '#' === $tel ) {
+		return '#';
+	}
+	return 'sms:' . substr( $tel, 4 );
+}
+
+/**
+ * Parse a YouTube video/playlist URL into a privacy-enhanced embed URL.
+ *
+ * @param string $url External YouTube URL.
+ * @return array{video_id: string, list_id: string, embed_url: string}|null
+ */
+function dcs_youtube_embed_info( $url ) {
+	$parts = wp_parse_url( (string) $url );
+	if ( empty( $parts['host'] ) ) {
+		return null;
+	}
+	$host = strtolower( (string) $parts['host'] );
+	if ( false === strpos( $host, 'youtube.com' ) && false === strpos( $host, 'youtu.be' ) ) {
+		return null;
+	}
+
+	$query = array();
+	if ( ! empty( $parts['query'] ) ) {
+		parse_str( (string) $parts['query'], $query );
+	}
+
+	$video_id = '';
+	if ( ! empty( $query['v'] ) ) {
+		$video_id = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $query['v'] );
+	} elseif ( false !== strpos( $host, 'youtu.be' ) && ! empty( $parts['path'] ) ) {
+		$video_id = preg_replace( '/[^A-Za-z0-9_-]/', '', trim( (string) $parts['path'], '/' ) );
+	} elseif ( ! empty( $parts['path'] ) && preg_match( '#/embed/([A-Za-z0-9_-]+)#', (string) $parts['path'], $m ) ) {
+		$video_id = $m[1];
+	}
+
+	$list_id = ! empty( $query['list'] ) ? preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $query['list'] ) : '';
+
+	if ( '' === $video_id && '' === $list_id ) {
+		return null;
+	}
+
+	if ( '' !== $video_id ) {
+		$params = array(
+			'autoplay'       => '1',
+			'rel'            => '0',
+			'modestbranding' => '1',
+		);
+		if ( '' !== $list_id ) {
+			$params['list'] = $list_id;
+		}
+		$embed_url = 'https://www.youtube-nocookie.com/embed/' . rawurlencode( $video_id ) . '?' . http_build_query( $params );
+	} else {
+		$embed_url = 'https://www.youtube-nocookie.com/embed/videoseries?' . http_build_query(
+			array(
+				'list'     => $list_id,
+				'autoplay' => '1',
+				'rel'      => '0',
+			)
+		);
+	}
+
+	return array(
+		'video_id'  => $video_id,
+		'list_id'   => $list_id,
+		'embed_url' => $embed_url,
+	);
+}
+
+/**
+ * Resolve Hero Build Reel slides with full URLs (Slide 1 mirrors Customizer hero_image_id).
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function dcs_get_hero_reel() {
+	$hero   = dcs_hero_image();
+	$slides = dcs_get_default_hero_reel();
+	$out    = array();
+
+	foreach ( $slides as $idx => $slide ) {
+		if ( 0 === $idx ) {
+			$out[] = array(
+				'src'     => $hero['url'],
+				'alt'     => $hero['alt'],
+				'stage'   => $slide['stage'],
+				'project' => dcs_opt( 'hero_project_label' ),
+				'type'    => dcs_opt( 'hero_project_type' ),
+				'slug'    => dcs_opt( 'hero_project_slug' ),
+				'pos'     => $slide['pos'],
+				'w'       => (int) $hero['width'],
+				'h'       => (int) $hero['height'],
+			);
+		} else {
+			$slide['src'] = dcs_asset_url( $slide['src'] );
+			$out[]        = $slide;
+		}
+	}
+
+	return apply_filters( 'dcs_hero_reel_slides', $out );
+}
+
+/**
+ * Resolve matched-angle Before & After comparison pairs with full URLs.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function dcs_get_before_after_pairs() {
+	$pairs = array();
+	foreach ( dcs_get_default_before_after() as $pair ) {
+		$pair['before_src'] = dcs_asset_url( $pair['before_src'] );
+		$pair['after_src']  = dcs_asset_url( $pair['after_src'] );
+		$pairs[]            = $pair;
+	}
+	return apply_filters( 'dcs_before_after_pairs', $pairs );
+}
+
+/**
+ * Parse official NAICS codes ("CODE | Description" per line).
+ *
+ * @return array<int, array{code: string, label: string}>
+ */
+function dcs_get_naics_codes() {
+	$lines = dcs_split_lines( dcs_opt( 'naics_list' ) );
+	$out   = array();
+	foreach ( $lines as $line ) {
+		if ( false !== strpos( $line, '|' ) ) {
+			list( $code, $label ) = array_map( 'trim', explode( '|', $line, 2 ) );
+		} else {
+			$code  = trim( $line );
+			$label = '';
+		}
+		if ( '' !== $code ) {
+			$out[] = array(
+				'code'  => $code,
+				'label' => $label,
+			);
+		}
+	}
+	return $out;
+}
+
+/**
+ * Retrieve FAQ items (uses Customizer override "Question | Answer" per line if set, else verified defaults).
+ *
+ * @return array<int, array{q: string, a: string}>
+ */
+function dcs_get_faqs() {
+	$custom = trim( (string) dcs_opt( 'faq_items_custom' ) );
+	if ( '' !== $custom ) {
+		$parsed = array();
+		foreach ( dcs_split_lines( $custom ) as $line ) {
+			if ( false === strpos( $line, '|' ) ) {
+				continue;
+			}
+			list( $q, $a ) = array_map( 'trim', explode( '|', $line, 2 ) );
+			if ( '' !== $q && '' !== $a ) {
+				$parsed[] = array(
+					'q' => $q,
+					'a' => $a,
+				);
+			}
+		}
+		if ( ! empty( $parsed ) ) {
+			return $parsed;
+		}
+	}
+	return apply_filters( 'dcs_faq_items', dcs_get_default_faqs() );
+}
+
+/**
  * Split a newline-delimited setting into clean non-empty trimmed items.
  *
  * @param string $raw Raw multiline string.
@@ -452,9 +629,9 @@ function dcs_get_projects() {
 }
 
 /**
- * Retrieve normalized Press Articles and YouTube Playlists from dcs_press CPT or defaults.
+ * Retrieve normalized Press Articles, Award/Press Mentions, and YouTube Playlists.
  *
- * @return array{articles: array<int, array<string, mixed>>, videos: array<int, array<string, mixed>>}
+ * @return array{articles: array<int, array<string, mixed>>, mentions: array<int, array<string, mixed>>, videos: array<int, array<string, mixed>>}
  */
 function dcs_get_press_items() {
 	static $cache = null;
@@ -466,7 +643,7 @@ function dcs_get_press_items() {
 		array(
 			'post_type'      => 'dcs_press',
 			'post_status'    => 'publish',
-			'posts_per_page' => 50,
+			'posts_per_page' => 60,
 			'orderby'        => array(
 				'menu_order' => 'ASC',
 				'ID'         => 'ASC',
@@ -476,6 +653,7 @@ function dcs_get_press_items() {
 	);
 
 	$articles = array();
+	$mentions = array();
 	$videos   = array();
 
 	if ( $query->have_posts() ) {
@@ -483,7 +661,7 @@ function dcs_get_press_items() {
 			$query->the_post();
 			$post_id      = get_the_ID();
 			$kind         = get_post_meta( $post_id, '_dcs_press_kind', true );
-			$kind         = ( 'video' === $kind ) ? 'video' : 'article';
+			$kind         = in_array( $kind, array( 'article', 'mention', 'video' ), true ) ? $kind : 'article';
 			$url          = get_post_meta( $post_id, '_dcs_press_url', true );
 			$subtitle     = get_post_meta( $post_id, '_dcs_press_subtitle', true );
 			$eyebrow      = get_post_meta( $post_id, '_dcs_press_eyebrow', true );
@@ -512,14 +690,21 @@ function dcs_get_press_items() {
 				$img_url = dcs_asset_url( $fallback_img );
 			}
 
+			$default_cta = 'Read the story';
+			if ( 'video' === $kind ) {
+				$default_cta = 'Watch playlist';
+			} elseif ( 'mention' === $kind ) {
+				$default_cta = 'Read';
+			}
+
 			$item = array(
 				'id'         => $post_id,
 				'kind'       => $kind,
 				'title'      => html_entity_decode( get_the_title(), ENT_QUOTES, 'UTF-8' ),
 				'subtitle'   => $subtitle,
-				'eyebrow'    => $eyebrow ? $eyebrow : ( 'video' === $kind ? 'Watch / YouTube' : '' ),
+				'eyebrow'    => $eyebrow ? $eyebrow : ( 'video' === $kind ? 'Watch / YouTube' : $img_alt ),
 				'url'        => $url ? $url : '#',
-				'cta_label'  => $cta_label ? $cta_label : ( 'video' === $kind ? 'Open playlist' : 'Read the story' ),
+				'cta_label'  => $cta_label ? $cta_label : $default_cta,
 				'img'        => $img_url,
 				'img_alt'    => $img_alt,
 				'img_w'      => $img_w ? $img_w : ( 'video' === $kind ? 960 : 360 ),
@@ -529,6 +714,8 @@ function dcs_get_press_items() {
 
 			if ( 'video' === $kind ) {
 				$videos[] = $item;
+			} elseif ( 'mention' === $kind ) {
+				$mentions[] = $item;
 			} else {
 				$articles[] = $item;
 			}
@@ -536,17 +723,29 @@ function dcs_get_press_items() {
 		wp_reset_postdata();
 	} else {
 		foreach ( dcs_get_default_press() as $p ) {
-			$p['img'] = dcs_asset_url( $p['img'] );
+			$p['img'] = ! empty( $p['img'] ) ? dcs_asset_url( $p['img'] ) : '';
 			if ( 'video' === $p['kind'] ) {
 				$videos[] = $p;
+			} elseif ( 'mention' === $p['kind'] ) {
+				$mentions[] = $p;
 			} else {
 				$articles[] = $p;
 			}
 		}
 	}
 
+	// If an older DB only seeded the original 3 articles + 2 videos, gracefully display default mentions until re-seeded.
+	if ( empty( $mentions ) && ! get_option( 'dcs_content_seeded_v2' ) ) {
+		foreach ( dcs_get_default_press() as $p ) {
+			if ( 'mention' === $p['kind'] ) {
+				$mentions[] = $p;
+			}
+		}
+	}
+
 	$cache = array(
 		'articles' => $articles,
+		'mentions' => $mentions,
 		'videos'   => $videos,
 	);
 	return $cache;
@@ -561,6 +760,7 @@ function dcs_primary_menu_fallback() {
 		array( 'label' => __( 'Our work', 'denson-construction' ), 'href' => dcs_anchor_url( 'work' ) ),
 		array( 'label' => __( 'Invest & learn', 'denson-construction' ), 'href' => dcs_anchor_url( 'invest-learn' ) ),
 		array( 'label' => __( 'About', 'denson-construction' ), 'href' => dcs_anchor_url( 'about' ) ),
+		array( 'label' => __( 'FAQ', 'denson-construction' ), 'href' => dcs_anchor_url( 'faq' ) ),
 	);
 	echo '<nav class="nav__links" aria-label="' . esc_attr__( 'Primary navigation', 'denson-construction' ) . '">';
 	foreach ( $links as $link ) {
@@ -583,7 +783,9 @@ function dcs_mobile_menu_fallback() {
 		array( 'label' => __( 'How it works', 'denson-construction' ), 'num' => '03', 'href' => dcs_anchor_url( 'process' ) ),
 		array( 'label' => __( 'About Asia', 'denson-construction' ), 'num' => '05', 'href' => dcs_anchor_url( 'about' ) ),
 		array( 'label' => __( 'Invest & learn', 'denson-construction' ), 'num' => '06', 'href' => dcs_anchor_url( 'invest-learn' ) ),
-		array( 'label' => __( 'Start a project', 'denson-construction' ), 'num' => '08', 'href' => dcs_anchor_url( 'contact' ) ),
+		array( 'label' => __( 'Press & video', 'denson-construction' ), 'num' => '07', 'href' => dcs_anchor_url( 'media' ) ),
+		array( 'label' => __( 'FAQ', 'denson-construction' ), 'num' => '08', 'href' => dcs_anchor_url( 'faq' ) ),
+		array( 'label' => __( 'Start a project', 'denson-construction' ), 'num' => '09', 'href' => dcs_anchor_url( 'contact' ) ),
 	);
 	echo '<nav class="mobile-menu__links" aria-label="' . esc_attr__( 'Mobile navigation', 'denson-construction' ) . '">';
 	foreach ( $links as $link ) {
@@ -603,10 +805,11 @@ function dcs_mobile_menu_fallback() {
 function dcs_footer_explore_fallback() {
 	$links = array(
 		array( 'label' => __( 'Services', 'denson-construction' ), 'href' => dcs_anchor_url( 'services' ) ),
-		array( 'label' => __( 'Our work', 'denson-construction' ), 'href' => dcs_anchor_url( 'work' ) ),
+		array( 'label' => __( 'Our work & before/after', 'denson-construction' ), 'href' => dcs_anchor_url( 'work' ) ),
 		array( 'label' => __( 'Invest & learn', 'denson-construction' ), 'href' => dcs_anchor_url( 'invest-learn' ) ),
-		array( 'label' => __( 'About Asia', 'denson-construction' ), 'href' => dcs_anchor_url( 'about' ) ),
-		array( 'label' => __( 'Media & certifications', 'denson-construction' ), 'href' => dcs_anchor_url( 'media' ) ),
+		array( 'label' => __( 'About Asia & NAICS', 'denson-construction' ), 'href' => dcs_anchor_url( 'about' ) ),
+		array( 'label' => __( 'Press & awards', 'denson-construction' ), 'href' => dcs_anchor_url( 'media' ) ),
+		array( 'label' => __( 'Common questions', 'denson-construction' ), 'href' => dcs_anchor_url( 'faq' ) ),
 	);
 	echo '<ul>';
 	foreach ( $links as $link ) {
@@ -646,15 +849,16 @@ function dcs_footer_services_fallback() {
  * @param bool $include_tiktok Whether to include TikTok (used in Schema.org sameAs).
  * @return array<int, array{label: string, url: string}>
  */
-function dcs_get_social_links( $include_tiktok = false ) {
+function dcs_get_social_links( $include_extra = false ) {
 	$map = array(
 		'social_instagram' => 'Instagram',
 		'social_facebook'  => 'Facebook',
 		'social_youtube'   => 'YouTube',
 		'social_linkedin'  => 'LinkedIn',
+		'social_tiktok'    => 'TikTok',
 	);
-	if ( $include_tiktok ) {
-		$map['social_tiktok'] = 'TikTok';
+	if ( $include_extra ) {
+		$map['social_twitter'] = 'X';
 	}
 	$out = array();
 	foreach ( $map as $key => $label ) {

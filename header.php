@@ -65,6 +65,7 @@ $estimates  = dcs_opt( 'email_estimates' );
 				<svg aria-hidden="true"><use href="#i-menu"/></svg>
 			</button>
 		</div>
+		<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 	</header>
 
 	<!-- Mobile menu drawer -->
@@ -101,8 +102,12 @@ $estimates  = dcs_opt( 'email_estimates' );
 			</a>
 
 			<div class="mobile-menu__meta">
-				<span><?php esc_html_e( 'Call or text', 'denson-construction' ); ?></span>
-				<a href="<?php echo esc_url( dcs_phone_href( $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a>
+				<span><?php esc_html_e( 'Direct line', 'denson-construction' ); ?></span>
+				<div class="mobile-menu__phone-row">
+					<a href="<?php echo esc_url( dcs_phone_href( $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a>
+					<span aria-hidden="true">&middot;</span>
+					<a class="mobile-menu__sms" href="<?php echo esc_url( dcs_sms_href( $phone ) ); ?>"><?php esc_html_e( 'Text us', 'denson-construction' ); ?></a>
+				</div>
 				<a href="mailto:<?php echo esc_attr( $estimates ); ?>"><?php echo esc_html( $estimates ); ?></a>
 			</div>
 		</div>

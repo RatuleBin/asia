@@ -1,31 +1,42 @@
-# Denson Construction Services — WordPress Theme
+# Denson Construction Services — WordPress Theme (v1.1.0)
 
-A fast, dependency-free custom WordPress theme converting the **Denson Construction Services** Figma redesign (`3004:2`) into a fully manageable WordPress website — with zero required third-party plugins (no Elementor, no ACF Pro, no form plugins needed).
+A fast, dependency-free flagship WordPress theme for **Denson Construction Services, LLC** — Detroit's woman-owned, engineer-led general contractor (`densonconstructionservices.com`). Built directly for WordPress 6.2–7.1 with zero required third-party plugins (no Elementor, no ACF Pro, no form plugins needed).
 
 ## Features
 
-- **100% visual & interactive parity** with the original redesign:
+- **Editorial motion & video-style showcases** (GPU-composited, respecting `prefers-reduced-motion` and the built-in **Stop animations** toggle):
+  - **Animated Detroit Build Reel (Hero)** — Ken Burns crossfade showcase cycling through 4 real Detroit chapters (Harrison St. finished build, Glastonbury Rd. open-concept kitchen/living, Morrell St. bath transformation, Harrison St. ZIP System envelope) with segmented progress bar, Play/Pause/Prev/Next controls, and live project gallery link. Slide 1 honors any Customizer hero photo override.
+  - **Interactive Before & After Comparison Slider** — Draggable, keyboard-accessible (`<input type="range">`) comparison across **3 matched-angle real Detroit renovations** (Morrell St. Bathroom, Glastonbury Rd. Living Room, Balfour St. Fireplace) with one-click **Auto-compare** sweep and automatic first-view teaser wipe.
+  - **Harrison St. / North Corktown SIP Spotlight** — 3-stage ground-up progression strip (`Framing → ZIP Envelope → Finished`) linking directly into the 17-photo gallery.
+  - **Animated Stat Counters & Credentials Marquee** — Count-up KPIs (`16+` yrs, `150+` Detroit renovations, `$2M+` liability) paired with a pause-on-hover scrolling marquee of 12 verified licenses and certifications.
+  - **Live Process Build Progress Meter (`03 / Process`)** — Interactive `25% → 100%` timeline synchronized with scroll, hover, focus, and click plus milestone deliverable chips.
+  - **YouTube Video Cinema Lightbox** — Lazy-loaded privacy-enhanced (`youtube-nocookie.com`) video modal for Asia's podcast interviews and short-clip playlists, plus direct YouTube links.
+  - **Reading Progress Hairline & Staggered Scroll Reveals** — Subtle 2px scroll bar and cascading grid reveals.
+- **Verified Denson business data (from live site & Capability Statement PDF)**:
+  - `16+` years (est. Dec 2010), `150+` Detroit renovations, 4-county Metro Detroit service area (Detroit, Wayne, Oakland, Macomb).
+  - Third-generation builder roots, `"Spirit of Excellence"` motto, Jackson State '06 / EMU '12 honors, DAPCEP/SWE/CMAA/DYP/NAPW affiliations, and skilled-trades apprenticeship mission.
+  - **Procurement & NAICS Codes Drawer** — All **8 official NAICS codes** (`236115`, `236118`, `236220`, `238220`, `238310`, `238910`, `238990`, `541611`) with one-click copy-to-clipboard for license `#2102203572` and every code, plus downloadable Capability Statement PDF.
+  - **Full 11-item Press & Awards Roster** — 3 flagship logo cards (*Crain's Detroit*, *WDET 101.9 FM*, *NEIdeas 2018*) plus 8 verified award/press mentions (*Detroit Hustle Awards*, *Pro Remodeler Forty Under 40*, *Yahoo Finance*, *Voyage Michigan* 2022 & Jan 2026, *CanvasRebel*, *LinkedIn News*, *wikiHow*) + 2 YouTube playlists (13 total seeded items).
+  - **08 / Common Questions (FAQ) Accordion** — 8 verified Q&As covering renovations, out-of-state/international investors, licensing/bonding, walkthrough estimates, FHA 203(k) & Section 8 / HUD HQS compliance, service areas, and permits — paired with `FAQPage` JSON-LD schema.
+  - **Direct Call & SMS (`sms:+13132888051`), Mobile Sticky Action Bar & Floating Accessibility Toolbar** (*Larger text*, *High contrast*, *Stop animations*, *Readable spacing*, *Reset*, persisted in `localStorage`).
+- **Core interactions & assets**:
   - Self-hosted Inter variable font (`woff2`), zero external font requests.
-  - Sticky header with scrollspy, admin-bar offset, and accessible mobile drawer menu (Escape key + focus trap).
-  - Interactive project lightbox galleries (**All / Before / During / After / Framing / Exterior / Finished** filters, thumbnail strip, keyboard arrow navigation) pre-loaded with all **59 real Detroit project photos** across Balfour St., Glastonbury Rd., Morrell St., and Harrison St.
-  - Clickable service cards opening rich detail modals + pre-selecting the matching project type in the estimate form.
-  - Audience rows pre-selecting project types in the quote form.
-  - Full founder bio modal + downloadable capability statement PDF.
-  - "Coming soon" early-access waitlist modal.
-  - Blueprint drag-and-drop quote form (PDF, DWG, DXF, JPG, PNG, HEIC · up to 8 files · 25 MB each).
+  - Interactive project lightbox galleries (**All / Before / During / After / Framing / Exterior / Finished** filters, thumbnail strip, keyboard arrow navigation) pre-loaded with all **59 real Detroit project photos**.
+  - Clickable service cards opening detail modals + pre-selecting the matching project type in the estimate form.
+  - Blueprint drag-and-drop quote form (PDF, DWG, DXF, JPG, PNG, HEIC · up to 8 files · 25 MB each) and "Coming soon" early-access waitlist modal.
 - **Native Custom Post Types (no plugins required)**:
   - **Services (`dcs_service`)** — Featured (top 3 photo cards) & compact (bottom 4 numbered cards), with dedicated SEO pages at `/services/` and `/services/{slug}/`.
   - **Projects (`dcs_project`)** — Built-in Media Library **Gallery Manager** with stage labels and reordering, plus dedicated SEO pages at `/projects/` and `/projects/{slug}/`.
-  - **Press & Media (`dcs_press`)** — Manage press article logo cards and YouTube playlist cards.
+  - **Press & Media (`dcs_press`)** — Manage Featured Press logo cards (`article`), Award / Press Mention roster rows (`mention`), and YouTube playlist cards (`video`).
   - **Quote Requests (`dcs_quote`)** — Private WP Admin inbox with unread count badge, status workflow (`New / Reviewed / Quoted / Booked / Archived`), internal team notes, secure authenticated blueprint downloads, and **CSV export**.
   - **Waitlist Signups (`dcs_waitlist`)** — Private WP Admin subscriber list grouped by topic with **CSV export**.
-- **Automatic one-time content seeder** — On activation, populates all 7 services, 4 Detroit projects (with all 59 photos), and 5 press/video items automatically. Restore missing defaults any time under **Appearance → Denson Setup**.
-- **Full WordPress Customizer panel (`Appearance → Customize → Denson Theme Settings`)** — Edit every headline, paragraph, phone/email, Square booking URL, hero image, founder bio, certification pills, Invest & Learn rows, form options, footer text, and SEO metadata live.
+- **Automatic one-time content seeder** — On activation, populates all 7 services, 4 Detroit projects (with all 59 photos), and 13 press/award/video items automatically. Restore missing defaults any time under **Appearance → Denson Setup**.
+- **Full WordPress Customizer panel (`Appearance → Customize → Denson Theme Settings`)** — 12 sections letting owners toggle/edit the Build Reel, marquee, Before/After slider, process deliverables, NAICS codes, FAQ overrides, Invest & Learn descriptions, phone/SMS/email, Square booking URLs, founder bio, accessibility widget, mobile bar, and SEO metadata live.
 - **Native WordPress REST API backend**:
   - `POST /wp-json/dcs/v1/quote` — Nonce-protected (with auto-refresh via `GET /wp-json/dcs/v1/nonce` for cached pages), honeypot + per-IP rate limiting, MIME/extension validation, protected storage under `wp-content/uploads/dcs-blueprints/` (`.htaccess` + `index.php` denied), WP Admin record, and `wp_mail()` notification to `estimates@dcsllc.pro`.
   - `POST /wp-json/dcs/v1/waitlist` — Stores signups in WP Admin and notifies `info@dcsllc.pro`. Falls back gracefully to `mailto:` if unreachable.
-- **Gutenberg / Block Editor support (`theme.json` v3)** — Registers Denson's Figma color palette, Inter typography, and wide/full container sizes for inner pages and blog posts (`page.php`, `single.php`, `index.php`, `search.php`, `404.php`).
-- **SEO & Schema.org** — Dynamic `GeneralContractor` JSON-LD, Open Graph, Twitter Card, and meta descriptions; automatically yields meta tags when Yoast SEO, Rank Math, AIOSEO, or SEOPress is installed.
+- **Gutenberg / Block Editor support (`theme.json` v3)** — Registers Denson's color palette, Inter typography, and wide/full container sizes for inner pages and blog posts (`page.php`, `single.php`, `index.php`, `search.php`, `404.php`).
+- **SEO & Schema.org** — Dynamic `GeneralContractor` JSON-LD (with `foundingDate`, 8 `naics` codes, 4-county `areaServed`, awards, alumni, 6 `sameAs` social profiles) + `FAQPage` JSON-LD, Open Graph, Twitter Card, and meta descriptions; automatically yields meta tags when Yoast SEO, Rank Math, AIOSEO, or SEOPress is installed.
 
 ## Installation
 

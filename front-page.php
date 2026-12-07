@@ -21,6 +21,7 @@ get_template_part( 'template-parts/section-audience' );
 get_template_part( 'template-parts/section-about' );
 get_template_part( 'template-parts/section-invest' );
 get_template_part( 'template-parts/section-media' );
+get_template_part( 'template-parts/section-faq' );
 
 if ( dcs_opt( 'front_show_page_content' ) && 'page' === get_option( 'show_on_front' ) ) {
 	while ( have_posts() ) {

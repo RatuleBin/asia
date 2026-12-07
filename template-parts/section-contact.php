@@ -1,6 +1,6 @@
 <?php
 /**
- * 08 / Contact & Blueprint Quote Form section.
+ * 09 / Contact & Blueprint Quote Form section.
  *
  * @package Denson_Construction
  */
@@ -13,8 +13,8 @@ $phone         = dcs_opt( 'phone_display' );
 $estimates     = dcs_opt( 'email_estimates' );
 $project_types = dcs_split_lines( dcs_opt( 'form_project_types' ) );
 ?>
-<!-- ================= 08 / CONTACT ================= -->
-<section class="section" id="contact" aria-labelledby="contactTitle">
+<!-- ================= 09 / CONTACT ================= -->
+<section class="section section--warm" id="contact" aria-labelledby="contactTitle">
 	<div class="container contact">
 		<div class="contact__intro reveal">
 			<p class="eyebrow"><?php echo esc_html( dcs_opt( 'contact_eyebrow' ) ); ?></p>
@@ -30,22 +30,26 @@ $project_types = dcs_split_lines( dcs_opt( 'form_project_types' ) );
 			</ol>
 			<div class="contact__direct">
 				<p class="contact__direct-label"><?php echo esc_html( dcs_opt( 'contact_direct_label' ) ); ?></p>
-				<a class="contact__phone" href="<?php echo esc_url( dcs_phone_href( $phone ) ); ?>">
-					<?php
-					/* translators: %s: phone number */
-					echo esc_html( sprintf( __( 'Call or text %s', 'denson-construction' ), $phone ) );
-					?>
-				</a>
+				<div class="contact__phone-row">
+					<a class="contact__phone" href="<?php echo esc_url( dcs_phone_href( $phone ) ); ?>">
+						<?php echo esc_html( $phone ); ?>
+					</a>
+					<a class="contact__sms-pill" href="<?php echo esc_url( dcs_sms_href( $phone ) ); ?>">
+						<svg width="14" height="14" aria-hidden="true"><use href="#i-sms"/></svg>
+						<span><?php echo esc_html( dcs_opt( 'contact_text_label' ) ); ?></span>
+					</a>
+				</div>
 				<a class="contact__email" href="mailto:<?php echo esc_attr( $estimates ); ?>">
 					<?php echo esc_html( $estimates ); ?>
 				</a>
+				<p class="contact__area"><?php echo esc_html( dcs_opt( 'area_served' ) ); ?> &middot; <?php esc_html_e( 'Downtown Detroit office (by appointment)', 'denson-construction' ); ?></p>
 				<a class="link-arrow" href="<?php echo esc_url( dcs_opt( 'booking_url' ) ); ?>" target="_blank" rel="noopener">
 					<?php echo esc_html( dcs_opt( 'contact_book_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
 				</a>
 			</div>
 		</div>
 
-		<div class="quote-card reveal">
+		<div class="quote-card quote-card--elevated reveal" style="--reveal-delay: 80ms;">
 			<form id="quoteForm" method="post" enctype="multipart/form-data" novalidate>
 				<h3 class="quote-card__title"><?php echo esc_html( dcs_opt( 'form_title' ) ); ?></h3>
 				<div class="hp-field" aria-hidden="true">

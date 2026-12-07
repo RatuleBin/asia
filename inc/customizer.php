@@ -150,7 +150,8 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_social', 'social_facebook', __( 'Facebook URL', 'denson-construction' ), 'url' );
 	$add_field( 'dcs_sec_social', 'social_youtube', __( 'YouTube URL', 'denson-construction' ), 'url' );
 	$add_field( 'dcs_sec_social', 'social_linkedin', __( 'LinkedIn URL', 'denson-construction' ), 'url' );
-	$add_field( 'dcs_sec_social', 'social_tiktok', __( 'TikTok URL (Schema.org)', 'denson-construction' ), 'url' );
+	$add_field( 'dcs_sec_social', 'social_tiktok', __( 'TikTok URL', 'denson-construction' ), 'url' );
+	$add_field( 'dcs_sec_social', 'social_twitter', __( 'X / Twitter URL', 'denson-construction' ), 'url' );
 
 	/* ---- 3. Hero Section ---- */
 	$wp_customize->add_section(
@@ -167,7 +168,10 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_hero', 'hero_primary_label', __( 'Primary Button Label', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_secondary_label', __( 'Secondary Button Label', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_secondary_url', __( 'Secondary Button Link', 'denson-construction' ) );
-	$add_image( 'dcs_sec_hero', 'hero_image_id', __( 'Hero Photo (optional override)', 'denson-construction' ), __( 'Defaults to the bundled Harrison St. photo.', 'denson-construction' ) );
+	$add_field( 'dcs_sec_hero', 'hero_reel_enable', __( 'Enable animated Detroit Build Reel (Ken Burns crossfade)', 'denson-construction' ), 'checkbox', __( 'Cycles smoothly through 4 Detroit project highlights with pause/play controls. Respects reduced-motion settings.', 'denson-construction' ) );
+	$add_field( 'dcs_sec_hero', 'hero_badge_num', __( 'Hero Metric Badge Number', 'denson-construction' ) );
+	$add_field( 'dcs_sec_hero', 'hero_badge_label', __( 'Hero Metric Badge Label', 'denson-construction' ) );
+	$add_image( 'dcs_sec_hero', 'hero_image_id', __( 'Hero Photo (optional override)', 'denson-construction' ), __( 'Defaults to the bundled Harrison St. photo (also used as Slide 1 of the Build Reel).', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_image_alt', __( 'Hero Photo Alt Text', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_caption', __( 'Bottom Left Caption', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_project_label', __( 'Featured Gallery Title', 'denson-construction' ) );
@@ -188,6 +192,8 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 		/* translators: %d: credential column number */
 		$add_field( 'dcs_sec_credentials', "cred_{$i}_sub", sprintf( __( 'Item %d — Subtitle', 'denson-construction' ), $i ) );
 	}
+	$add_field( 'dcs_sec_credentials', 'marquee_enable', __( 'Show scrolling credentials marquee strip', 'denson-construction' ), 'checkbox' );
+	$add_field( 'dcs_sec_credentials', 'marquee_items', __( 'Marquee Credentials (one per line)', 'denson-construction' ), 'textarea' );
 
 	/* ---- 5. Services & Work Headings ---- */
 	$wp_customize->add_section(
@@ -206,11 +212,17 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_headings', 'work_eyebrow', __( 'Selected Work Eyebrow', 'denson-construction' ) );
 	$add_field( 'dcs_sec_headings', 'work_title', __( 'Selected Work Heading', 'denson-construction' ) );
 	$add_field( 'dcs_sec_headings', 'work_lede', __( 'Selected Work Lead', 'denson-construction' ), 'textarea' );
+	$add_field( 'dcs_sec_headings', 'work_slider_enable', __( 'Show interactive Before & After comparison slider', 'denson-construction' ), 'checkbox' );
+	$add_field( 'dcs_sec_headings', 'work_spotlight_enable', __( 'Show Harrison St. / SIP New Construction showcase strip', 'denson-construction' ), 'checkbox' );
+	$add_field( 'dcs_sec_headings', 'work_spotlight_title', __( 'New Construction Spotlight Title', 'denson-construction' ) );
+	$add_field( 'dcs_sec_headings', 'work_spotlight_desc', __( 'New Construction Spotlight Description', 'denson-construction' ), 'textarea' );
 	$add_field( 'dcs_sec_headings', 'work_cta_text', __( 'Selected Work Bottom Text', 'denson-construction' ) );
 	$add_field( 'dcs_sec_headings', 'work_cta_label', __( 'Selected Work Bottom Link Label', 'denson-construction' ) );
 	$add_field( 'dcs_sec_headings', 'work_cta_type', __( 'Selected Work CTA Pre-selected Form Type', 'denson-construction' ) );
 	$add_field( 'dcs_sec_headings', 'media_eyebrow', __( 'Media Spotlight Eyebrow', 'denson-construction' ) );
 	$add_field( 'dcs_sec_headings', 'media_title', __( 'Media Spotlight Heading', 'denson-construction' ) );
+	$add_field( 'dcs_sec_headings', 'media_mentions_title', __( 'Awards & Additional Coverage Heading', 'denson-construction' ) );
+	$add_field( 'dcs_sec_headings', 'media_channel_label', __( 'YouTube Channel Link Label', 'denson-construction' ) );
 
 	/* ---- 6. Process (03) ---- */
 	$wp_customize->add_section(
@@ -227,6 +239,8 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 		$add_field( 'dcs_sec_process', "process_{$i}_title", sprintf( __( 'Step 0%d — Title', 'denson-construction' ), $i ) );
 		/* translators: %d: step number */
 		$add_field( 'dcs_sec_process', "process_{$i}_desc", sprintf( __( 'Step 0%d — Description', 'denson-construction' ), $i ), 'textarea' );
+		/* translators: %d: step number */
+		$add_field( 'dcs_sec_process', "process_{$i}_deliverable", sprintf( __( 'Step 0%d — Key Deliverable Chip', 'denson-construction' ), $i ) );
 	}
 
 	/* ---- 7. Who We Build For (04) ---- */
@@ -268,6 +282,7 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_founder', 'founder_role', __( 'Founder Role Eyebrow', 'denson-construction' ) );
 	$add_field( 'dcs_sec_founder', 'founder_bio_p1', __( 'Summary Bio — Paragraph 1', 'denson-construction' ), 'textarea' );
 	$add_field( 'dcs_sec_founder', 'founder_bio_p2', __( 'Summary Bio — Paragraph 2', 'denson-construction' ), 'textarea' );
+	$add_field( 'dcs_sec_founder', 'founder_quote', __( 'Founder Motto / Pull Quote', 'denson-construction' ), 'textarea' );
 	$add_field( 'dcs_sec_founder', 'founder_deg1_abbr', __( 'Degree 1 — Abbreviation', 'denson-construction' ) );
 	$add_field( 'dcs_sec_founder', 'founder_deg1_field', __( 'Degree 1 — Field', 'denson-construction' ) );
 	$add_field( 'dcs_sec_founder', 'founder_deg1_school', __( 'Degree 1 — School & Year', 'denson-construction' ) );
@@ -284,6 +299,9 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_founder', 'certs_title', __( 'Certifications Heading', 'denson-construction' ) );
 	$add_field( 'dcs_sec_founder', 'certs_cta_label', __( 'Capability Statement Button Label', 'denson-construction' ) );
 	$add_field( 'dcs_sec_founder', 'certs_list', __( 'Certification Pills (one per line)', 'denson-construction' ), 'textarea' );
+	$add_field( 'dcs_sec_founder', 'naics_title', __( 'NAICS Block Heading', 'denson-construction' ) );
+	$add_field( 'dcs_sec_founder', 'naics_subtitle', __( 'NAICS Block Subtitle', 'denson-construction' ) );
+	$add_field( 'dcs_sec_founder', 'naics_list', __( 'NAICS Codes (CODE | Description, one per line)', 'denson-construction' ), 'textarea' );
 
 	/* ---- 9. Invest & Learn (06) ---- */
 	$wp_customize->add_section(
@@ -299,31 +317,59 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_invest', 'invest_card_title', __( 'Left Card — Title', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'invest_card_lede', __( 'Left Card — Description', 'denson-construction' ), 'textarea' );
 	$add_field( 'dcs_sec_invest', 'invest_row1_label', __( 'Left Row 1 — Label', 'denson-construction' ) );
+	$add_field( 'dcs_sec_invest', 'invest_row1_desc', __( 'Left Row 1 — Description', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'invest_row1_action', __( 'Left Row 1 — Action Text', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'invest_row1_url', __( 'Left Row 1 — URL (blank = waitlist modal)', 'denson-construction' ), 'url' );
 	$add_field( 'dcs_sec_invest', 'invest_row2_label', __( 'Left Row 2 — Label', 'denson-construction' ) );
+	$add_field( 'dcs_sec_invest', 'invest_row2_desc', __( 'Left Row 2 — Description', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'invest_row2_action', __( 'Left Row 2 — Action Text', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'invest_row2_url', __( 'Left Row 2 — URL (blank = waitlist modal)', 'denson-construction' ), 'url' );
 	$add_field( 'dcs_sec_invest', 'learn_card_title', __( 'Right Card — Title', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'learn_card_lede', __( 'Right Card — Description', 'denson-construction' ), 'textarea' );
 	$add_field( 'dcs_sec_invest', 'learn_row1_label', __( 'Coaching Row — Label', 'denson-construction' ) );
+	$add_field( 'dcs_sec_invest', 'learn_row1_desc', __( 'Coaching Row — Description', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'learn_row1_action', __( 'Coaching Row — Action Text', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'coaching_url', __( 'Coaching Booking URL', 'denson-construction' ), 'url' );
 	$add_field( 'dcs_sec_invest', 'learn_row2_label', __( 'Courses Row — Label', 'denson-construction' ) );
+	$add_field( 'dcs_sec_invest', 'learn_row2_desc', __( 'Courses Row — Description', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'learn_row2_action', __( 'Courses Row — Action Text', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'courses_url', __( 'Courses URL', 'denson-construction' ), 'url' );
 	$add_field( 'dcs_sec_invest', 'learn_row3_label', __( 'Ebooks Row — Label', 'denson-construction' ) );
+	$add_field( 'dcs_sec_invest', 'learn_row3_desc', __( 'Ebooks Row — Description', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'learn_row3_action', __( 'Ebooks Row — Action Text', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'ebooks_url', __( 'Ebooks URL', 'denson-construction' ), 'url' );
 	$add_field( 'dcs_sec_invest', 'learn_row4_label', __( 'Academy Row — Label', 'denson-construction' ) );
+	$add_field( 'dcs_sec_invest', 'learn_row4_desc', __( 'Academy Row — Description', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'learn_row4_action', __( 'Academy Row — Action Text', 'denson-construction' ) );
 	$add_field( 'dcs_sec_invest', 'learn_row4_url', __( 'Academy Row — URL (blank = waitlist modal)', 'denson-construction' ), 'url' );
 
-	/* ---- 10. Contact & Quote Form (08) ---- */
+	/* ---- 10. Common Questions / FAQ (08) ---- */
+	$wp_customize->add_section(
+		'dcs_sec_faq',
+		array(
+			'title' => __( '08 / Common Questions (FAQ)', 'denson-construction' ),
+			'panel' => 'dcs_theme_panel',
+		)
+	);
+	$add_field( 'dcs_sec_faq', 'faq_enable', __( 'Show FAQ section & FAQPage JSON-LD schema', 'denson-construction' ), 'checkbox' );
+	$add_field( 'dcs_sec_faq', 'faq_eyebrow', __( 'Section Eyebrow', 'denson-construction' ) );
+	$add_field( 'dcs_sec_faq', 'faq_title_line1', __( 'Heading Line 1', 'denson-construction' ) );
+	$add_field( 'dcs_sec_faq', 'faq_title_line2', __( 'Heading Line 2', 'denson-construction' ) );
+	$add_field( 'dcs_sec_faq', 'faq_lede', __( 'Intro Paragraph', 'denson-construction' ), 'textarea' );
+	$add_field( 'dcs_sec_faq', 'faq_cta_label', __( 'Intro CTA Link Label', 'denson-construction' ) );
+	$add_field(
+		'dcs_sec_faq',
+		'faq_items_custom',
+		__( 'Custom FAQ Override (optional)', 'denson-construction' ),
+		'textarea',
+		__( 'Leave blank to display the 8 built-in verified Denson FAQs. To override, enter one item per line as: Question? | Answer text.', 'denson-construction' )
+	);
+
+	/* ---- 11. Contact & Quote Form (09) ---- */
 	$wp_customize->add_section(
 		'dcs_sec_contact',
 		array(
-			'title' => __( '08 / Contact & Quote Form', 'denson-construction' ),
+			'title' => __( '09 / Contact & Quote Form', 'denson-construction' ),
 			'panel' => 'dcs_theme_panel',
 		)
 	);
@@ -336,6 +382,7 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_contact', 'contact_point_2', __( 'Highlight 02', 'denson-construction' ) );
 	$add_field( 'dcs_sec_contact', 'contact_point_3', __( 'Highlight 03', 'denson-construction' ) );
 	$add_field( 'dcs_sec_contact', 'contact_direct_label', __( 'Direct Contact Heading', 'denson-construction' ) );
+	$add_field( 'dcs_sec_contact', 'contact_text_label', __( 'SMS Text Link Label', 'denson-construction' ) );
 	$add_field( 'dcs_sec_contact', 'contact_book_label', __( 'Online Booking Link Label', 'denson-construction' ) );
 	$add_field( 'dcs_sec_contact', 'form_title', __( 'Quote Card Title', 'denson-construction' ) );
 	$add_field( 'dcs_sec_contact', 'form_submit_label', __( 'Submit Button Label', 'denson-construction' ) );
@@ -381,5 +428,7 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_footer_seo', 'seo_og_description', __( 'Homepage Open Graph Description', 'denson-construction' ), 'textarea' );
 	$add_image( 'dcs_sec_footer_seo', 'seo_og_image_id', __( 'Open Graph Share Image (optional override)', 'denson-construction' ) );
 	$add_field( 'dcs_sec_footer_seo', 'front_show_page_content', __( 'Append Static Front Page block editor content above Contact', 'denson-construction' ), 'checkbox' );
+	$add_field( 'dcs_sec_footer_seo', 'a11y_widget_enable', __( 'Show floating Accessibility tools toggle', 'denson-construction' ), 'checkbox' );
+	$add_field( 'dcs_sec_footer_seo', 'mobile_bar_enable', __( 'Show sticky quick-action bar on mobile devices', 'denson-construction' ), 'checkbox' );
 }
 add_action( 'customize_register', 'dcs_customize_register' );

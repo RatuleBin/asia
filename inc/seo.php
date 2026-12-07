@@ -131,23 +131,42 @@ function dcs_output_json_ld() {
 	);
 
 	$street = trim( dcs_opt( 'address_line1' ) . ', ' . dcs_opt( 'address_line2' ), ', ' );
+	$naics  = array_map(
+		static function ( $item ) {
+			return $item['code'];
+		},
+		dcs_get_naics_codes()
+	);
 
 	$schema = array(
-		'@context'   => 'https://schema.org',
-		'@type'      => 'GeneralContractor',
-		'name'       => dcs_opt( 'company_legal' ),
-		'slogan'     => dcs_opt( 'tagline' ),
-		'url'        => home_url( '/' ),
-		'logo'       => dcs_logo_url(),
-		'image'      => $hero['url'],
-		'telephone'  => dcs_opt( 'phone_schema' ),
-		'email'      => dcs_opt( 'email_info' ),
-		'founder'    => array(
-			'@type'    => 'Person',
-			'name'     => dcs_opt( 'founder_name' ),
-			'jobTitle' => dcs_opt( 'founder_job_title' ),
+		'@context'     => 'https://schema.org',
+		'@type'        => 'GeneralContractor',
+		'name'         => dcs_opt( 'company_legal' ),
+		'slogan'       => dcs_opt( 'tagline' ),
+		'description'  => dcs_opt( 'seo_meta_description' ),
+		'foundingDate' => '2010-12-10',
+		'url'          => home_url( '/' ),
+		'logo'         => dcs_logo_url(),
+		'image'        => $hero['url'],
+		'telephone'    => dcs_opt( 'phone_schema' ),
+		'email'        => dcs_opt( 'email_info' ),
+		'naics'        => implode( ', ', $naics ),
+		'founder'      => array(
+			'@type'     => 'Person',
+			'name'      => dcs_opt( 'founder_name' ),
+			'jobTitle'  => dcs_opt( 'founder_job_title' ),
+			'alumniOf'  => array(
+				array(
+					'@type' => 'CollegeOrUniversity',
+					'name'  => 'Jackson State University',
+				),
+				array(
+					'@type' => 'CollegeOrUniversity',
+					'name'  => 'Eastern Michigan University',
+				),
+			),
 		),
-		'address'    => array(
+		'address'      => array(
 			'@type'           => 'PostalAddress',
 			'streetAddress'   => $street,
 			'addressLocality' => dcs_opt( 'address_city' ),
@@ -155,8 +174,29 @@ function dcs_output_json_ld() {
 			'postalCode'      => dcs_opt( 'address_zip' ),
 			'addressCountry'  => 'US',
 		),
-		'areaServed' => trim( dcs_opt( 'address_city' ) . ', ' . dcs_opt( 'address_state' ), ', ' ),
-		'sameAs'     => array_values( $same_as ),
+		'areaServed'   => array(
+			array( '@type' => 'City', 'name' => 'Detroit, MI' ),
+			array( '@type' => 'AdministrativeArea', 'name' => 'Wayne County, MI' ),
+			array( '@type' => 'AdministrativeArea', 'name' => 'Oakland County, MI' ),
+			array( '@type' => 'AdministrativeArea', 'name' => 'Macomb County, MI' ),
+		),
+		'award'        => array(
+			'Detroit Hustle Awards Winner — Detroit Historical Society',
+			'Pro Remodeler Forty Under 40 Honoree',
+			'NEIdeas 2018 $10K Challenge Winner',
+			'Yahoo Finance Top Real Estate Entrepreneurs to Know (2020)',
+		),
+		'knowsAbout'   => array(
+			'Residential Renovations & Rehabs',
+			'General Contracting',
+			'SIP New Construction',
+			'BPI Energy Efficiency Retrofits',
+			'FHA 203(k) Renovation Loan Consulting',
+			'HUD & Section 8 HQS Compliance',
+			'HVAC, Electrical & Plumbing',
+			'Construction Management',
+		),
+		'sameAs'       => array_values( $same_as ),
 	);
 
 	/**
@@ -170,5 +210,32 @@ function dcs_output_json_ld() {
 		'<script type="application/ld+json">%s</script>' . "\n",
 		wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT )
 	);
+
+	// Emit FAQPage structured data when the FAQ section is active.
+	if ( dcs_opt( 'faq_enable' ) ) {
+		$faqs = dcs_get_faqs();
+		if ( ! empty( $faqs ) ) {
+			$entities = array();
+			foreach ( $faqs as $faq ) {
+				$entities[] = array(
+					'@type'          => 'Question',
+					'name'           => $faq['q'],
+					'acceptedAnswer' => array(
+						'@type' => 'Answer',
+						'text'  => $faq['a'],
+					),
+				);
+			}
+			$faq_schema = array(
+				'@context'   => 'https://schema.org',
+				'@type'      => 'FAQPage',
+				'mainEntity' => $entities,
+			);
+			printf(
+				'<script type="application/ld+json">%s</script>' . "\n",
+				wp_json_encode( $faq_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT )
+			);
+		}
+	}
 }
 add_action( 'wp_head', 'dcs_output_json_ld', 6 );
