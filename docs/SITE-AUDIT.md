@@ -127,3 +127,11 @@ Added responsive brand sizing, earlier mobile navigation (1100px), long-content/
 - Replaced the oversized masked DCS wordmark with a two-column project-film feature. It remains explicitly described as an edited photo film, not live-action footage.
 - Mobile separates hero copy from the media for legibility; motion preferences and controls remain supported.
 - Validation: 93 existing browser assertions plus 33 focused new-UI assertions passed across ten widths (320–1920px), including mobile gallery access. Zero JavaScript exceptions. All 38 PHP files parsed; whitespace checks passed. Theme screenshot refreshed.
+
+## Steady slider and high-density display exports
+
+- Removed the hero's Ken Burns scale/translation keyframes and JavaScript animation restarts. Slides now remain geometrically still and change by opacity crossfade only. Hero media entrance also fades without zoom/translation.
+- Added responsive `srcset` selection for original-size images and gently sharpened 2x WebP display exports (2400px Harrison hero; 3200px other hero slides), keeping the source files unchanged. WordPress-uploaded hero imagery uses its attachment srcset.
+- Important: these are Lanczos-resampled display exports, **not recovered native high-resolution originals or new photographic detail**. The source hero is 1200×630; remaining hero slides are 1600px wide. Native higher-detail originals must be supplied to improve genuine scene detail further.
+- Reproducible export script: `scripts/prepare-hero-images.cjs` (requires sharp via NODE_PATH). Exports total approximately 2.8 MB and browsers select according to viewport/pixel density.
+- Validation: 15 focused checks confirm stationary transforms/bounds, no image animation, high-density source selection, loaded slides and mobile containment; all 93 existing site assertions passed, zero JavaScript exceptions. All 38 PHP files parsed; JS syntax/whitespace checks passed. Screenshot refreshed.

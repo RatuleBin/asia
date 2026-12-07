@@ -170,9 +170,13 @@ function dcs_get_hero_reel() {
 				'pos'     => $slide['pos'],
 				'w'       => (int) $hero['width'],
 				'h'       => (int) $hero['height'],
+				'srcset'  => ! empty( $hero['srcset'] ) ? $hero['srcset'] : '',
 			);
 		} else {
-			$slide['src'] = dcs_asset_url( $slide['src'] );
+			$original = $slide['src'];
+			$display  = 'assets/img/hero-display/' . basename( $original );
+			$slide['srcset'] = file_exists( DCS_THEME_DIR . '/' . $display ) ? dcs_asset_url( $original ) . ' ' . $slide['w'] . 'w, ' . dcs_asset_url( $display ) . ' ' . ( $slide['w'] * 2 ) . 'w' : '';
+			$slide['src'] = dcs_asset_url( $original );
 			$out[]        = $slide;
 		}
 	}
@@ -313,12 +317,14 @@ function dcs_hero_image() {
 				'url'    => $data[0],
 				'width'  => (int) $data[1],
 				'height' => (int) $data[2],
+				'srcset' => wp_get_attachment_image_srcset( $id, 'full' ) ?: '',
 				'alt'    => $alt ? $alt : dcs_opt( 'hero_image_alt' ),
 			);
 		}
 	}
 	return array(
 		'url'    => dcs_asset_url( 'assets/img/hero-harrison.webp' ),
+		'srcset' => dcs_asset_url( 'assets/img/hero-harrison.webp' ) . ' 1200w, ' . dcs_asset_url( 'assets/img/hero-display/hero-harrison.webp' ) . ' 2400w',
 		'width'  => 1200,
 		'height' => 630,
 		'alt'    => dcs_opt( 'hero_image_alt' ),

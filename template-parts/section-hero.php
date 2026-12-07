@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage Hero section with optional cinematic Detroit Build Reel (Ken Burns crossfade).
+ * Homepage Hero section with optional Detroit Build Reel (steady crossfade).
  *
  * @package Denson_Construction
  */
@@ -71,6 +71,9 @@ if ( '#' === substr( (string) $secondary_url, 0, 1 ) ) {
 							>
 								<img
 									src="<?php echo esc_url( $slide['src'] ); ?>"
+									<?php if ( ! empty( $slide['srcset'] ) ) : ?>
+										srcset="<?php echo esc_attr( $slide['srcset'] ); ?>" sizes="(max-width: 640px) calc(100vw - 24px), (max-width: 1440px) 92vw, 1440px"
+									<?php endif; ?>
 									alt="<?php echo esc_attr( $slide['alt'] ); ?>"
 									width="<?php echo esc_attr( (string) $slide['w'] ); ?>"
 									height="<?php echo esc_attr( (string) $slide['h'] ); ?>"
