@@ -107,3 +107,14 @@ Added responsive brand sizing, earlier mobile navigation (1100px), long-content/
 - Extended the loop to 18 seconds with coordinated blueprint tracing, structural framing, enclosure, roof placement, and warm window lighting; the finished scene holds before a soft reset.
 - Added a scanning plane and synchronized Plan / Build / Finish progress track. Retained all pause, visibility, and motion-preference controls.
 - Revalidated the 26 hero browser checks and 39 PHP files. Additional browser assertions seek the actual CSS animations to verify blueprint, framing, completed-home, and reduced-motion states.
+
+
+## Current-site media and motion treatment (latest)
+
+- Removed the rejected external stock-video integration and unused vector hero partial.
+- Restored the native four-project hero reel with local Denson photography and its existing pause, navigation and project-gallery controls.
+- Expanded image-led cards to all seven services, using the bundled current-site service photographs. Recreated the current site's dimensional card turn with CSS; keyboard focus also exposes the reverse, while touch retains direct service access. Reduced motion and the global stop-animation preference disable the turn.
+- Recreated the large DCS image-mask section seen in the client's screen recording. It uses the existing self-hosted Denson project photo film with pause/play—not a claimed live construction recording.
+- Retained the current site's existing YouTube interview/clip integrations. No downloadable live-action MP4 was identified in the fetched current-page content; none was invented or extracted from YouTube.
+- Media provenance and scope: `docs/CURRENT-SITE-MEDIA.md`.
+- Validation: 93 route/interaction assertions and 18 focused motion/media checks passed; zero JavaScript exceptions. Seven responsive widths (320–1920px), service modal after card turn, hero navigation/pause, DCS playback/pause, and reduced-motion behavior verified. All 38 PHP files parsed; JavaScript syntax and whitespace checks passed.

@@ -1,9 +1,15 @@
-/* Local, silent motion films. No background downloads until playback is needed. */
+/* Silent motion films. No background downloads until playback is needed. */
 (() => {
   'use strict';
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const globallyStopped = () => document.documentElement.classList.contains('a11y-stop-motion');
+  const loadSource = video => {
+    if (video.dataset.src && !video.getAttribute('src')) {
+      video.src = video.dataset.src;
+      video.load();
+    }
+  };
   const players = [...document.querySelectorAll('[data-motion-video]')].map(video => {
     const button = document.querySelector(`[data-motion-toggle="${video.id}"]`);
     const state = { video, button, visible: false, userPaused: false, failed: false };
@@ -33,6 +39,7 @@
         if (globallyStopped()) return;
         if (video.paused) {
           state.userPaused = false;
+          loadSource(video);
           video.play().catch(update);
         } else {
           state.userPaused = true;
@@ -50,6 +57,7 @@
   });
   const maybeAutoplay = state => {
     if (state.video.hasAttribute('data-motion-autoplay') && state.visible && !state.userPaused && !state.failed && !preference.matches && !saveData && !document.hidden && !globallyStopped()) {
+      loadSource(state.video);
       state.video.play().catch(() => {});
     }
   };
@@ -75,32 +83,4 @@
   document.addEventListener('visibilitychange', syncPreferences);
   new MutationObserver(syncPreferences).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   syncPreferences();
-})();
-
-/* Architectural hero: pause survives viewport / preference changes. */
-(() => {
-  'use strict';
-  const scene = document.getElementById('heroBuildScene');
-  const button = document.getElementById('heroBuildToggle');
-  if (!scene || !button) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let userPaused = false;
-  let visible = true;
-  const sync = () => {
-    const stopped = reduced.matches || document.documentElement.classList.contains('a11y-stop-motion');
-    scene.classList.toggle('is-still', stopped);
-    scene.classList.toggle('is-paused', userPaused || !visible || document.hidden);
-    button.disabled = stopped;
-    button.textContent = stopped ? 'Animation off' : userPaused ? 'Play animation' : 'Pause animation';
-    button.setAttribute('aria-pressed', String(userPaused || stopped));
-  };
-  button.addEventListener('click', () => { userPaused = !userPaused; sync(); });
-  reduced.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    sync();
-  }, { threshold: 0.1 }).observe(scene);
-  sync();
 })();
