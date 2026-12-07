@@ -138,13 +138,16 @@ function dcs_get_blueprint_dir() {
  * @return array<int, array<string, mixed>>
  */
 function dcs_normalize_uploaded_files( $file_bag ) {
-	if ( empty( $file_bag ) || ! is_array( $file_bag ) ) {
+	if ( empty( $file_bag ) || ! is_array( $file_bag ) || ! isset( $file_bag['name'] ) ) {
 		return array();
 	}
 	$list = array();
 	if ( is_array( $file_bag['name'] ) ) {
 		$count = count( $file_bag['name'] );
 		for ( $i = 0; $i < $count; $i++ ) {
+			if ( ! is_scalar( $file_bag['name'][ $i ] ?? null ) ) {
+				continue;
+			}
 			if ( UPLOAD_ERR_NO_FILE === (int) ( $file_bag['error'][ $i ] ?? UPLOAD_ERR_NO_FILE ) ) {
 				continue;
 			}
@@ -166,6 +169,14 @@ function dcs_normalize_uploaded_files( $file_bag ) {
 		);
 	}
 	return $list;
+}
+
+/** Remove only files created by an unsuccessful quote transaction. */
+function dcs_cleanup_blueprint_files( $directory, $files ) {
+	foreach ( $files as $file ) {
+		$name = basename( $file['stored_name'] );
+		wp_delete_file( trailingslashit( $directory ) . $name );
+	}
 }
 
 /**
@@ -247,6 +258,7 @@ function dcs_rest_submit_quote( WP_REST_Request $request ) {
 			return $storage_dir;
 		}
 
+		$validated_files = array();
 		foreach ( $raw_files as $f ) {
 			if ( UPLOAD_ERR_OK !== $f['error'] ) {
 				return new WP_Error(
@@ -292,6 +304,15 @@ function dcs_rest_submit_quote( WP_REST_Request $request ) {
 				}
 			}
 
+			$f['detected_mime'] = $detected_mime;
+			$validated_files[] = $f;
+		}
+
+		foreach ( $validated_files as $f ) {
+			$orig_name = sanitize_file_name( $f['name'] );
+			$ext = strtolower( pathinfo( $orig_name, PATHINFO_EXTENSION ) );
+			$detected_mime = $f['detected_mime'];
+
 			$stored_name = gmdate( 'Ymd-His' ) . '-' . wp_generate_password( 12, false, false ) . '.' . $ext;
 			$dest        = trailingslashit( $storage_dir ) . $stored_name;
 
@@ -300,6 +321,7 @@ function dcs_rest_submit_quote( WP_REST_Request $request ) {
 				: @rename( $f['tmp_name'], $dest ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 
 			if ( ! $moved ) {
+				dcs_cleanup_blueprint_files( $storage_dir, $saved_files );
 				return new WP_Error(
 					'dcs_file_store_failed',
 					__( 'Could not save uploaded blueprint file.', 'denson-construction' ),
@@ -334,6 +356,9 @@ function dcs_rest_submit_quote( WP_REST_Request $request ) {
 	);
 
 	if ( is_wp_error( $post_id ) ) {
+		if ( ! empty( $saved_files ) ) {
+			dcs_cleanup_blueprint_files( $storage_dir, $saved_files );
+		}
 		return new WP_Error(
 			'dcs_save_failed',
 			__( 'Could not record your request. Please try again or email estimates@dcsllc.pro.', 'denson-construction' ),

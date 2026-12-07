@@ -144,3 +144,7 @@ Added responsive brand sizing, earlier mobile navigation (1100px), long-content/
 - Removed the duplicate process photo film. Moved the single retained project film into a keyboard-accessible native details disclosure after the project showcase, so the before/after comparison leads the work section. Verified closing the disclosure pauses playback.
 - Simplified introduction columns and credentials spacing. If the optional certification strip is enabled, it is a single static, wrapping list instead of repeated scrolling content.
 - Validation: 93 route/interaction checks, 210 responsive/logo checks across 15 widths and 14 routes, 15 steady-slider checks, and nine cleanup/disclosure checks passed. Zero JavaScript exceptions. All 38 PHP files parsed and diff whitespace checks passed. Screenshot refreshed.
+
+## End-to-end bug audit
+
+See `docs/QA-AUDIT.md` for reproduced bugs, fixes, exact test coverage, rerun commands and production gates. Fixed preference initialization, dynamic reduced motion, tab keyboard controls, duplicate form submission, project-button contrast, upload transaction cleanup and social-image metadata. Current executed suites total 525 browser assertions, plus eight isolated PHP regressions and the deliberately rejected multipart upload/storage check. No real email-delivery claim is made.

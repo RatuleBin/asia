@@ -35,7 +35,8 @@
   /* ---------------- Utilities ---------------- */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceMotion = motionPreference.matches;
   const isMotionStopped = () =>
     reduceMotion || document.documentElement.classList.contains("a11y-stop-motion");
 
@@ -596,8 +597,10 @@
     const wlAlert = $("#wlAlert", wlForm);
     const wlBtn = $("#wlSubmit", wlForm);
 
+    let waitlistSubmitting = false;
     wlForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (waitlistSubmitting) return;
       if ($("#wl-website", wlForm).value) return;
       wlAlert.hidden = true;
       wlAlert.textContent = "";
@@ -614,6 +617,7 @@
         return;
       }
 
+      waitlistSubmitting = true;
       wlBtn.disabled = true;
       const orig = wlBtn.innerHTML;
       wlBtn.innerHTML = "<span>Saving&hellip;</span>";
@@ -656,6 +660,7 @@
         fallbackWaitlistMailto(wlForm, topic, name, email);
         return;
       } finally {
+        waitlistSubmitting = false;
         if (document.contains(wlBtn)) {
           wlBtn.disabled = false;
           wlBtn.innerHTML = orig;
@@ -714,6 +719,7 @@
     const MAX_FILES = CFG.maxFiles || 8;
     const ALLOWED_EXT = ["pdf", "dwg", "dxf", "jpg", "jpeg", "png", "heic"];
     let selectedFiles = [];
+    let submitting = false;
 
     if (messageField) {
       messageField.addEventListener("input", () => {
@@ -903,6 +909,7 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (submitting) return;
       showAlert("");
 
       const hp = $("#q-website", form);
@@ -920,6 +927,7 @@
         return;
       }
 
+      submitting = true;
       submitBtn.disabled = true;
       const originalLabel = submitBtn.innerHTML;
       submitBtn.innerHTML = "<span>Sending&hellip;</span>";
@@ -967,6 +975,7 @@
         sendViaEmail();
         return;
       } finally {
+        submitting = false;
         if (document.contains(submitBtn)) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = originalLabel;
@@ -1531,7 +1540,8 @@
   function readA11yPrefs() {
     try {
       const raw = window.localStorage.getItem(A11Y_KEY);
-      return raw ? JSON.parse(raw) : {};
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
     } catch (_) {
       return {};
     }
@@ -1607,6 +1617,40 @@
       });
     }
   }
+
+  motionPreference.addEventListener("change", (event) => {
+    reduceMotion = event.matches;
+    if (reduceMotion) {
+      if (reelControl) reelControl.setPaused(true);
+      if (baControl) baControl.stopSweep();
+      $$(".reveal").forEach(el => el.classList.add("is-visible"));
+    }
+    // Do not silently resume a carousel the visitor may have paused.
+  });
+
+  /* Tab lists: arrow / Home / End navigation and one keyboard entry point. */
+  $$("[role=tablist]").forEach(list => {
+    const syncTabs = () => {
+      $$("[role=tab]", list).forEach(tab => {
+        tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+      });
+    };
+    syncTabs();
+    new MutationObserver(syncTabs).observe(list, {
+      subtree: true, attributes: true, attributeFilter: ["aria-selected"]
+    });
+    list.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      const tabs = $$("[role=tab]", list).filter(tab => !tab.disabled && tab.offsetParent !== null);
+      const current = tabs.indexOf(document.activeElement);
+      if (current < 0 || !tabs.length) return;
+      event.preventDefault();
+      const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 :
+        (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  });
 
   /* ---------------- Footer year ---------------- */
   const footerYear = $("#footerYear");
