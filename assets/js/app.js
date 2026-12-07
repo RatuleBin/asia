@@ -1017,14 +1017,7 @@
         const active = i === idx;
         s.classList.toggle("is-active", active);
         s.setAttribute("aria-hidden", active ? "false" : "true");
-        if (active) {
-          const img = $("img", s);
-          if (img && !paused && !isMotionStopped()) {
-            img.style.animation = "none";
-            void img.offsetWidth;
-            img.style.animation = "";
-          }
-        }
+
       });
 
       bars.forEach((b, i) => {

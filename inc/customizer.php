@@ -168,7 +168,7 @@ function dcs_customize_register( WP_Customize_Manager $wp_customize ) {
 	$add_field( 'dcs_sec_hero', 'hero_primary_label', __( 'Primary Button Label', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_secondary_label', __( 'Secondary Button Label', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_secondary_url', __( 'Secondary Button Link', 'denson-construction' ) );
-	$add_field( 'dcs_sec_hero', 'hero_reel_enable', __( 'Enable animated Detroit Build Reel (Ken Burns crossfade)', 'denson-construction' ), 'checkbox', __( 'Cycles smoothly through 4 Detroit project highlights with pause/play controls. Respects reduced-motion settings.', 'denson-construction' ) );
+	$add_field( 'dcs_sec_hero', 'hero_reel_enable', __( 'Enable Detroit Build Reel (steady crossfade)', 'denson-construction' ), 'checkbox', __( 'Cycles smoothly through 4 Detroit project highlights with pause/play controls. Respects reduced-motion settings.', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_badge_num', __( 'Hero Metric Badge Number', 'denson-construction' ) );
 	$add_field( 'dcs_sec_hero', 'hero_badge_label', __( 'Hero Metric Badge Label', 'denson-construction' ) );
 	$add_image( 'dcs_sec_hero', 'hero_image_id', __( 'Hero Photo (optional override)', 'denson-construction' ), __( 'Defaults to the bundled Harrison St. photo (also used as Slide 1 of the Build Reel).', 'denson-construction' ) );
