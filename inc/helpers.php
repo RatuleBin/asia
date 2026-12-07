@@ -287,7 +287,7 @@ function dcs_capability_pdf_url() {
  *
  * @return string
  */
-function dcs_logo_url() {
+function dcs_logo_url( $variant = 'header' ) {
 	$logo_id = absint( get_theme_mod( 'custom_logo' ) );
 	if ( $logo_id ) {
 		$src = wp_get_attachment_image_url( $logo_id, 'full' );
@@ -295,7 +295,7 @@ function dcs_logo_url() {
 			return $src;
 		}
 	}
-	return dcs_asset_url( 'assets/img/logo.webp' );
+	return dcs_asset_url( 'full' === $variant ? 'assets/img/logo-full.webp' : 'assets/img/logo.webp' );
 }
 
 /**

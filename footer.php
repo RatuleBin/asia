@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$logo_url   = dcs_logo_url();
+$logo_url   = dcs_logo_url( 'full' );
 $top_href   = is_front_page() ? '#top' : home_url( '/' );
 $socials    = dcs_get_social_links( true );
 $phone      = dcs_opt( 'phone_display' );
@@ -42,7 +42,7 @@ $cur_year   = gmdate( 'Y' );
 			<div class="footer__grid">
 				<div class="footer__brand">
 					<a class="footer__logo-tile" href="<?php echo esc_url( $top_href ); ?>" aria-label="<?php esc_attr_e( 'Back to top', 'denson-construction' ); ?>">
-						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( dcs_opt( 'company_short' ) . ' ' . __( 'logo', 'denson-construction' ) ); ?>" width="74" height="68" loading="lazy">
+						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( dcs_opt( 'company_short' ) . ' ' . __( 'logo', 'denson-construction' ) ); ?>" width="260" height="260" loading="lazy">
 					</a>
 					<p class="footer__company"><?php echo esc_html( dcs_opt( 'company_short' ) ); ?></p>
 					<p class="footer__tagline"><?php echo esc_html( dcs_opt( 'tagline' ) ); ?></p>

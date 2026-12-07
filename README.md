@@ -1,8 +1,17 @@
-# Denson Construction Services — WordPress Theme (v1.7.0)
+# Denson Construction Services — WordPress Theme (v1.8.0)
 
 A fast, dependency-free flagship WordPress theme for **Denson Construction Services, LLC** — Detroit's woman-owned, engineer-led general contractor (`densonconstructionservices.com`). Built directly for WordPress 6.2–7.1 with zero required third-party plugins (no Elementor, no ACF Pro, no form plugins needed).
 
-## Latest revision: modern editorial retouch 1.7.0
+## Latest revision: supplied logo and responsive verification 1.8.0
+
+- Added the supplied Denson brand artwork: a compact cropped house mark beside the accessible header wordmark, the complete artwork in the footer, and matching favicon/touch-icon derivatives.
+- Preserved the original JPEG at `assets/img/denson-brand-original.jpg`; optimized WebP versions avoid downloading the full-resolution artwork in the header.
+- WordPress Site Identity custom-logo overrides remain supported for both placements.
+- Increased the mobile-drawer breakpoint to 1100px to prevent branding/navigation crowding; adjusted small-screen logo sizing, hero metadata spacing and media containment.
+- **210 responsive viewport checks** passed: 14 routes at 320, 360, 390, 430, 540, 640, 768, 820, 980, 1024, 1100, 1101, 1280, 1440 and 1920px. Checked document overflow, header collisions and logo loading. Also checked drawer use in phone portrait and landscape.
+- Re-ran the 93-assertion route/interaction suite. No captured JavaScript exceptions. Updated the actual-browser theme screenshot.
+
+### Previous revision: modern editorial retouch 1.7.0
 
 - Replaced the dark, text-over-image hero with a bright two-column composition: readable typography, an italic editorial accent, pill CTAs and a separate architectural photo panel with a curved corner.
 - Simplified the hero's image controls into light controls and a compact project-information panel; preserved pause, keyboard use, galleries and Customizer image positioning.
