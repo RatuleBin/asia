@@ -135,3 +135,12 @@ Added responsive brand sizing, earlier mobile navigation (1100px), long-content/
 - Important: these are Lanczos-resampled display exports, **not recovered native high-resolution originals or new photographic detail**. The source hero is 1200×630; remaining hero slides are 1600px wide. Native higher-detail originals must be supplied to improve genuine scene detail further.
 - Reproducible export script: `scripts/prepare-hero-images.cjs` (requires sharp via NODE_PATH). Exports total approximately 2.8 MB and browsers select according to viewport/pixel density.
 - Validation: 15 focused checks confirm stationary transforms/bounds, no image animation, high-density source selection, loaded slides and mobile containment; all 93 existing site assertions passed, zero JavaScript exceptions. All 38 PHP files parsed; JS syntax/whitespace checks passed. Screenshot refreshed.
+
+## Homepage cleanup and visual hierarchy
+
+- Re-fetched the current live homepage on 2026-12-07 and used its services, project imagery and business routes as content references, not a layout to copy.
+- Shortened the desktop hero, tightened typography/spacing and replaced the repeated renovation-count badge with a small project-gallery prompt. Steady crossfades and high-density srcset remain unchanged.
+- Returned services to three leading photo cards plus four compact supporting cards, preserving every service link and modal.
+- Removed the duplicate process photo film. Moved the single retained project film into a keyboard-accessible native details disclosure after the project showcase, so the before/after comparison leads the work section. Verified closing the disclosure pauses playback.
+- Simplified introduction columns and credentials spacing. If the optional certification strip is enabled, it is a single static, wrapping list instead of repeated scrolling content.
+- Validation: 93 route/interaction checks, 210 responsive/logo checks across 15 widths and 14 routes, 15 steady-slider checks, and nine cleanup/disclosure checks passed. Zero JavaScript exceptions. All 38 PHP files parsed and diff whitespace checks passed. Screenshot refreshed.

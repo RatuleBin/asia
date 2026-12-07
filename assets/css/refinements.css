@@ -312,10 +312,6 @@ body { background: var(--surface); }
 .service-card:hover .service-card__media img { transform: scale(1.045); }
 .service-card__body { padding: 25px 26px 30px; }
 .service-card__title { font-size: 22px; font-weight: 500; }
-.service-card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: #ece5df; }
-.service-card:last-child .service-card__media { height: 290px; }
-.service-card:last-child .service-card__body { padding: 38px; }
-.service-card:last-child .service-card__title { font-size: 32px; }
 .process-showcase { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 48px; align-items: center; margin: 30px 0 56px; padding: 28px 0; border-block: 1px solid #ffffff25; }
 .process-showcase__stage { overflow: hidden; border-radius: 16px; aspect-ratio: 16 / 10; background: #17171b; }
 .process-showcase video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -352,10 +348,63 @@ body { background: var(--surface); }
  .hero__caption { padding-inline: 10px; font-size: 9px; }
  .pathway + .pathway { border-left: 0; border-top: 1px solid var(--line); }
  .pathways__grid { gap: 0; }
- .service-card:last-child { display: block; }
- .service-card:last-child .service-card__media { height: auto; }
- .service-card:last-child .service-card__body { padding: 25px 26px 30px; }
- .service-card:last-child .service-card__title { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .service-card, .service-card__media img { transition: none; } .service-card:hover { translate: none; } }
 .a11y-stop-motion .service-card { transition: none; translate: none; }
+
+/* Final editorial cleanup: fewer competing features, stronger project focus. */
+:root { --sec-y: clamp(58px,6.5vw,96px); }
+.hero .hero__grid { min-height: 660px; }
+.hero__story { padding: clamp(32px,4.5vw,64px); gap: 18px; }
+.hero h1 { font-size: clamp(46px,5.3vw,78px); }
+.hero__lede { line-height: 1.75; }
+.hero__license { padding-top: 16px; }
+.hero-reel__bottom { width: 290px; padding: 16px 18px 6px; }
+.hero-reel__meta-row { justify-content: space-between; }
+.hero-reel__project-note { font-size: 11px; font-weight: 500; color: var(--ink); }
+.credentials { background: #fff; }
+.credentials__grid { padding-block: 28px; }
+.credential__title { font-size: clamp(26px,2.6vw,36px); }
+.credential__sub { font-size: 11px; }
+.cred-marquee { background: #faf7f4; }
+.cred-marquee__track { width: 100%; animation: none !important; transform: none !important; justify-content: center; }
+.cred-marquee__list { flex-wrap: wrap; justify-content: center; gap: 12px 24px; padding: 14px 24px; }
+.cred-marquee__list li { font-size: 9px; color: #5f5860; }
+.pathways { padding-top: 64px; }
+.pathways__heading { max-width: none; display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 60px; align-items: end; margin-bottom: 34px; text-align: left; }
+.pathways__heading > .eyebrow { grid-column: 1/-1; margin-bottom: 18px; }
+.pathways__heading h2 { font-size: clamp(34px,4vw,54px); line-height: 1.1; }
+.pathways__heading > p:last-child { max-width: 440px; font-size: 14px; line-height: 1.8; margin: 0; }
+.pathway h3 { margin-top: 22px; }
+.pathway__link { margin-top: 22px; }
+.section-head { margin-bottom: 34px; }
+.section-head__lede { font-size: 14px; line-height: 1.8; }
+#work { background: #f0ece7; }
+.ba-showcase { border: 1px solid #d9d3cd; border-radius: 16px; overflow: hidden; margin-bottom: 32px; background: #fff; }
+.home .work-grid { gap: 16px; }
+.home .work-card { border-radius: 14px; }
+.build-spotlight { margin-top: 36px; border-radius: 16px; }
+.project-film-disclosure { margin-top: 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.project-film-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; font-size: 13px; font-weight: 500; list-style: none; }
+.project-film-disclosure summary::-webkit-details-marker { display: none; }
+.project-film-disclosure summary > span { color: var(--magenta-dark); font-size: 22px; }
+.project-film-disclosure[open] summary > span { rotate: 45deg; }
+.project-film-disclosure .motion-feature { margin: 12px 0 28px; }
+.project-film-disclosure .motion-feature > div { min-width: 0; }
+.services-grid { gap: 22px; }
+.service-card { border: 1px solid #e7e1db; box-shadow: none; }
+.service-card__body { padding: 22px; }
+.service-card__title { font-size: 21px; }
+.services-subgrid { margin-top: 28px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.mini-service { border: 1px solid var(--line); border-radius: 12px; padding: 22px; background: #fff; }
+.mini-service:hover { background: #f8f2f5; border-color: #d4a3b9; }
+.mini-service__title { font-size: 17px; }
+.mini-service__desc { font-size: 12px; line-height: 1.7; }
+.process-head { margin-bottom: 34px; }
+.process-step { border-radius: 12px; }
+.section-cta { padding-top: 24px; margin-top: 28px; }
+@media (max-width: 1100px) and (min-width: 801px) { .hero .hero__grid { min-height: 730px; } .hero__story { width: 78%; padding: 40px; } .hero-reel__bottom { width: 270px; } }
+@media (max-width: 900px) { .services-subgrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .pathways__heading { column-gap: 30px; } }
+@media (max-width: 800px) { .hero .hero__grid { min-height: 0; } .hero__story { padding: 34px 30px; } .hero-reel__bottom { width: auto; } .pathways__heading { display: block; } .pathways__heading > p:last-child { margin-top: 20px; max-width: 540px; } }
+@media (max-width: 640px) { .hero__story { padding: 30px 22px; } .hero h1 { font-size: clamp(40px,10.5vw,62px); } .hero .hero__media { height: 330px; } .credentials__grid { padding-block: 22px; } .cred-marquee__list { gap: 10px 16px; padding-inline: 18px; } .cred-marquee__list li { font-size: 8px; } .pathways { padding-top: 46px; } .pathways__heading h2 { font-size: 36px; } .services-subgrid { gap: 12px; } .mini-service { padding: 18px; } .mini-service__title { font-size: 15px; } .mini-service__desc { font-size: 11px; } }
+@media (max-width: 360px) { .services-subgrid { grid-template-columns: minmax(0,1fr); } }

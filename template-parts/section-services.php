@@ -10,9 +10,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $services = dcs_get_services();
-// Give all seven services the current site's image-led treatment.
-$featured = array_values( $services );
-$compact  = array();
+// Lead with three capabilities; keep supporting services easy to scan.
+$featured = array_values(
+	array_filter(
+		$services,
+		static function ( $svc ) {
+			return 'featured' === $svc['tier'];
+		}
+	)
+);
+$compact  = array_values(
+	array_filter(
+		$services,
+		static function ( $svc ) {
+			return 'compact' === $svc['tier'];
+		}
+	)
+);
 ?>
 <!-- ================= 01 / SERVICES ================= -->
 <section class="section" id="services" aria-labelledby="servicesTitle">

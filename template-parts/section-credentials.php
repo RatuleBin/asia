@@ -42,7 +42,7 @@ $marquee_items   = dcs_split_lines( dcs_opt( 'marquee_items' ) );
 	<?php if ( $marquee_enabled && ! empty( $marquee_items ) ) : ?>
 		<div class="cred-marquee" aria-label="<?php esc_attr_e( 'Verified licenses and certifications', 'denson-construction' ); ?>">
 			<div class="cred-marquee__track">
-				<?php for ( $loop = 0; $loop < 2; $loop++ ) : ?>
+				<?php for ( $loop = 0; $loop < 1; $loop++ ) : ?>
 					<ul class="cred-marquee__list"<?php echo 1 === $loop ? ' aria-hidden="true"' : ''; ?>>
 						<?php foreach ( $marquee_items as $badge ) : ?>
 							<li>
