@@ -55,7 +55,7 @@ function dcs_get_default_options() {
 		'hero_title_line1'        => 'Building better.',
 		'hero_title_line2'        => 'Building Detroit.',
 		'hero_lede'               => 'From a full-home transformation to a ground-up SIP or stick-built landmark, we bring engineering precision and personal care to every Detroit project.',
-		'hero_primary_label'      => 'Schedule an estimate',
+		'hero_primary_label'      => 'Send plans for review',
 		'hero_secondary_label'    => 'Explore our work',
 		'hero_secondary_url'      => '#work',
 		'hero_reel_enable'        => true,
@@ -99,7 +99,7 @@ function dcs_get_default_options() {
 		// 01 / Services section headings.
 		'services_eyebrow'        => '01 / What we do',
 		'services_title'          => 'Your vision. Our expertise.',
-		'services_lede'           => 'One operator, three ways to work: build it, invest in it, and learn how it is done — backed by a licensed Michigan engineering team.',
+		'services_lede'           => 'One operator, three ways to work: build it, invest in it, and learn how it is done — led by a Michigan-licensed builder with an engineering background.',
 		'services_cta_text'       => "Plans in hand, or not sure where to start? Let\u{2019}s walk through it together.",
 		'services_cta_label'      => 'Schedule your estimate',
 
@@ -888,7 +888,7 @@ function dcs_get_default_faqs() {
 		),
 		array(
 			'q' => 'How do consultations and itemized estimates work?',
-			'a' => 'Start by uploading your plans or photos below, or booking a consultation online. We conduct a structured on-site or virtual walkthrough to inspect mechanicals, structure, and finish goals, then deliver a transparent, line-item written quote and projected timeline — no vague ballpark numbers.',
+			'a' => 'Start by uploading your plans or photos below, or booking a consultation online. We conduct a structured on-site or virtual walkthrough to inspect mechanicals, structure, and finish goals, then deliver a transparent, line-item written quote and projected timeline. Walkthroughs and consultations are paid appointments; current fees, property-access requirements and cancellation terms are shown on Square before you book.',
 		),
 		array(
 			'q' => 'Do you support FHA 203(k) renovation loans and Section 8 / HUD compliance?',
@@ -896,7 +896,7 @@ function dcs_get_default_faqs() {
 		),
 		array(
 			'q' => 'What areas of Metro Detroit do you serve?',
-			'a' => 'We serve Detroit and the broader four-county Metro Detroit area — including Wayne, Oakland, and Macomb counties as well as Downriver communities. Our office is located in downtown Detroit at 220 W. Congress St., Suite 215 (by appointment).',
+			'a' => 'We serve Detroit and the broader Metro Detroit area, including Wayne, Oakland and Macomb counties and Downriver communities. Our office is located in downtown Detroit at 220 W. Congress St., Suite 215 (by appointment).',
 		),
 		array(
 			'q' => 'Do you pull permits and manage city inspections start to finish?',

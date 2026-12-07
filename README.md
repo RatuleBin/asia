@@ -1,6 +1,15 @@
-# Denson Construction Services — WordPress Theme (v1.1.0)
+# Denson Construction Services — WordPress Theme (v1.3.0)
 
 A fast, dependency-free flagship WordPress theme for **Denson Construction Services, LLC** — Detroit's woman-owned, engineer-led general contractor (`densonconstructionservices.com`). Built directly for WordPress 6.2–7.1 with zero required third-party plugins (no Elementor, no ACF Pro, no form plugins needed).
+
+## Latest revision: client-focused 1.3.0
+
+Re-audited the current public website, capability PDF, full Square booking catalog, training landing page and ebook storefront. This revision adds clear **Build / Invest / Learn** pathways, separates plan-review inquiries from paid appointments, upgrades all project detail pages to photo journals, adds service-page planning sidebars, and fixes mobile press-card overflow.
+
+- [Client presentation and demo guide](docs/CLIENT-PRESENTATION.md)
+- [Source audit, scope limitations and verification notes](docs/SITE-AUDIT.md)
+- Rendered Chromium verification: **93 assertions across 14 routes**, including viewport widths of 320, 390, 768 and 1440 px. No captured JavaScript page exceptions.
+- `screenshot.png` is an actual browser capture of the revised homepage, not a separate concept illustration.
 
 ## Features
 
@@ -13,7 +22,7 @@ A fast, dependency-free flagship WordPress theme for **Denson Construction Servi
   - **YouTube Video Cinema Lightbox** — Lazy-loaded privacy-enhanced (`youtube-nocookie.com`) video modal for Asia's podcast interviews and short-clip playlists, plus direct YouTube links.
   - **Reading Progress Hairline & Staggered Scroll Reveals** — Subtle 2px scroll bar and cascading grid reveals.
 - **Verified Denson business data (from live site & Capability Statement PDF)**:
-  - `16+` years (est. Dec 2010), `150+` Detroit renovations, 4-county Metro Detroit service area (Detroit, Wayne, Oakland, Macomb).
+  - `16+` years (est. Dec 2010), `150+` Detroit renovations, Metro Detroit service area (Detroit and Wayne, Oakland, Macomb counties).
   - Third-generation builder roots, `"Spirit of Excellence"` motto, Jackson State '06 / EMU '12 honors, DAPCEP/SWE/CMAA/DYP/NAPW affiliations, and skilled-trades apprenticeship mission.
   - **Procurement & NAICS Codes Drawer** — All **8 official NAICS codes** (`236115`, `236118`, `236220`, `238220`, `238310`, `238910`, `238990`, `541611`) with one-click copy-to-clipboard for license `#2102203572` and every code, plus downloadable Capability Statement PDF.
   - **Full 11-item Press & Awards Roster** — 3 flagship logo cards (*Crain's Detroit*, *WDET 101.9 FM*, *NEIdeas 2018*) plus 8 verified award/press mentions (*Detroit Hustle Awards*, *Pro Remodeler Forty Under 40*, *Yahoo Finance*, *Voyage Michigan* 2022 & Jan 2026, *CanvasRebel*, *LinkedIn News*, *wikiHow*) + 2 YouTube playlists (13 total seeded items).
@@ -36,7 +45,7 @@ A fast, dependency-free flagship WordPress theme for **Denson Construction Servi
   - `POST /wp-json/dcs/v1/quote` — Nonce-protected (with auto-refresh via `GET /wp-json/dcs/v1/nonce` for cached pages), honeypot + per-IP rate limiting, MIME/extension validation, protected storage under `wp-content/uploads/dcs-blueprints/` (`.htaccess` + `index.php` denied), WP Admin record, and `wp_mail()` notification to `estimates@dcsllc.pro`.
   - `POST /wp-json/dcs/v1/waitlist` — Stores signups in WP Admin and notifies `info@dcsllc.pro`. Falls back gracefully to `mailto:` if unreachable.
 - **Gutenberg / Block Editor support (`theme.json` v3)** — Registers Denson's color palette, Inter typography, and wide/full container sizes for inner pages and blog posts (`page.php`, `single.php`, `index.php`, `search.php`, `404.php`).
-- **SEO & Schema.org** — Dynamic `GeneralContractor` JSON-LD (with `foundingDate`, 8 `naics` codes, 4-county `areaServed`, awards, alumni, 6 `sameAs` social profiles) + `FAQPage` JSON-LD, Open Graph, Twitter Card, and meta descriptions; automatically yields meta tags when Yoast SEO, Rank Math, AIOSEO, or SEOPress is installed.
+- **SEO & Schema.org** — Dynamic `GeneralContractor` JSON-LD (with `foundingDate`, 8 `naics` codes, Metro Detroit `areaServed`, awards, alumni, 6 `sameAs` social profiles) + `FAQPage` JSON-LD, Open Graph, Twitter Card, and meta descriptions; automatically yields meta tags when Yoast SEO, Rank Math, AIOSEO, or SEOPress is installed.
 
 ## Installation
 

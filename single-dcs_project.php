@@ -30,7 +30,7 @@ while ( have_posts() ) :
 	}
 	?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-		<header class="page-hero">
+		<header class="page-hero page-hero--project">
 			<div class="container">
 				<p class="eyebrow">
 					<a href="<?php echo esc_url( get_post_type_archive_link( 'dcs_project' ) ); ?>"><?php esc_html_e( 'Projects', 'denson-construction' ); ?></a>
@@ -53,8 +53,20 @@ while ( have_posts() ) :
 			</div>
 		</header>
 
-		<section class="section">
+		<?php if ( $proj && ! empty( $proj['cover'] ) ) : ?>
+			<div class="container case-cover">
+				<img src="<?php echo esc_url( $proj['cover'] ); ?>" alt="<?php echo esc_attr( $proj['cover_alt'] ); ?>" width="1200" height="800" fetchpriority="high">
+				<dl class="case-facts">
+					<div><dt><?php esc_html_e( 'Location', 'denson-construction' ); ?></dt><dd><?php echo esc_html( $proj['location'] ); ?></dd></div>
+					<div><dt><?php esc_html_e( 'Project', 'denson-construction' ); ?></dt><dd><?php echo esc_html( $proj['type'] ); ?></dd></div>
+					<div><dt><?php esc_html_e( 'Inside the build', 'denson-construction' ); ?></dt><dd><a href="#projectJourney"><?php echo esc_html( sprintf( __( '%d project photos', 'denson-construction' ), count( $images ) ) ); ?> &darr;</a></dd></div>
+				</dl>
+			</div>
+		<?php endif; ?>
+
+		<section class="section" id="projectJourney">
 			<div class="container">
+				<div class="section-head"><p class="eyebrow"><?php esc_html_e( 'The project journal', 'denson-construction' ); ?></p><h2 class="h2"><?php esc_html_e( 'See the work. Every stage.', 'denson-construction' ); ?></h2><p><?php esc_html_e( 'Filter the photos by construction stage, or open any image for a closer look.', 'denson-construction' ); ?></p></div>
 				<?php if ( ! empty( $images ) ) : ?>
 					<div class="gallery__filters project-page-filters" role="group" aria-label="<?php esc_attr_e( 'Filter photos by stage', 'denson-construction' ); ?>" data-page-gallery-filters>
 						<?php foreach ( $stages as $idx => $stage ) :
@@ -110,6 +122,19 @@ while ( have_posts() ) :
 						<?php the_content(); ?>
 					</div>
 				<?php endif; ?>
+			</div>
+		</section>
+		<section class="section section--warm" aria-labelledby="relatedProjectsTitle">
+			<div class="container">
+				<div class="section-head"><p class="eyebrow"><?php esc_html_e( 'More Detroit transformations', 'denson-construction' ); ?></p><h2 class="h2" id="relatedProjectsTitle"><?php esc_html_e( 'Different properties. The same care.', 'denson-construction' ); ?></h2></div>
+				<div class="case-related">
+					<?php foreach ( $all_projects as $related_key => $related ) : if ( $related_key === $key ) { continue; } ?>
+						<a class="case-related__card" href="<?php echo esc_url( $related['permalink'] ); ?>">
+							<img src="<?php echo esc_url( $related['cover'] ); ?>" alt="<?php echo esc_attr( $related['cover_alt'] ); ?>" width="600" height="400" loading="lazy">
+							<span class="eyebrow"><?php echo esc_html( $related['type'] ); ?></span><h3><?php echo esc_html( $related['title'] ); ?> <span aria-hidden="true">&#8599;</span></h3>
+						</a>
+					<?php endforeach; ?>
+				</div>
 			</div>
 		</section>
 	</article>

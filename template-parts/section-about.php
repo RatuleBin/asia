@@ -74,7 +74,7 @@ $quote = trim( (string) dcs_opt( 'founder_quote' ) );
 			<div class="certs__head">
 				<div>
 					<h3 class="certs__title"><?php echo esc_html( dcs_opt( 'certs_title' ) ); ?></h3>
-					<p class="certs__sub"><?php esc_html_e( 'Verified federal, state, environmental and housing qualifications.', 'denson-construction' ); ?></p>
+					<p class="certs__sub"><?php esc_html_e( 'Federal, state, environmental and housing qualifications.', 'denson-construction' ); ?></p>
 				</div>
 				<div class="certs__actions">
 					<button
@@ -100,7 +100,7 @@ $quote = trim( (string) dcs_opt( 'founder_quote' ) );
 			<?php endif; ?>
 
 			<?php if ( ! empty( $naics ) ) : ?>
-				<div class="naics-drawer">
+				<div class="naics-drawer" id="naicsDrawer">
 					<button
 						class="naics-drawer__toggle"
 						type="button"
@@ -128,22 +128,24 @@ $quote = trim( (string) dcs_opt( 'founder_quote' ) );
 						</span>
 					</button>
 
-					<div class="naics-drawer__panel" id="naicsPanel" hidden>
-						<div class="naics-grid">
-							<?php foreach ( $naics as $entry ) : ?>
-								<button
-									class="naics-card"
-									type="button"
-									data-copy-text="<?php echo esc_attr( $entry['code'] ); ?>"
-									title="<?php echo esc_attr( sprintf( __( 'Click to copy NAICS %s', 'denson-construction' ), $entry['code'] ) ); ?>"
-								>
-									<span class="naics-card__top">
-										<strong class="naics-card__code"><?php echo esc_html( $entry['code'] ); ?></strong>
-										<span class="naics-card__copy"><?php esc_html_e( 'Copy', 'denson-construction' ); ?></span>
-									</span>
-									<span class="naics-card__label"><?php echo esc_html( $entry['label'] ); ?></span>
-								</button>
-							<?php endforeach; ?>
+					<div class="naics-drawer__panel" id="naicsPanel" aria-hidden="true">
+						<div class="naics-drawer__inner">
+							<div class="naics-grid">
+								<?php foreach ( $naics as $entry ) : ?>
+									<button
+										class="naics-card"
+										type="button"
+										data-copy-text="<?php echo esc_attr( $entry['code'] ); ?>"
+										title="<?php echo esc_attr( sprintf( __( 'Click to copy NAICS %s', 'denson-construction' ), $entry['code'] ) ); ?>"
+									>
+										<span class="naics-card__top">
+											<strong class="naics-card__code"><?php echo esc_html( $entry['code'] ); ?></strong>
+											<span class="naics-card__copy"><?php esc_html_e( 'Copy', 'denson-construction' ); ?></span>
+										</span>
+										<span class="naics-card__label"><?php echo esc_html( $entry['label'] ); ?></span>
+									</button>
+								<?php endforeach; ?>
+							</div>
 						</div>
 					</div>
 				</div>

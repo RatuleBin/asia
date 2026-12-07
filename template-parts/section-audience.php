@@ -30,9 +30,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 					href="<?php echo esc_url( dcs_anchor_url( 'contact' ) ); ?>"
 					data-project-type="<?php echo esc_attr( dcs_opt( "audience_{$i}_type" ) ); ?>"
 				>
-					<h3 class="audience-row__title"><?php echo esc_html( dcs_opt( "audience_{$i}_title" ) ); ?></h3>
-					<span class="arrow" aria-hidden="true">&#8599;</span>
-					<p class="audience-row__desc"><?php echo esc_html( dcs_opt( "audience_{$i}_desc" ) ); ?></p>
+					<span class="audience-row__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $i ) ); ?></span>
+					<div class="audience-row__content">
+						<h3 class="audience-row__title"><?php echo esc_html( dcs_opt( "audience_{$i}_title" ) ); ?></h3>
+						<p class="audience-row__desc"><?php echo esc_html( dcs_opt( "audience_{$i}_desc" ) ); ?></p>
+					</div>
+					<span class="arrow-circle" aria-hidden="true"><span class="arrow">&#8599;</span></span>
 				</a>
 			<?php endfor; ?>
 		</div>

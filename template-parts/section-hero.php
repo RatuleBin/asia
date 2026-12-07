@@ -31,18 +31,24 @@ if ( '#' === substr( (string) $secondary_url, 0, 1 ) ) {
 				<p class="hero__tagline hero-enter hero-enter--3"><?php echo esc_html( dcs_opt( 'tagline' ) ); ?></p>
 				<p class="hero__lede hero-enter hero-enter--4"><?php echo esc_html( dcs_opt( 'hero_lede' ) ); ?></p>
 				<div class="hero__actions hero-enter hero-enter--5">
-					<a class="btn btn--primary" href="<?php echo esc_url( dcs_opt( 'booking_url' ) ); ?>" target="_blank" rel="noopener">
+					<a class="btn btn--primary" href="<?php echo esc_url( dcs_anchor_url( 'contact' ) ); ?>">
 						<?php echo esc_html( dcs_opt( 'hero_primary_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
 					</a>
 					<a class="btn btn--light" href="<?php echo esc_url( $secondary_url ); ?>">
 						<?php echo esc_html( dcs_opt( 'hero_secondary_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
 					</a>
 				</div>
-				<p class="hero__license hero-enter hero-enter--6">
-					<span><?php echo esc_html( dcs_opt( 'license_short' ) ); ?></span>
-					<span class="dot" aria-hidden="true"></span>
-					<span><?php echo esc_html( dcs_opt( 'area_served' ) ); ?></span>
-				</p>
+				<p class="hero__next-step hero-enter hero-enter--6"><?php esc_html_e( 'Have a property, but no plans yet?', 'denson-construction' ); ?> <a href="<?php echo esc_url( dcs_opt( 'booking_url' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Book a walkthrough', 'denson-construction' ); ?> &#8599;</a></p>
+				<div class="hero__license hero-enter hero-enter--6">
+					<span class="hero__trust-item">
+						<svg width="13" height="13" aria-hidden="true"><use href="#i-shield"/></svg>
+						<span><?php echo esc_html( dcs_opt( 'license_short' ) ); ?></span>
+					</span>
+					<span class="hero__trust-item">
+						<svg width="13" height="13" aria-hidden="true"><use href="#i-map-pin"/></svg>
+						<span><?php echo esc_html( dcs_opt( 'area_served' ) ); ?></span>
+					</span>
+				</div>
 			</div>
 
 			<div
@@ -83,6 +89,9 @@ if ( '#' === substr( (string) $secondary_url, 0, 1 ) ) {
 							<span id="heroReelStage"><?php echo esc_html( $reel_slides[0]['stage'] ); ?></span>
 						</span>
 						<div class="hero-reel__controls">
+							<span class="hero-reel__count" id="heroReelCount" aria-hidden="true">
+								<?php echo esc_html( sprintf( '01 / %02d', count( $reel_slides ) ) ); ?>
+							</span>
 							<button class="hero-reel__btn" type="button" id="heroReelPrev" aria-label="<?php esc_attr_e( 'Previous highlight', 'denson-construction' ); ?>">
 								<svg width="14" height="14" aria-hidden="true"><use href="#i-chevron-left"/></svg>
 							</button>

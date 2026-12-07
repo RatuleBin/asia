@@ -297,6 +297,10 @@
     const { list, index } = galleryState;
     if (!list.length || !galleryImg) return;
     const item = list[index];
+    if (!isMotionStopped()) {
+      galleryImg.classList.add("is-fading");
+      window.setTimeout(() => galleryImg.classList.remove("is-fading"), 160);
+    }
     galleryImg.src = item.src;
     galleryImg.alt = `${galleryState.project.title} — ${item.stage} photo ${index + 1}`;
     if (galleryBadge) galleryBadge.textContent = item.stage;
@@ -401,6 +405,34 @@
   const nextBtn = $("#galleryNext");
   if (prevBtn) prevBtn.addEventListener("click", () => stepGallery(-1));
   if (nextBtn) nextBtn.addEventListener("click", () => stepGallery(1));
+
+  /* Touch swipe navigation inside project gallery lightbox */
+  const galleryStageEl = $(".gallery__stage");
+  if (galleryStageEl) {
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    galleryStageEl.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    galleryStageEl.addEventListener(
+      "touchend",
+      (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepGallery(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+  }
 
   $$("[data-gallery]").forEach((el) =>
     el.addEventListener("click", () => {
@@ -941,10 +973,12 @@
   function showToast(message) {
     if (!toastEl || !message) return;
     toastEl.textContent = message;
-    toastEl.hidden = false;
+    toastEl.setAttribute("aria-hidden", "false");
+    toastEl.classList.add("is-visible");
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
-      toastEl.hidden = true;
+      toastEl.classList.remove("is-visible");
+      toastEl.setAttribute("aria-hidden", "true");
     }, 2400);
   }
 
@@ -956,6 +990,7 @@
     const slides = $$(".hero-reel__slide", heroReel);
     const bars = $$(".hero-reel__bar", heroReel);
     const stageLabel = $("#heroReelStage");
+    const countLabel = $("#heroReelCount");
     const openBtn = $("#heroReelOpen");
     const openLabel = $("#heroReelOpenLabel");
     const captionLink = $("#heroCaptionLink");
@@ -995,6 +1030,11 @@
       });
 
       const meta = reelData[idx];
+      if (countLabel) {
+        const cur = String(idx + 1).padStart(2, "0");
+        const total = String(slides.length).padStart(2, "0");
+        countLabel.textContent = `${cur} / ${total}`;
+      }
       if (meta) {
         if (stageLabel) stageLabel.textContent = meta.stage || "";
         if (openBtn && meta.slug) openBtn.dataset.gallery = meta.slug;
@@ -1050,6 +1090,31 @@
       if (document.hidden) window.clearTimeout(timer);
       else scheduleNext();
     });
+
+    /* Touch swipe support on Hero Build Reel */
+    let reelSwipeX = 0;
+    let reelSwipeY = 0;
+    heroReel.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        reelSwipeX = e.touches[0].clientX;
+        reelSwipeY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    heroReel.addEventListener(
+      "touchend",
+      (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - reelSwipeX;
+        const dy = e.changedTouches[0].clientY - reelSwipeY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          goToSlide(current + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true }
+    );
 
     reelControl = { setPaused };
     syncReelUI(0);
@@ -1213,12 +1278,17 @@
       baRange.addEventListener("input", () => {
         userTouched = true;
         if (sweeping) stopSweep();
-        if (baStage) baStage.style.setProperty("--ba-pos", `${baRange.value}%`);
+        if (baStage) {
+          baStage.classList.add("is-interacted");
+          baStage.style.setProperty("--ba-pos", `${baRange.value}%`);
+        }
       });
       baRange.addEventListener("pointerdown", () => {
         userTouched = true;
         if (sweeping) stopSweep();
-        if (baStage) baStage.classList.add("is-dragging");
+        if (baStage) {
+          baStage.classList.add("is-dragging", "is-interacted");
+        }
       });
       window.addEventListener("pointerup", () => {
         if (baStage) baStage.classList.remove("is-dragging");
@@ -1228,7 +1298,13 @@
     baTabs.forEach((tab) =>
       tab.addEventListener("click", () => {
         const idx = parseInt(tab.dataset.baIndex || "0", 10);
-        if (!Number.isNaN(idx)) selectPair(idx);
+        if (!Number.isNaN(idx)) {
+          if (baStage && !isMotionStopped()) {
+            baStage.classList.add("is-switching");
+            window.setTimeout(() => baStage.classList.remove("is-switching"), 180);
+          }
+          selectPair(idx);
+        }
       })
     );
 
@@ -1318,13 +1394,23 @@
   }
 
   /* ---------------- NAICS Drawer & One-Click Copy Chips ---------------- */
+  const naicsDrawer = $("#naicsDrawer");
   const naicsToggle = $("#naicsToggle");
   const naicsPanel = $("#naicsPanel");
   if (naicsToggle && naicsPanel) {
+    const syncNaicsFocusables = (open) => {
+      $$("button, a", naicsPanel).forEach((el) => {
+        el.tabIndex = open ? 0 : -1;
+      });
+    };
+    syncNaicsFocusables(false);
     naicsToggle.addEventListener("click", () => {
-      const expanded = naicsToggle.getAttribute("aria-expanded") === "true";
-      naicsToggle.setAttribute("aria-expanded", String(!expanded));
-      naicsPanel.hidden = expanded;
+      const nextOpen = naicsToggle.getAttribute("aria-expanded") !== "true";
+      naicsToggle.setAttribute("aria-expanded", String(nextOpen));
+      naicsPanel.setAttribute("aria-hidden", String(!nextOpen));
+      if (naicsDrawer) naicsDrawer.classList.toggle("is-open", nextOpen);
+      else naicsPanel.hidden = !nextOpen;
+      syncNaicsFocusables(nextOpen);
     });
   }
 
@@ -1355,10 +1441,24 @@
   }
 
   $$("[data-copy-text]").forEach((btn) => {
+    let resetTimer = null;
     btn.addEventListener("click", async () => {
       const text = btn.dataset.copyText || "";
       if (!text) return;
       const ok = await copyText(text);
+      if (ok) {
+        btn.classList.add("is-copied");
+        const tag = $(".naics-card__copy", btn);
+        if (tag) {
+          if (!tag.dataset.orig) tag.dataset.orig = tag.textContent;
+          tag.textContent = "Copied ✓";
+        }
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          btn.classList.remove("is-copied");
+          if (tag && tag.dataset.orig) tag.textContent = tag.dataset.orig;
+        }, 1600);
+      }
       showToast(ok ? `Copied ${text}` : text);
     });
   });
@@ -1443,8 +1543,10 @@
     }
   }
   function applyA11yPrefs(prefs) {
+    let activeCount = 0;
     a11yModes.forEach((mode) => {
       const active = Boolean(prefs[mode]);
+      if (active) activeCount += 1;
       document.documentElement.classList.toggle(`a11y-${mode}`, active);
       const btn = a11yWidget ? $(`[data-a11y="${mode}"]`, a11yWidget) : null;
       if (btn) {
@@ -1453,6 +1555,9 @@
         if (pill) pill.textContent = active ? "On" : "Off";
       }
     });
+    if (a11yToggle) {
+      a11yToggle.classList.toggle("has-active", activeCount > 0);
+    }
     if (prefs["stop-motion"]) {
       if (reelControl) reelControl.setPaused(true);
       if (baControl) baControl.stopSweep();

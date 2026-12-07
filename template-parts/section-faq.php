@@ -31,6 +31,21 @@ if ( empty( $faqs ) ) {
 			<a class="link-arrow" href="<?php echo esc_url( dcs_anchor_url( 'contact' ) ); ?>">
 				<?php echo esc_html( dcs_opt( 'faq_cta_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
 			</a>
+			<?php $faq_phone = dcs_opt( 'phone_display' ); ?>
+			<div class="faq-helper">
+				<p class="faq-helper__label"><?php esc_html_e( 'Need a quick answer?', 'denson-construction' ); ?></p>
+				<p class="faq-helper__text"><?php esc_html_e( 'Reach our Detroit office directly — replies within one business day.', 'denson-construction' ); ?></p>
+				<div class="faq-helper__actions">
+					<a class="faq-helper__chip" href="<?php echo esc_url( dcs_phone_href( $faq_phone ) ); ?>">
+						<svg width="13" height="13" aria-hidden="true"><use href="#i-phone"/></svg>
+						<span><?php echo esc_html( $faq_phone ); ?></span>
+					</a>
+					<a class="faq-helper__chip faq-helper__chip--accent" href="<?php echo esc_url( dcs_sms_href( $faq_phone ) ); ?>">
+						<svg width="13" height="13" aria-hidden="true"><use href="#i-sms"/></svg>
+						<span><?php esc_html_e( 'Text us', 'denson-construction' ); ?></span>
+					</a>
+				</div>
+			</div>
 		</div>
 
 		<div class="faq-list" id="faqAccordion">

@@ -58,11 +58,15 @@ $compact  = array_values(
 								>
 							<?php endif; ?>
 							<span class="service-card__index" aria-hidden="true"><?php echo esc_html( $svc['num'] ); ?></span>
+							<span class="service-card__peek" aria-hidden="true"><?php esc_html_e( 'View scope', 'denson-construction' ); ?> &#8599;</span>
 						</div>
-						<h3 class="service-card__title">
-							<?php echo esc_html( $svc['title'] ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
-						</h3>
-						<p class="service-card__desc"><?php echo esc_html( $svc['short_desc'] ); ?></p>
+						<div class="service-card__body">
+							<h3 class="service-card__title">
+								<span><?php echo esc_html( $svc['title'] ); ?></span>
+								<span class="arrow-circle" aria-hidden="true"><span class="arrow">&#8599;</span></span>
+							</h3>
+							<p class="service-card__desc"><?php echo esc_html( $svc['short_desc'] ); ?></p>
+						</div>
 					</button>
 				<?php endforeach; ?>
 			</div>
@@ -77,7 +81,10 @@ $compact  = array_values(
 						type="button"
 						data-service="<?php echo esc_attr( $svc['slug'] ); ?>"
 					>
-						<span class="mini-service__num"><?php echo esc_html( $svc['num'] ); ?></span>
+						<span class="mini-service__top">
+							<span class="mini-service__num"><?php echo esc_html( $svc['num'] ); ?></span>
+							<span class="mini-service__arrow" aria-hidden="true">&#8599;</span>
+						</span>
 						<span class="mini-service__title"><?php echo esc_html( $svc['title'] ); ?></span>
 						<span class="mini-service__desc"><?php echo esc_html( $svc['short_desc'] ); ?></span>
 					</button>
@@ -85,6 +92,7 @@ $compact  = array_values(
 			</div>
 		<?php endif; ?>
 
+		<div class="capability-link reveal"><a class="link-arrow" href="<?php echo esc_url( get_post_type_archive_link( 'dcs_service' ) ); ?>"><?php esc_html_e( 'Explore all services in detail', 'denson-construction' ); ?> <span aria-hidden="true">&#8599;</span></a><span><?php esc_html_e( 'Scope. Capabilities. Your next step.', 'denson-construction' ); ?></span></div>
 		<div class="section-cta reveal">
 			<p><?php echo esc_html( dcs_opt( 'services_cta_text' ) ); ?></p>
 			<a class="link-arrow" href="<?php echo esc_url( dcs_opt( 'booking_url' ) ); ?>" target="_blank" rel="noopener">

@@ -89,6 +89,7 @@ $render_row = static function ( $row ) {
 
 		<div class="invest-grid">
 			<div class="invest-card invest-card--neutral reveal">
+				<span class="invest-card__tag"><?php esc_html_e( 'Pillar 01 · Deals & Acquisitions', 'denson-construction' ); ?></span>
 				<h3 class="invest-card__title"><?php echo esc_html( dcs_opt( 'invest_card_title' ) ); ?></h3>
 				<p class="invest-card__lede"><?php echo esc_html( dcs_opt( 'invest_card_lede' ) ); ?></p>
 				<div class="invest-rows">
@@ -96,9 +97,16 @@ $render_row = static function ( $row ) {
 						<?php $render_row( $row ); ?>
 					<?php endforeach; ?>
 				</div>
+				<div class="invest-card__foot">
+					<p><?php esc_html_e( 'Already under contract on a Detroit property? Our licensed team handles rehab scopes, weekly photo updates, and city certifications.', 'denson-construction' ); ?></p>
+					<a class="link-arrow" href="<?php echo esc_url( dcs_anchor_url( 'contact' ) ); ?>" data-project-type="<?php esc_attr_e( 'Renovation or rehab', 'denson-construction' ); ?>">
+						<?php esc_html_e( 'Send scope for review', 'denson-construction' ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
+					</a>
+				</div>
 			</div>
 
 			<div class="invest-card invest-card--pink reveal" style="--reveal-delay: 90ms;">
+				<span class="invest-card__tag"><?php esc_html_e( 'Pillar 02 · Coaching & Academy', 'denson-construction' ); ?></span>
 				<h3 class="invest-card__title"><?php echo esc_html( dcs_opt( 'learn_card_title' ) ); ?></h3>
 				<p class="invest-card__lede"><?php echo esc_html( dcs_opt( 'learn_card_lede' ) ); ?></p>
 				<div class="invest-rows">

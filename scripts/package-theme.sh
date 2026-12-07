@@ -16,6 +16,7 @@ tar -C "${ROOT_DIR}" \
   --exclude='.gitignore' \
   --exclude='docker-compose.yml' \
   --exclude='scripts' \
+  --exclude='docs' \
   --exclude='node_modules' \
   --exclude='.playground' \
   --exclude='*.zip' \

@@ -39,8 +39,13 @@ $projects = dcs_get_projects();
 						<?php endif; ?>
 						<span class="work-card__badge"><?php echo esc_html( $badge_text ); ?></span>
 					</div>
-					<p class="work-card__meta"><?php echo esc_html( $proj['type'] ); ?> &nbsp;/&nbsp; <?php echo esc_html( $proj['location'] ); ?></p>
-					<h2 class="work-card__title"><?php echo esc_html( $proj['title'] ); ?> <span class="arrow" aria-hidden="true">&#8599;</span></h2>
+					<div class="work-card__body">
+						<p class="work-card__meta"><?php echo esc_html( $proj['type'] ); ?> &nbsp;/&nbsp; <?php echo esc_html( $proj['location'] ); ?></p>
+						<h2 class="work-card__title">
+							<span><?php echo esc_html( $proj['title'] ); ?></span>
+							<span class="arrow-circle" aria-hidden="true"><span class="arrow">&#8599;</span></span>
+						</h2>
+					</div>
 				</a>
 			<?php endforeach; ?>
 		</div>

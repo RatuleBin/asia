@@ -63,5 +63,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
 			<path d="M12 5v14M5 12h14"/>
 		</symbol>
+		<symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M12 19V5m-6 6 6-6 6 6"/>
+		</symbol>
+		<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M12 3 5 6v6c0 5 3.4 8.2 7 9 3.6-.8 7-4 7-9V6l-7-3z"/>
+			<path d="m9.2 12.2 1.9 1.9 3.9-4"/>
+		</symbol>
+		<symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M12 21s-6.5-5.3-6.5-10.8a6.5 6.5 0 1 1 13 0C18.5 15.7 12 21 12 21z"/>
+			<circle cx="12" cy="10.2" r="2.2"/>
+		</symbol>
+		<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="12" cy="12" r="9"/>
+			<path d="M12 7.5V12l3 1.8"/>
+		</symbol>
 	</defs>
 </svg>

@@ -42,6 +42,7 @@ $project_types = dcs_split_lines( dcs_opt( 'form_project_types' ) );
 				<a class="contact__email" href="mailto:<?php echo esc_attr( $estimates ); ?>">
 					<?php echo esc_html( $estimates ); ?>
 				</a>
+				<p class="booking-note"><?php esc_html_e( 'Walkthroughs and consultations are paid appointments. Review current pricing, access requirements and cancellation terms on Square before booking.', 'denson-construction' ); ?></p>
 				<p class="contact__area"><?php echo esc_html( dcs_opt( 'area_served' ) ); ?> &middot; <?php esc_html_e( 'Downtown Detroit office (by appointment)', 'denson-construction' ); ?></p>
 				<a class="link-arrow" href="<?php echo esc_url( dcs_opt( 'booking_url' ) ); ?>" target="_blank" rel="noopener">
 					<?php echo esc_html( dcs_opt( 'contact_book_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
@@ -51,7 +52,14 @@ $project_types = dcs_split_lines( dcs_opt( 'form_project_types' ) );
 
 		<div class="quote-card quote-card--elevated reveal" style="--reveal-delay: 80ms;">
 			<form id="quoteForm" method="post" enctype="multipart/form-data" novalidate>
-				<h3 class="quote-card__title"><?php echo esc_html( dcs_opt( 'form_title' ) ); ?></h3>
+				<div class="quote-card__head">
+					<h3 class="quote-card__title"><?php echo esc_html( dcs_opt( 'form_title' ) ); ?></h3>
+					<span class="quote-card__badge">
+						<svg width="13" height="13" aria-hidden="true"><use href="#i-clock"/></svg>
+						<span><?php esc_html_e( '1-day reply', 'denson-construction' ); ?></span>
+					</span>
+				</div>
+				<p class="quote-card__guidance"><?php esc_html_e( 'Start with what you have: a property address, a few photos, or a full set of drawings. Files are optional.', 'denson-construction' ); ?></p>
 				<div class="hp-field" aria-hidden="true">
 					<label for="q-website"><?php esc_html_e( 'Website', 'denson-construction' ); ?></label>
 					<input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off">
@@ -96,7 +104,9 @@ $project_types = dcs_split_lines( dcs_opt( 'form_project_types' ) );
 
 					<label class="dropzone" id="dropzone" for="q-files">
 						<input id="q-files" name="blueprints" type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.heic">
-						<svg class="dropzone__icon" width="24" height="24" aria-hidden="true"><use href="#i-upload"/></svg>
+						<span class="dropzone__icon-wrap" aria-hidden="true">
+							<svg class="dropzone__icon" width="20" height="20"><use href="#i-upload"/></svg>
+						</span>
 						<span class="dropzone__title">
 							<?php
 							echo wp_kses(
