@@ -1,0 +1,173 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "840px",
+      "wideSize": "1296px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        {
+          "slug": "magenta",
+          "color": "#c91668",
+          "name": "Denson Magenta"
+        },
+        {
+          "slug": "magenta-dark",
+          "color": "#ad1157",
+          "name": "Magenta Dark"
+        },
+        {
+          "slug": "pink-soft",
+          "color": "#f9eaf0",
+          "name": "Soft Pink"
+        },
+        {
+          "slug": "pink-step",
+          "color": "#f4b9d2",
+          "name": "Pink Accent (Dark BG)"
+        },
+        {
+          "slug": "white",
+          "color": "#ffffff",
+          "name": "White"
+        },
+        {
+          "slug": "warm",
+          "color": "#f7f6f4",
+          "name": "Warm Neutral"
+        },
+        {
+          "slug": "line",
+          "color": "#e6e3df",
+          "name": "Border Line"
+        },
+        {
+          "slug": "muted",
+          "color": "#5c5c5c",
+          "name": "Muted Gray"
+        },
+        {
+          "slug": "body",
+          "color": "#333333",
+          "name": "Body Text"
+        },
+        {
+          "slug": "ink",
+          "color": "#202020",
+          "name": "Charcoal Ink"
+        }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+          "slug": "inter",
+          "name": "Inter",
+          "fontFace": [
+            {
+              "fontFamily": "Inter",
+              "fontWeight": "100 900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+              "src": [
+                "file:./assets/fonts/inter-latin.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Inter",
+              "fontWeight": "100 900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+              "src": [
+                "file:./assets/fonts/inter-latin-ext.woff2"
+              ]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "xs",
+          "size": "11px",
+          "name": "Eyebrow"
+        },
+        {
+          "slug": "sm",
+          "size": "13px",
+          "name": "Small"
+        },
+        {
+          "slug": "base",
+          "size": "15px",
+          "name": "Base"
+        },
+        {
+          "slug": "md",
+          "size": "17px",
+          "name": "Lead"
+        },
+        {
+          "slug": "lg",
+          "size": "24px",
+          "name": "Large"
+        },
+        {
+          "slug": "xl",
+          "size": "clamp(32px, 3.33vw, 48px)",
+          "name": "Section Heading"
+        },
+        {
+          "slug": "2xl",
+          "size": "clamp(42px, 5vw, 72px)",
+          "name": "Hero Display"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [ "px", "em", "rem", "vh", "vw", "%" ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--white)",
+      "text": "var(--wp--preset--color--body)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--inter)",
+      "fontSize": "var(--wp--preset--font-size--base)",
+      "lineHeight": "1.55"
+    },
+    "elements": {
+      "heading": {
+        "color": {
+          "text": "var(--wp--preset--color--ink)"
+        },
+        "typography": {
+          "fontWeight": "500"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--magenta)",
+          "text": "var(--wp--preset--color--white)"
+        },
+        "border": {
+          "radius": "5px"
+        },
+        "typography": {
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      }
+    }
+  }
+}
