@@ -55,7 +55,16 @@ function dcs_output_seo_meta() {
 	$og_image  = $og_id ? wp_get_attachment_image_url( $og_id, 'full' ) : $hero['url'];
 	$og_w      = $hero['width'];
 	$og_h      = $hero['height'];
-	$og_alt    = __( 'Finished Harrison St. home with rooftop deck, Detroit', 'denson-construction' );
+	$og_alt    = $hero['alt'];
+	if ( $og_id ) {
+		$og_data = wp_get_attachment_image_src( $og_id, 'full' );
+		if ( $og_data ) {
+			$og_image = $og_data[0];
+			$og_w = (int) $og_data[1];
+			$og_h = (int) $og_data[2];
+			$og_alt = get_post_meta( $og_id, '_wp_attachment_image_alt', true ) ?: $site_name;
+		}
+	}
 
 	if ( is_front_page() ) {
 		$description = dcs_opt( 'seo_meta_description' );

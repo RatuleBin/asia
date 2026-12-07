@@ -2,7 +2,13 @@
 
 A fast, dependency-free flagship WordPress theme for **Denson Construction Services, LLC** — Detroit's woman-owned, engineer-led general contractor (`densonconstructionservices.com`). Built directly for WordPress 6.2–7.1 with zero required third-party plugins (no Elementor, no ACF Pro, no form plugins needed).
 
-## Latest revision: supplied logo and responsive verification 1.8.0
+## Current state and end-to-end audit
+
+The latest homepage uses a steady photographic hero (opacity-only crossfades), three featured services plus four compact service links, a before/after-first portfolio and one optional project photo film. The older blueprint animation and duplicated film are no longer rendered on the homepage. Earlier revision notes below are historical, not the current layout.
+
+The audit fixed malformed saved accessibility preferences, live OS reduced-motion handling, keyboard tab navigation, duplicate in-flight form requests, secondary-button contrast on project pages, partial-upload cleanup, and custom social-image metadata. See `docs/QA-AUDIT.md` for scope, tests and deployment limitations. Browser and isolated PHP regression sources are included under `scripts/audit-site.cjs` and `tests/` (excluded from packaged themes).
+
+### Earlier revision: supplied logo and responsive verification 1.8.0
 
 - Added the supplied Denson brand artwork: a compact cropped house mark beside the accessible header wordmark, the complete artwork in the footer, and matching favicon/touch-icon derivatives.
 - Preserved the original JPEG at `assets/img/denson-brand-original.jpg`; optimized WebP versions avoid downloading the full-resolution artwork in the header.
@@ -21,7 +27,7 @@ A fast, dependency-free flagship WordPress theme for **Denson Construction Servi
 
 ### Previous revision: original local motion films 1.6.0
 
-Two original silent MP4 assets are now embedded in the homepage:
+Historical implementation (subsequently simplified): two original silent MP4 assets were embedded in the homepage:
 
 - **Detroit project photo film**: 12 seconds, 1280×720, approximately 1.17 MB; real project photographs with slow camera movement and gentle fades. Starts on click in the portfolio section. This is clearly labeled a photo film, not live-action footage.
 - **Blueprint build animation**: 8 seconds, 960×540, approximately 57 KB; an original house-line illustration in the process section. Clearly labeled a concept, not client construction drawings.
