@@ -118,3 +118,12 @@ Added responsive brand sizing, earlier mobile navigation (1100px), long-content/
 - Retained the current site's existing YouTube interview/clip integrations. No downloadable live-action MP4 was identified in the fetched current-page content; none was invented or extracted from YouTube.
 - Media provenance and scope: `docs/CURRENT-SITE-MEDIA.md`.
 - Validation: 93 route/interaction assertions and 18 focused motion/media checks passed; zero JavaScript exceptions. Seven responsive widths (320–1920px), service modal after card turn, hero navigation/pause, DCS playback/pause, and reduced-motion behavior verified. All 38 PHP files parsed; JavaScript syntax and whitespace checks passed.
+
+## Independent visual direction (latest; supersedes current-site styling above)
+
+- Kept Denson's real local imagery and working carousel/gallery controls, but replaced the previous split hero with an immersive inset photographic hero, high-contrast copy, dark playback controls and a compact project card.
+- Introduced warm paper surfaces, restrained square-rounded actions, clean sans-serif headlines, simplified navigation and divided editorial pathway columns.
+- Removed rotating service-card reverse markup and styles; all seven services retain clear image-led cards, subtle zoom/lift interactions and existing detail links/modals. The final management card is a horizontal feature on desktop.
+- Replaced the oversized masked DCS wordmark with a two-column project-film feature. It remains explicitly described as an edited photo film, not live-action footage.
+- Mobile separates hero copy from the media for legibility; motion preferences and controls remain supported.
+- Validation: 93 existing browser assertions plus 33 focused new-UI assertions passed across ten widths (320–1920px), including mobile gallery access. Zero JavaScript exceptions. All 38 PHP files parsed; whitespace checks passed. Theme screenshot refreshed.

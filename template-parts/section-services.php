@@ -46,7 +46,6 @@ $compact  = array();
 							<?php endif; ?>
 							<span class="service-card__index" aria-hidden="true"><?php echo esc_html( $svc['num'] ); ?></span>
 							<span class="service-card__peek" aria-hidden="true"><?php esc_html_e( 'View scope', 'denson-construction' ); ?> &#8599;</span>
-							<div class="service-card__reverse" aria-hidden="true"><span><?php echo esc_html( $svc['num'] ); ?> / Denson Construction</span><strong><?php echo esc_html( $svc['title'] ); ?></strong><p><?php echo esc_html( $svc['short_desc'] ); ?></p><span><?php esc_html_e( 'Explore this service ↗', 'denson-construction' ); ?></span></div>
 						</div>
 						<div class="service-card__body">
 							<h3 class="service-card__title">
