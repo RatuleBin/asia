@@ -25,6 +25,9 @@ Visitors can send plans, start with an address and photos, call, text, or book t
 ### 6. Make it manageable after launch
 The custom WordPress theme includes editable services, projects, galleries, press items and contact settings. Quote inquiries are saved in a private admin inbox. There are no required page-builder subscriptions.
 
+## Visual direction in this revision
+A large, centered headline and panoramic project photography give the opening more presence. Quieter borders, fewer shadows and a static credentials row make the rest of the page easier to scan. Real project transformations now appear before the longer service catalog, so visitors see the work before reading the full list of capabilities.
+
 ## Suggested five-minute demonstration
 1. Open the homepage: explain the brand direction and real-project reel.
 2. Show Build / Invest / Learn and choose an investor inquiry to demonstrate project-type selection.

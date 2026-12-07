@@ -45,6 +45,14 @@ function dcs_enqueue_assets() {
 		$css_ver
 	);
 
+	$refinements_path = DCS_THEME_DIR . '/assets/css/refinements.css';
+	wp_enqueue_style(
+		'dcs-refinements',
+		DCS_THEME_URI . '/assets/css/refinements.css',
+		array( 'dcs-main' ),
+		file_exists( $refinements_path ) ? (string) filemtime( $refinements_path ) : DCS_THEME_VERSION
+	);
+
 	$js_path = DCS_THEME_DIR . '/assets/js/app.js';
 	$js_ver  = file_exists( $js_path ) ? (string) filemtime( $js_path ) : DCS_THEME_VERSION;
 

@@ -54,7 +54,7 @@ function dcs_get_default_options() {
 		'hero_eyebrow'            => 'Woman-owned. Engineer-led. Detroit-built.',
 		'hero_title_line1'        => 'Building better.',
 		'hero_title_line2'        => 'Building Detroit.',
-		'hero_lede'               => 'From a full-home transformation to a ground-up SIP or stick-built landmark, we bring engineering precision and personal care to every Detroit project.',
+		'hero_lede'               => 'Thoughtful renovations. Ground-up homes. A Detroit builder who brings engineering precision and personal care to every project.',
 		'hero_primary_label'      => 'Send plans for review',
 		'hero_secondary_label'    => 'Explore our work',
 		'hero_secondary_url'      => '#work',
@@ -77,7 +77,7 @@ function dcs_get_default_options() {
 		'cred_3_sub'              => "WOSB \u{00B7} EDWOSB \u{00B7} Certified WBE",
 		'cred_4_title'            => '$2M+',
 		'cred_4_sub'              => 'General liability coverage',
-		'marquee_enable'          => true,
+		'marquee_enable'          => false,
 		'marquee_items'           => implode(
 			"\n",
 			array(
@@ -97,14 +97,14 @@ function dcs_get_default_options() {
 		),
 
 		// 01 / Services section headings.
-		'services_eyebrow'        => '01 / What we do',
+		'services_eyebrow'        => '02 / What we do',
 		'services_title'          => 'Your vision. Our expertise.',
 		'services_lede'           => 'One operator, three ways to work: build it, invest in it, and learn how it is done — led by a Michigan-licensed builder with an engineering background.',
 		'services_cta_text'       => "Plans in hand, or not sure where to start? Let\u{2019}s walk through it together.",
 		'services_cta_label'      => 'Schedule your estimate',
 
 		// 02 / Selected work section headings.
-		'work_eyebrow'            => '02 / Selected work',
+		'work_eyebrow'            => '01 / Selected work',
 		'work_title'              => 'Detroit, transformed.',
 		'work_lede'               => 'Real projects. Thoughtful details. Drag the slider below to compare matched-angle Detroit job sites from raw framing to move-in ready.',
 		'work_slider_enable'      => true,
