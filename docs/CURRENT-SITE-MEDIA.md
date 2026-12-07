@@ -35,3 +35,7 @@ The fetched page links to these YouTube videos/playlists, already supported in t
 - Clips: https://www.youtube.com/watch?v=N7h34o1qnUU&list=PLSxLnJqOZ8_r9UaPsqMp9Cu6fpdHhMAFC
 
 No raw construction-video MP4 was identifiable in the fetched page content. YouTube videos remain linked/embedded via the existing media flow, not downloaded, stripped of attribution, or misrepresented as a silent project background. The exact underlying media in the original DCS text-mask animation could not be recovered; this version uses verified local Denson photography instead.
+
+## Subsequent UI redesign
+
+The current implementation intentionally moves away from copying the original site's appearance. Its asset provenance remains as documented above, but the rotating-card treatment and masked DCS lettering have been removed. The same local images now support an immersive photographic hero, simpler service cards and an unmasked project-film feature. Existing YouTube integrations are unchanged.
