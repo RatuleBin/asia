@@ -39,7 +39,6 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 			</div>
 		</div>
 
-		<?php get_template_part( 'template-parts/motion-project-film' ); ?>
 
 		<?php if ( $slider_enabled && $first_pair ) : ?>
 			<div class="ba-showcase reveal" id="baShowcase">
@@ -248,5 +247,10 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 				<?php echo esc_html( dcs_opt( 'work_cta_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
 			</a>
 		</div>
+		<details class="project-film-disclosure">
+			<summary><?php esc_html_e( 'A closer look: watch the 12-second project photo film', 'denson-construction' ); ?><span aria-hidden="true">＋</span></summary>
+			<?php get_template_part( 'template-parts/motion-project-film' ); ?>
+		</details>
+
 	</div>
 </section>

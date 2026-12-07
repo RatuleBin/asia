@@ -12,8 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 $hero          = dcs_hero_image();
 $reel_enabled  = (bool) dcs_opt( 'hero_reel_enable' );
 $reel_slides   = dcs_get_hero_reel();
-$badge_num     = trim( (string) dcs_opt( 'hero_badge_num' ) );
-$badge_label   = trim( (string) dcs_opt( 'hero_badge_label' ) );
 $secondary_url = dcs_opt( 'hero_secondary_url' );
 if ( '#' === substr( (string) $secondary_url, 0, 1 ) ) {
 	$secondary_url = dcs_anchor_url( $secondary_url );
@@ -111,12 +109,7 @@ if ( '#' === substr( (string) $secondary_url, 0, 1 ) ) {
 					<!-- Bottom glass metric overlay & segmented timeline -->
 					<div class="hero-reel__bottom">
 						<div class="hero-reel__meta-row">
-							<?php if ( '' !== $badge_num ) : ?>
-								<div class="hero-reel__stat">
-									<strong><?php echo esc_html( $badge_num ); ?></strong>
-									<span><?php echo esc_html( $badge_label ); ?></span>
-								</div>
-							<?php endif; ?>
+							<span class="hero-reel__project-note"><?php esc_html_e( 'Real Detroit work.', 'denson-construction' ); ?></span>
 							<button
 								class="hero-reel__open"
 								type="button"

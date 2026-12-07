@@ -44,14 +44,6 @@ for ( $i = 1; $i <= 4; $i++ ) {
 			</div>
 		</div>
 
-		<figure class="process-showcase reveal">
-			<div class="process-showcase__stage">
-				<video id="dcsWordmarkFilm" data-motion-video data-motion-autoplay muted playsinline loop preload="none" width="1280" height="720" poster="<?php echo esc_url( dcs_asset_url( 'assets/video/detroit-project-poster.webp' ) ); ?>" aria-label="<?php esc_attr_e( 'Denson project photo film', 'denson-construction' ); ?>" aria-describedby="dcsWordmarkDescription">
-					<source src="<?php echo esc_url( dcs_asset_url( 'assets/video/detroit-project-film.mp4' ) ); ?>" type="video/mp4">
-				</video>
-			</div>
-			<figcaption><div><strong><?php esc_html_e( "Construction with a woman's touch™", 'denson-construction' ); ?></strong><p id="dcsWordmarkDescription"><?php esc_html_e( 'Harrison. Glastonbury. Morrell. Balfour. Real Denson project photographs in a short motion edit—not live-action construction footage.', 'denson-construction' ); ?></p></div><button class="motion-toggle" type="button" data-motion-toggle="dcsWordmarkFilm" hidden aria-controls="dcsWordmarkFilm" aria-pressed="false" data-play-label="<?php esc_attr_e( 'Play project photo film', 'denson-construction' ); ?>" data-pause-label="<?php esc_attr_e( 'Pause project photo film', 'denson-construction' ); ?>"><?php esc_html_e( 'Play project photo film', 'denson-construction' ); ?></button></figcaption>
-		</figure>
 		<ol class="process-grid" id="processSteps">
 			<?php for ( $i = 1; $i <= 4; $i++ ) :
 				$pct = $i * 25;
