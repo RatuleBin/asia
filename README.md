@@ -1,20 +1,36 @@
-# Denson Construction Services — WordPress Theme (v1.4.0)
+# Denson Construction Services — WordPress Theme (v1.7.0)
 
 A fast, dependency-free flagship WordPress theme for **Denson Construction Services, LLC** — Detroit's woman-owned, engineer-led general contractor (`densonconstructionservices.com`). Built directly for WordPress 6.2–7.1 with zero required third-party plugins (no Elementor, no ACF Pro, no form plugins needed).
 
-## Latest revision: clean editorial 1.4.0
+## Latest revision: modern editorial retouch 1.7.0
 
-Re-reviewed the full public homepage and refined the presentation for a cleaner client proposal:
+- Replaced the dark, text-over-image hero with a bright two-column composition: readable typography, an italic editorial accent, pill CTAs and a separate architectural photo panel with a curved corner.
+- Simplified the hero's image controls into light controls and a compact project-information panel; preserved pause, keyboard use, galleries and Customizer image positioning.
+- Retouched desktop navigation, business pathway cards, service cards, media corners and the inquiry card for a consistent modern feel.
+- Kept both original motion films and their accessibility/performance behaviour.
+- Re-ran the 93-assertion browser suite across 14 routes at four widths, plus actual video playback, reduced-motion, 44px carousel-control and no-JavaScript link checks. Refreshed the actual-browser theme screenshot.
 
-- Centered, large-format brand headline with a restrained magenta accent and panoramic real-project photography.
-- Removed the decorative hero grid, reduced shadows and card borders, and switched the business pathways to a quieter column layout.
-- Disabled the scrolling credentials marquee by default (still available in the Customizer).
-- Moved project proof ahead of the service catalog, while retaining all service pages, galleries and inquiry workflows.
-- Added `assets/css/refinements.css`, enqueued after the base design system with independent file-based cache busting.
-- Re-ran **93 rendered-browser assertions across 14 routes** at 320, 390, 768 and 1440 px. Also verified the refinement stylesheet, default marquee state, local anchor targets and local asset responses.
-- Updated `screenshot.png` with an actual browser capture of this version.
+### Previous revision: original local motion films 1.6.0
 
-The source audit and client presentation guide remain in [docs/SITE-AUDIT.md](docs/SITE-AUDIT.md) and [docs/CLIENT-PRESENTATION.md](docs/CLIENT-PRESENTATION.md).
+Two original silent MP4 assets are now embedded in the homepage:
+
+- **Detroit project photo film**: 12 seconds, 1280×720, approximately 1.17 MB; real project photographs with slow camera movement and gentle fades. Starts on click in the portfolio section. This is clearly labeled a photo film, not live-action footage.
+- **Blueprint build animation**: 8 seconds, 960×540, approximately 57 KB; an original house-line illustration in the process section. Clearly labeled a concept, not client construction drawings.
+- Poster images, native player controls, explicit play/pause buttons, off-screen pausing and accessibility-stop support. Reduced motion or `saveData` prevents automatic blueprint playback. No sound tracks or external video services.
+- All video assets are self-hosted under `assets/video/`, with `preload="none"`. The optional rendering source is `scripts/render-motion.cjs`; it uses development-only `sharp` and `@ffmpeg-installer/linux-x64` packages, never browser dependencies. Render with `NODE_PATH=/path/to/media/node_modules node scripts/render-motion.cjs`. Production hosting should serve `.mp4` as `video/mp4` and support byte-range requests.
+- Re-ran 93 browser regression assertions across 14 routes, plus real MP4 decode, play/pause, reduced-motion, visibility and accessibility-stop checks.
+
+### Previous visual and usability refinements
+
+- A cinematic, real-project hero with a dark readability gradient, larger type and a clear **Start your project** action. On phones, the text and imagery stack naturally rather than covering each other.
+- A larger asymmetric project mosaic and restrained image-hover motion, with reduced-motion support preserved.
+- Carousel buttons are at least **44 × 44 px**, checked at 320, 390, 768 and 1440 px; keyboard focus is visibly outlined.
+- Homepage service/project cards are real links: JavaScript enhances them into lightboxes, while standard navigation and modifier-clicks remain available. With JavaScript disabled, reveal content stays visible, quick navigation is provided, and the inquiry area offers direct email instead of a nonfunctional form.
+- The default Balfour cover now shows the finished living room. Existing installations retain their chosen cover; change it in Projects if desired. The local preview was synchronized to the new default.
+- **93 browser regression assertions passed across 14 routes**, plus explicit touch-target and JavaScript-disabled navigation checks.
+- `screenshot.png` is an actual browser capture of the latest opening.
+
+Source audit and presentation guidance: [docs/SITE-AUDIT.md](docs/SITE-AUDIT.md), [docs/CLIENT-PRESENTATION.md](docs/CLIENT-PRESENTATION.md).
 
 ## Features
 

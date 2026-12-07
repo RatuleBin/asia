@@ -435,7 +435,10 @@
   }
 
   $$("[data-gallery]").forEach((el) =>
-    el.addEventListener("click", () => {
+    el.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!(window.DCS_PROJECTS || {})[el.dataset.gallery] || !galleryModal) return;
+      e.preventDefault();
       const idx = el.dataset.galleryIndex ? parseInt(el.dataset.galleryIndex, 10) || 0 : 0;
       openGallery(el.dataset.gallery, idx);
     })
@@ -499,7 +502,12 @@
   }
 
   $$("[data-service]").forEach((el) =>
-    el.addEventListener("click", () => openService(el.dataset.service))
+    el.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!SERVICES[el.dataset.service] || !contentBody || !contentModal) return;
+      e.preventDefault();
+      openService(el.dataset.service);
+    })
   );
   $$("[data-open-service]").forEach((el) =>
     el.addEventListener("click", (e) => {

@@ -67,6 +67,11 @@ function dcs_enqueue_assets() {
 		)
 	);
 
+	if ( is_front_page() ) {
+		$motion_path = DCS_THEME_DIR . '/assets/js/motion.js';
+		wp_enqueue_script( 'dcs-motion', DCS_THEME_URI . '/assets/js/motion.js', array( 'dcs-app' ), file_exists( $motion_path ) ? (string) filemtime( $motion_path ) : DCS_THEME_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+
 	// Prepare normalized Projects map for lightbox galleries.
 	$projects_js = array();
 	foreach ( dcs_get_projects() as $slug => $proj ) {

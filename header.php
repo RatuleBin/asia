@@ -20,6 +20,7 @@ $estimates  = dcs_opt( 'email_estimates' );
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
+	<noscript><style>.reveal{opacity:1!important;transform:none!important}.hero-enter{animation:none!important;opacity:1!important}.nav__toggle{display:none!important}</style></noscript>
 </head>
 <body <?php body_class(); ?> id="top">
 <?php wp_body_open(); ?>
@@ -74,6 +75,13 @@ $estimates  = dcs_opt( 'email_estimates' );
 		<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 	</header>
 
+	<noscript>
+		<nav class="fallback-nav container" aria-label="<?php esc_attr_e( 'Quick navigation', 'denson-construction' ); ?>">
+			<a href="<?php echo esc_url( dcs_anchor_url( 'work' ) ); ?>"><?php esc_html_e( 'Our work', 'denson-construction' ); ?></a>
+			<a href="<?php echo esc_url( dcs_anchor_url( 'services' ) ); ?>"><?php esc_html_e( 'Services', 'denson-construction' ); ?></a>
+			<a href="<?php echo esc_url( dcs_anchor_url( 'contact' ) ); ?>"><?php esc_html_e( 'Start a project', 'denson-construction' ); ?></a>
+		</nav>
+	</noscript>
 	<!-- Mobile menu drawer -->
 	<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
 		<div class="mobile-menu__backdrop" data-close-menu></div>

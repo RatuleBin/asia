@@ -51,6 +51,12 @@ $project_types = dcs_split_lines( dcs_opt( 'form_project_types' ) );
 		</div>
 
 		<div class="quote-card quote-card--elevated reveal" style="--reveal-delay: 80ms;">
+			<noscript>
+				<style>#quoteForm{display:none}</style>
+				<h3><?php esc_html_e( 'Let’s discuss your project', 'denson-construction' ); ?></h3>
+				<p><?php esc_html_e( 'The upload form needs JavaScript. You can still send project details and files directly by email, or call our team.', 'denson-construction' ); ?></p>
+				<a class="btn btn--primary" href="mailto:<?php echo esc_attr( $estimates ); ?>"><?php esc_html_e( 'Email your project details', 'denson-construction' ); ?></a>
+			</noscript>
 			<form id="quoteForm" method="post" enctype="multipart/form-data" novalidate>
 				<div class="quote-card__head">
 					<h3 class="quote-card__title"><?php echo esc_html( dcs_opt( 'form_title' ) ); ?></h3>
