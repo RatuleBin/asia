@@ -1,15 +1,20 @@
-# Denson Construction Services — WordPress Theme (v1.3.0)
+# Denson Construction Services — WordPress Theme (v1.4.0)
 
 A fast, dependency-free flagship WordPress theme for **Denson Construction Services, LLC** — Detroit's woman-owned, engineer-led general contractor (`densonconstructionservices.com`). Built directly for WordPress 6.2–7.1 with zero required third-party plugins (no Elementor, no ACF Pro, no form plugins needed).
 
-## Latest revision: client-focused 1.3.0
+## Latest revision: clean editorial 1.4.0
 
-Re-audited the current public website, capability PDF, full Square booking catalog, training landing page and ebook storefront. This revision adds clear **Build / Invest / Learn** pathways, separates plan-review inquiries from paid appointments, upgrades all project detail pages to photo journals, adds service-page planning sidebars, and fixes mobile press-card overflow.
+Re-reviewed the full public homepage and refined the presentation for a cleaner client proposal:
 
-- [Client presentation and demo guide](docs/CLIENT-PRESENTATION.md)
-- [Source audit, scope limitations and verification notes](docs/SITE-AUDIT.md)
-- Rendered Chromium verification: **93 assertions across 14 routes**, including viewport widths of 320, 390, 768 and 1440 px. No captured JavaScript page exceptions.
-- `screenshot.png` is an actual browser capture of the revised homepage, not a separate concept illustration.
+- Centered, large-format brand headline with a restrained magenta accent and panoramic real-project photography.
+- Removed the decorative hero grid, reduced shadows and card borders, and switched the business pathways to a quieter column layout.
+- Disabled the scrolling credentials marquee by default (still available in the Customizer).
+- Moved project proof ahead of the service catalog, while retaining all service pages, galleries and inquiry workflows.
+- Added `assets/css/refinements.css`, enqueued after the base design system with independent file-based cache busting.
+- Re-ran **93 rendered-browser assertions across 14 routes** at 320, 390, 768 and 1440 px. Also verified the refinement stylesheet, default marquee state, local anchor targets and local asset responses.
+- Updated `screenshot.png` with an actual browser capture of this version.
+
+The source audit and client presentation guide remain in [docs/SITE-AUDIT.md](docs/SITE-AUDIT.md) and [docs/CLIENT-PRESENTATION.md](docs/CLIENT-PRESENTATION.md).
 
 ## Features
 

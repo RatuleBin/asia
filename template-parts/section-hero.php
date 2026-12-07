@@ -26,7 +26,7 @@ if ( '#' === substr( (string) $secondary_url, 0, 1 ) ) {
 			<div class="hero__story">
 				<p class="eyebrow hero-enter hero-enter--1"><?php echo esc_html( dcs_opt( 'hero_eyebrow' ) ); ?></p>
 				<h1 id="heroTitle" class="hero-enter hero-enter--2">
-					<?php echo esc_html( dcs_opt( 'hero_title_line1' ) ); ?><br><?php echo esc_html( dcs_opt( 'hero_title_line2' ) ); ?>
+					<?php echo esc_html( dcs_opt( 'hero_title_line1' ) ); ?><br><span class="hero__title-accent"><?php echo esc_html( dcs_opt( 'hero_title_line2' ) ); ?></span>
 				</h1>
 				<p class="hero__tagline hero-enter hero-enter--3"><?php echo esc_html( dcs_opt( 'tagline' ) ); ?></p>
 				<p class="hero__lede hero-enter hero-enter--4"><?php echo esc_html( dcs_opt( 'hero_lede' ) ); ?></p>

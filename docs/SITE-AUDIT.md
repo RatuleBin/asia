@@ -52,3 +52,16 @@ These checks are not a substitute for assistive-technology testing, every-browse
 - Confirm service area, appointment policies, response-time promises and course availability.
 - Preserve original anchor links or provide redirects as needed; submit the new sitemap after deployment.
 - Add consent-appropriate analytics before measuring inquiry conversion. No increase in sales or conversion is guaranteed.
+
+## Follow-up visual revision — 1.4.0
+
+Re-read all three chunks of the live homepage on December 7, 2026. The visible business content remains consistent with the prior audit. This pass focuses on presentation, not newly asserted business facts:
+
+- Centered editorial hero and wide panoramic project reel replace the split hero.
+- Quieter surfaces, lighter card treatment and cleaner typography throughout.
+- Default scrolling credentials marquee disabled, with the Customizer option preserved.
+- Real project evidence precedes the longer service catalog.
+- 93 browser assertions passed again across the same 14 routes and four viewport widths. Confirmed the new stylesheet loads, no missing local anchor targets and no local HTTP asset failures during the homepage check.
+- Visually inspected desktop hero, mobile hero and business pathways. Rebuilt and integrity-tested the theme ZIP.
+
+These revisions are local until committed and pushed; they do not change the client's deployed website.
