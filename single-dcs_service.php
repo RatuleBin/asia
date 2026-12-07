@@ -53,7 +53,8 @@ while ( have_posts() ) :
 		</header>
 
 		<section class="section">
-			<div class="container">
+			<div class="container service-detail">
+				<div class="service-detail__story">
 				<?php if ( $img ) : ?>
 					<figure class="page-featured-media">
 						<img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $alt ); ?>" width="900" height="600">
@@ -63,6 +64,20 @@ while ( have_posts() ) :
 				<div class="entry-content">
 					<?php the_content(); ?>
 				</div>
+				</div>
+				<aside class="service-brief" aria-labelledby="serviceBriefTitle">
+					<p class="eyebrow"><?php esc_html_e( 'Your next step', 'denson-construction' ); ?></p>
+					<h2 id="serviceBriefTitle"><?php esc_html_e( 'A clear scope comes first.', 'denson-construction' ); ?></h2>
+					<p><?php esc_html_e( 'Tell us where the property is, what you want to change and your target timeline. Share drawings or photos if you have them.', 'denson-construction' ); ?></p>
+					<ol>
+						<li><?php esc_html_e( 'Share your project details', 'denson-construction' ); ?></li>
+						<li><?php esc_html_e( 'Discuss a walkthrough and scope', 'denson-construction' ); ?></li>
+						<li><?php esc_html_e( 'Review an itemized written quote', 'denson-construction' ); ?></li>
+					</ol>
+					<a class="btn btn--primary" href="#contact" data-project-type="<?php echo esc_attr( $form_type ); ?>"><?php esc_html_e( 'Discuss this service', 'denson-construction' ); ?> <span aria-hidden="true">&#8599;</span></a>
+					<p class="booking-note"><?php esc_html_e( 'Walkthroughs and consultations are paid appointments. Pricing and terms are available on Square.', 'denson-construction' ); ?></p>
+					<a class="link-arrow" href="<?php echo esc_url( dcs_capability_pdf_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Capability statement', 'denson-construction' ); ?> &darr;</a>
+				</aside>
 			</div>
 		</section>
 
@@ -79,7 +94,10 @@ while ( have_posts() ) :
 						}
 						?>
 						<a class="mini-service" href="<?php echo esc_url( $s['permalink'] ); ?>">
-							<span class="mini-service__num"><?php echo esc_html( $s['num'] ); ?></span>
+							<span class="mini-service__top">
+								<span class="mini-service__num"><?php echo esc_html( $s['num'] ); ?></span>
+								<span class="mini-service__arrow" aria-hidden="true">&#8599;</span>
+							</span>
 							<span class="mini-service__title"><?php echo esc_html( $s['title'] ); ?></span>
 							<span class="mini-service__desc"><?php echo esc_html( $s['short_desc'] ); ?></span>
 						</a>

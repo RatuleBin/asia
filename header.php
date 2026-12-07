@@ -57,9 +57,15 @@ $estimates  = dcs_opt( 'email_estimates' );
 			}
 			?>
 
-			<a class="btn btn--primary" href="<?php echo esc_url( dcs_opt( 'booking_url' ) ); ?>" target="_blank" rel="noopener">
-				<?php echo esc_html( dcs_opt( 'header_cta_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
-			</a>
+			<div class="nav__actions">
+				<a class="nav__phone" href="<?php echo esc_url( dcs_phone_href( $phone ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Call %s', 'denson-construction' ), $phone ) ); ?>">
+					<svg width="14" height="14" aria-hidden="true"><use href="#i-phone"/></svg>
+					<span><?php echo esc_html( $phone ); ?></span>
+				</a>
+				<a class="btn btn--primary btn--header" href="<?php echo esc_url( dcs_opt( 'booking_url' ) ); ?>" target="_blank" rel="noopener">
+					<?php echo esc_html( dcs_opt( 'header_cta_label' ) ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
+				</a>
+			</div>
 
 			<button class="nav__toggle" id="menuOpen" type="button" aria-label="<?php esc_attr_e( 'Open menu', 'denson-construction' ); ?>" aria-controls="mobileMenu" aria-expanded="false">
 				<svg aria-hidden="true"><use href="#i-menu"/></svg>

@@ -30,10 +30,16 @@ $services = dcs_get_services();
 						<?php if ( ! empty( $svc['img'] ) ) : ?>
 							<img src="<?php echo esc_url( $svc['img'] ); ?>" alt="<?php echo esc_attr( $svc['alt'] ); ?>" width="900" height="600" loading="lazy">
 						<?php endif; ?>
+						<span class="service-card__index" aria-hidden="true"><?php echo esc_html( $svc['num'] ); ?></span>
+						<span class="service-card__peek" aria-hidden="true"><?php esc_html_e( 'View details', 'denson-construction' ); ?> &#8599;</span>
 					</div>
-					<p class="work-card__meta"><?php echo esc_html( $svc['num'] ); ?></p>
-					<h2 class="service-card__title"><?php echo esc_html( $svc['title'] ); ?> <span class="arrow" aria-hidden="true">&#8599;</span></h2>
-					<p class="service-card__desc"><?php echo esc_html( $svc['short_desc'] ); ?></p>
+					<div class="service-card__body">
+						<h2 class="service-card__title">
+							<span><?php echo esc_html( $svc['title'] ); ?></span>
+							<span class="arrow-circle" aria-hidden="true"><span class="arrow">&#8599;</span></span>
+						</h2>
+						<p class="service-card__desc"><?php echo esc_html( $svc['short_desc'] ); ?></p>
+					</div>
 				</a>
 			<?php endforeach; ?>
 		</div>

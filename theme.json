@@ -38,12 +38,12 @@
         },
         {
           "slug": "warm",
-          "color": "#f7f6f4",
+          "color": "#f5f3ef",
           "name": "Warm Neutral"
         },
         {
           "slug": "line",
-          "color": "#e6e3df",
+          "color": "#e5e1db",
           "name": "Border Line"
         },
         {
@@ -58,7 +58,7 @@
         },
         {
           "slug": "ink",
-          "color": "#202020",
+          "color": "#161618",
           "name": "Charcoal Ink"
         }
       ]

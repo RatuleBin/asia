@@ -14,6 +14,7 @@ get_header();
 
 get_template_part( 'template-parts/section-hero' );
 get_template_part( 'template-parts/section-credentials' );
+get_template_part( 'template-parts/section-pathways' );
 get_template_part( 'template-parts/section-services' );
 get_template_part( 'template-parts/section-work' );
 get_template_part( 'template-parts/section-process' );

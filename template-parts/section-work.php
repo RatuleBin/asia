@@ -56,6 +56,10 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 						<?php endforeach; ?>
 					</div>
 					<div class="ba-showcase__tools">
+						<span class="ba-hint" aria-hidden="true">
+							<svg width="13" height="13"><use href="#i-arrows-h"/></svg>
+							<span><?php esc_html_e( 'Drag to compare', 'denson-construction' ); ?></span>
+						</span>
 						<button
 							class="ba-sweep-btn"
 							type="button"
@@ -117,7 +121,7 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 						<p class="ba-showcase__scope" id="baScope"><?php echo esc_html( $first_pair['scope'] ); ?></p>
 					</div>
 					<button
-						class="link-arrow"
+						class="btn btn--light btn--sm"
 						type="button"
 						id="baOpenGallery"
 						data-gallery="<?php echo esc_attr( $first_pair['gallery_slug'] ); ?>"
@@ -157,16 +161,23 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 						<?php endif; ?>
 						<span class="work-card__badge"><?php echo esc_html( $badge_text ); ?></span>
 					</div>
-					<p class="work-card__meta">
-						<?php echo esc_html( $proj['type'] ); ?> &nbsp;/&nbsp; <?php echo esc_html( $proj['location'] ); ?>
-					</p>
-					<h3 class="work-card__title">
-						<?php echo esc_html( $proj['title'] ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
-					</h3>
+					<div class="work-card__body">
+						<p class="work-card__meta">
+							<?php echo esc_html( $proj['type'] ); ?> &nbsp;/&nbsp; <?php echo esc_html( $proj['location'] ); ?>
+						</p>
+						<h3 class="work-card__title">
+							<span><?php echo esc_html( $proj['title'] ); ?></span>
+							<span class="arrow-circle" aria-hidden="true"><span class="arrow">&#8599;</span></span>
+						</h3>
+					</div>
 				</button>
 			<?php endforeach; ?>
 		</div>
 
+		<div class="capability-link reveal">
+			<a class="link-arrow" href="<?php echo esc_url( get_post_type_archive_link( 'dcs_project' ) ); ?>"><?php esc_html_e( 'Explore the project journals', 'denson-construction' ); ?> <span aria-hidden="true">&#8599;</span></a>
+			<span><?php esc_html_e( 'Real Detroit properties. Before, during and after.', 'denson-construction' ); ?></span>
+		</div>
 		<?php if ( $harrison ) :
 			$harrison_count = count( $harrison['images'] );
 			$frames         = array(
@@ -190,13 +201,13 @@ $harrison          = $spotlight_enabled ? $all_projects['harrison'] : null;
 				),
 			);
 			?>
-			<div class="build-spotlight reveal">
+			<div class="build-spotlight build-spotlight--dark reveal">
 				<div class="build-spotlight__copy">
 					<p class="eyebrow"><?php echo esc_html( dcs_opt( 'work_spotlight_eyebrow' ) ); ?></p>
 					<h3 class="build-spotlight__title"><?php echo esc_html( dcs_opt( 'work_spotlight_title' ) ); ?></h3>
 					<p class="build-spotlight__desc"><?php echo esc_html( dcs_opt( 'work_spotlight_desc' ) ); ?></p>
 					<button
-						class="link-arrow"
+						class="btn btn--ghost-dark btn--sm"
 						type="button"
 						data-gallery="harrison"
 					>

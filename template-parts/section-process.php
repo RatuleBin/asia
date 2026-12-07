@@ -31,6 +31,12 @@ for ( $i = 1; $i <= 4; $i++ ) {
 				<div class="process-meter__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="processTrack" aria-label="<?php esc_attr_e( 'Four-step project progress', 'denson-construction' ); ?>">
 					<div class="process-meter__fill" id="processFill" style="width: 25%;"></div>
 				</div>
+				<div class="process-meter__ticks" aria-hidden="true">
+					<span>01 · Scope</span>
+					<span>02 · Quote</span>
+					<span>03 · Build</span>
+					<span>04 · Keys</span>
+				</div>
 				<p class="process-meter__deliverable">
 					<span><?php esc_html_e( 'Milestone:', 'denson-construction' ); ?></span>
 					<strong id="processDeliverable"><?php echo esc_html( $deliverables[1] ); ?></strong>

@@ -96,6 +96,7 @@ $phone = dcs_opt( 'phone_display' );
 		>
 			<svg width="18" height="18" aria-hidden="true"><use href="#i-a11y"/></svg>
 			<span class="a11y-fab__label"><?php esc_html_e( 'Accessibility', 'denson-construction' ); ?></span>
+			<span class="a11y-fab__dot" id="a11yDot" aria-hidden="true"></span>
 		</button>
 
 		<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="<?php esc_attr_e( 'Display and motion preferences', 'denson-construction' ); ?>" hidden>
@@ -148,4 +149,4 @@ $phone = dcs_opt( 'phone_display' );
 	</div>
 <?php endif; ?>
 
-<div class="dcs-toast" id="dcsToast" role="status" aria-live="polite" hidden></div>
+<div class="dcs-toast" id="dcsToast" role="status" aria-live="polite" aria-hidden="true"></div>

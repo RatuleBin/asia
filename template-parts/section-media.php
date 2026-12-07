@@ -56,16 +56,19 @@ $yt_url   = trim( (string) dcs_opt( 'social_youtube' ) );
 						target="_blank"
 						rel="noopener"
 					>
-						<div class="<?php echo esc_attr( $logo_class ); ?>">
-							<?php if ( ! empty( $item['img'] ) ) : ?>
-								<img
-									src="<?php echo esc_url( $item['img'] ); ?>"
-									alt="<?php echo esc_attr( $item['img_alt'] ); ?>"
-									width="<?php echo esc_attr( (string) $item['img_w'] ); ?>"
-									height="<?php echo esc_attr( (string) $item['img_h'] ); ?>"
-									loading="lazy"
-								>
-							<?php endif; ?>
+						<div class="press-card__top">
+							<div class="<?php echo esc_attr( $logo_class ); ?>">
+								<?php if ( ! empty( $item['img'] ) ) : ?>
+									<img
+										src="<?php echo esc_url( $item['img'] ); ?>"
+										alt="<?php echo esc_attr( $item['img_alt'] ); ?>"
+										width="<?php echo esc_attr( (string) $item['img_w'] ); ?>"
+										height="<?php echo esc_attr( (string) $item['img_h'] ); ?>"
+										loading="lazy"
+									>
+								<?php endif; ?>
+							</div>
+							<span class="press-card__badge"><?php echo esc_html( ! empty( $item['eyebrow'] ) ? $item['eyebrow'] : __( 'Featured', 'denson-construction' ) ); ?></span>
 						</div>
 						<h3 class="press-card__title"><?php echo esc_html( $item['title'] ); ?></h3>
 						<span class="link-arrow">
