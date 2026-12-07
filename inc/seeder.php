@@ -25,7 +25,7 @@ function dcs_seed_default_content( $force = false ) {
 		'press'    => 0,
 	);
 
-	if ( ! $force && get_option( 'dcs_content_seeded_v1' ) ) {
+	if ( ! $force && get_option( 'dcs_content_seeded_v2' ) ) {
 		return $created;
 	}
 
@@ -164,6 +164,7 @@ function dcs_seed_default_content( $force = false ) {
 	}
 
 	update_option( 'dcs_content_seeded_v1', 1, false );
+	update_option( 'dcs_content_seeded_v2', 1, false );
 	return $created;
 }
 

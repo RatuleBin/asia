@@ -427,7 +427,8 @@ function dcs_render_press_meta_box( $post ) {
 		<p>
 			<label for="dcs_press_kind"><strong><?php esc_html_e( 'Item Type', 'denson-construction' ); ?></strong></label><br>
 			<select id="dcs_press_kind" name="dcs_press_kind">
-				<option value="article" <?php selected( $kind, 'article' ); ?>><?php esc_html_e( 'Press Article (Logo Card)', 'denson-construction' ); ?></option>
+				<option value="article" <?php selected( $kind, 'article' ); ?>><?php esc_html_e( 'Featured Press Article (Logo Card)', 'denson-construction' ); ?></option>
+				<option value="mention" <?php selected( $kind, 'mention' ); ?>><?php esc_html_e( 'Award / Press Mention (Roster Row)', 'denson-construction' ); ?></option>
 				<option value="video" <?php selected( $kind, 'video' ); ?>><?php esc_html_e( 'YouTube / Video Playlist Card', 'denson-construction' ); ?></option>
 			</select>
 		</p>
@@ -686,7 +687,7 @@ function dcs_save_meta_boxes( $post_id ) {
 	// Press.
 	if ( isset( $_POST['dcs_press_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dcs_press_nonce'] ) ), 'dcs_save_press' ) ) {
 		$kind       = isset( $_POST['dcs_press_kind'] ) ? sanitize_text_field( wp_unslash( $_POST['dcs_press_kind'] ) ) : 'article';
-		$kind       = in_array( $kind, array( 'article', 'video' ), true ) ? $kind : 'article';
+		$kind       = in_array( $kind, array( 'article', 'mention', 'video' ), true ) ? $kind : 'article';
 		$url        = isset( $_POST['dcs_press_url'] ) ? esc_url_raw( wp_unslash( $_POST['dcs_press_url'] ) ) : '';
 		$eyebrow    = isset( $_POST['dcs_press_eyebrow'] ) ? sanitize_text_field( wp_unslash( $_POST['dcs_press_eyebrow'] ) ) : '';
 		$subtitle   = isset( $_POST['dcs_press_subtitle'] ) ? sanitize_text_field( wp_unslash( $_POST['dcs_press_subtitle'] ) ) : '';
@@ -791,8 +792,13 @@ add_action(
 	'manage_dcs_press_posts_custom_column',
 	static function ( $col, $post_id ) {
 		if ( 'dcs_kind' === $col ) {
-			$kind = get_post_meta( $post_id, '_dcs_press_kind', true );
-			echo esc_html( 'video' === $kind ? __( 'Video Playlist', 'denson-construction' ) : __( 'Press Article', 'denson-construction' ) );
+			$kind   = get_post_meta( $post_id, '_dcs_press_kind', true );
+			$labels = array(
+				'video'   => __( 'Video Playlist', 'denson-construction' ),
+				'mention' => __( 'Award / Mention', 'denson-construction' ),
+				'article' => __( 'Featured Press', 'denson-construction' ),
+			);
+			echo esc_html( isset( $labels[ $kind ] ) ? $labels[ $kind ] : $labels['article'] );
 		} elseif ( 'dcs_url' === $col ) {
 			$url = get_post_meta( $post_id, '_dcs_press_url', true );
 			if ( $url ) {

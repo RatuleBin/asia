@@ -40,8 +40,13 @@ $compact  = array_values(
 
 		<?php if ( ! empty( $featured ) ) : ?>
 			<div class="services-grid">
-				<?php foreach ( $featured as $svc ) : ?>
-					<button class="service-card reveal" type="button" data-service="<?php echo esc_attr( $svc['slug'] ); ?>">
+				<?php foreach ( $featured as $idx => $svc ) : ?>
+					<button
+						class="service-card reveal"
+						style="--reveal-delay: <?php echo esc_attr( (string) ( $idx * 80 ) ); ?>ms;"
+						type="button"
+						data-service="<?php echo esc_attr( $svc['slug'] ); ?>"
+					>
 						<div class="service-card__media">
 							<?php if ( ! empty( $svc['img'] ) ) : ?>
 								<img
@@ -52,6 +57,7 @@ $compact  = array_values(
 									loading="lazy"
 								>
 							<?php endif; ?>
+							<span class="service-card__index" aria-hidden="true"><?php echo esc_html( $svc['num'] ); ?></span>
 						</div>
 						<h3 class="service-card__title">
 							<?php echo esc_html( $svc['title'] ); ?> <span class="arrow" aria-hidden="true">&#8599;</span>
@@ -64,8 +70,13 @@ $compact  = array_values(
 
 		<?php if ( ! empty( $compact ) ) : ?>
 			<div class="services-subgrid">
-				<?php foreach ( $compact as $svc ) : ?>
-					<button class="mini-service reveal" type="button" data-service="<?php echo esc_attr( $svc['slug'] ); ?>">
+				<?php foreach ( $compact as $idx => $svc ) : ?>
+					<button
+						class="mini-service reveal"
+						style="--reveal-delay: <?php echo esc_attr( (string) ( $idx * 65 ) ); ?>ms;"
+						type="button"
+						data-service="<?php echo esc_attr( $svc['slug'] ); ?>"
+					>
 						<span class="mini-service__num"><?php echo esc_html( $svc['num'] ); ?></span>
 						<span class="mini-service__title"><?php echo esc_html( $svc['title'] ); ?></span>
 						<span class="mini-service__desc"><?php echo esc_html( $svc['short_desc'] ); ?></span>
