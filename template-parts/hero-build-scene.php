@@ -18,6 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
   <g class="build-scene__orbit" fill="none" stroke="#e46a9d" stroke-opacity=".35"><ellipse cx="320" cy="395" rx="275" ry="130" stroke-dasharray="5 9"/></g>
   <g stroke-linejoin="round">
    <path class="build-scene__base" d="M108 381 344 259 561 368 325 493Z" fill="#35333e" stroke="#78707c"/>
+   <g class="build-scene__frame" fill="none" stroke="#ddafc5" stroke-width="3">
+    <path d="M170 465V257L330 175 505 262V469L330 383Z M330 175V383 M210 237V445 M250 216V424 M290 196V403 M374 197V405 M418 219V427 M462 241V449 M170 327 330 245 505 332 M170 397 330 315 505 402"/>
+   </g>
    <g class="build-scene__walls">
     <path d="M170 257 330 175 330 383 170 465Z" fill="url(#buildFront)"/>
     <path d="M330 175 505 262 505 469 330 383Z" fill="url(#buildSide)"/>
@@ -34,8 +37,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
    <g class="build-scene__crane" fill="none" stroke="#e989b1" stroke-width="2"><path d="M107 362V96H474M84 362H132M107 96 183 50 320 96M107 124H334M133 97V124M171 97V124M209 97V124M247 97V124M285 97V124M107 160 130 184 107 208 130 232 107 256 130 280 107 304M130 124V362"/><g class="build-scene__hook"><path d="M420 97V196q0 16 12 10"/><path d="M406 97H433" stroke-width="7"/></g></g>
    <g fill="none" stroke="#c2acbb" stroke-width="1" opacity=".6"><path d="M147 487 319 576M147 478V496M320 559V577M530 280 556 293 556 457M548 289 564 297M548 453 564 461"/></g>
   </g>
+  <path class="build-scene__scan" d="M125 310 330 205 545 312 330 420Z" fill="#ff8dbd" fill-opacity=".07" stroke="#ff8dbd" stroke-opacity=".5"/>
   <g class="build-scene__spark" fill="#ff92c1"><circle cx="330" cy="155" r="5"/><circle cx="505" cy="262" r="4"/><circle cx="170" cy="465" r="4"/></g>
  </svg>
- <div class="build-scene__note"><span>01 — VISION INTO STRUCTURE</span><span><?php esc_html_e( 'Conceptual illustration', 'denson-construction' ); ?></span></div>
+ <div class="build-scene__timeline" aria-hidden="true"><span>01 / PLAN</span><span>02 / BUILD</span><span>03 / FINISH</span><div><i></i></div></div>
+ <div class="build-scene__note"><span><?php esc_html_e( 'FROM FIRST LINE TO FINISHING TOUCH', 'denson-construction' ); ?></span><span><?php esc_html_e( 'Conceptual illustration', 'denson-construction' ); ?></span></div>
  <div class="build-scene__bottom"><div><strong><?php echo esc_html( dcs_opt( 'hero_badge_num' ) ); ?></strong><span><?php echo esc_html( dcs_opt( 'hero_badge_label' ) ); ?></span></div><button type="button" id="heroBuildToggle" aria-pressed="false"><?php esc_html_e( 'Pause animation', 'denson-construction' ); ?></button></div>
 </div>

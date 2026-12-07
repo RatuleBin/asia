@@ -102,3 +102,8 @@ Added responsive brand sizing, earlier mobile navigation (1100px), long-content/
 - Retained editable hero text, project-start actions, booking link, license and service-area details. Removed the now-unused homepage image preload.
 - Local validation: 26 focused browser assertions across 320, 390, 768, 900, 1024, 1440 and 1920px; no horizontal overflow or JavaScript exceptions; pause/resume and both motion preferences passed. All 39 PHP files parsed successfully; motion JavaScript syntax passed.
 - The legacy carousel customization data remains available for compatibility, but no longer controls the homepage hero visual.
+
+### Hero animation choreography refinement
+- Extended the loop to 18 seconds with coordinated blueprint tracing, structural framing, enclosure, roof placement, and warm window lighting; the finished scene holds before a soft reset.
+- Added a scanning plane and synchronized Plan / Build / Finish progress track. Retained all pause, visibility, and motion-preference controls.
+- Revalidated the 26 hero browser checks and 39 PHP files. Additional browser assertions seek the actual CSS animations to verify blueprint, framing, completed-home, and reduced-motion states.
