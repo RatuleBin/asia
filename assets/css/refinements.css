@@ -260,3 +260,43 @@
 /* Keep long editorial content and uploaded media within their layout columns. */
 .entry-content { overflow-wrap: anywhere; }
 .entry-content :where(img, video, iframe) { max-width: 100%; }
+
+/* Live architectural hero: vector geometry, not a photo or pre-rendered film. */
+.hero { background: radial-gradient(ellipse at 0 30%, #fcecf3 0, transparent 52%), #fdfcfa; }
+.hero__story { position: relative; z-index: 1; }
+.hero .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr); gap: clamp(28px, 4vw, 64px); }
+.hero h1 { font-size: clamp(48px, 5.1vw, 82px); line-height: 1.02; letter-spacing: -.065em; }
+.hero__title-accent { display: inline-block; }
+.hero .hero__lede { max-width: 420px; }
+.hero .hero__actions .btn { transition: transform .25s, box-shadow .25s; }
+.hero .hero__actions .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px #bd156725; }
+.build-scene { position: relative; min-width: 0; border-radius: 28px; overflow: hidden; background: radial-gradient(ellipse at 65% 40%, #513045, #20212c 66%); color: #f7eef5; box-shadow: 0 28px 60px -25px #37212f66; border: 1px solid #49404c; }
+.build-scene__top { position: absolute; inset: 26px 26px auto; display: flex; justify-content: space-between; gap: 10px; z-index: 1; font-size: 9px; letter-spacing: .12em; }
+.build-scene__top i { display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: #ff94c2; box-shadow: 0 0 14px #ff94c2; }
+.build-scene__drawing { display: block; width: 100%; height: auto; margin: 24px 0 0; }
+.build-scene__note { display: flex; justify-content: space-between; padding: 0 26px 20px; gap: 12px; font-size: 8px; letter-spacing: .1em; color: #c8b4c4; }
+.build-scene__note span:last-child { letter-spacing: 0; }
+.build-scene__bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 22px 26px; background: #ffffff09; border-top: 1px solid #ffffff20; }
+.build-scene__bottom > div { display: flex; align-items: center; gap: 12px; }
+.build-scene__bottom strong { color: #ffa4cc; font-size: 32px; letter-spacing: -.05em; }
+.build-scene__bottom span { font-size: 10px; max-width: 115px; line-height: 1.5; }
+.build-scene__bottom button { cursor: pointer; border: 1px solid #ffffff50; border-radius: 30px; padding: 10px 13px; min-height: 44px; background: transparent; color: #fff; font: inherit; font-size: 10px; }
+.build-scene__bottom button:hover { background: #ffffff15; }
+.build-scene__walls { animation: build-walls 12s ease-in-out infinite; }
+.build-scene__roof { animation: build-roof 12s ease-in-out infinite; }
+.build-scene__lines path { stroke-dasharray: 1; animation: build-draw 12s ease-in-out infinite; }
+.build-scene__windows { animation: build-light 12s ease-in-out infinite; }
+.build-scene__hook { animation: build-hook 6s ease-in-out infinite alternate; }
+.build-scene__spark { animation: build-spark 3s ease-in-out infinite alternate; }
+@keyframes build-walls { 0%,8%,100% { transform: translateY(35px); opacity: 0; } 28%,85% { transform: translateY(0); opacity: 1; } }
+@keyframes build-roof { 0%,24%,100% { transform: translateY(-50px); opacity: 0; } 43%,85% { transform: translateY(0); opacity: 1; } }
+@keyframes build-draw { 0%,100% { stroke-dashoffset: 1; opacity: .6; } 35%,72% { stroke-dashoffset: 0; opacity: .8; } 85% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes build-light { 0%,36%,100% { opacity: 0; } 55%,85% { opacity: 1; } }
+@keyframes build-hook { to { transform: translateX(-90px); } }
+@keyframes build-spark { to { opacity: .25; } }
+.build-scene.is-still *, .a11y-stop-motion .build-scene * { animation: none !important; }
+.build-scene.is-paused * { animation-play-state: paused !important; }
+.build-scene.is-still .build-scene__lines path, .a11y-stop-motion .build-scene__lines path { stroke-dashoffset: 0; }
+@media (max-width: 900px) { .hero .hero__grid { grid-template-columns: minmax(0, 1fr); } .build-scene { max-width: 620px; width: 100%; margin-inline: auto; } .hero h1 { font-size: clamp(48px, 8.5vw, 76px); } }
+@media (max-width: 520px) { .build-scene { border-radius: 20px; } .build-scene__top { inset: 20px 18px auto; font-size: 7px; } .build-scene__note { padding-inline: 18px; font-size: 6px; } .build-scene__bottom { padding: 16px 18px; } .build-scene__bottom strong { font-size: 28px; } .build-scene__bottom span { max-width: 85px; font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { .build-scene * { animation: none !important; } .build-scene__lines path { stroke-dashoffset: 0; } .hero .hero__actions .btn { transition: none; } }
