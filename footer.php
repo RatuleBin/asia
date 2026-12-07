@@ -44,7 +44,6 @@ $cur_year   = gmdate( 'Y' );
 					<a class="footer__logo-tile" href="<?php echo esc_url( $top_href ); ?>" aria-label="<?php esc_attr_e( 'Back to top', 'denson-construction' ); ?>">
 						<img src="<?php echo esc_url( $logo_url ); ?>" alt="<?php echo esc_attr( dcs_opt( 'company_short' ) . ' ' . __( 'logo', 'denson-construction' ) ); ?>" width="260" height="260" loading="lazy">
 					</a>
-					<p class="footer__company"><?php echo esc_html( dcs_opt( 'company_short' ) ); ?></p>
 					<p class="footer__tagline"><?php echo esc_html( dcs_opt( 'tagline' ) ); ?></p>
 					<p class="footer__about"><?php echo esc_html( dcs_opt( 'footer_about' ) ); ?></p>
 

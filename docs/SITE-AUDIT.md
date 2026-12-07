@@ -148,3 +148,7 @@ Added responsive brand sizing, earlier mobile navigation (1100px), long-content/
 ## End-to-end bug audit
 
 See `docs/QA-AUDIT.md` for reproduced bugs, fixes, exact test coverage, rerun commands and production gates. Fixed preference initialization, dynamic reduced motion, tab keyboard controls, duplicate form submission, project-button contrast, upload transaction cleanup and social-image metadata. Current executed suites total 525 browser assertions, plus eight isolated PHP regressions and the deliberately rejected multipart upload/storage check. No real email-delivery claim is made.
+
+## Logo label cleanup
+
+Removed the separate header brand-name/subtitle spans and the repeated company-name paragraph beneath the footer logo. Original image artwork, accessible home-link label, image alternative text and legal company/copyright details are unchanged. Revalidated 210 responsive/logo checks and 93 route/interaction assertions, with zero JavaScript exceptions; 39 PHP files parsed and whitespace checks passed. Theme screenshot refreshed.
