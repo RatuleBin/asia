@@ -1,6 +1,6 @@
 <?php
 /**
- * Script & stylesheet registration, font/image preloads, and front-end data bridge.
+ * Script & stylesheet registration, font preloads, and front-end data bridge.
  *
  * @package Denson_Construction
  */
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Preload self-hosted Inter font and front-page hero image for fast LCP.
+ * Preload the self-hosted Inter font for fast text rendering.
  */
 function dcs_head_preloads() {
 	$font_url = dcs_asset_url( 'assets/fonts/inter-latin.woff2' );
@@ -19,15 +19,6 @@ function dcs_head_preloads() {
 		esc_url( $font_url )
 	);
 
-	if ( is_front_page() ) {
-		$hero = dcs_hero_image();
-		$type = preg_match( '/\.webp(\?.*)?$/i', $hero['url'] ) ? ' type="image/webp"' : '';
-		printf(
-			'<link rel="preload" href="%s" as="image"%s>' . "\n",
-			esc_url( $hero['url'] ),
-			$type // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		);
-	}
 }
 add_action( 'wp_head', 'dcs_head_preloads', 4 );
 

@@ -93,3 +93,12 @@ Supporting retouch: pill-style desktop navigation, rounded pathway/service cards
 Used the user-supplied JPEG as brand source, preserved without modification in assets/img/denson-brand-original.jpg. The header derivative crops the house mark to stay legible beside the company name; the footer shows the complete supplied artwork, including its tagline/contact strip. Generated matching favicon/touch-icon assets. No AI-generated replacement or traced redesign was used. Existing WordPress custom-logo selections retain precedence.
 
 Added responsive brand sizing, earlier mobile navigation (1100px), long-content/media containment and small-screen hero-info spacing. Browser matrix: 14 routes × 15 viewport widths (320–1920px) = 210 checks of horizontal overflow, brand/control collision and logo loading; zero failures. Drawer use also checked at 390×844 and 844×390. Re-ran the 93-assertion route/interaction suite. Visually inspected the mobile header and full footer artwork. These checks do not represent exhaustive device/browser or assistive-technology certification.
+
+## Animated hero refinement
+
+- Replaced the homepage photo carousel with an original inline SVG architectural build scene: drawn outlines, assembling walls/roof, warm window lighting, and moving crane trolley.
+- The scene is explicitly labeled conceptual and uses no external animation library, hero image, video download, or client-project claims.
+- Added a local pause/play button; OS reduced motion and the global accessibility stop-motion setting show the fully assembled static illustration. Animation also pauses offscreen and while the page is hidden.
+- Retained editable hero text, project-start actions, booking link, license and service-area details. Removed the now-unused homepage image preload.
+- Local validation: 26 focused browser assertions across 320, 390, 768, 900, 1024, 1440 and 1920px; no horizontal overflow or JavaScript exceptions; pause/resume and both motion preferences passed. All 39 PHP files parsed successfully; motion JavaScript syntax passed.
+- The legacy carousel customization data remains available for compatibility, but no longer controls the homepage hero visual.

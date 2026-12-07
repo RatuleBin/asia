@@ -76,3 +76,31 @@
   new MutationObserver(syncPreferences).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   syncPreferences();
 })();
+
+/* Architectural hero: pause survives viewport / preference changes. */
+(() => {
+  'use strict';
+  const scene = document.getElementById('heroBuildScene');
+  const button = document.getElementById('heroBuildToggle');
+  if (!scene || !button) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let userPaused = false;
+  let visible = true;
+  const sync = () => {
+    const stopped = reduced.matches || document.documentElement.classList.contains('a11y-stop-motion');
+    scene.classList.toggle('is-still', stopped);
+    scene.classList.toggle('is-paused', userPaused || !visible || document.hidden);
+    button.disabled = stopped;
+    button.textContent = stopped ? 'Animation off' : userPaused ? 'Play animation' : 'Pause animation';
+    button.setAttribute('aria-pressed', String(userPaused || stopped));
+  };
+  button.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  reduced.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    sync();
+  }, { threshold: 0.1 }).observe(scene);
+  sync();
+})();
