@@ -34,10 +34,6 @@ $estimates  = dcs_opt( 'email_estimates' );
 		<div class="container nav">
 			<a class="brand" href="<?php echo esc_url( $brand_href ); ?>" aria-label="<?php echo esc_attr( dcs_opt( 'company_short' ) . ' — ' . __( 'Home', 'denson-construction' ) ); ?>">
 				<img class="brand__mark" src="<?php echo esc_url( $logo_url ); ?>" alt="" width="80" height="61">
-				<span>
-					<span class="brand__name"><?php echo esc_html( dcs_opt( 'brand_name' ) ); ?></span>
-					<span class="brand__sub"><?php echo esc_html( dcs_opt( 'brand_sub' ) ); ?></span>
-				</span>
 			</a>
 
 			<?php
