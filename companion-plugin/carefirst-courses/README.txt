@@ -10,7 +10,7 @@ INSTALL
 1. Plugins > Add New > Upload Plugin > carefirst-courses.zip > Install > Activate.
    (A "Student Dashboard" page is created for you automatically.)
 2. CareFirst Academy > Settings > "Import starter courses" (loads the 3 courses below with cover images).
-3. Put the courses on a page: add a Shortcode block with  [carefirst_courses]
+3. The public course platform is `/academy-courses/`; course details, prices, and enrollment stay there rather than on the Academy landing page.
 4. Connect Stripe (below) when you are ready for real payments.
 
 STARTER COURSES (3 courses)
@@ -43,8 +43,8 @@ STUDENT DASHBOARD (built in)
   add_filter( 'carefirst_lms_hide_admin_bar', '__return_false' );
 
 DEMO / TEST MODE (default until Stripe keys are added)
-- With no Stripe secret key saved, "Enroll now" enrolls the student instantly for free (labelled "Demo (no payment)",
-  amount 0, never counted as revenue). A yellow reminder shows in the admin.
+- With no Stripe secret key saved, paid courses can be enrolled in demo mode without payment. Demo enrollments are labelled,
+  recorded with amount 0, and never counted as revenue. Approved complimentary courses use a separate enrollment flow.
 - As soon as a real secret key (sk_test_... or sk_live_...) is saved, the same button switches to real Stripe Checkout.
 
 HAND-OVER CHECKLIST
@@ -69,7 +69,7 @@ Optional (more secure): put the keys in wp-config.php instead of the database:
 ADD / EDIT / DELETE COURSES
 CareFirst Academy > Courses > Add course.
 - Title, Excerpt (short description) and Course image appear on the website cards.
-- "Course details & pricing": price, currency, badge, instructor, open/closed for sale, card features.
+- "Course details & pricing": price, currency, badge, instructor, open/closed for enrollment, card features. For an approved complimentary course, set price to zero and check the complimentary access box; unpriced courses remain unavailable.
 - "Curriculum": add modules, then lessons. Each lesson can have text sections, a video, a file and quiz questions.
   "Counts as" = Lesson, Knowledge check, or Final exam.
 - Publish to sell. Draft or Trash removes it from the site. Students who already bought keep their records;
@@ -96,6 +96,6 @@ NOTES
 - Quiz answers are checked in the student's browser, so a technical student could find them. Fine for progress
   tracking; do not rely on it for certification.
 - Course content is only sent to students who own the course (checked on the server).
-- Prices must be at least about $0.50 (Stripe minimum). Free courses: enroll students manually.
+- Paid courses must meet Stripe's minimum amount. Only courses explicitly marked complimentary can enroll at zero price.
 - Taxes/VAT are not calculated. Enable Stripe Tax on your Stripe account if you need it.
 - This plugin uses its own names (carefirst_*), so it can be installed next to Approach Courses without clashing.

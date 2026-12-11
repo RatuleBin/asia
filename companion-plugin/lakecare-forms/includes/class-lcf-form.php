@@ -139,6 +139,15 @@ abstract class LCF_Form {
 		wp_register_style( $handle, $this->url( 'assets/css/form.css' ), array( 'lcf-fonts' ), LCF_VERSION );
 		wp_register_script( $handle, $this->url( 'assets/js/form.js' ), array(), LCF_VERSION, true );
 		wp_localize_script( $handle, $this->config['js_object'], $this->localize_data() );
+
+		// Enqueue in wp_enqueue_scripts so styles reach the document head even when a theme template renders the shortcode directly.
+		global $post;
+		$has_shortcode = $post instanceof WP_Post && has_shortcode( $post->post_content, $this->shortcode() );
+		$page_slug     = isset( $this->config['page_slug'] ) ? $this->config['page_slug'] : '';
+		if ( is_singular() && ( $has_shortcode || ( $page_slug && is_page( $page_slug ) ) ) ) {
+			wp_enqueue_style( $handle );
+			wp_enqueue_script( $handle );
+		}
 	}
 
 	public function render_shortcode() {

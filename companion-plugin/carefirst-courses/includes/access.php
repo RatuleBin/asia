@@ -68,3 +68,23 @@ add_filter( 'logout_redirect', function ( $redirect_to, $requested, $user ) {
 	}
 	return $redirect_to;
 }, 10, 3 );
+
+/* Brand the WordPress sign in, registration, and password recovery screens for Academy users. */
+add_action( 'login_enqueue_scripts', function () {
+	$logo = function_exists( 'get_theme_file_uri' ) ? get_theme_file_uri( '/assets/images/lakecare-logo.png' ) : '';
+	if ( ! $logo ) {
+		return;
+	}
+	?>
+	<style>
+		body.login { background: #f6f8f8; }
+		.login #login h1 a { background-image: url("<?php echo esc_url( $logo ); ?>"); background-size: contain; background-position: center; width: 100%; height: 120px; }
+		.login #loginform, .login #lostpasswordform, .login #registerform { border: 1px solid #dce6e6; border-radius: 12px; box-shadow: 0 12px 32px rgba(22, 57, 64, .08); }
+		.login .button-primary { background: #2a8e9c; border-color: #2a8e9c; }
+		.login .button-primary:hover, .login .button-primary:focus { background: #216f7a; border-color: #216f7a; }
+		.login #nav a, .login #backtoblog a { color: #216f7a; }
+	</style>
+	<?php
+} );
+add_filter( 'login_headerurl', function () { return home_url( '/carefirst-academy/' ); } );
+add_filter( 'login_headertext', function () { return __( 'CareFirst Academy', 'carefirst-courses' ); } );

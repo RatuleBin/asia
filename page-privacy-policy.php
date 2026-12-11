@@ -34,7 +34,7 @@ get_header();
         <section id="cp-sec-1" class="cp-section">
           <span class="cp-sec-num">Section 01</span><h2>1. Overview</h2>
           <p>LakeCare (“we,” “our,” or “us”) is committed to protecting your privacy across our entire organization. This Privacy Policy explains how LakeCare collects, uses, stores, and safeguards information when you visit our website, submit inquiries or forms, access our online learning platforms, license curriculum, or participate in any of our divisions, courses, workshops, consulting engagements, or community initiatives.</p>
-          <p>By accessing LakeCare websites, platforms, or services, you agree to the practices described in this Privacy Policy and our applicable Terms of Use.</p>
+          <p>This notice describes the information practices for LakeCare’s website and online services. Any separate program, enrollment, licensing, or service agreement will be presented for review where applicable.</p>
         </section>
 
         <section id="cp-sec-2" class="cp-section">
@@ -64,14 +64,15 @@ get_header();
         </section>
 
         <section id="cp-sec-6" class="cp-section">
-          <span class="cp-sec-num">Section 06</span><h2>6. Confidentiality &amp; Sensitive Information</h2><p>Across LakeCare’s divisions and programs, certain services, courses, and individual sessions involve personal reflection, spiritual care, or organizational consultation.</p>
-          <div class="cp-callout"><span class="cp-callout-label">Confidentiality Scope</span><ul class="cp-list"><li>Personal reflections, intake responses, or sensitive details you share with LakeCare are voluntary and treated with care and discretion</li><li>LakeCare’s educational, spiritual care, and consulting offerings are non clinical and are not governed by medical or healthcare privacy statutes (such as HIPAA)</li><li>In group cohorts, workshops, or shared sessions, LakeCare encourages mutual confidentiality among participants but cannot guarantee that other participants will maintain confidentiality</li></ul></div>
+          <span class="cp-sec-num">Section 06</span><h2>6. Confidentiality &amp; Sensitive Information</h2>
+          <p>Some LakeCare programs may involve personal reflection, spiritual care, or organizational consultation. Please share only information needed for your inquiry or enrollment, and do not submit sensitive health, crisis, financial, or confidential curriculum details through general website forms.</p>
+          <div class="cp-callout"><span class="cp-callout-label">Confidentiality Scope</span><ul class="cp-list"><li>Access to submitted information is limited to authorized LakeCare administrators and service providers needed to operate the website and respond to inquiries</li><li>Any service specific confidentiality terms must be reviewed in the relevant program or organizational agreement before participation</li><li>In group cohorts, workshops, or shared sessions, LakeCare may ask participants to respect one another’s privacy, but cannot guarantee that other participants will maintain confidentiality</li></ul></div>
         </section>
 
         <section id="cp-sec-7" class="cp-section">
           <span class="cp-sec-num">Section 07</span><h2>7. Your Rights</h2><p>Subject to applicable law, you may:</p>
           <ul class="cp-list"><li>Request access to the personal information LakeCare holds about you</li><li>Request corrections or updates to inaccurate information</li><li>Request deletion of your personal information (where not required for active licensing, legal, or accounting records)</li><li>Opt out of non essential email communications at any time</li></ul>
-          <p>To submit a privacy request, please contact LakeCare at <a href="mailto:info@lakecare.com" class="cp-inline-link">info@lakecare.com</a>.</p>
+          <p>To submit a privacy request, use the <a href="<?php echo esc_url(home_url('/contact-us/')); ?>" class="cp-inline-link">LakeCare contact form</a> and select a general inquiry.</p>
         </section>
 
         <section id="cp-sec-8" class="cp-section">
@@ -93,7 +94,7 @@ get_header();
         <section id="cp-sec-12" class="cp-section">
           <span class="cp-sec-num">Section 12</span><h2>12. Contact</h2><p>For questions regarding this Privacy Policy or LakeCare’s privacy practices across any division or program, please contact:</p>
           <div class="cp-contact-card"><h3>LAKECARE</h3><div class="cp-contact-links">
-            <a href="mailto:info@lakecare.com" class="cp-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>info@lakecare.com</a>
+            <a href="<?php echo esc_url(home_url('/contact-us/')); ?>" class="cp-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Contact LakeCare</a>
             <a href="<?php echo esc_url(home_url('/')); ?>" class="cp-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>lakecare.com</a>
           </div></div>
         </section>

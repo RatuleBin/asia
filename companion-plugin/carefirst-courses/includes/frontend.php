@@ -47,6 +47,7 @@ function carefirst_lms_cards() {
 
 	foreach ( $posts as $post ) {
 		$price    = carefirst_lms_course_price_minor( $post->ID );
+		$is_free  = 0 === $price && 'yes' === get_post_meta( $post->ID, '_carefirst_complimentary', true );
 		$currency = carefirst_lms_course_currency( $post->ID );
 		$count    = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT user_id) FROM $t WHERE course_id = %d AND status = 'active'", $post->ID ) ); // phpcs:ignore WordPress.DB.PreparedSQL
 		$lessons  = get_post_meta( $post->ID, '_carefirst_lessons_label', true );
@@ -65,10 +66,11 @@ function carefirst_lms_cards() {
 			'lessons'     => $lessons ? $lessons : sprintf( _n( '%d lesson', '%d lessons', $n, 'carefirst-courses' ), $n ),
 			'students'    => $learners ? $learners : ( $count >= 5 ? sprintf( _n( '%d learner', '%d learners', $count, 'carefirst-courses' ), $count ) : '' ),
 			'price'       => $price ? carefirst_lms_money( $price, $currency ) : '',
+			'is_free'     => $is_free,
 			'rating'      => $rev['avg'],
 			'reviews'     => $rev['count'],
 			'owned'       => $user_id ? carefirst_lms_user_has_access( $user_id, $post->ID ) : false,
-			'open'        => 'no' !== get_post_meta( $post->ID, '_carefirst_enrollment_open', true ) && $price >= 50,
+			'open'        => 'no' !== get_post_meta( $post->ID, '_carefirst_enrollment_open', true ) && ( $is_free || $price >= 50 || ( $price > 0 && carefirst_lms_demo_mode() ) ),
 			'dashboard'   => carefirst_lms_dashboard_url( $post->post_name ),
 		);
 	}
@@ -106,6 +108,8 @@ add_action( 'wp_enqueue_scripts', function () {
 			'email'      => __( 'Email address', 'carefirst-courses' ),
 			'phone'      => __( 'Phone (optional)', 'carefirst-courses' ),
 			'continue'   => __( 'Continue to secure payment', 'carefirst-courses' ),
+			'freeContinue' => __( 'Get complimentary access', 'carefirst-courses' ),
+			'freeNote' => __( 'Create your student account to receive course access. No payment is required.', 'carefirst-courses' ),
 			'demoContinue' => __( 'Enroll now (demo)', 'carefirst-courses' ),
 			'demoNote'   => __( 'Demo mode: no payment is taken. You will be enrolled instantly and your account is created automatically.', 'carefirst-courses' ),
 			'demo'       => __( 'You are enrolled (demo mode, no payment taken).', 'carefirst-courses' ),
@@ -133,13 +137,21 @@ add_shortcode( 'carefirst_enroll', function ( $atts ) {
 	if ( is_user_logged_in() && carefirst_lms_user_has_access( get_current_user_id(), $course->ID ) ) {
 		return sprintf( '<a class="cfl-btn %s" href="%s">%s</a>', esc_attr( $atts['class'] ), esc_url( carefirst_lms_dashboard_url( $course->post_name ) ), esc_html__( 'Open course', 'carefirst-courses' ) );
 	}
-	$price = carefirst_lms_course_price_minor( $course->ID );
-	$label = $atts['label'] ? $atts['label'] : sprintf( __( 'Enroll now · %s', 'carefirst-courses' ), carefirst_lms_money( $price, carefirst_lms_course_currency( $course->ID ) ) );
+	$price   = carefirst_lms_course_price_minor( $course->ID );
+	$is_free = 0 === $price && 'yes' === get_post_meta( $course->ID, '_carefirst_complimentary', true );
+	if ( 0 === $price && ! $is_free ) {
+		return '';
+	}
+	if ( $price < 50 && ! $is_free && ! carefirst_lms_demo_mode() ) {
+		return '';
+	}
+	$label   = $atts['label'] ? $atts['label'] : ( $is_free ? __( 'Get complimentary access', 'carefirst-courses' ) : sprintf( __( 'Enroll now · %s', 'carefirst-courses' ), carefirst_lms_money( $price, carefirst_lms_course_currency( $course->ID ) ) ) );
 	return sprintf(
-		'<button type="button" class="cfl-btn %s" data-carefirst-enroll="%d" data-carefirst-title="%s">%s</button>',
+		'<button type="button" class="cfl-btn %s" data-carefirst-enroll="%d" data-carefirst-title="%s" data-carefirst-free="%d">%s</button>',
 		esc_attr( $atts['class'] ),
 		(int) $course->ID,
 		esc_attr( $course->post_title ),
+		$is_free ? 1 : 0,
 		esc_html( $label )
 	);
 } );
@@ -165,11 +177,16 @@ function carefirst_lms_render_card( $c ) {
 	} else {
 		$out .= '<p class="cfl-meta"><span>' . esc_html( $c['lessons'] ) . '</span>' . ( $c['students'] ? '<span>' . esc_html( $c['students'] ) . '</span>' : '' ) . '<span>' . esc_html__( 'Self paced', 'carefirst-courses' ) . '</span></p>';
 	}
-	$out .= '<div class="cfl-card-foot"><strong>' . esc_html( $c['price'] ) . '</strong>';
+	$out .= '<div class="cfl-card-foot">';
+	if ( ! empty( $c['is_free'] ) ) {
+		$out .= '<strong>' . esc_html__( 'Complimentary', 'carefirst-courses' ) . '</strong>';
+	} elseif ( $c['price'] ) {
+		$out .= '<strong>' . esc_html( $c['price'] ) . '</strong>';
+	}
 	if ( $c['owned'] ) {
 		$out .= '<a class="cfl-btn" href="' . esc_url( $c['dashboard'] ) . '">' . esc_html__( 'Open course', 'carefirst-courses' ) . '</a>';
 	} elseif ( $c['open'] ) {
-		$out .= '<button type="button" class="cfl-btn" data-carefirst-enroll="' . (int) $c['id'] . '" data-carefirst-title="' . esc_attr( $c['title'] ) . '">' . esc_html__( 'Enroll now', 'carefirst-courses' ) . '</button>';
+		$out .= '<button type="button" class="cfl-btn" data-carefirst-enroll="' . (int) $c['id'] . '" data-carefirst-title="' . esc_attr( $c['title'] ) . '" data-carefirst-free="' . ( ! empty( $c['is_free'] ) ? '1' : '0' ) . '">' . esc_html( ! empty( $c['is_free'] ) ? __( 'Get complimentary access', 'carefirst-courses' ) : __( 'Enroll now', 'carefirst-courses' ) ) . '</button>';
 	}
 	$out .= '</div>';
 	// Public reviews under each course: "Check reviews" opens a popup.

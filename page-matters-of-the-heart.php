@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) { exit; }
 get_header();
 $individual_url = add_query_arg('inquiry_type', 'Matters of the Heart - Individual', home_url('/contact-us/')) . '#care-contact-form';
 $program_url = add_query_arg('inquiry_type', 'Matters of the Heart', home_url('/contact-us/')) . '#care-contact-form';
-$course_url = add_query_arg('inquiry_type', 'Free Course Access - The Matter at Hand', home_url('/contact-us/')) . '#care-contact-form';
+$course_url = home_url('/academy-courses/');
 ?>
 <main id="main-content" class="lakecare-page care-moth-2027">
   <section class="care-hero-sec"><div class="care-wrap"><div class="care-hero-grid">
@@ -12,7 +12,9 @@ $course_url = add_query_arg('inquiry_type', 'Free Course Access - The Matter at 
       <span class="care-tag-pill"><span class="care-tag-dot"></span>LakeCare &bull; Spiritual &amp; Character Formation</span>
       <h1>Matters of the Heart</h1>
       <div class="care-hero-subtitle">Discover What God Wants to Transform</div>
-      <p class="care-hero-desc">Developed by LakeCare, <em>Matters of the Heart</em> is a Christ centered spiritual and character formation initiative focused on inward transformation beyond surface level behavior—cultivating lasting maturity, self awareness, and healthier relationships.</p>
+      <p class="care-hero-desc">Matters of the Heart is a Christ-centered spiritual and character formation program designed to help believers identify and address the conditions of the heart that hinder spiritual maturity and growth in Christlikeness.</p>
+      <p class="care-hero-desc">Through biblical teaching, guided reflection, and practical application, participants are encouraged to move beyond outward religious performance toward genuine inward transformation that reflects the character of Christ in their thoughts, attitudes, responses, and relationships.</p>
+      <p class="care-hero-desc"><strong>Scripture Foundation:</strong> Romans 8:29 — Conformed to the image of His Son.</p>
       <div class="care-hero-actions"><a href="#participation-options" class="care-btn-fill">Explore Participation Options<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a><a href="#program-offerings" class="care-btn-line">View Program Offerings</a></div>
     </div>
     <div class="care-hero-visual"><div class="care-hero-img-container"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A classroom setting representing spiritual and character formation" fetchpriority="high" decoding="async"></div></div>
@@ -21,7 +23,7 @@ $course_url = add_query_arg('inquiry_type', 'Free Course Access - The Matter at 
   <section id="program-offerings" class="care-sec-padding"><div class="care-wrap">
     <div class="care-header-center"><h2>Program Offerings</h2><p>Begin with our complimentary introductory course or explore the premier Christ centered spiritual and character formation program.</p></div>
     <div class="care-offerings-grid">
-      <article class="care-offering-card"><div><span class="care-offering-badge">Complimentary Introductory Course</span><h3>The Matter at Hand</h3><p>Discover the biblical foundation of genuine spiritual and character formation beyond outward behavior and religious performance.</p></div><div><a href="<?php echo esc_url($course_url); ?>" class="care-btn-line">Request Free Course Access<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div></article>
+      <article class="care-offering-card"><div><span class="care-offering-badge">Complimentary Introductory Course</span><h3>The Matter at Hand: Beyond Performance</h3><p>Discover the biblical foundation of genuine spiritual and character formation beyond outward behavior and religious performance.</p></div><div><a href="<?php echo esc_url($course_url); ?>" class="care-btn-line">Explore Complimentary Course<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div></article>
       <article class="care-offering-card is-premier"><div><span class="care-offering-badge">Premier Program</span><h3>Matters of the Heart</h3><p>A Christ centered spiritual and character formation program designed to cultivate inward transformation, spiritual maturity, and Christlike character.</p></div><div><a href="#participation-options" class="care-btn-fill">Explore Participation Options<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div></article>
     </div>
   </div></section>

@@ -63,10 +63,6 @@ function carefirst_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 	if ( 'no' === get_post_meta( $course_id, '_carefirst_enrollment_open', true ) ) {
 		return new WP_Error( 'closed', __( 'Enrollment for this course is closed.', 'carefirst-courses' ) );
 	}
-	if ( $price < 50 && ! carefirst_lms_demo_mode() ) {
-		return new WP_Error( 'no_price', __( 'This course does not have a valid price yet.', 'carefirst-courses' ) );
-	}
-
 	$email = sanitize_email( $buyer['email'] );
 	if ( ! is_email( $email ) ) {
 		return new WP_Error( 'bad_email', __( 'Please enter a valid email address.', 'carefirst-courses' ) );
@@ -74,6 +70,18 @@ function carefirst_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 	$existing = get_user_by( 'email', $email );
 	if ( $existing && carefirst_lms_user_has_access( $existing->ID, $course_id ) ) {
 		return new WP_Error( 'already', __( 'This email already has access to the course. Please sign in to open your dashboard.', 'carefirst-courses' ), array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) ) );
+	}
+
+	// Only an explicitly approved zero price course is complimentary.
+	$is_free = 0 === $price && 'yes' === get_post_meta( $course_id, '_carefirst_complimentary', true );
+	if ( $is_free ) {
+		return carefirst_lms_free_enroll( $course, $buyer, $email );
+	}
+	if ( 0 === $price ) {
+		return new WP_Error( 'no_price', __( 'This course is not configured for complimentary access.', 'carefirst-courses' ) );
+	}
+	if ( $price < 50 && ! carefirst_lms_demo_mode() ) {
+		return new WP_Error( 'no_price', __( 'This course does not have a valid price yet.', 'carefirst-courses' ) );
 	}
 
 	// Demo / test mode: no Stripe, no money. Enroll right away.
@@ -151,6 +159,66 @@ function carefirst_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 	carefirst_lms_set_checkout_cookie( $token );
 
 	return array( 'url' => $session['url'], 'session_id' => $session['id'] );
+}
+
+/* ------------------------------------------------------- complimentary access */
+/** Enroll a visitor in a published zero price course without creating a Stripe session. */
+function carefirst_lms_free_enroll( $course, $buyer, $email ) {
+	$user_id = isset( $buyer['user_id'] ) ? (int) $buyer['user_id'] : 0;
+	$created = false;
+
+	if ( ! $user_id ) {
+		if ( get_user_by( 'email', $email ) ) {
+			return new WP_Error(
+				'account_exists',
+				__( 'An account with this email already exists. Please sign in first, then request complimentary access.', 'carefirst-courses' ),
+				array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
+			);
+		}
+		list( $user_id, $created ) = carefirst_lms_find_or_create_user( $email, $buyer['name'], $buyer['phone'] );
+		if ( is_wp_error( $user_id ) ) {
+			return $user_id;
+		}
+	}
+
+	if ( carefirst_lms_user_has_access( $user_id, $course->ID ) ) {
+		return array( 'url' => carefirst_lms_dashboard_url( $course->post_name ), 'free' => true );
+	}
+
+	$enrollment_id = carefirst_lms_insert_enrollment( array(
+		'user_id'   => $user_id,
+		'course_id' => (int) $course->ID,
+		'status'    => 'active',
+		'source'    => 'free',
+		'amount'    => 0,
+		'currency'  => carefirst_lms_course_currency( $course->ID ),
+		'email'     => $email,
+		'name'      => sanitize_text_field( (string) $buyer['name'] ),
+		'phone'     => sanitize_text_field( (string) $buyer['phone'] ),
+	) );
+	if ( ! $enrollment_id ) {
+		return new WP_Error( 'free_enrollment_failed', __( 'We could not complete your enrollment. Please try again or contact LakeCare.', 'carefirst-courses' ) );
+	}
+
+	if ( $created ) {
+		delete_user_meta( $user_id, 'carefirst_welcome_pending' );
+		if ( 'no' !== carefirst_lms_option( 'send_emails', 'yes' ) ) {
+			wp_new_user_notification( $user_id, null, 'user' );
+		}
+	}
+	do_action( 'carefirst_lms_enrolled', $user_id, (int) $course->ID, $enrollment_id );
+
+	if ( $created ) {
+		wp_clear_auth_cookie();
+		wp_set_current_user( $user_id );
+		wp_set_auth_cookie( $user_id, true );
+	}
+
+	return array(
+		'url'        => carefirst_lms_dashboard_url( $course->post_name ),
+		'session_id' => 'free',
+		'free'       => true,
+	);
 }
 
 /* --------------------------------------------------------- demo / test mode */

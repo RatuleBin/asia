@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Session Booking
- * Description: Appointment booking for discovery calls and one-on-one sessions. Add it to any page with the shortcode [session_booking].
- * Version: 1.5.5
+ * Description: Appointment booking for LakeCare approved sessions. Add it to any page with the shortcode [session_booking].
+ * Version: 1.5.6
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSB_VERSION', '1.5.5' );
+define( 'SSB_VERSION', '1.5.6' );
 define( 'SSB_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ssb-emails.php';
@@ -198,8 +198,26 @@ final class SSB {
 		] );
 	}
 
-	/** First run (or upgrade from 1.0.0): create the original five sessions so nothing is lost. */
+	/** First run (or upgrade from 1.0.0): retain legacy sessions as drafts pending approval. */
 	public static function maybe_seed() {
+		// The legacy default catalog has not been approved for the current website revision.
+		// Keep all existing records, but take the old seeded services out of public availability.
+		if ( '2' !== get_option( 'ssb_catalog_review_version' ) ) {
+			$legacy_slugs = array_keys( self::legacy_services() );
+			$legacy_posts = get_posts( [
+				'post_type'   => 'ssb_session',
+				'post_status' => [ 'publish', 'draft', 'pending', 'private' ],
+				'numberposts' => -1,
+			] );
+			foreach ( $legacy_posts as $legacy_post ) {
+				$legacy_slug = get_post_meta( $legacy_post->ID, '_ssb_slug', true );
+				if ( in_array( $legacy_slug, $legacy_slugs, true ) && 'publish' === $legacy_post->post_status ) {
+					wp_update_post( [ 'ID' => $legacy_post->ID, 'post_status' => 'draft' ] );
+				}
+			}
+			update_option( 'ssb_catalog_review_version', '2' );
+		}
+
 		if ( get_option( 'ssb_seeded' ) ) {
 			return;
 		}
@@ -209,13 +227,12 @@ final class SSB {
 		$saved = is_array( $old ) && isset( $old['services'] ) && is_array( $old['services'] ) ? $old['services'] : [];
 		$order = 0;
 		foreach ( self::legacy_services() as $slug => $svc ) {
-			$enabled = isset( $saved[ $slug ] ) ? ! empty( $saved[ $slug ]['enabled'] ) : true;
 			$dur     = isset( $saved[ $slug ]['duration'] ) ? max( 5, (int) $saved[ $slug ]['duration'] ) : $svc['duration'];
 			$pid     = wp_insert_post( [
 				'post_type'    => 'ssb_session',
 				'post_title'   => $svc['name'],
 				'post_content' => $svc['summary'],
-				'post_status'  => $enabled ? 'publish' : 'draft',
+				'post_status'  => 'draft',
 				'menu_order'   => $order++,
 			] );
 			if ( $pid && ! is_wp_error( $pid ) ) {
@@ -371,7 +388,8 @@ final class SSB {
 		};
 
 		$days = isset( $in['days'] ) && is_array( $in['days'] ) ? array_filter( $in['days'], 'is_scalar' ) : [];
-		$out['days'] = array_values( array_unique( array_intersect( range( 0, 6 ), array_map( 'intval', $days ) ) ) );
+		// LakeCare appointments are weekdays only; ignore legacy or crafted weekend settings.
+		$out['days'] = array_values( array_unique( array_intersect( [ 1, 2, 3, 4, 5 ], array_map( 'intval', $days ) ) ) );
 		$valid_time = static function ( $value ) {
 			return is_string( $value ) && preg_match( '/^(?:[01]\d|2[0-3]):[0-5]\d$/', $value );
 		};
@@ -449,7 +467,8 @@ final class SSB {
 		}
 
 		$now = new DateTimeImmutable( 'now', $tz );
-		if ( ! in_array( (int) $d->format( 'w' ), array_map( 'intval', $s['days'] ), true ) ) {
+		$weekday = (int) $d->format( 'w' );
+		if ( $weekday < 1 || $weekday > 5 || ! in_array( $weekday, array_map( 'intval', $s['days'] ), true ) ) {
 			return [];
 		}
 		if ( in_array( $date, self::blocked_dates(), true ) ) {
@@ -546,9 +565,10 @@ final class SSB {
 		wp_localize_script( 'ssb', 'SSBData', [
 			'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 			'privacyUrl' => home_url( '/privacy-policy/' ),
-			'nonce'     => wp_create_nonce( 'ssb_nonce' ),
+			'contactUrl' => home_url( '/contact-us/' ),
+			'nonce'    => wp_create_nonce( 'ssb_nonce' ),
 			'services'  => $services,
-			'days'      => array_map( 'intval', $s['days'] ),
+			'days'      => array_values( array_intersect( [ 1, 2, 3, 4, 5 ], array_map( 'intval', $s['days'] ) ) ),
 			'blocked'   => self::blocked_dates(),
 			'today'     => $now->format( 'Y-m-d' ),
 			'maxDate'   => $now->modify( '+' . (int) $s['max_days'] . ' days' )->format( 'Y-m-d' ),
@@ -787,11 +807,12 @@ final class SSB {
 			return;
 		}
 		$s     = self::settings();
-		$names = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];
+		$names = [ 1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday' ];
 		?>
 		<div class="wrap">
 			<h1>Booking Settings</h1>
 			<?php settings_errors(); ?>
+			<div class="notice notice-warning inline"><p>Review legacy session entries against LakeCare’s approved names, descriptions, durations, and prerequisites. Publish only services that have been confirmed.</p></div>
 			<p>Add the booking form to any page with <code>[session_booking]</code>. To open one session directly, use <code>[session_booking service="SESSION_ID"]</code> or link to your booking page with <code>?service=SESSION_ID</code>. Every session has a ready-made <strong>Booking link</strong> in the Sessions list. Manage your sessions (titles, descriptions, durations) under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=ssb_session' ) ); ?>">Bookings &rarr; Sessions</a> in the left menu, where each session's ID is listed.</p>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'ssb' ); ?>
@@ -809,6 +830,7 @@ final class SSB {
 						<?php foreach ( $names as $i => $n ) : ?>
 							<label style="margin-right:12px"><input type="checkbox" name="ssb_settings[days][]" value="<?php echo (int) $i; ?>" <?php checked( in_array( $i, array_map( 'intval', $s['days'] ), true ) ); ?>> <?php echo esc_html( $n ); ?></label>
 						<?php endforeach; ?>
+						<p class="description">Appointments are available Monday through Friday only.</p>
 					</td></tr>
 					<tr><th>Hours</th><td>
 						<input type="time" name="ssb_settings[start]" value="<?php echo esc_attr( $s['start'] ); ?>"> to
