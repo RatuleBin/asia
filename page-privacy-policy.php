@@ -1,0 +1,102 @@
+<?php
+/** Template Name: LakeCare Privacy Policy */
+if (!defined('ABSPATH')) { exit; }
+get_header();
+?>
+<main id="main-content" class="lakecare-page care-privacy-2026">
+  <div class="cp-wrap">
+    <header class="cp-header">
+      <span class="cp-pill">LakeCare &bull; Organizational Policy</span>
+      <h1>Privacy Policy</h1>
+      <div class="cp-meta-bar"><span><strong>Effective Date:</strong> 13/04/2026</span></div>
+    </header>
+
+    <div class="cp-layout">
+      <aside class="cp-toc" aria-label="Privacy Policy Sections">
+        <div class="cp-toc-title">Contents</div>
+        <ul class="cp-toc-list">
+          <li><a href="#cp-sec-1">1. Overview</a></li>
+          <li><a href="#cp-sec-2">2. Information We Collect</a></li>
+          <li><a href="#cp-sec-3">3. How We Use Your Information</a></li>
+          <li><a href="#cp-sec-4">4. Information Sharing</a></li>
+          <li><a href="#cp-sec-5">5. Data Security</a></li>
+          <li><a href="#cp-sec-6">6. Confidentiality &amp; Sensitive Info</a></li>
+          <li><a href="#cp-sec-7">7. Your Rights</a></li>
+          <li><a href="#cp-sec-8">8. Cookies &amp; Tracking</a></li>
+          <li><a href="#cp-sec-9">9. Third-Party Links</a></li>
+          <li><a href="#cp-sec-10">10. Children’s Privacy</a></li>
+          <li><a href="#cp-sec-11">11. Updates to This Policy</a></li>
+          <li><a href="#cp-sec-12">12. Contact</a></li>
+        </ul>
+      </aside>
+
+      <article class="cp-doc-card">
+        <section id="cp-sec-1" class="cp-section">
+          <span class="cp-sec-num">Section 01</span><h2>1. Overview</h2>
+          <p>LakeCare (“we,” “our,” or “us”) is committed to protecting your privacy across our entire organization. This Privacy Policy explains how LakeCare collects, uses, stores, and safeguards information when you visit our website, submit inquiries or forms, access our online learning platforms, license curriculum, or participate in any of our divisions, courses, workshops, consulting engagements, or community initiatives.</p>
+          <p>By accessing LakeCare websites, platforms, or services, you agree to the practices described in this Privacy Policy and our <a href="https://olive-koala-859332.hostingersite.com/terms-of-use/" class="cp-inline-link">Terms of Use</a>.</p>
+        </section>
+
+        <section id="cp-sec-2" class="cp-section">
+          <span class="cp-sec-num">Section 02</span><h2>2. Information We Collect</h2>
+          <p>Depending on how you interact with LakeCare, we may collect the following categories of information:</p>
+          <div class="cp-info-grid">
+            <div class="cp-sub-box"><h3>Personal &amp; Organizational Information</h3><p>When you complete a form, register for an account or course, submit a partnership or licensing inquiry, or contact LakeCare, we may collect:</p><ul class="cp-list"><li>Full name</li><li>Email address</li><li>Phone number</li><li>City, state, or region</li><li>Organization name, role, and partnership details (where applicable)</li><li>Voluntary intake, inquiry, or reflection responses</li></ul></div>
+            <div class="cp-sub-box"><h3>Billing &amp; Transaction Information</h3><p>When you enroll in a paid offering or execute a licensing agreement through LakeCare:</p><ul class="cp-list"><li>Transactions are processed through secure, PCI-compliant third-party payment providers</li><li>LakeCare does not store full credit card or banking credentials on our servers</li></ul></div>
+            <div class="cp-sub-box"><h3>Website &amp; Platform Usage Information</h3><p>When you browse our website or access our online learning portals, we may automatically collect:</p><ul class="cp-list"><li>IP address and general location</li><li>Browser type, device type, and operating system</li><li>Pages viewed and navigation paths</li><li>Session duration and technical diagnostics</li></ul><p>This information helps LakeCare maintain security, performance, and usability across our digital properties.</p></div>
+          </div>
+        </section>
+
+        <section id="cp-sec-3" class="cp-section">
+          <span class="cp-sec-num">Section 03</span><h2>3. How We Use Your Information</h2><p>LakeCare uses collected information to:</p>
+          <ul class="cp-list"><li>Deliver, administer, and support our courses, programs, workshops, and consulting services</li><li>Manage individual enrollments, learning platform access, and organizational licensing accounts</li><li>Respond to inquiries, partnership requests, and support communications</li><li>Maintain and improve our website, curriculum delivery, and user experience</li><li>Send organizational updates, educational resources, or relevant notices (with the option to opt out at any time)</li></ul>
+        </section>
+
+        <section id="cp-sec-4" class="cp-section">
+          <span class="cp-sec-num">Section 04</span><h2>4. Information Sharing</h2><p>LakeCare does not sell, rent, or trade your personal information to third parties for marketing purposes.</p><p>We share information only as necessary with:</p>
+          <ul class="cp-list"><li>Trusted third-party service providers supporting LakeCare operations (such as payment processors, learning management platforms, email services, and website infrastructure) under appropriate confidentiality obligations</li><li>Authorized organizational administrators, solely as required to administer an organization’s licensed cohort or account</li><li>Legal or regulatory authorities when required to comply with applicable law or protect the safety and rights of LakeCare and its participants</li></ul>
+        </section>
+
+        <section id="cp-sec-5" class="cp-section">
+          <span class="cp-sec-num">Section 05</span><h2>5. Data Security</h2><p>LakeCare implements reasonable administrative, technical, and organizational safeguards to protect your information across our website and learning platforms.</p><p>Because no method of internet transmission or electronic storage is completely immune to risk, absolute security cannot be guaranteed.</p>
+        </section>
+
+        <section id="cp-sec-6" class="cp-section">
+          <span class="cp-sec-num">Section 06</span><h2>6. Confidentiality &amp; Sensitive Information</h2><p>Across LakeCare’s divisions and programs, certain services, courses, and individual sessions involve personal reflection, spiritual care, or organizational consultation.</p>
+          <div class="cp-callout"><span class="cp-callout-label">Confidentiality Scope</span><ul class="cp-list"><li>Personal reflections, intake responses, or sensitive details you share with LakeCare are voluntary and treated with care and discretion</li><li>LakeCare’s educational, spiritual care, and consulting offerings are non-clinical and are not governed by medical or healthcare privacy statutes (such as HIPAA)</li><li>In group cohorts, workshops, or shared sessions, LakeCare encourages mutual confidentiality among participants but cannot guarantee that other participants will maintain confidentiality</li></ul></div>
+        </section>
+
+        <section id="cp-sec-7" class="cp-section">
+          <span class="cp-sec-num">Section 07</span><h2>7. Your Rights</h2><p>Subject to applicable law, you may:</p>
+          <ul class="cp-list"><li>Request access to the personal information LakeCare holds about you</li><li>Request corrections or updates to inaccurate information</li><li>Request deletion of your personal information (where not required for active licensing, legal, or accounting records)</li><li>Opt out of non-essential email communications at any time</li></ul>
+          <p>To submit a privacy request, please contact LakeCare at <a href="mailto:info@lakecare.com" class="cp-inline-link">info@lakecare.com</a>.</p>
+        </section>
+
+        <section id="cp-sec-8" class="cp-section">
+          <span class="cp-sec-num">Section 08</span><h2>8. Cookies &amp; Tracking</h2><p>LakeCare websites may use cookies and similar technologies to support site functionality, remember preferences, and understand aggregate visitor traffic.</p><p>You can manage or disable cookies at any time through your browser settings, though certain platform features may function differently.</p>
+        </section>
+
+        <section id="cp-sec-9" class="cp-section">
+          <span class="cp-sec-num">Section 09</span><h2>9. Third-Party Links</h2><p>LakeCare websites may link to external platforms or partner resources. LakeCare is not responsible for the content or privacy practices of third-party websites.</p>
+        </section>
+
+        <section id="cp-sec-10" class="cp-section">
+          <span class="cp-sec-num">Section 10</span><h2>10. Children’s Privacy</h2><p>LakeCare websites and online accounts are not intended for children under the age of 13 without verified parental or guardian consent. Youth programming is administered only with appropriate parental, guardian, or institutional authorization.</p>
+        </section>
+
+        <section id="cp-sec-11" class="cp-section">
+          <span class="cp-sec-num">Section 11</span><h2>11. Updates to This Policy</h2><p>LakeCare may revise this Privacy Policy periodically to reflect operational, programmatic, or legal updates. Any revisions will be posted on this page with an updated effective date.</p>
+        </section>
+
+        <section id="cp-sec-12" class="cp-section">
+          <span class="cp-sec-num">Section 12</span><h2>12. Contact</h2><p>For questions regarding this Privacy Policy or LakeCare’s privacy practices across any division or program, please contact:</p>
+          <div class="cp-contact-card"><h3>LAKECARE</h3><div class="cp-contact-links">
+            <a href="mailto:info@lakecare.com" class="cp-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>info@lakecare.com</a>
+            <a href="https://lakecare.com" target="_blank" rel="noopener noreferrer" class="cp-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>lakecare.com</a>
+          </div></div>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<?php get_footer(); ?>

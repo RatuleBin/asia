@@ -13,7 +13,7 @@ A lightweight, full-bleed WordPress theme for the supplied LakeCare pages. The t
 - **Contact Us** — `/contact-us/`
 - **Privacy Policy** — `/privacy-policy/`
 
-The supplied designs are implemented as scoped page styles with Inter and Judson typography, responsive layouts, and the CARE Media email-inquiry drawer. The attached LakeCare logo is used in the masthead and footer. The theme provisions the requested main navigation and footer links, creates the named pages when missing, and sets Home as the front page only when no front page is already configured. Existing pages with these slugs are left intact; a template is assigned only if the page does not already have one.
+The supplied designs are implemented as scoped page styles with Inter and Judson typography, responsive layouts, and the CARE Media email-inquiry drawer. The icon logo is used in the masthead; the supplied full CARE wordmark and “Rooted in healing, built for growth.” tagline appear in the footer. The Privacy Policy uses its dedicated responsive document template and table of contents. The theme provisions the requested main navigation and footer links, creates the named pages when missing, and sets Home as the front page only when no front page is already configured. Existing pages with these slugs are left intact; a template is assigned only if the page does not already have one.
 
 ## Install
 

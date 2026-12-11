@@ -228,7 +228,8 @@ body { margin: 0; font-family: var(--lc-sans); color: var(--lc-ink); }
 .lc-site-footer { background:#172A30;color:#EAF1F2;padding:54px 24px 20px;font-family:var(--lc-sans); }
 .lc-footer-inner { max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.8fr 1fr 1fr 1.35fr;gap:40px;padding-bottom:42px; }
 .lc-footer-brand a { display:inline-flex;background:#fff;padding:8px;border-radius:5px; }
-.lc-footer-brand img { display:block;width:66px;height:auto; }
+.lc-footer-brand img { display:block;width:132px;height:auto; }
+.lc-footer-tagline { max-width:170px;margin:12px 0 0;color:#EAF1F2;font:italic 1.1rem/1.4 var(--lc-serif); }
 .lc-footer-column h2 { margin:0 0 16px;color:#fff;font:700 1.24rem/1.2 var(--lc-serif); }
 .lc-footer-column ul { list-style:none;margin:0;padding:0; }
 .lc-footer-column li { margin:0 0 10px; }
