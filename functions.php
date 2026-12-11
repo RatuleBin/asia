@@ -52,7 +52,11 @@ function lakecare_page_definitions() {
 function lakecare_ensure_pages() {
     $page_ids = array();
     foreach (lakecare_page_definitions() as $page) {
-        $existing = get_page_by_path($page['slug'], OBJECT, 'page');
+        $lookup_path = !empty($page['parent']) ? $page['parent'] . '/' . $page['slug'] : $page['slug'];
+        $existing = get_page_by_path($lookup_path, OBJECT, 'page');
+        if (!$existing && !empty($page['parent'])) {
+            $existing = get_page_by_path($page['slug'], OBJECT, 'page');
+        }
         $parent_id = !empty($page['parent']) && !empty($page_ids[$page['parent']]) ? $page_ids[$page['parent']] : 0;
         if ($existing) {
             $page_ids[$page['slug']] = (int) $existing->ID;
@@ -143,7 +147,7 @@ function lakecare_sync_primary_menu($page_ids) {
 
 /** Provision the requested pages/menu once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '5') { return; }
+    if (get_option('lakecare_site_structure_version') === '6') { return; }
     $page_ids = lakecare_ensure_pages();
     lakecare_sync_primary_menu($page_ids);
 
@@ -155,7 +159,7 @@ function lakecare_provision_site() {
     if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
         update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
     }
-    update_option('lakecare_site_structure_version', '5');
+    update_option('lakecare_site_structure_version', '6');
 }
 add_action('init', 'lakecare_provision_site', 20);
 add_action('after_switch_theme', 'lakecare_provision_site');
