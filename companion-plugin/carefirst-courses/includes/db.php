@@ -258,7 +258,7 @@ function carefirst_lms_send_enrollment_email( $user_id, $course_id, $enrollment_
 	$subject = sprintf( /* translators: %s: course title */ __( 'You are enrolled: %s', 'carefirst-courses' ), $course->post_title );
 	$body    = sprintf(
 		/* translators: 1: first name, 2: course title, 3: dashboard link, 4: site name */
-		__( "Hi %1\$s,\n\nYou now have access to \"%2\$s\".\n\nOpen your dashboard to start learning:\n%3\$s\n\nIf you need help, just reply to this email.\n\n— %4\$s", 'carefirst-courses' ),
+		__( "Hi %1\$s,\n\nYou now have access to \"%2\$s\".\n\nOpen your dashboard to start learning:\n%3\$s\n\nIf you need help, just reply to this email.\n\nBest regards,\n%4\$s", 'carefirst-courses' ),
 		$user->first_name ? $user->first_name : $user->display_name,
 		$course->post_title,
 		carefirst_lms_dashboard_url( $course->post_name ),

@@ -70,22 +70,22 @@ final class LCF_Intake_Form extends LCF_Form {
 
 	public function options() {
 		return array(
-			'organization_type' => array( 'Church', 'Faith-Based Organization', 'Faith-Based Non-Profit' ),
+			'organization_type' => array( 'Church', 'Faith Based Organization', 'Faith Based Non Profit' ),
 			'ministry_type'     => array( 'Youth Ministry', 'Young Adult Ministry', 'Women’s Ministry', 'Leadership Team', 'Full Congregation', 'Other' ),
-			'audience_focus'    => array( 'Youth (12–18)', 'Young Adults (18–25)', 'Adults', 'Mixed Group' ),
+			'audience_focus'    => array( 'Youth (12 to 18)', 'Young Adults (18 to 25)', 'Adults', 'Mixed Group' ),
 			'matters_format'    => array(
 				'Online Course Only'         => 'Participants complete the course independently through our online platform.',
-				'In-Person Experience'       => 'CARE Advocacy facilitates sessions on-site with your organization.',
-				'Hybrid (Online + In-Person)' => 'A combination of online course access with in-person facilitation.',
+				'In Person Experience'       => 'CARE Advocacy facilitates sessions at your organization.',
+				'Hybrid (Online + In Person)' => 'A combination of online course access with in person facilitation.',
 				'Workshops + Online Course'  => 'Includes interactive workshops along with online course access for continued growth and reinforcement.',
 			),
 			'care_next_focus'   => array( 'Identity', 'Godly Relationships', 'Social Media', 'Purpose', 'Next' ),
 			'speaking_audience' => array( 'Youth', 'Young Adults', 'Adults', 'Leaders' ),
 			'addons'            => array( 'Sozo Inner Healing Group Session', 'Forgiveness Group Session', 'Inner Healing Group Session' ),
 			'law_courses'       => array( 'CARE Law 101: The Law of Legalism', 'CARE Law 102: Living Free in Christ' ),
-			'group_size'        => array( '5–10', '10–50', '50–100', '100+' ),
-			'preferred_format'  => array( 'In-Person', 'Online', 'Hybrid' ),
-			'start_timing'      => array( 'One-Day Workshop', 'Multi-Week Program', 'Ongoing Partnership' ),
+			'group_size'        => array( '5 to 10', '10 to 50', '50 to 100', '100+' ),
+			'preferred_format'  => array( 'In Person', 'Online', 'Hybrid' ),
+			'start_timing'      => array( 'One Day Workshop', 'Multi Week Program', 'Ongoing Partnership' ),
 			'needs'             => array( 'Inner Healing', 'Spiritual Growth', 'Leadership Development', 'Youth Development', 'Discipleship', 'Emotional Healing', 'Other' ),
 		);
 	}

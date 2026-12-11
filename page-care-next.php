@@ -5,7 +5,7 @@ get_header();
 ?>
 <main id="main-content" class="lakecare-page lakecare-consulting-wrapper">
   <section class="lc-hero">
-    <h1>CARE Next — Youth &amp; Young Adult Development</h1>
+    <h1>CARE Next: Youth &amp; Young Adult Development</h1>
     <div class="lc-subtitle">Equipping the Next Generation for Life, Leadership &amp; Purpose.</div>
     <p>CARE Next is LakeCare’s youth and young adult development division. We partner with organizations to support young people as they build character, confidence, healthy relationships, practical skills, and a sense of purpose.</p>
   </section>

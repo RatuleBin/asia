@@ -10,7 +10,7 @@ $home_hero = get_template_directory_uri() . '/assets/images/lakecare-home-hero.j
       <div class="lc-home-hero-copy">
         <span class="lc-home-export-kicker">LakeCare <span aria-hidden="true">·</span> Learn. Care. Grow.</span>
         <h1 id="lakecare-home-title">Care that supports meaningful growth.</h1>
-        <p class="lc-home-hero-lead">Learning, care, and community—brought together to help people and organizations move forward with purpose.</p>
+        <p class="lc-home-hero-lead">Learning, care, and community help people and organizations move forward with purpose.</p>
         <p>We partner with individuals, churches, ministries, schools, colleges, nonprofits, and community organizations.</p>
         <div class="lc-home-hero-actions">
           <a class="lc-home-export-button" href="#lakecare-divisions">Explore LakeCare <span aria-hidden="true">↓</span></a>
@@ -43,13 +43,13 @@ $home_hero = get_template_directory_uri() . '/assets/images/lakecare-home-hero.j
         <article class="lc-home-program-card lc-home-card-advocacy">
           <span class="lc-home-program-index">02 <span>Care &amp; formation</span></span>
           <h3>CARE Advocacy</h3>
-          <p>Christ-centered spiritual and character formation, individual spiritual care, and ministry partnerships.</p>
+          <p>Christ centered spiritual and character formation, individual spiritual care, and ministry partnerships.</p>
           <a class="lc-home-export-link" href="<?php echo esc_url(home_url('/care-advocacy/')); ?>">Explore CARE Advocacy <span aria-hidden="true">→</span></a>
         </article>
         <article class="lc-home-program-card lc-home-card-next">
           <span class="lc-home-program-index">03 <span>Youth development</span></span>
           <h3>CARE Next</h3>
-          <p>Faith-based and community-based pathways for youth and young adults to grow in life, leadership, and purpose.</p>
+          <p>Faith based and community based pathways for youth and young adults to grow in life, leadership, and purpose.</p>
           <a class="lc-home-export-link" href="<?php echo esc_url(home_url('/care-next/')); ?>">Explore CARE Next <span aria-hidden="true">→</span></a>
         </article>
         <article class="lc-home-program-card lc-home-card-media">
@@ -90,7 +90,7 @@ $home_hero = get_template_directory_uri() . '/assets/images/lakecare-home-hero.j
       </header>
       <ul class="lc-home-affiliate-grid">
         <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/jvs-socal.png')); ?>" alt="JVS SoCal" width="500" height="500" loading="lazy" decoding="async"><figcaption>JVS SoCal</figcaption></figure></li>
-        <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/south-bay-business-career-centers.png')); ?>" alt="South Bay Business &amp; Career Centers — America's Job Center of California" width="223" height="234" loading="lazy" decoding="async"><figcaption>South Bay Business &amp; Career Centers</figcaption></figure></li>
+        <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/south-bay-business-career-centers.png')); ?>" alt="South Bay Business &amp; Career Centers, America's Job Center of California" width="223" height="234" loading="lazy" decoding="async"><figcaption>South Bay Business &amp; Career Centers</figcaption></figure></li>
         <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/loyola-marymount-university.png')); ?>" alt="Loyola Marymount University" width="225" height="228" loading="lazy" decoding="async"><figcaption>Loyola Marymount University</figcaption></figure></li>
         <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/california-state-university-long-beach.jpg')); ?>" alt="California State University, Long Beach" width="225" height="219" loading="lazy" decoding="async"><figcaption>California State University, Long Beach</figcaption></figure></li>
       </ul>
