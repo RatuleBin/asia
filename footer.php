@@ -17,7 +17,7 @@
     <div class="lc-footer-column">
       <h2>Socials</h2>
       <ul>
-        <li><a href="https://www.linkedin.com/in/lakecareerconsulting-lcc-0474a91b4/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="lc-social-link" href="https://www.linkedin.com/in/lakecareerconsulting-lcc-0474a91b4/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5A1.75 1.75 0 1 1 5 7a1.75 1.75 0 0 1 0-3.5ZM3.6 9h2.8v11H3.6zM9 9h2.7v1.5h.04A3 3 0 0 1 14.5 8.8c2.9 0 3.5 1.9 3.5 4.3V20h-2.8v-6.1c0-1.45-.03-3.3-2-3.3-2 0-2.3 1.55-2.3 3.2V20H8.1V9Z"></path></svg>LinkedIn</a></li>
       </ul>
     </div>
     <div class="lc-footer-column lc-footer-contact">
