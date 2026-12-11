@@ -15,17 +15,18 @@
       </ul>
     </div>
     <div class="lc-footer-column">
-      <h2>Socials:</h2>
+      <h2>Socials</h2>
       <ul>
-        <li><a href="https://www.linkedin.com/in/lakecareerconsulting-lcc-0474a91b4/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="lc-external-arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/lakecareerconsulting-lcc-0474a91b4/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
     </div>
     <div class="lc-footer-column lc-footer-contact">
-      <h2>Contact</h2>
-      <p><a href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact Us</a></p>
-      <address>Los Angeles, California</address>
-      <p><a href="tel:+17249132207">+1 (724) 913-2207</a></p>
-      <p><a href="mailto:info@lakecare.com">info@lakecare.com</a></p>
+      <h2>Contact Us</h2>
+      <address>
+        <span class="lc-contact-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Los Angeles, California</span></span>
+        <a class="lc-contact-detail" href="tel:+17249132207"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 8.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1Z"></path></svg><span>+1 (724) 913-2207</span></a>
+        <a class="lc-contact-detail" href="mailto:info@lakecare.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>info@lakecare.com</span></a>
+      </address>
     </div>
   </div>
   <div class="lc-footer-bottom">

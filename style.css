@@ -270,3 +270,26 @@ body { margin: 0; font-family: var(--lc-sans); color: var(--lc-ink); }
   .lc-footer-bottom{align-items:flex-start;flex-direction:column;gap:8px;}
 }
 @media(prefers-reduced-motion:reduce){.lc-menu-list a,.lc-menu-toggle-icon i{transition:none;}}
+
+/* Footer refinement to match the supplied LakeCare reference */
+.lc-site-footer{background:#216b72;padding:100px 24px 48px;color:#dce8e9}
+.lc-footer-inner{max-width:1340px;grid-template-columns:2fr .9fr .7fr 1.35fr;gap:34px;padding-bottom:70px;align-items:start}
+.lc-footer-brand a{background:#fff;padding:0;border-radius:0;display:inline-flex}
+.lc-footer-brand img{width:104px;height:auto}
+.lc-footer-tagline{max-width:320px;margin:20px 0 0;color:#a9c7ca;font:400 1rem/1.5 var(--lc-sans)}
+.lc-footer-column h2{margin:2px 0 20px;color:#dce8e9;font:700 1.4rem/1.25 var(--lc-serif)}
+.lc-footer-column ul{padding:0;margin:0;list-style:none}
+.lc-footer-column li{padding:0;margin:0 0 12px}
+.lc-footer-column>p,.lc-footer-column li a{color:#b9d1d3;font-size:.98rem;line-height:1.5;text-decoration:none}
+.lc-footer-column li a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.lc-footer-contact{background:#f3f3f1;border-radius:12px;padding:29px 30px 27px;color:#273e50;min-height:200px}
+.lc-footer-contact h2{color:#243c4e;margin:0 0 18px;font:700 1.4rem/1.25 var(--lc-serif)}
+.lc-footer-contact address{display:flex;flex-direction:column;gap:12px;margin:0;font-style:normal}
+.lc-footer-contact .lc-contact-detail{display:flex;align-items:center;gap:13px;color:#334155;text-decoration:none;font:400 .94rem/1.4 var(--lc-sans)}
+.lc-footer-contact .lc-contact-detail:hover{color:#137A87}
+.lc-footer-contact .lc-contact-detail svg{width:16px;height:16px;flex:0 0 16px;fill:#137A87;stroke:#137A87;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lc-footer-contact .lc-contact-detail svg circle{fill:#f3f3f1;stroke:#f3f3f1}
+.lc-footer-bottom{max-width:1340px;padding-top:18px;border-top:1px solid rgba(231,244,245,.3);}
+.lc-footer-bottom p,.lc-footer-bottom a{color:#e2eeee;font-size:.88rem;line-height:1.5}
+@media(max-width:920px){.lc-site-footer{padding-top:64px}.lc-footer-inner{grid-template-columns:1fr 1fr;gap:34px;padding-bottom:48px}.lc-footer-brand{grid-column:auto}.lc-footer-contact{grid-column:1/-1;max-width:440px}.lc-footer-tagline{max-width:230px}}
+@media(max-width:560px){.lc-site-footer{padding:48px 20px 30px}.lc-footer-inner{grid-template-columns:1fr 1fr;gap:28px 20px;padding-bottom:34px}.lc-footer-brand{grid-column:1/-1}.lc-footer-contact{grid-column:1/-1;max-width:none}.lc-footer-tagline{margin-top:14px}.lc-footer-bottom{flex-direction:row;align-items:center;}}
