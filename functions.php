@@ -70,6 +70,16 @@ function lakecare_enqueue_assets() {
         $care_faith_version = file_exists($care_faith_path) ? (string) filemtime($care_faith_path) : '1.0.0';
         wp_enqueue_style('lakecare-care-faith', $theme_uri . '/assets/css/care-faith.css', array('lakecare-theme'), $care_faith_version);
     }
+    if (is_page('care-advocacy')) {
+        $care_advocacy_path = $theme_dir . '/assets/css/care-advocacy.css';
+        $care_advocacy_version = file_exists($care_advocacy_path) ? (string) filemtime($care_advocacy_path) : '1.0.0';
+        wp_enqueue_style('lakecare-care-advocacy', $theme_uri . '/assets/css/care-advocacy.css', array('lakecare-theme'), $care_advocacy_version);
+    }
+    if (is_page('partnership')) {
+        $partnership_path = $theme_dir . '/assets/css/partnership.css';
+        $partnership_version = file_exists($partnership_path) ? (string) filemtime($partnership_path) : '1.0.0';
+        wp_enqueue_style('lakecare-partnership', $theme_uri . '/assets/css/partnership.css', array('lakecare-theme'), $partnership_version);
+    }
     if (is_page('care-community')) {
         $care_community_path = $theme_dir . '/assets/css/care-community.css';
         $care_community_version = file_exists($care_community_path) ? (string) filemtime($care_community_path) : '1.0.0';

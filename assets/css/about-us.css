@@ -20,10 +20,16 @@
 .lc-about-us-audience{padding:82px 0 92px;background:#fff}
 .lc-about-us-section-head{max-width:760px;margin:0 auto 34px;text-align:center}
 .lc-about-us-section-head h2,.lc-about-us-why h2,.lc-about-us-cta h2{margin:12px 0 0;color:var(--au-ink);font:700 clamp(2rem,3.6vw,2.8rem)/1.16 var(--lc-serif);letter-spacing:-.02em}
-.lc-about-us-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.lc-about-us-list-card{padding:31px 32px;border:1px solid var(--au-border);border-radius:16px;background:#fff;box-shadow:0 12px 30px rgba(25,46,47,.04)}
-.lc-about-us-list-card-accent{background:linear-gradient(140deg,#F1F8F8 0%,#fff 80%);border-color:rgba(42,142,156,.2)}
-.lc-about-us-card-label{display:block;margin-bottom:15px;color:var(--au-teal-dark);font:700 .77rem/1.4 var(--lc-sans);letter-spacing:.12em;text-transform:uppercase}
+.lc-about-us-lists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lc-about-us-list-card{position:relative;display:flex;min-height:255px;flex-direction:column;align-items:flex-start;padding:27px 23px 24px;border:1px solid var(--au-border);border-radius:16px;background:linear-gradient(155deg,#fff 45%,#F6FAF9 100%);box-shadow:0 12px 30px rgba(25,46,47,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;overflow:hidden}
+.lc-about-us-list-card:before{position:absolute;top:0;right:0;left:0;height:4px;background:var(--division-accent,var(--au-teal));content:""}
+.lc-about-us-list-card:hover{transform:translateY(-4px);border-color:rgba(42,142,156,.32);box-shadow:0 18px 38px rgba(25,46,47,.09)}
+.lc-about-us-card-academy{--division-accent:#348d99}.lc-about-us-card-advocacy{--division-accent:#bc8b57}.lc-about-us-card-next{--division-accent:#718c65}.lc-about-us-card-media{--division-accent:#78749b}
+.lc-about-us-card-number{display:grid;width:35px;height:35px;place-items:center;border:1px solid rgba(42,142,156,.25);border-radius:50%;color:var(--division-accent,var(--au-teal));font:700 .75rem/1 var(--lc-sans)}
+.lc-about-us-card-label{display:block;margin:20px 0 8px;color:var(--au-ink);font:700 1.2rem/1.2 var(--lc-serif);letter-spacing:-.01em}
+.lc-about-us-list-card p{margin:0 0 18px;color:var(--au-body);font:400 .9rem/1.7 var(--lc-sans)}
+.lc-about-us-list-card>a{margin-top:auto;color:var(--au-teal-dark);font:700 .84rem/1.5 var(--lc-sans);text-decoration:none}
+.lc-about-us-list-card>a:hover{text-decoration:underline;text-underline-offset:4px}
 .lc-about-us-list-card ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .lc-about-us-list-card li{position:relative;padding-left:23px;color:var(--au-body);font:500 .96rem/1.5 var(--lc-sans)}
 .lc-about-us-list-card li:before{content:"";position:absolute;left:0;top:.57em;width:8px;height:8px;border-radius:50%;background:var(--au-teal);box-shadow:0 0 0 4px rgba(42,142,156,.1)}
@@ -48,7 +54,8 @@
 .lc-about-us-cta p{max-width:650px;margin:10px 0 0;color:var(--au-muted);font:400 .98rem/1.7 var(--lc-sans)}
 .lc-about-us-cta .lc-about-us-button{flex:0 0 auto}
 .lc-about-us-page a:focus-visible{outline:3px solid rgba(42,142,156,.52);outline-offset:4px}
-@media(max-width:950px){.lc-about-us-hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:32px}.lc-about-us-visual img{height:365px}.lc-about-us-belief-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lc-about-us-belief-grid li{min-height:148px}}
+@media(max-width:1000px){.lc-about-us-lists{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-about-us-belief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-about-us-belief-grid li{min-height:148px}}
+@media(max-width:950px){.lc-about-us-hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:32px}.lc-about-us-visual img{height:365px}}
 @media(max-width:680px){.lc-about-us-wrap{width:min(100% - 36px,560px)}.lc-about-us-hero{padding:52px 0 58px}.lc-about-us-hero-grid{grid-template-columns:1fr;gap:32px}.lc-about-us-hero h1{font-size:clamp(2.65rem,10vw,3.7rem)}.lc-about-us-visual{max-width:520px}.lc-about-us-visual img{height:320px}.lc-about-us-audience{padding:62px 0 68px}.lc-about-us-lists{grid-template-columns:1fr}.lc-about-us-list-card{padding:25px 23px}.lc-about-us-why{padding:62px 0}.lc-about-us-why-grid{grid-template-columns:1fr;gap:18px}.lc-about-us-beliefs{padding:62px 0 68px}.lc-about-us-belief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-about-us-cta-inner{align-items:flex-start;flex-direction:column}.lc-about-us-cta .lc-about-us-button{width:100%}}
 @media(max-width:430px){.lc-about-us-wrap{width:calc(100% - 30px)}.lc-about-us-actions .lc-about-us-button{width:100%}.lc-about-us-visual img{height:270px}.lc-about-us-belief-grid{grid-template-columns:1fr}.lc-about-us-belief-grid li{min-height:0}.lc-about-us-belief-grid li p{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.lc-about-us-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

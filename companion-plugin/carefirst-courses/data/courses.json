@@ -211,5 +211,82 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "the-matter-at-hand-beyond-performance",
+    "title": "The Matter at Hand: Beyond Performance",
+    "shortTitle": "The Matter at Hand (Demo)",
+    "instructor": "CareFirst Academy Team",
+    "description": "DEMO CONTENT — Temporary sample material for testing complimentary enrollment, account creation, course access, and lesson progress. This is not the approved CARE curriculum. Replace this description and lessons with client-approved material before public launch.",
+    "image": "faith-spiritual-growth.jpg",
+    "eyebrow": "DEMO — Replace with approved content",
+    "price": 0,
+    "complimentary": true,
+    "demo_course": true,
+    "modules": [
+      {
+        "id": "demo-orientation",
+        "title": "Sample course orientation",
+        "description": "Temporary module for verifying the complimentary enrollment pathway.",
+        "lessons": [
+          {
+            "id": "demo-welcome",
+            "title": "Welcome — demo content",
+            "type": "document",
+            "meta": "Temporary sample lesson",
+            "minutes": 3,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [
+              {
+                "title": "What this sample is for",
+                "paragraphs": [
+                  "This temporary lesson lets the team verify that complimentary enrollment creates or recognizes a student account, grants course access, opens the student dashboard, and saves lesson progress.",
+                  "This is demonstration copy only. It is not CARE teaching, counseling, or spiritual-care guidance. Replace it with client-approved course material before public launch."
+                ],
+                "points": [
+                  "Test guest account creation and the welcome/password setup email.",
+                  "Confirm the student lands in the dashboard with this course available.",
+                  "Open this lesson and confirm progress is saved."
+                ]
+              }
+            ],
+            "quiz": []
+          },
+          {
+            "id": "demo-check",
+            "title": "Sample completion check",
+            "type": "document",
+            "meta": "One-question test",
+            "minutes": 1,
+            "kind": "check",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [
+              {
+                "title": "Test the knowledge-check interaction",
+                "paragraphs": [
+                  "Answer the sample question to verify the course interaction."
+                ],
+                "points": []
+              }
+            ],
+            "quiz": [
+              {
+                "question": "What is this temporary course designed to test?",
+                "answers": [
+                  "The complimentary enrollment and course access flow",
+                  "A real CARE curriculum"
+                ],
+                "correct": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

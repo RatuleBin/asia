@@ -58,6 +58,7 @@ function carefirst_lms_render_details_box( $post ) {
 	$open          = get_post_meta( $post->ID, '_carefirst_enrollment_open', true );
 	$open          = ( '' === $open ) ? 'yes' : $open;
 	$complimentary = 0 === carefirst_lms_course_price_minor( $post->ID ) && 'yes' === get_post_meta( $post->ID, '_carefirst_complimentary', true ) ? 'yes' : 'no';
+	$demo_course   = 'yes' === get_post_meta( $post->ID, '_carefirst_demo_course', true ) ? 'yes' : 'no';
 	?>
 	<table class="form-table carefirst-form" role="presentation">
 		<tr>
@@ -79,6 +80,10 @@ function carefirst_lms_render_details_box( $post ) {
 		<tr>
 			<th><?php esc_html_e( 'Enrollment', 'carefirst-courses' ); ?></th>
 			<td><label><input type="checkbox" name="carefirst_enrollment_open" value="yes" <?php checked( $open, 'yes' ); ?>> <?php esc_html_e( 'Open for new purchases', 'carefirst-courses' ); ?></label></td>
+		</tr>
+		<tr>
+			<th><?php esc_html_e( 'Demo course', 'carefirst-courses' ); ?></th>
+			<td><label><input type="checkbox" name="carefirst_demo_course" value="yes" <?php checked( $demo_course, 'yes' ); ?>> <?php esc_html_e( 'Mark as a temporary test course', 'carefirst-courses' ); ?></label><p class="description"><?php esc_html_e( 'Demo course enrollments are tracked as test enrollments and removed by “Remove all demo enrollments.” Uncheck this before replacing the sample with approved public course content.', 'carefirst-courses' ); ?></p></td>
 		</tr>
 		<tr>
 			<th><label for="carefirst_eyebrow"><?php esc_html_e( 'Badge text', 'carefirst-courses' ); ?></label></th>
@@ -267,6 +272,8 @@ function carefirst_lms_save_course( $post_id ) {
 	update_post_meta( $post_id, '_carefirst_price', $price > 0 ? number_format( $price, 2, '.', '' ) : '' );
 	$complimentary = $price <= 0 && isset( $_POST['carefirst_complimentary'] ) && is_scalar( $_POST['carefirst_complimentary'] ) && 'yes' === wp_unslash( (string) $_POST['carefirst_complimentary'] );
 	update_post_meta( $post_id, '_carefirst_complimentary', $complimentary ? 'yes' : 'no' );
+	$demo_course = isset( $_POST['carefirst_demo_course'] ) && is_scalar( $_POST['carefirst_demo_course'] ) && 'yes' === wp_unslash( (string) $_POST['carefirst_demo_course'] );
+	update_post_meta( $post_id, '_carefirst_demo_course', $demo_course ? 'yes' : 'no' );
 
 	$cur = isset( $_POST['carefirst_currency'] ) ? strtolower( sanitize_text_field( wp_unslash( $_POST['carefirst_currency'] ) ) ) : 'usd';
 	update_post_meta( $post_id, '_carefirst_currency', isset( carefirst_lms_currency_list()[ $cur ] ) ? $cur : 'usd' );

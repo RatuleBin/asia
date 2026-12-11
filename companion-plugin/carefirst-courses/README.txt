@@ -9,8 +9,8 @@ Brand: LakeCare primary colour #2A8E9C and secondary colour #646464, headings in
 INSTALL
 1. Plugins > Add New > Upload Plugin > carefirst-courses.zip > Install > Activate.
    (A "Student Dashboard" page is created for you automatically.)
-2. CareFirst Academy > Settings > "Import starter courses" (loads the 3 courses below with cover images).
-3. The public course platform is `/academy-courses/`; course details, prices, and enrollment stay there rather than on the Academy landing page.
+2. CareFirst Academy > Settings > "Import starter courses" to add the three starter outlines. Their paid placeholder courses publish when imported; use staging or edit prices/content before public launch.
+3. The public course platform is `/academy-courses/`; course details and enrollment stay there rather than on the Academy landing page.
 4. Connect Stripe (below) when you are ready for real payments.
 
 STARTER COURSES (3 courses)
@@ -19,9 +19,13 @@ STARTER COURSES (3 courses)
   Personal Development:     Born To
   Professional Development: Foundational Career Readiness, Unique You, The Calling Card, Marketing U,
                             Interview: The Value Fit, Keep the Job
-Each item above is a video lesson inside its course. Add the video link (YouTube / Vimeo / upload), lesson text,
-files and quiz questions from the course editor. Nothing else (no extra exams) is added for you.
-IMPORTANT: the descriptions and prices ($39 / $39 / $49) are PLACEHOLDERS: edit each course to set the real ones.
+Each item above is a sample video lesson outline. Add approved lesson text, videos, files and quiz questions from the course editor.
+IMPORTANT: descriptions and prices ($39 / $39 / $49) are placeholders. Edit course content and set approved prices before public offering.
+
+COMPLIMENTARY ENROLLMENT DEMO (optional)
+- CareFirst Academy > Settings > "Add complimentary demo course" imports only The Matter at Hand: Beyond Performance with zero price, the complimentary flag, a clear DEMO badge, temporary sample text, and a knowledge check. It publishes immediately on `/academy-courses/` so the whole zero-price enrollment path can be exercised; use staging or review it before allowing visitors to access it.
+- Replace the demo description and lessons with client-approved materials before launch. In Course details, uncheck "Mark as a temporary test course" when converting it to the real course. This makes future complimentary enrollments regular free enrollments rather than test enrollments, so demo cleanup will not remove them.
+- "Remove all demo enrollments" deletes test enrollments and their test progress but keeps student accounts; it includes enrollments made in this marked sample course.
 The cover images are generated in your brand colours; replace any with a photo using the "Course image" box.
 
 SHORTCODES (any page, including Elementor's Shortcode widget)
