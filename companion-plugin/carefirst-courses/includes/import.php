@@ -2,12 +2,13 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /**
- * Import the 3 starter courses (prices, cover images and their lessons) so the site is not empty.
- * Lesson content is left blank for you to fill in from the course editor. Prices are placeholders.
+ * Import starter course outlines or only the marked complimentary enrollment demo course.
+ * Sample content is added explicitly by an administrator and should be replaced with approved materials before launch.
  *
+ * @param bool $demo_only Import only the clearly labeled complimentary demo course.
  * @return int Number of courses created.
  */
-function carefirst_lms_import_sample_courses() {
+function carefirst_lms_import_sample_courses( $demo_only = false ) {
 	$file = CAREFIRST_LMS_DIR . 'data/courses.json';
 	if ( ! file_exists( $file ) ) {
 		return 0;
@@ -22,6 +23,10 @@ function carefirst_lms_import_sample_courses() {
 
 	$created = 0;
 	foreach ( $courses as $c ) {
+		$is_demo_course = ! empty( $c['demo_course'] );
+		if ( (bool) $demo_only !== $is_demo_course ) {
+			continue;
+		}
 		if ( get_page_by_path( $c['slug'], OBJECT, 'carefirst_course' ) ) {
 			continue; // Never duplicate.
 		}
@@ -36,7 +41,8 @@ function carefirst_lms_import_sample_courses() {
 			continue;
 		}
 		update_post_meta( $post_id, '_carefirst_price', number_format( (float) $c['price'], 2, '.', '' ) );
-		update_post_meta( $post_id, '_carefirst_complimentary', ! empty( $c['complimentary'] ) ? 'yes' : 'no' );
+		update_post_meta( $post_id, '_carefirst_complimentary', ! empty( $c['complimentary'] ) && 0.0 === (float) $c['price'] ? 'yes' : 'no' );
+		update_post_meta( $post_id, '_carefirst_demo_course', ! empty( $c['demo_course'] ) ? 'yes' : 'no' );
 		update_post_meta( $post_id, '_carefirst_currency', 'usd' );
 		update_post_meta( $post_id, '_carefirst_eyebrow', $c['eyebrow'] );
 		update_post_meta( $post_id, '_carefirst_short_title', $c['shortTitle'] );

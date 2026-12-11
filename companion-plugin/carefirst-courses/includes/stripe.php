@@ -195,11 +195,12 @@ function carefirst_lms_free_enroll( $course, $buyer, $email ) {
 		return array( 'url' => carefirst_lms_dashboard_url( $course->post_name ), 'free' => true );
 	}
 
+	$demo_course  = 'yes' === get_post_meta( $course->ID, '_carefirst_demo_course', true );
 	$enrollment_id = carefirst_lms_insert_enrollment( array(
 		'user_id'   => $user_id,
 		'course_id' => (int) $course->ID,
 		'status'    => 'active',
-		'source'    => 'free',
+		'source'    => $demo_course ? 'demo' : 'free',
 		'amount'    => 0,
 		'currency'  => carefirst_lms_course_currency( $course->ID ),
 		'email'     => $email,

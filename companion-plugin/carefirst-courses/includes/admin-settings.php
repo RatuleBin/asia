@@ -61,6 +61,14 @@ function carefirst_lms_page_settings() {
 		$n = carefirst_lms_import_sample_courses();
 		printf( '<div class="notice notice-success"><p>%s</p></div>', esc_html( sprintf( _n( '%d course imported.', '%d courses imported.', $n, 'carefirst-courses' ), $n ) ) );
 	}
+	if ( isset( $_POST['carefirst_import_complimentary_demo'] ) && check_admin_referer( 'carefirst_import_complimentary_demo' ) ) {
+		$n = carefirst_lms_import_sample_courses( true );
+		if ( $n ) {
+			printf( '<div class="notice notice-success"><p>%s</p></div>', esc_html__( 'The complimentary enrollment demo course was added and published on the course platform.', 'carefirst-courses' ) );
+		} else {
+			printf( '<div class="notice notice-info"><p>%s</p></div>', esc_html__( 'No demo course was added. It may already exist, or the sample course data may be unavailable.', 'carefirst-courses' ) );
+		}
+	}
 
 	if ( isset( $_GET['demo_cleared'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		$n = (int) $_GET['demo_cleared']; // phpcs:ignore WordPress.Security.NonceVerification
@@ -220,11 +228,20 @@ function carefirst_lms_page_settings() {
 
 		<hr>
 		<h2><?php esc_html_e( 'Starter content', 'carefirst-courses' ); ?></h2>
-		<p><?php esc_html_e( 'Import the 3 starter courses (Faith & Spiritual Growth, Personal Development and Professional Development) with their lessons, cover images and placeholder prices. Existing courses are never duplicated. Lesson content is empty, so add it from each course editor, and set your real prices.', 'carefirst-courses' ); ?></p>
+		<p><?php esc_html_e( 'Import the 3 starter courses (Faith & Spiritual Growth, Personal Development and Professional Development) with their lessons, cover images and placeholder prices. Import publishes them immediately on the course platform. Existing courses are never duplicated. Their lesson content is empty, so use staging or add approved content and set real prices before public launch.', 'carefirst-courses' ); ?></p>
 		<form method="post">
 			<?php wp_nonce_field( 'carefirst_import_sample' ); ?>
 			<input type="hidden" name="carefirst_import" value="1">
 			<?php submit_button( __( 'Import starter courses', 'carefirst-courses' ), 'secondary', 'submit', false ); ?>
+		</form>
+
+		<hr>
+		<h2><?php esc_html_e( 'Complimentary enrollment demo', 'carefirst-courses' ); ?></h2>
+		<p><?php esc_html_e( 'Add only the temporary The Matter at Hand: Beyond Performance sample course for testing the zero-price enrollment flow. This action publishes the clearly labeled demo course on the course platform. Use staging or review the demo notice before exposing it to visitors; replace all sample copy with client-approved content before launch.', 'carefirst-courses' ); ?></p>
+		<form method="post">
+			<?php wp_nonce_field( 'carefirst_import_complimentary_demo' ); ?>
+			<input type="hidden" name="carefirst_import_complimentary_demo" value="1">
+			<?php submit_button( __( 'Add complimentary demo course', 'carefirst-courses' ), 'secondary', 'submit', false ); ?>
 		</form>
 
 		<hr>
