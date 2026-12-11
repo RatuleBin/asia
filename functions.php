@@ -112,6 +112,19 @@ function lakecare_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'lakecare_enqueue_assets');
 
+/** Load the shared typography and brand system after page-specific styles. */
+function lakecare_enqueue_design_system() {
+    $design_path = get_template_directory() . '/assets/css/design-system.css';
+    $design_uri = get_template_directory_uri() . '/assets/css/design-system.css';
+    wp_enqueue_style(
+        'lakecare-design-system',
+        $design_uri,
+        array('lakecare-theme'),
+        file_exists($design_path) ? (string) filemtime($design_path) : '1.0.0'
+    );
+}
+add_action('wp_enqueue_scripts', 'lakecare_enqueue_design_system', 100);
+
 /** Bundled plugins required by the booking and contact form pages. */
 function lakecare_companion_plugins() {
     $bundle_dir = get_template_directory() . '/companion-plugin/';
