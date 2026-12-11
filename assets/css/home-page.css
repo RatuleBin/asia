@@ -57,3 +57,27 @@
 @media(max-width:760px){.lc-home-export-wrap{width:min(100% - 40px,620px)}.lc-home-hero{padding:54px 0 64px}.lc-home-hero-grid{grid-template-columns:1fr;gap:34px}.lc-home-hero-copy h1{max-width:590px;font-size:clamp(2.75rem,10vw,4.1rem)}.lc-home-hero-visual{max-width:600px;padding-left:12px}.lc-home-hero-visual:before{top:-13px;right:-10px}.lc-home-hero-visual img{aspect-ratio:1.45;border-radius:19px}.lc-home-hero-visual figcaption{right:-4px;min-height:59px;padding:9px 15px 9px 10px;font-size:.82rem}.lc-home-image-mark{width:36px;height:36px}.lc-home-programs{padding:62px 0 68px}.lc-home-section-heading{margin-bottom:28px}.lc-home-partnership-inner{align-items:flex-start;flex-direction:column;gap:25px}.lc-home-partnership-actions{flex-direction:row;align-items:center;flex-wrap:wrap}.lc-home-partnership-actions .lc-home-export-button{min-width:200px}}
 @media(max-width:520px){.lc-home-export-wrap{width:calc(100% - 32px)}.lc-home-hero{padding:44px 0 52px}.lc-home-hero-copy h1{margin-top:13px;font-size:clamp(2.5rem,11vw,3.3rem)}.lc-home-hero-copy p{font-size:.94rem}.lc-home-hero-copy .lc-home-hero-lead{font-size:1.08rem}.lc-home-hero-actions{align-items:flex-start;flex-direction:column;gap:18px;margin-top:24px}.lc-home-hero-visual{padding:8px 0 29px 8px}.lc-home-hero-visual img{aspect-ratio:1.2}.lc-home-hero-visual figcaption{right:-3px;bottom:0;font-size:.76rem}.lc-home-program-grid{grid-template-columns:1fr;gap:13px}.lc-home-program-card{min-height:0;padding:23px 22px}.lc-home-program-card h3{margin-top:18px;font-size:1.35rem}.lc-home-program-card p{font-size:.92rem}.lc-home-section-heading{text-align:left}.lc-home-section-heading p{margin:0}.lc-home-partnership{padding:45px 0}.lc-home-partnership-actions{align-items:flex-start;flex-direction:column}.lc-home-partnership-actions .lc-home-export-button{width:100%}}
 @media(prefers-reduced-motion:reduce){.lc-home-export *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Client testimonials and affiliate marks supplied for the LakeCare homepage. */
+.lc-home-testimonials{padding:clamp(64px,8vw,94px) 0;background:linear-gradient(180deg,#F5F8F7 0%,#FBFCFA 100%);border-top:1px solid #E8EFED}
+.lc-home-testimonials .lc-home-section-heading{margin-bottom:37px}
+.lc-home-testimonial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.lc-home-testimonial-card{position:relative;display:flex;flex-direction:column;margin:0;padding:33px 31px 26px;border:1px solid #E0E8E6;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(35,57,58,.055);overflow:hidden}
+.lc-home-testimonial-card:before{position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,#2A8E9C,#A4825C);content:""}
+.lc-home-testimonial-card blockquote{position:relative;margin:0;padding:17px 0 23px}
+.lc-home-testimonial-card blockquote:before{position:absolute;top:-2px;left:0;color:rgba(42,142,156,.22);font:700 4.8rem/.8 var(--lc-serif);content:"“";pointer-events:none}
+.lc-home-testimonial-card blockquote p{position:relative;margin:0;color:#566669;font:400 .94rem/1.78 var(--lc-sans)}
+.lc-home-testimonial-card figcaption{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-top:auto;padding-top:19px;border-top:1px solid #EDF1EF;text-align:right}
+.lc-home-testimonial-card figcaption strong{color:#34494C;font:700 1.03rem/1.35 var(--lc-sans);letter-spacing:.035em;text-transform:uppercase}
+.lc-home-testimonial-card figcaption span{color:#7A8585;font:600 .74rem/1.4 var(--lc-sans);letter-spacing:.12em;text-transform:uppercase}
+.lc-home-affiliates{padding:clamp(58px,7vw,82px) 0;background:#fff}
+.lc-home-affiliates .lc-home-section-heading{margin-bottom:32px}
+.lc-home-affiliates .lc-home-section-heading h2{font-size:clamp(1.9rem,3.5vw,2.55rem)}
+.lc-home-affiliate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:0;padding:0;list-style:none}
+.lc-home-affiliate-grid li{min-width:0}
+.lc-home-affiliate-grid figure{display:flex;height:100%;min-height:196px;flex-direction:column;align-items:center;justify-content:center;gap:13px;margin:0;padding:20px 18px 17px;border:1px solid #E5EBE9;border-radius:15px;background:linear-gradient(150deg,#fff 0%,#F9FBFA 100%);box-shadow:0 8px 24px rgba(35,57,58,.035)}
+.lc-home-affiliate-grid img{display:block;width:min(100%,210px);height:125px;object-fit:contain;object-position:center}
+.lc-home-affiliate-grid figcaption{color:#5E6D70;font:600 .78rem/1.4 var(--lc-sans);text-align:center}
+@media(max-width:900px){.lc-home-affiliate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-home-affiliate-grid figure{min-height:180px}}
+@media(max-width:680px){.lc-home-testimonials{padding:58px 0 64px}.lc-home-testimonial-grid{grid-template-columns:1fr;gap:14px}.lc-home-testimonial-card{padding:27px 23px 22px}.lc-home-testimonial-card blockquote p{font-size:.92rem}.lc-home-testimonials .lc-home-section-heading{text-align:left}.lc-home-testimonials .lc-home-section-heading p{margin:0}.lc-home-affiliates .lc-home-section-heading{text-align:left}.lc-home-affiliate-grid{gap:11px}.lc-home-affiliate-grid figure{min-height:164px;padding:15px 12px}.lc-home-affiliate-grid img{height:105px}}
+@media(max-width:420px){.lc-home-affiliate-grid{grid-template-columns:1fr}.lc-home-affiliate-grid figure{min-height:150px}}
