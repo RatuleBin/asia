@@ -13,7 +13,7 @@ get_header();
         <p class="lc-about-lead">LakeCare helps individuals, youth, families, schools, churches, and organizations address challenges at the root while building strong foundations for lasting growth, restoration, and purpose.</p>
         <div class="lc-about-actions">
           <a class="lc-about-button" href="#lc-about-divisions">Explore our divisions <span aria-hidden="true">→</span></a>
-          <a class="lc-about-button lc-about-button-outline" href="<?php echo esc_url(home_url('/booking-now/')); ?>">Booking Now</a>
+          <a class="lc-about-button lc-about-button-outline" href="<?php echo esc_url(home_url('/about-us/')); ?>">About Us <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="lc-about-hero-image">

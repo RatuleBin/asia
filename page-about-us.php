@@ -13,7 +13,7 @@ get_header();
         <p>We believe transformation happens when people are supported personally, emotionally, spiritually, relationally, and professionally. Our mission is to create environments where people can grow with clarity, confidence, accountability, purpose, and strong foundations for long term success.</p>
         <div class="lc-about-us-actions">
           <a class="lc-about-us-button" href="<?php echo esc_url(home_url('/partnership/')); ?>">Partner with us <span aria-hidden="true">→</span></a>
-          <a class="lc-about-us-button lc-about-us-button-light" href="<?php echo esc_url(home_url('/our-team/')); ?>">Meet our team</a>
+          <a class="lc-about-us-button lc-about-us-button-light" href="<?php echo esc_url(home_url('/our-team/')); ?>">Meet the LakeCare team <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="lc-about-us-visual">
