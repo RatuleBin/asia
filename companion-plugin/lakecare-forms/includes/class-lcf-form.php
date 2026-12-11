@@ -132,7 +132,7 @@ abstract class LCF_Form {
 		// Shared by every form; registering the same handle twice is harmless.
 		wp_register_style(
 			'lcf-fonts',
-			'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+			'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Judson:ital,wght@0,400;0,700;1,400&display=swap',
 			array(),
 			null
 		);

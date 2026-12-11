@@ -1,4 +1,4 @@
-.lc-team-profile-page{--team-teal:#2a8e9c;--team-teal-dark:#1f6d78;--team-ink:#293234;--team-body:#515b5c;--team-muted:#697374;--team-border:#e2e8e5;background:#fff;color:var(--team-body);font-family:var(--lc-sans);line-height:1.75}
+.lc-team-profile-page{--team-teal:var(--lc-primary);--team-teal-dark:var(--lc-teal-dark);--team-ink:var(--lc-secondary);--team-body:var(--lc-secondary);--team-muted:var(--lc-secondary);--team-border:var(--lc-border);background:#fff;color:var(--team-body);font-family:var(--lc-sans);line-height:1.75}
 .lc-team-profile-page *{box-sizing:border-box}
 .lc-team-profile-wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
 .lc-team-profile-hero{position:relative;overflow:hidden;padding:32px 0 65px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(42,142,156,.13),transparent 58%),linear-gradient(180deg,#f3f8f7 0%,#fff 100%)}

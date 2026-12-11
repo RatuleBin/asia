@@ -30,7 +30,7 @@ get_header();
         <h2 id="lc-about-mission-title">Build strong foundations for lasting change.</h2>
       </div>
       <div class="lc-about-mission-copy">
-        <p>We believe true transformation happens when people are equipped not only professionally, but personally, emotionally, spiritually, and relationally. Through a care-first approach, we create spaces that foster healing, identity development, leadership, accountability, and lifelong growth.</p>
+        <p>We believe true transformation happens when people are equipped not only professionally, but personally, emotionally, spiritually, and relationally. Through a care first approach, we create spaces that foster healing, identity development, leadership, accountability, and lifelong growth.</p>
         <p>We help people move beyond temporary solutions toward sustainable transformation by combining practical development with authentic care, biblical principles, and character formation.</p>
       </div>
     </div>
@@ -39,14 +39,14 @@ get_header();
   <section id="lc-about-divisions" class="lc-about-divisions" aria-labelledby="lc-about-divisions-title">
     <div class="lc-about-wrap">
       <div class="lc-about-section-heading">
-        <span class="lc-about-kicker">One care-first mission</span>
+        <span class="lc-about-kicker">One care first mission</span>
         <h2 id="lc-about-divisions-title">Different pathways. A shared purpose.</h2>
         <p>Explore the LakeCare divisions and programs supporting growth across faith, community, learning, and storytelling.</p>
       </div>
       <div class="lc-about-division-grid">
         <article class="lc-about-division-card">
           <span class="lc-about-division-number">Division 01</span><h3>CARE Advocacy</h3>
-          <p>Faith-based spiritual care and formation supporting inner healing, biblical discipleship, and Christ-centered character growth.</p>
+          <p>Faith based spiritual care and formation supporting inner healing, biblical discipleship, and Christ centered character growth.</p>
           <a href="<?php echo esc_url(home_url('/care-advocacy/')); ?>">Explore CARE Advocacy <span aria-hidden="true">→</span></a>
         </article>
         <article class="lc-about-division-card">

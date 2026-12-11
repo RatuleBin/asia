@@ -23,7 +23,7 @@ get_header();
           <li><a href="#cp-sec-6">6. Confidentiality &amp; Sensitive Info</a></li>
           <li><a href="#cp-sec-7">7. Your Rights</a></li>
           <li><a href="#cp-sec-8">8. Cookies &amp; Tracking</a></li>
-          <li><a href="#cp-sec-9">9. Third-Party Links</a></li>
+          <li><a href="#cp-sec-9">9. Third Party Links</a></li>
           <li><a href="#cp-sec-10">10. Children’s Privacy</a></li>
           <li><a href="#cp-sec-11">11. Updates to This Policy</a></li>
           <li><a href="#cp-sec-12">12. Contact</a></li>
@@ -42,10 +42,10 @@ get_header();
           <p>Depending on how you interact with LakeCare, we may collect the following categories of information:</p>
           <div class="cp-info-grid">
             <div class="cp-sub-box"><h3>Personal &amp; Organizational Information</h3><p>When you complete a form, register for an account or course, submit a partnership or licensing inquiry, or contact LakeCare, we may collect:</p><ul class="cp-list"><li>Full name</li><li>Email address</li><li>Phone number</li><li>City, state, or region</li><li>Organization name, role, and partnership details (where applicable)</li><li>Voluntary intake, inquiry, or reflection responses</li></ul></div>
-            <div class="cp-sub-box"><h3>Contact &amp; Organizational Intake Forms</h3><p>When submitted through LakeCare Forms, contact inquiries and CARE Advocacy organizational intake responses are stored in the site's WordPress database when saving is enabled in the form settings, and are emailed to the configured recipients. The CARE Advocacy intake form also requests a signature upload, which is sent as an email attachment and, when entry saving is enabled, kept in a dedicated uploads folder with an administrator-only download action. The host should block direct web access to that folder (the plugin configures Apache and IIS; Nginx requires a server rule). Please avoid submitting sensitive medical, crisis, or payment information. LakeCare administrators should review recipient access and data-retention practices.</p></div>
-            <div class="cp-sub-box"><h3>Billing &amp; Transaction Information</h3><p>When you enroll in a paid offering or execute a licensing agreement through LakeCare:</p><ul class="cp-list"><li>Transactions are processed through secure, PCI-compliant third-party payment providers</li><li>LakeCare does not store full credit card or banking credentials on our servers</li></ul></div>
+            <div class="cp-sub-box"><h3>Contact &amp; Organizational Intake Forms</h3><p>When submitted through LakeCare Forms, contact inquiries and CARE Advocacy organizational intake responses are stored in the site's WordPress database when saving is enabled in the form settings, and are emailed to the configured recipients. The CARE Advocacy intake form also requests a signature upload, which is sent as an email attachment and, when entry saving is enabled, kept in a dedicated uploads folder with an administrator only download action. The host should block direct web access to that folder (the plugin configures Apache and IIS; Nginx requires a server rule). Please avoid submitting sensitive medical, crisis, or payment information. LakeCare administrators should review recipient access and data retention practices.</p></div>
+            <div class="cp-sub-box"><h3>Billing &amp; Transaction Information</h3><p>When you enroll in a paid offering or execute a licensing agreement through LakeCare:</p><ul class="cp-list"><li>Transactions are processed through secure, PCI compliant third party payment providers</li><li>LakeCare does not store full credit card or banking credentials on our servers</li></ul></div>
             <div class="cp-sub-box"><h3>Website &amp; Platform Usage Information</h3><p>When you browse our website or access our online learning portals, we may automatically collect:</p><ul class="cp-list"><li>IP address and general location</li><li>Browser type, device type, and operating system</li><li>Pages viewed and navigation paths</li><li>Session duration and technical diagnostics</li></ul><p>This information helps LakeCare maintain security, performance, and usability across our digital properties.</p></div>
-            <div class="cp-sub-box"><h3>Appointment Booking Information</h3><p>If you use the Session Booking form, the site stores your name, email address, optional phone number and notes, chosen session, appointment date and time, booking status, and submission time in its WordPress database. LakeCare uses these details to manage appointments and send booking, confirmation, cancellation, and reminder emails through the site's configured email provider.</p><p>Please do not enter sensitive medical, crisis, or payment information in optional booking notes. The booking form does not collect payment-card details. Booking records remain in the site database until an administrator deletes them or the booking plugin is uninstalled; uninstalling that plugin deletes its booking records and session entries.</p></div>
+            <div class="cp-sub-box"><h3>Appointment Booking Information</h3><p>If you use the Session Booking form, the site stores your name, email address, optional phone number and notes, chosen session, appointment date and time, booking status, and submission time in its WordPress database. LakeCare uses these details to manage appointments and send booking, confirmation, cancellation, and reminder emails through the site's configured email provider.</p><p>Please do not enter sensitive medical, crisis, or payment information in optional booking notes. The booking form does not collect payment card details. Booking records remain in the site database until an administrator deletes them or the booking plugin is uninstalled; uninstalling that plugin deletes its booking records and session entries.</p></div>
           </div>
         </section>
 
@@ -56,7 +56,7 @@ get_header();
 
         <section id="cp-sec-4" class="cp-section">
           <span class="cp-sec-num">Section 04</span><h2>4. Information Sharing</h2><p>LakeCare does not sell, rent, or trade your personal information to third parties for marketing purposes.</p><p>We share information only as necessary with:</p>
-          <ul class="cp-list"><li>Trusted third-party service providers supporting LakeCare operations (such as payment processors, learning management platforms, email services, and website infrastructure) under appropriate confidentiality obligations</li><li>Authorized organizational administrators, solely as required to administer an organization’s licensed cohort or account</li><li>Legal or regulatory authorities when required to comply with applicable law or protect the safety and rights of LakeCare and its participants</li></ul>
+          <ul class="cp-list"><li>Trusted third party service providers supporting LakeCare operations (such as payment processors, learning management platforms, email services, and website infrastructure) under appropriate confidentiality obligations</li><li>Authorized organizational administrators, solely as required to administer an organization’s licensed cohort or account</li><li>Legal or regulatory authorities when required to comply with applicable law or protect the safety and rights of LakeCare and its participants</li></ul>
         </section>
 
         <section id="cp-sec-5" class="cp-section">
@@ -65,12 +65,12 @@ get_header();
 
         <section id="cp-sec-6" class="cp-section">
           <span class="cp-sec-num">Section 06</span><h2>6. Confidentiality &amp; Sensitive Information</h2><p>Across LakeCare’s divisions and programs, certain services, courses, and individual sessions involve personal reflection, spiritual care, or organizational consultation.</p>
-          <div class="cp-callout"><span class="cp-callout-label">Confidentiality Scope</span><ul class="cp-list"><li>Personal reflections, intake responses, or sensitive details you share with LakeCare are voluntary and treated with care and discretion</li><li>LakeCare’s educational, spiritual care, and consulting offerings are non-clinical and are not governed by medical or healthcare privacy statutes (such as HIPAA)</li><li>In group cohorts, workshops, or shared sessions, LakeCare encourages mutual confidentiality among participants but cannot guarantee that other participants will maintain confidentiality</li></ul></div>
+          <div class="cp-callout"><span class="cp-callout-label">Confidentiality Scope</span><ul class="cp-list"><li>Personal reflections, intake responses, or sensitive details you share with LakeCare are voluntary and treated with care and discretion</li><li>LakeCare’s educational, spiritual care, and consulting offerings are non clinical and are not governed by medical or healthcare privacy statutes (such as HIPAA)</li><li>In group cohorts, workshops, or shared sessions, LakeCare encourages mutual confidentiality among participants but cannot guarantee that other participants will maintain confidentiality</li></ul></div>
         </section>
 
         <section id="cp-sec-7" class="cp-section">
           <span class="cp-sec-num">Section 07</span><h2>7. Your Rights</h2><p>Subject to applicable law, you may:</p>
-          <ul class="cp-list"><li>Request access to the personal information LakeCare holds about you</li><li>Request corrections or updates to inaccurate information</li><li>Request deletion of your personal information (where not required for active licensing, legal, or accounting records)</li><li>Opt out of non-essential email communications at any time</li></ul>
+          <ul class="cp-list"><li>Request access to the personal information LakeCare holds about you</li><li>Request corrections or updates to inaccurate information</li><li>Request deletion of your personal information (where not required for active licensing, legal, or accounting records)</li><li>Opt out of non essential email communications at any time</li></ul>
           <p>To submit a privacy request, please contact LakeCare at <a href="mailto:info@lakecare.com" class="cp-inline-link">info@lakecare.com</a>.</p>
         </section>
 
@@ -79,7 +79,7 @@ get_header();
         </section>
 
         <section id="cp-sec-9" class="cp-section">
-          <span class="cp-sec-num">Section 09</span><h2>9. Third-Party Links</h2><p>LakeCare websites may link to external platforms or partner resources. LakeCare is not responsible for the content or privacy practices of third-party websites.</p>
+          <span class="cp-sec-num">Section 09</span><h2>9. Third Party Links</h2><p>LakeCare websites may link to external platforms or partner resources. LakeCare is not responsible for the content or privacy practices of third party websites.</p>
         </section>
 
         <section id="cp-sec-10" class="cp-section">

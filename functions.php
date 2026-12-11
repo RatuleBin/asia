@@ -85,6 +85,12 @@ function lakecare_enqueue_assets() {
         $moth_version = file_exists($moth_path) ? (string) filemtime($moth_path) : '1.0.0';
         wp_enqueue_style('lakecare-matters-of-the-heart', $theme_uri . '/assets/css/matters-of-the-heart.css', array('lakecare-theme'), $moth_version);
     }
+    if (is_page('carefirst-academy')) {
+        $academy_path = $theme_dir . '/assets/css/carefirst-academy.css';
+        $academy_version = file_exists($academy_path) ? (string) filemtime($academy_path) : '1.0.0';
+        wp_enqueue_style('lakecare-carefirst-academy', $theme_uri . '/assets/css/carefirst-academy.css', array('lakecare-theme'), $academy_version);
+    }
+
     if (is_page('contact-us')) {
         $contact_path = $theme_dir . '/assets/css/contact-us.css';
         $contact_version = file_exists($contact_path) ? (string) filemtime($contact_path) : '1.0.0';
@@ -97,6 +103,117 @@ function lakecare_enqueue_assets() {
     wp_enqueue_script('lakecare-navigation', $theme_uri . '/assets/js/site-navigation.js', array(), file_exists($nav_script) ? (string) filemtime($nav_script) : '1.0.0', true);
 }
 add_action('wp_enqueue_scripts', 'lakecare_enqueue_assets');
+
+/** Bundled plugins required by the booking and contact form pages. */
+function lakecare_companion_plugins() {
+    $bundle_dir = get_template_directory() . '/companion-plugin/';
+    return array(
+        'LakeCare Forms' => array(
+            'main_file' => 'lakecare-forms/lakecare-forms.php',
+            'package' => $bundle_dir . 'lakecare-forms.zip',
+        ),
+        'Session Booking' => array(
+            'main_file' => 'lakecare-session-booking/session-booking.php',
+            'package' => $bundle_dir . 'lakecare-session-booking.zip',
+        ),
+        'CareFirst Courses' => array(
+            'main_file' => 'carefirst-courses/carefirst-courses.php',
+            'package' => $bundle_dir . 'carefirst-courses.zip',
+        ),
+    );
+}
+
+function lakecare_missing_companion_plugins() {
+    if ( ! function_exists( 'is_plugin_active' ) ) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    $missing = array();
+    foreach ( lakecare_companion_plugins() as $name => $plugin ) {
+        if ( ! is_plugin_active( $plugin['main_file'] ) ) {
+            $missing[ $name ] = $plugin;
+        }
+    }
+    return $missing;
+}
+
+/** One click installs and activates only the bundled LakeCare form and booking plugins. */
+function lakecare_companion_plugin_notice() {
+    if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
+        return;
+    }
+    $result = get_transient( 'lakecare_companion_setup_result' );
+    if ( is_array( $result ) ) {
+        delete_transient( 'lakecare_companion_setup_result' );
+        $class = ! empty( $result['ok'] ) ? 'notice-success' : 'notice-error';
+        echo '<div class="notice ' . esc_attr( $class ) . '"><p>' . esc_html( isset( $result['message'] ) ? $result['message'] : '' ) . '</p></div>';
+    }
+    $missing = lakecare_missing_companion_plugins();
+    if ( ! $missing ) {
+        return;
+    }
+    $url = wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_setup_companion_plugins' ), 'lakecare_setup_companion_plugins' );
+    echo '<div class="notice notice-info"><p><strong>LakeCare features:</strong> booking, contact forms, and CareFirst Academy courses use the bundled plugins. <a class="button button-primary" href="' . esc_url( $url ) . '">Install and activate required plugins</a></p></div>';
+}
+add_action( 'admin_notices', 'lakecare_companion_plugin_notice' );
+
+function lakecare_setup_companion_plugins() {
+    if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
+        wp_die( esc_html__( 'You are not allowed to install LakeCare plugins.', 'lakecare' ), '', array( 'response' => 403 ) );
+    }
+    check_admin_referer( 'lakecare_setup_companion_plugins' );
+    require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+
+    $errors = array();
+    foreach ( lakecare_missing_companion_plugins() as $name => $plugin ) {
+        if ( 'LakeCare Forms' === $name && ( class_exists( 'LakeCare_Contact_Form' ) || class_exists( 'LakeCare_Intake_Form' ) ) ) {
+            $errors[] = 'Deactivate the old standalone LakeCare contact or intake plugin before activating LakeCare Forms.';
+            continue;
+        }
+        if ( ! file_exists( WP_PLUGIN_DIR . '/' . $plugin['main_file'] ) ) {
+            if ( ! is_readable( $plugin['package'] ) ) {
+                $errors[] = $name . ' package is missing from the theme.';
+                continue;
+            }
+            $temporary_zip = wp_tempnam( basename( $plugin['package'] ) );
+            if ( ! $temporary_zip || ! copy( $plugin['package'], $temporary_zip ) ) {
+                $errors[] = 'Could not prepare the ' . $name . ' package for installation.';
+                continue;
+            }
+            $local_package = static function ( $reply, $package ) use ( $temporary_zip ) {
+                return $package === $temporary_zip ? $temporary_zip : $reply;
+            };
+            add_filter( 'upgrader_pre_download', $local_package, 10, 2 );
+            $upgrader = new Plugin_Upgrader( new Automatic_Upgrader_Skin() );
+            $installed = $upgrader->install( $temporary_zip );
+            remove_filter( 'upgrader_pre_download', $local_package, 10 );
+            if ( file_exists( $temporary_zip ) ) {
+                wp_delete_file( $temporary_zip );
+            }
+            if ( is_wp_error( $installed ) ) {
+                $errors[] = $name . ': ' . $installed->get_error_message();
+                continue;
+            }
+            if ( ! $installed || ! file_exists( WP_PLUGIN_DIR . '/' . $plugin['main_file'] ) ) {
+                $errors[] = 'WordPress could not install ' . $name . '. Check filesystem permissions and try again.';
+                continue;
+            }
+        }
+        $activated = activate_plugin( $plugin['main_file'], '', false, true );
+        if ( is_wp_error( $activated ) ) {
+            $errors[] = $name . ': ' . $activated->get_error_message();
+        }
+    }
+
+    $ok = empty( $errors );
+    $message = $ok ? 'LakeCare Forms, Session Booking, and CareFirst Courses are installed and active.' : implode( ' ', $errors );
+    set_transient( 'lakecare_companion_setup_result', array( 'ok' => $ok, 'message' => $message ), MINUTE_IN_SECONDS );
+    wp_safe_redirect( admin_url( 'plugins.php' ) );
+    exit;
+}
+add_action( 'admin_post_lakecare_setup_companion_plugins', 'lakecare_setup_companion_plugins' );
+
 // The theme already loads the LakeCare Inter/Judson font pair used by the companion booking plugin.
 add_filter('ssb_load_google_fonts', '__return_false');
 
@@ -109,7 +226,7 @@ function lakecare_page_definitions() {
         array('title' => 'Keziah Kazi', 'slug' => 'keziah-kazi', 'parent' => 'our-team', 'template' => 'page-keziah-kazi.php'),
         array('title' => 'Nason Buchanan', 'slug' => 'nason-buchanan', 'parent' => 'our-team', 'template' => 'page-nason-buchanan.php'),
         array('title' => 'About LakeCare', 'slug' => 'about-lakecare', 'template' => 'page-about-lakecare.php'),
-        array('title' => 'CAREFirst Academy', 'slug' => 'carefirst-academy'),
+        array('title' => 'CareFirst Academy', 'slug' => 'carefirst-academy', 'template' => 'page-carefirst-academy.php', 'content' => '[carefirst_courses]'),
         array('title' => 'CARE Advocacy', 'slug' => 'care-advocacy', 'template' => 'page-care-advocacy.php'),
         array('title' => 'Matters of the Heart', 'slug' => 'matters-of-the-heart', 'template' => 'page-matters-of-the-heart.php'),
         array('title' => 'CARE Next', 'slug' => 'care-next', 'template' => 'page-care-next.php'),
@@ -174,7 +291,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '17') { return; }
+    if (get_option('lakecare_site_structure_version') === '18') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -185,7 +302,7 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '17') { return; }
+        if (get_option('lakecare_site_structure_version') === '18') { return; }
         $page_ids = lakecare_ensure_pages();
         foreach (lakecare_page_definitions() as $page) {
             if (empty($page_ids[$page['slug']])) { return; }
@@ -199,7 +316,7 @@ function lakecare_provision_site() {
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '17');
+        update_option('lakecare_site_structure_version', '18');
     } finally {
         delete_option($lock_option);
     }

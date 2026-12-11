@@ -1,4 +1,4 @@
-.lc-home-export{--home-teal:#2a8e9c;--home-teal-dark:#1f6d78;--home-ink:#343b3d;--home-gray:#646464;--home-muted:#70797a;--home-line:#e0e7e8;color:var(--home-gray);font-family:var(--lc-sans);line-height:1.7;background:#fff}
+.lc-home-export{--home-teal:var(--lc-primary);--home-teal-dark:var(--lc-teal-dark);--home-ink:var(--lc-secondary);--home-gray:var(--lc-secondary);--home-muted:var(--lc-secondary);--home-line:var(--lc-border);color:var(--home-gray);font-family:var(--lc-sans);line-height:1.7;background:#fff}
 .lc-home-export *{box-sizing:border-box}
 .lc-home-export-wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
 .lc-home-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -1,4 +1,4 @@
-.lc-about-page{--about-teal:#2A8E9C;--about-teal-dark:#1F6D78;--about-ink:#293234;--about-body:#515b5c;--about-muted:#697374;--about-paper:#F7F8F6;--about-border:#E2E8E5;background:#fff;color:var(--about-body);font-family:var(--lc-sans);line-height:1.7}
+.lc-about-page{--about-teal:var(--lc-primary);--about-teal-dark:var(--lc-teal-dark);--about-ink:var(--lc-secondary);--about-body:var(--lc-secondary);--about-muted:var(--lc-secondary);--about-paper:var(--lc-paper);--about-border:var(--lc-border);background:#fff;color:var(--about-body);font-family:var(--lc-sans);line-height:1.7}
 .lc-about-page *{box-sizing:border-box}
 .lc-about-wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
 .lc-about-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#F7F8F6 0%,#F5F8F8 58%,#E9F2F2 100%);padding:76px 0 82px}
@@ -8,9 +8,9 @@
 .lc-about-eyebrow{padding:7px 12px;border:1px solid rgba(42,142,156,.2);border-radius:999px;background:rgba(255,255,255,.68)}
 .lc-about-hero h1{margin:22px 0 10px;color:var(--about-ink);font:700 clamp(3.2rem,6vw,5.2rem)/.99 var(--lc-serif);letter-spacing:-.035em}
 .lc-about-hero h1 span{color:var(--about-teal)}
-.lc-about-mantra{margin:0 0 25px;color:#586465;font:500 .88rem/1.5 var(--lc-sans);letter-spacing:.055em}
+.lc-about-mantra{margin:0 0 25px;color:var(--lc-secondary);font:500 .88rem/1.5 var(--lc-sans);letter-spacing:.055em}
 .lc-about-mantra i{padding:0 5px;color:var(--about-teal);font-style:normal}
-.lc-about-lead{max-width:590px;margin:0;color:#4f5c5d;font:400 1.04rem/1.82 var(--lc-sans)}
+.lc-about-lead{max-width:590px;margin:0;color:var(--lc-secondary);font:400 1.04rem/1.82 var(--lc-sans)}
 .lc-about-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .lc-about-button{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:48px;padding:12px 21px;border:1px solid var(--about-teal);border-radius:999px;background:var(--about-teal);color:#fff!important;text-decoration:none!important;font:600 .92rem/1.3 var(--lc-sans);transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .lc-about-button:hover{transform:translateY(-1px);background:var(--about-teal-dark);border-color:var(--about-teal-dark);color:#fff!important}
@@ -18,7 +18,7 @@
 .lc-about-button-outline:hover{background:#fff;color:var(--about-teal-dark)!important;border-color:var(--about-teal-dark)}
 .lc-about-hero-image{position:relative;margin:0;padding:12px 12px 38px;border:1px solid rgba(42,142,156,.2);border-radius:22px;background:rgba(255,255,255,.58);box-shadow:0 24px 65px rgba(37,59,61,.12);transform:rotate(1deg)}
 .lc-about-hero-image img{display:block;width:100%;height:430px;border-radius:14px;object-fit:cover}
-.lc-about-hero-image figcaption{position:absolute;right:27px;bottom:12px;color:#5a6666;font:italic 400 .86rem/1.4 var(--lc-serif)}
+.lc-about-hero-image figcaption{position:absolute;right:27px;bottom:12px;color:var(--lc-secondary);font:italic 400 .86rem/1.4 var(--lc-serif)}
 .lc-about-mission{padding:94px 0;background:#fff}
 .lc-about-mission-grid{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr);gap:clamp(44px,8vw,110px);align-items:start}
 .lc-about-mission h2,.lc-about-section-heading h2,.lc-about-cta h2{margin:12px 0 0;color:var(--about-ink);font:700 clamp(2rem,3.6vw,2.8rem)/1.16 var(--lc-serif);letter-spacing:-.02em}

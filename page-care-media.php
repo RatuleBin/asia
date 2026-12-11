@@ -49,8 +49,8 @@ get_header();
     <section class="cm-future-section" aria-label="More Stories to Come">
       <div class="cm-section-head is-centered"><span class="cm-section-kicker">Future Productions</span><h2>More Stories to Come</h2><p>Original series, documentary films, meaningful conversations and collaborative storytelling projects.</p></div>
       <div class="cm-future-grid">
-        <div class="cm-future-card"><span class="cm-future-tag">Future Slate</span><h3>Original Series</h3><p>Ongoing multi-part conversations and human-centered series developed as CARE Media expands.</p></div>
-        <div class="cm-future-card"><span class="cm-future-tag">Future Slate</span><h3>Documentary Films</h3><p>Independent and community-rooted films spotlighting lived experiences and lasting impact.</p></div>
+        <div class="cm-future-card"><span class="cm-future-tag">Future Slate</span><h3>Original Series</h3><p>Ongoing multi part conversations and human centered series developed as CARE Media expands.</p></div>
+        <div class="cm-future-card"><span class="cm-future-tag">Future Slate</span><h3>Documentary Films</h3><p>Independent and community rooted films spotlighting lived experiences and lasting impact.</p></div>
         <div class="cm-future-card"><span class="cm-future-tag">Future Slate</span><h3>Collaborative Projects</h3><p>Creative media partnerships shaped alongside storytellers, organizations, and local voices.</p></div>
       </div>
     </section>

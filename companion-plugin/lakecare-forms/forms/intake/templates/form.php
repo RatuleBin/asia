@@ -24,7 +24,7 @@ $care_choice = function ( $type, $name, $value, $required = false, $label = '' )
     <div class="care-form-panel">
       <div class="care-form-heading">
         <h3>Care Advocacy Intake Form</h3>
-        <p>For churches, faith-based organizations and faith non-profits. Fields marked with <span class="care-required">*</span> are required.</p>
+        <p>For churches, faith based organizations and faith non profits. Fields marked with <span class="care-required">*</span> are required.</p>
       </div>
 
       <form id="careIntakeForm" novalidate enctype="multipart/form-data">
@@ -135,7 +135,7 @@ $care_choice = function ( $type, $name, $value, $required = false, $label = '' )
             </div>
 
             <div class="care-form-group full-width">
-              <span class="care-form-label">Add-on services</span>
+              <span class="care-form-label">Add on services</span>
               <div class="care-choices">
                 <?php foreach ( $opt['addons'] as $v ) { $care_choice( 'checkbox', 'addons[]', $v ); } ?>
               </div>
