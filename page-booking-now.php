@@ -1,0 +1,26 @@
+<?php
+/** Template Name: LakeCare Booking */
+if (!defined('ABSPATH')) { exit; }
+get_header();
+?>
+<main id="main-content" class="lakecare-page lc-booking-page">
+  <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
+    <section class="lc-booking-intro"><div class="lc-booking-inner">
+      <span class="lc-booking-eyebrow">Schedule with LakeCare</span>
+      <h1><?php the_title(); ?></h1>
+          <p>Choose a session and a time that works for you. Times are shown in the LakeCare booking timezone. Avoid including sensitive medical, crisis, or payment details in optional booking notes.</p>
+    </div></section>
+    <div class="lc-booking-inner lc-booking-widget">
+      <?php if (shortcode_exists('session_booking')) : ?>
+        <?php the_content(); ?>
+      <?php else : ?>
+        <section class="lc-booking-unavailable" role="status" aria-labelledby="lc-booking-unavailable-title">
+          <h2 id="lc-booking-unavailable-title">Online booking is being set up</h2>
+          <p>You can still contact LakeCare to ask about scheduling. Booking requests will not be accepted until the booking service is activated.</p>
+          <a class="lc-booking-contact" href="<?php echo esc_url(home_url('/contact-us/?inquiry_type=Booking%20Request')); ?>">Contact LakeCare</a>
+        </section>
+      <?php endif; ?>
+    </div>
+  <?php endwhile; endif; ?>
+</main>
+<?php get_footer(); ?>
