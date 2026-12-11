@@ -3,6 +3,7 @@
 if (!defined('ABSPATH')) { exit; }
 get_header();
 $home_hero = get_template_directory_uri() . '/assets/images/lakecare-home-hero.jpg';
+$home_partner_image = get_theme_file_uri('/assets/images/lakecare-home-partnership.jpg');
 ?>
 <main id="main-content" class="lakecare-page lc-home-export">
   <section class="lc-home-hero" aria-labelledby="lakecare-home-title">
@@ -19,7 +20,7 @@ $home_hero = get_template_directory_uri() . '/assets/images/lakecare-home-hero.j
       </div>
       <figure class="lc-home-hero-visual">
         <img src="<?php echo esc_url($home_hero); ?>" alt="Community members sharing ideas around a table in a welcoming learning space" width="1536" height="1024" fetchpriority="high">
-        <figcaption><span class="lc-home-image-mark" aria-hidden="true">L</span><span>People first. Purpose always.</span></figcaption>
+        <figcaption>People first. Purpose always.</figcaption>
       </figure>
     </div>
     <div class="lc-home-hero-orb lc-home-hero-orb-one" aria-hidden="true"></div>
@@ -82,31 +83,31 @@ $home_hero = get_template_directory_uri() . '/assets/images/lakecare-home-hero.j
     </div>
   </section>
 
-  <section class="lc-home-affiliates" aria-labelledby="lc-home-affiliates-title">
+  <section class="lc-home-affiliates" aria-label="LakeCare affiliate logos">
     <div class="lc-home-export-wrap">
-      <header class="lc-home-section-heading">
-        <span class="lc-home-export-kicker">Community &amp; career partners</span>
-        <h2 id="lc-home-affiliates-title">Our Affiliates</h2>
-      </header>
       <ul class="lc-home-affiliate-grid">
-        <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/jvs-socal.png')); ?>" alt="JVS SoCal" width="500" height="500" loading="lazy" decoding="async"><figcaption>JVS SoCal</figcaption></figure></li>
-        <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/south-bay-business-career-centers.png')); ?>" alt="South Bay Business &amp; Career Centers, America's Job Center of California" width="223" height="234" loading="lazy" decoding="async"><figcaption>South Bay Business &amp; Career Centers</figcaption></figure></li>
-        <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/loyola-marymount-university.png')); ?>" alt="Loyola Marymount University" width="225" height="228" loading="lazy" decoding="async"><figcaption>Loyola Marymount University</figcaption></figure></li>
-        <li><figure><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/california-state-university-long-beach.jpg')); ?>" alt="California State University, Long Beach" width="225" height="219" loading="lazy" decoding="async"><figcaption>California State University, Long Beach</figcaption></figure></li>
+        <li><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/jvs-socal.png')); ?>" alt="JVS SoCal" width="500" height="500" loading="lazy" decoding="async"></li>
+        <li><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/south-bay-business-career-centers.png')); ?>" alt="South Bay Business and Career Centers, America’s Job Center of California" width="223" height="234" loading="lazy" decoding="async"></li>
+        <li><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/loyola-marymount-university.png')); ?>" alt="Loyola Marymount University" width="225" height="228" loading="lazy" decoding="async"></li>
+        <li><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/affiliates/california-state-university-long-beach.jpg')); ?>" alt="California State University, Long Beach" width="225" height="219" loading="lazy" decoding="async"></li>
       </ul>
     </div>
   </section>
 
   <section class="lc-home-partnership" aria-labelledby="lc-home-partner-title">
     <div class="lc-home-export-wrap lc-home-partnership-inner">
-      <div>
+      <figure class="lc-home-partnership-visual">
+        <img src="<?php echo esc_url($home_partner_image); ?>" alt="Two community organization leaders planning outreach together" width="1536" height="1024" loading="lazy" decoding="async">
+        <figcaption><span aria-hidden="true">✦</span> Stronger communities, together</figcaption>
+      </figure>
+      <div class="lc-home-partnership-copy">
         <span class="lc-home-export-kicker">For organizations and communities</span>
         <h2 id="lc-home-partner-title">Good work grows through partnership.</h2>
         <p>Tell us about your community, goals, and timing. We’ll help identify an appropriate path for collaboration, workshops, curriculum licensing, or implementation support.</p>
-      </div>
-      <div class="lc-home-partnership-actions">
-        <a class="lc-home-export-button lc-home-export-button-light" href="<?php echo esc_url(home_url('/partnership/')); ?>">Explore partnerships <span aria-hidden="true">→</span></a>
-        <a class="lc-home-partnership-contact" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact LakeCare</a>
+        <div class="lc-home-partnership-actions">
+          <a class="lc-home-partnership-button" href="<?php echo esc_url(home_url('/partnership/')); ?>">Explore partnerships <span aria-hidden="true">→</span></a>
+          <a class="lc-home-partnership-button lc-home-partnership-button-outline" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact LakeCare</a>
+        </div>
       </div>
     </div>
   </section>
