@@ -6,14 +6,14 @@
 .ssb-app {
 	--ssb-accent: #137a87;
 	--ssb-accent-text: #fff;
-	--ssb-ink: #15292d;
-	--ssb-muted: #526a6e;
-	--ssb-line: #d6e4e6;
-	--ssb-soft: #ebf3f4;
+	--ssb-ink: #172c34;
+	--ssb-muted: #627589;
+	--ssb-line: #e2e8f0;
+	--ssb-soft: #f3fafb;
 	--ssb-surface: #fff;
-	--ssb-bg: #fbfdfd;
-	--ssb-tag-bg: #f5ebd3;
-	--ssb-tag-text: #6e4a0c;
+	--ssb-bg: #fafcfc;
+	--ssb-tag-bg: #eaf5f5;
+	--ssb-tag-text: #0b535c;
 	--ssb-error: #b42318;
 	--ssb-error-bg: #fdf0ee;
 	--ssb-radius: 8px;
@@ -44,7 +44,7 @@
 .ssb-app .ssb-title { margin-bottom: 24px; font-size: clamp(1.6rem, 3vw, 2rem); }
 .ssb-app .ssb-privacy-note { margin: -12px 0 22px; padding: 12px 14px; border: 1px solid var(--ssb-line); border-radius: var(--ssb-radius); background: var(--ssb-surface); color: var(--ssb-muted); font-size: .88rem; }
 .ssb-app .ssb-privacy-note a { color: var(--ssb-accent); font-weight: 600; text-underline-offset: 3px; }
-.ssb-noscript { max-width: 980px; margin: 14px auto; padding: 14px 18px; border: 1px solid #d6e4e6; border-radius: 8px; color: #526a6e; font: 400 .95rem/1.6 Inter, system-ui, sans-serif; }
+.ssb-noscript { max-width: 980px; margin: 14px auto; padding: 14px 18px; border: 1px solid #e2e8f0; border-radius: 8px; color: #627589; font: 400 .95rem/1.6 Inter, system-ui, sans-serif; }
 .ssb-noscript a { color: #0b535c; font-weight: 600; }
 .ssb-app .ssb-muted, .ssb-app .ssb-sub { color: var(--ssb-muted); }
 
