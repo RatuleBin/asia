@@ -9,7 +9,7 @@ $workshop_url = add_query_arg(array('inquiry_type' => 'Workshop Request', 'works
     <div>
       <a class="care-tag-pill" href="<?php echo esc_url(home_url('/care-next/')); ?>">CARE Next pathway</a>
       <h1>CARE Faith Youth</h1>
-      <div class="care-hero-subtitle">Faith-Based Youth &amp; Young Adult Development</div>
+      <div class="care-hero-subtitle">Faith Based Youth &amp; Young Adult Development</div>
       <p class="care-hero-desc">CARE Faith Youth partners with churches, youth ministries, and Christian schools to help young people grow in biblical understanding, identity in Christ, discipleship, spiritual and character formation, and servant leadership.</p>
       <p class="care-hero-desc care-hero-desc-last">We connect faith with everyday life through age appropriate learning, reflection, and supportive community.</p>
       <div class="care-hero-actions"><a href="#care-faith-programs" class="care-btn-fill">What We Offer</a><a href="<?php echo esc_url(add_query_arg('inquiry_type', 'Program Partnership', home_url('/contact-us/')) . '#care-contact-form'); ?>" class="care-btn-line">Ask About a Partnership</a></div>

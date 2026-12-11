@@ -14,8 +14,8 @@ $media_url = static function ($type) { return add_query_arg('inquiry_type', $typ
     </header>
     <section class="cm-originals-section" aria-label="Productions in development">
       <div class="cm-section-head"><span class="cm-section-kicker">Original Slate</span><h2>Productions in Development</h2></div>
-      <article class="cm-production-feature cm-production-feature-text"><div class="cm-production-body"><div class="cm-prod-meta"><span>In Development</span></div><h3>How I Got Here — Documentary Series</h3></div></article>
-      <article class="cm-production-feature cm-production-feature-text"><div class="cm-production-body"><div class="cm-prod-meta"><span>In Development</span></div><h3>Hear Us Out — CARE Talks: Youth Edition</h3></div></article>
+      <article class="cm-production-feature cm-production-feature-text"><div class="cm-production-body"><div class="cm-prod-meta"><span>In Development</span></div><h3>How I Got Here: Documentary Series</h3></div></article>
+      <article class="cm-production-feature cm-production-feature-text"><div class="cm-production-body"><div class="cm-prod-meta"><span>In Development</span></div><h3>Hear Us Out: CARE Talks Youth Edition</h3></div></article>
     </section>
     <section class="cm-future-section" aria-label="Future productions"><div class="cm-section-head is-centered"><span class="cm-section-kicker">Future Productions</span><h2>More Stories to Come</h2><p>Future documentaries, original series, and collaborative projects will be shared here as they are confirmed.</p></div></section>
     <section class="cm-inquiry-box" aria-label="CARE Media inquiries">

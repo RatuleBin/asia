@@ -8,7 +8,7 @@ $workshop_url = add_query_arg(array('inquiry_type' => 'Workshop Request', 'works
   <section class="care-hero"><div class="care-container">
     <div class="care-hero-content"><a class="care-badge" href="<?php echo esc_url(home_url('/care-next/')); ?>">CARE Next pathway</a>
       <h1 class="care-hero-title">CARE Community Youth</h1>
-      <div class="care-hero-subtitle">Community-Based Youth &amp; Young Adult Development</div>
+      <div class="care-hero-subtitle">Community Based Youth &amp; Young Adult Development</div>
       <p class="care-hero-desc">CARE Community Youth partners with schools, colleges, nonprofits, and community organizations to support young people’s personal and character development, emotional wellness, leadership, communication, career readiness, and practical life skills.</p>
       <div class="care-hero-buttons"><a href="#care-community-offerings" class="care-btn-primary">Explore Development Topics</a><a href="<?php echo esc_url(add_query_arg('inquiry_type', 'Program Partnership', home_url('/contact-us/')) . '#care-contact-form'); ?>" class="care-btn-outline">Discuss an Organizational Partnership</a></div>
     </div>

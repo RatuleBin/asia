@@ -31,7 +31,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
     <div class="sil-container sil-intro-inner">
       <div class="sil-intro-heading">
         <div class="sil-section-label">A stronger foundation for what comes next</div>
-        <h2 id="sil-intro-title">Growth that lasts—in life and in work.</h2>
+        <h2 id="sil-intro-title">Growth that lasts in life and in work.</h2>
       </div>
       <div class="sil-intro-copy">
         <p>Sustainability in Life is LakeCare’s personal and professional development division, created to equip individuals with the mindset, habits, life skills, and practical tools needed to thrive in every stage of life.</p>

@@ -12,9 +12,9 @@ $course_url = home_url('/academy-courses/');
       <span class="care-tag-pill"><span class="care-tag-dot"></span>LakeCare &bull; Spiritual &amp; Character Formation</span>
       <h1>Matters of the Heart</h1>
       <div class="care-hero-subtitle">Discover What God Wants to Transform</div>
-      <p class="care-hero-desc">Matters of the Heart is a Christ-centered spiritual and character formation program designed to help believers identify and address the conditions of the heart that hinder spiritual maturity and growth in Christlikeness.</p>
+      <p class="care-hero-desc">Matters of the Heart is a Christ centered spiritual and character formation program designed to help believers identify and address the conditions of the heart that hinder spiritual maturity and growth in Christlikeness.</p>
       <p class="care-hero-desc">Through biblical teaching, guided reflection, and practical application, participants are encouraged to move beyond outward religious performance toward genuine inward transformation that reflects the character of Christ in their thoughts, attitudes, responses, and relationships.</p>
-      <p class="care-hero-desc"><strong>Scripture Foundation:</strong> Romans 8:29 — Conformed to the image of His Son.</p>
+      <p class="care-hero-desc"><strong>Scripture Foundation:</strong> Romans 8:29: Conformed to the image of His Son.</p>
       <div class="care-hero-actions"><a href="#participation-options" class="care-btn-fill">Explore Participation Options<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a><a href="#program-offerings" class="care-btn-line">View Program Offerings</a></div>
     </div>
     <div class="care-hero-visual"><div class="care-hero-img-container"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A classroom setting representing spiritual and character formation" fetchpriority="high" decoding="async"></div></div>
