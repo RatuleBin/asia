@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) { exit; }
 get_header();
 ?>
-<main class="lakecare-page care-advocacy-modern">
+<main id="main-content" class="lakecare-page care-advocacy-modern">
   <section class="care-hero-sec"><div class="care-wrap"><div class="care-hero-grid"><div>
     <span class="care-tag-pill"><span class="care-tag-dot"></span>LakeCare &bull; Faith-Based Division</span>
     <h1>CARE Advocacy</h1><div class="care-hero-subtitle">Cultivating Spiritual Maturity and Christlike Character</div>
