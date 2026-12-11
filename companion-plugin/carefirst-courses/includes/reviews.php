@@ -595,8 +595,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( function_exists( 'carefirst_is_dashboard_page' ) && carefirst_is_dashboard_page() ) {
 		// The student dashboard gets the floating "Review" button automatically.
 		carefirst_lms_reviews_enqueue( true );
-	} elseif ( is_front_page() || is_home() || is_page( 'carefirst-academy' ) ) {
-		// Course cards on the homepage and Academy need review assets before the document head is printed.
+	} elseif ( is_front_page() || is_home() || is_page( array( 'carefirst-academy', 'academy-courses' ) ) ) {
+		// Review assets must be queued before the document head on course platform pages.
 		carefirst_lms_reviews_enqueue( false );
 	}
 } );

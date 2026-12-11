@@ -48,6 +48,7 @@ function carefirst_lms_cards() {
 	foreach ( $posts as $post ) {
 		$price    = carefirst_lms_course_price_minor( $post->ID );
 		$is_free  = 0 === $price && 'yes' === get_post_meta( $post->ID, '_carefirst_complimentary', true );
+		$paid_open = ( $price >= 50 && carefirst_lms_stripe_secret_is_valid() ) || ( $price > 0 && carefirst_lms_demo_mode() );
 		$currency = carefirst_lms_course_currency( $post->ID );
 		$count    = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT user_id) FROM $t WHERE course_id = %d AND status = 'active'", $post->ID ) ); // phpcs:ignore WordPress.DB.PreparedSQL
 		$lessons  = get_post_meta( $post->ID, '_carefirst_lessons_label', true );
@@ -70,7 +71,7 @@ function carefirst_lms_cards() {
 			'rating'      => $rev['avg'],
 			'reviews'     => $rev['count'],
 			'owned'       => $user_id ? carefirst_lms_user_has_access( $user_id, $post->ID ) : false,
-			'open'        => 'no' !== get_post_meta( $post->ID, '_carefirst_enrollment_open', true ) && ( $is_free || $price >= 50 || ( $price > 0 && carefirst_lms_demo_mode() ) ),
+			'open'        => 'no' !== get_post_meta( $post->ID, '_carefirst_enrollment_open', true ) && ( $is_free || $paid_open ),
 			'dashboard'   => carefirst_lms_dashboard_url( $post->post_name ),
 		);
 	}
@@ -137,12 +138,15 @@ add_shortcode( 'carefirst_enroll', function ( $atts ) {
 	if ( is_user_logged_in() && carefirst_lms_user_has_access( get_current_user_id(), $course->ID ) ) {
 		return sprintf( '<a class="cfl-btn %s" href="%s">%s</a>', esc_attr( $atts['class'] ), esc_url( carefirst_lms_dashboard_url( $course->post_name ) ), esc_html__( 'Open course', 'carefirst-courses' ) );
 	}
+	if ( 'no' === get_post_meta( $course->ID, '_carefirst_enrollment_open', true ) ) {
+		return '';
+	}
 	$price   = carefirst_lms_course_price_minor( $course->ID );
 	$is_free = 0 === $price && 'yes' === get_post_meta( $course->ID, '_carefirst_complimentary', true );
 	if ( 0 === $price && ! $is_free ) {
 		return '';
 	}
-	if ( $price < 50 && ! $is_free && ! carefirst_lms_demo_mode() ) {
+	if ( ! $is_free && ! carefirst_lms_demo_mode() && ( $price < 50 || ! carefirst_lms_stripe_secret_is_valid() ) ) {
 		return '';
 	}
 	$label   = $atts['label'] ? $atts['label'] : ( $is_free ? __( 'Get complimentary access', 'carefirst-courses' ) : sprintf( __( 'Enroll now · %s', 'carefirst-courses' ), carefirst_lms_money( $price, carefirst_lms_course_currency( $course->ID ) ) ) );

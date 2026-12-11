@@ -22,9 +22,9 @@ function carefirst_lms_sanitize_settings( $in ) {
 	$new_secret = isset( $in['stripe_secret'] ) ? trim( sanitize_text_field( $in['stripe_secret'] ) ) : '';
 	if ( '' !== $new_secret ) {
 		if ( 0 === strpos( $new_secret, 'pk_' ) ) {
-			add_settings_error( 'carefirst_lms_settings', 'carefirst_pk', __( 'That is a PUBLISHABLE key (pk_...). Stripe Checkout needs the SECRET key (sk_test_... or sk_live_...). The key was not saved.', 'carefirst-courses' ), 'error' );
+			add_settings_error( 'carefirst_lms_settings', 'carefirst_pk', __( 'That is a PUBLISHABLE key (pk_...). Stripe Checkout needs a SECRET key (sk_... or a restricted rk_... key with the required permissions). The key was not saved.', 'carefirst-courses' ), 'error' );
 		} elseif ( ! preg_match( '/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/', $new_secret ) ) {
-			add_settings_error( 'carefirst_lms_settings', 'carefirst_sk', __( 'That does not look like a Stripe secret key. It should start with sk_test_ or sk_live_. The key was not saved.', 'carefirst-courses' ), 'error' );
+			add_settings_error( 'carefirst_lms_settings', 'carefirst_sk', __( 'That does not look like a Stripe secret key. Use a key beginning with sk_test_, sk_live_, rk_test_, or rk_live_. The key was not saved.', 'carefirst-courses' ), 'error' );
 		} else {
 			$out['stripe_secret'] = $new_secret;
 		}
@@ -37,7 +37,7 @@ function carefirst_lms_sanitize_settings( $in ) {
 			add_settings_error( 'carefirst_lms_settings', 'carefirst_whsec', __( 'The webhook signing secret should start with whsec_. It was not saved.', 'carefirst-courses' ), 'error' );
 		}
 	}
-	$out['payment_mode'] = ( isset( $in['payment_mode'] ) && 'stripe' === $in['payment_mode'] ) ? 'stripe' : 'auto';
+	$out['payment_mode'] = ( isset( $in['payment_mode'] ) && 'auto' === $in['payment_mode'] ) ? 'auto' : 'stripe';
 	if ( ! empty( $in['clear_stripe'] ) ) {
 		$out['stripe_secret']         = '';
 		$out['stripe_webhook_secret'] = '';
@@ -86,10 +86,10 @@ function carefirst_lms_page_settings() {
 					<th><?php esc_html_e( 'Status', 'carefirst-courses' ); ?></th>
 					<td>
 						<?php if ( $secret && ! $secret_ok ) : ?>
-							<span style="color:#b32d2e;font-weight:600"><?php esc_html_e( 'The saved key is not a valid SECRET key (it must start with sk_test_ or sk_live_; pk_ keys do not work). Paste the correct one below.', 'carefirst-courses' ); ?></span>
-							<?php if ( carefirst_lms_demo_mode() ) : ?><br><span style="color:#9a6700"><?php esc_html_e( 'Until then the site stays in demo mode: students are enrolled for free.', 'carefirst-courses' ); ?></span><?php endif; ?>
+							<span style="color:#b32d2e;font-weight:600"><?php esc_html_e( 'The saved key is not a valid Stripe secret key (it must start with sk_test_, sk_live_, rk_test_, or rk_live_; pk_ keys do not work). Paste the correct one below.', 'carefirst-courses' ); ?></span>
+							<?php if ( carefirst_lms_demo_mode() ) : ?><br><span style="color:#9a6700"><?php esc_html_e( 'Automatic demo mode is selected, so paid courses enroll without payment until a valid Stripe secret is configured.', 'carefirst-courses' ); ?></span><?php endif; ?>
 						<?php elseif ( ! $secret && carefirst_lms_demo_mode() ) : ?>
-							<span style="color:#9a6700;font-weight:600"><?php esc_html_e( 'DEMO / TEST MODE: no real payments. Students are enrolled instantly and for free until a Stripe secret key is saved.', 'carefirst-courses' ); ?></span>
+							<span style="color:#9a6700;font-weight:600"><?php esc_html_e( 'Automatic demo mode is active: paid courses enroll without payment until a valid Stripe secret is configured. Use this mode only for testing.', 'carefirst-courses' ); ?></span>
 						<?php elseif ( ! $secret ) : ?>
 							<span style="color:#b32d2e;font-weight:600"><?php esc_html_e( 'Not connected: checkout will not work until a Stripe secret key is saved.', 'carefirst-courses' ); ?></span>
 						<?php else : ?>
@@ -137,8 +137,8 @@ function carefirst_lms_page_settings() {
 				<tr>
 					<th><?php esc_html_e( 'Payment mode', 'carefirst-courses' ); ?></th>
 					<td>
-						<label><input type="radio" name="carefirst_lms_settings[payment_mode]" value="auto" <?php checked( carefirst_lms_option( 'payment_mode', 'auto' ), 'auto' ); ?>> <?php esc_html_e( 'Automatic: demo mode until a Stripe secret key is saved, then real payments', 'carefirst-courses' ); ?></label><br>
-						<label><input type="radio" name="carefirst_lms_settings[payment_mode]" value="stripe" <?php checked( carefirst_lms_option( 'payment_mode', 'auto' ), 'stripe' ); ?>> <?php esc_html_e( 'Stripe only: never enroll for free (choose this when the site goes live)', 'carefirst-courses' ); ?></label>
+						<label><input type="radio" name="carefirst_lms_settings[payment_mode]" value="auto" <?php checked( carefirst_lms_option( 'payment_mode', 'stripe' ), 'auto' ); ?>> <?php esc_html_e( 'Automatic demo: paid courses enroll without payment until a valid Stripe secret is configured. Use only for testing.', 'carefirst-courses' ); ?></label><br>
+						<label><input type="radio" name="carefirst_lms_settings[payment_mode]" value="stripe" <?php checked( carefirst_lms_option( 'payment_mode', 'stripe' ), 'stripe' ); ?>> <?php esc_html_e( 'Stripe only: the safe default. Paid courses require a valid Stripe secret; approved complimentary courses remain free.', 'carefirst-courses' ); ?></label>
 					</td>
 				</tr>
 				<tr>

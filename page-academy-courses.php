@@ -1,8 +1,8 @@
 <?php
 /** Template Name: CareFirst Academy Platform */
 if (!defined('ABSPATH')) { exit; }
-get_header();
 $catalog = shortcode_exists('carefirst_courses') ? do_shortcode('[carefirst_courses]') : '';
+get_header();
 ?>
 <main id="main-content" class="lakecare-page lc-academy-platform">
   <section class="lc-academy-hero"><div class="lc-academy-wrap">
