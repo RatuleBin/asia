@@ -12,4 +12,4 @@ The plugin stores booking personal information in the site's WordPress database 
 
 ## Source
 
-Based on the Session Booking 1.5.0 package supplied for LakeCare; updated to 1.5.2 for LakeCare styling, stricter field validation, availability locking against simultaneous duplicate bookings, accurate email-delivery feedback, and consistent site-wide booking colors. Licensed GPL-2.0-or-later.
+Based on the Session Booking 1.5.0 package supplied for LakeCare; updated to 1.5.3 for LakeCare styling, stricter field validation, availability locking against simultaneous duplicate bookings, accurate email-delivery feedback, and the LakeCare primary #2A8E9C and secondary #646464 palette. Licensed GPL-2.0-or-later.
