@@ -48,8 +48,6 @@ function lakecare_enqueue_assets() {
         $project_path = $theme_dir . '/assets/css/care-project.css';
         $project_version = file_exists($project_path) ? (string) filemtime($project_path) : '1.0.0';
         wp_enqueue_style('lakecare-care-project', $theme_uri . '/assets/css/care-project.css', array('lakecare-theme'), $project_version);
-        $project_script = $theme_dir . '/assets/js/care-project.js';
-        wp_enqueue_script('lakecare-care-project', $theme_uri . '/assets/js/care-project.js', array(), file_exists($project_script) ? (string) filemtime($project_script) : '1.0.0', true);
     }
     if (is_page('matters-of-the-heart')) {
         $moth_path = $theme_dir . '/assets/css/matters-of-the-heart.css';
@@ -57,6 +55,13 @@ function lakecare_enqueue_assets() {
         wp_enqueue_style('lakecare-matters-of-the-heart', $theme_uri . '/assets/css/matters-of-the-heart.css', array('lakecare-theme'), $moth_version);
         $moth_script = $theme_dir . '/assets/js/matters-of-the-heart.js';
         wp_enqueue_script('lakecare-matters-of-the-heart', $theme_uri . '/assets/js/matters-of-the-heart.js', array(), file_exists($moth_script) ? (string) filemtime($moth_script) : '1.0.0', true);
+    }
+    if (is_page('contact-us')) {
+        $contact_path = $theme_dir . '/assets/css/contact-us.css';
+        $contact_version = file_exists($contact_path) ? (string) filemtime($contact_path) : '1.0.0';
+        wp_enqueue_style('lakecare-contact-us', $theme_uri . '/assets/css/contact-us.css', array('lakecare-theme'), $contact_version);
+        $contact_script = $theme_dir . '/assets/js/contact-form.js';
+        wp_enqueue_script('lakecare-contact-form', $theme_uri . '/assets/js/contact-form.js', array(), file_exists($contact_script) ? (string) filemtime($contact_script) : '1.0.0', true);
     }
 
     $media_script = $theme_dir . '/assets/js/care-media.js';
@@ -81,7 +86,7 @@ function lakecare_page_definitions() {
         array('title' => 'CARE Media', 'slug' => 'care-media', 'template' => 'page-care-media.php'),
         array('title' => 'Booking Now', 'slug' => 'booking-now'),
         array('title' => 'Partnerships', 'slug' => 'partnership', 'template' => 'page-partnership.php'),
-        array('title' => 'Contact Us', 'slug' => 'contact-us'),
+        array('title' => 'Contact Us', 'slug' => 'contact-us', 'template' => 'page-contact-us.php'),
         array('title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'template' => 'page-privacy-policy.php'),
     );
 }
@@ -129,7 +134,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '9') { return; }
+    if (get_option('lakecare_site_structure_version') === '10') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -140,7 +145,7 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '9') { return; }
+        if (get_option('lakecare_site_structure_version') === '10') { return; }
         $page_ids = lakecare_ensure_pages();
         foreach (lakecare_page_definitions() as $page) {
             if (empty($page_ids[$page['slug']])) { return; }
@@ -154,7 +159,7 @@ function lakecare_provision_site() {
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '9');
+        update_option('lakecare_site_structure_version', '10');
     } finally {
         delete_option($lock_option);
     }
