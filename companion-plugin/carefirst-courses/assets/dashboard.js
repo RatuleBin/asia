@@ -360,7 +360,9 @@
     app.appendChild(h('div', { class: 'cfd-gate' }, [h('div', { class: 'cfd-gatecard' }, [
       cfg.logo ? h('img', { src: cfg.logo, alt: cfg.siteName, class: 'cfd-logo' }) : h('span', { class: 'cfd-brand-name', text: cfg.siteName }),
       h('h1', { text: 'Sign in to your dashboard' }), h('p', { class: 'cfd-muted', text: 'Open your courses, pick up where you left off and track your progress.' }),
-      h('a', { class: 'cfd-btn', href: cfg.loginUrl, text: 'Sign in' }), h('a', { class: 'cfd-link', href: cfg.homeUrl, text: 'Browse courses' })
+      h('a', { class: 'cfd-btn', href: cfg.loginUrl, text: 'Sign in' }),
+      h('a', { class: 'cfd-link', href: cfg.lostPasswordUrl, text: 'Forgot your password?' }),
+      h('a', { class: 'cfd-link', href: cfg.coursePlatformUrl, text: 'New student? Explore courses and enroll' })
     ])]));
   }
 

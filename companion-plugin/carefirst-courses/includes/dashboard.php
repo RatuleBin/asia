@@ -48,6 +48,8 @@ function carefirst_lms_dashboard_enqueue() {
 		'nonce'     => wp_create_nonce( 'wp_rest' ),
 		'loggedIn'  => is_user_logged_in(),
 		'loginUrl'  => wp_login_url( carefirst_lms_dashboard_url() ),
+		'lostPasswordUrl' => wp_lostpassword_url( carefirst_lms_dashboard_url() ),
+		'coursePlatformUrl' => home_url( '/academy-courses/' ),
 		'logoutUrl' => wp_logout_url(),
 		'homeUrl'   => home_url( '/' ),
 		'siteName'  => get_bloginfo( 'name' ),

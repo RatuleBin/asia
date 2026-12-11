@@ -21,6 +21,7 @@ final class LCF_Contact_Form extends LCF_Form {
 			'label'          => 'Contact Form',
 			'file'           => __FILE__,
 			'shortcode'      => 'care_contact_form',
+			'page_slug'      => 'contact-us',
 			'action'         => self::ACTION,
 			'cpt'            => self::CPT,
 			'option'         => self::OPTION,
@@ -43,6 +44,7 @@ final class LCF_Contact_Form extends LCF_Form {
 			'recipients'     => get_option( 'admin_email' ),
 			'subject_prefix' => '[LakeCare Inquiry]',
 			'save_entries'   => 1,
+			'send_confirmation' => 1,
 			'rate_limit'     => 5, // Max submissions per IP per hour. 0 disables.
 			'types'          => $this->default_types(),
 			'default_type'   => 'General Inquiry',
@@ -83,17 +85,17 @@ final class LCF_Contact_Form extends LCF_Form {
 			array( 'value' => 'Program Partnership', 'label' => 'Program partnership' ),
 			array( 'value' => 'Existing Partner Access', 'label' => 'Existing partner access' ),
 			array( 'value' => 'Request a Workshop', 'label' => 'Workshop request' ),
-			array( 'value' => 'Personal Development', 'label' => 'Personal development' ),
-			array( 'value' => 'Professional Development', 'label' => 'Professional development' ),
-			array( 'value' => 'Matters of the Heart - Individual', 'label' => 'Matters of the Heart — individual' ),
+			array( 'value' => 'Matters of the Heart - Individual', 'label' => 'Matters of the Heart: individual' ),
 			array( 'value' => 'Matters of the Heart', 'label' => 'Matters of the Heart' ),
-			array( 'value' => 'Free Course Access - The Matter at Hand', 'label' => 'Free course access — The Matter at Hand' ),
+			array( 'value' => 'Free Course Access - The Matter at Hand', 'label' => 'Free course access: The Matter at Hand' ),
 			array( 'value' => 'Booking Request', 'label' => 'Booking request' ),
-			array( 'value' => 'Media / Press Inquiry', 'label' => 'Media / press inquiry' ),
+			array( 'value' => 'Media and Press Inquiry', 'label' => 'Media and press inquiry' ),
+			array( 'value' => 'Media General Inquiry', 'label' => 'General media inquiry' ),
 			array( 'value' => 'Creative Collaboration', 'label' => 'Creative collaboration' ),
-			array( 'value' => 'Storytelling & Community Voices', 'label' => 'Storytelling & community voices' ),
-			array( 'value' => 'Curriculum and Course Inquiry', 'label' => 'Curriculum and course inquiry' ),
-			array( 'value' => 'Speaking Engagement', 'label' => 'Speaking request' ),
+			array( 'value' => 'Production Partnership', 'label' => 'Production partnership' ),
+			array( 'value' => 'Story Submission', 'label' => 'Story submission' ),
+			array( 'value' => 'Individual Service Inquiry', 'label' => 'Individual service inquiry' ),
+			array( 'value' => 'Workshop Request', 'label' => 'Workshop request' ),
 			array( 'value' => 'CareFirst Academy', 'label' => 'CareFirst Academy support' ),
 		);
 	}
@@ -106,10 +108,17 @@ final class LCF_Contact_Form extends LCF_Form {
 		$settings = $this->get_settings();
 		$rows     = ( ! empty( $settings['types'] ) && is_array( $settings['types'] ) ) ? $settings['types'] : array();
 		$types    = array();
+		$retired_terms = array( 'the care project', 'sustainability in life', 'personal development', 'professional development' );
 		foreach ( $rows as $row ) {
 			if ( is_array( $row ) && isset( $row['value'], $row['label'] ) && is_scalar( $row['value'] ) && is_scalar( $row['label'] ) ) {
 				$value = $this->truncate( sanitize_text_field( (string) $row['value'] ), 120 );
 				$label = $this->truncate( sanitize_text_field( (string) $row['label'] ), 120 );
+				$legacy = strtolower( $value . ' ' . $label );
+				foreach ( $retired_terms as $term ) {
+					if ( false !== strpos( $legacy, $term ) ) {
+						continue 2;
+					}
+				}
 				if ( '' !== $value && '' !== $label ) {
 					$types[ $value ] = $label;
 				}
@@ -156,8 +165,13 @@ final class LCF_Contact_Form extends LCF_Form {
 		$org     = $this->posted_text( 'organization_name' );
 		$email   = sanitize_email( $this->posted_text( 'email_address' ) );
 		$phone   = $this->posted_text( 'phone_number' );
-		$type    = $this->posted_text( 'inquiry_type' );
-		$message = $this->posted_text( 'message', true );
+		$type         = $this->posted_text( 'inquiry_type' );
+		$program      = $this->truncate( $this->posted_text( 'program_interest' ), 200 );
+		$workshop     = $this->truncate( $this->posted_text( 'workshop_topic' ), 200 );
+		$participants = $this->truncate( $this->posted_text( 'estimated_participants' ), 80 );
+		$timeline     = $this->truncate( $this->posted_text( 'preferred_timeline' ), 200 );
+		$goals        = $this->truncate( $this->posted_text( 'partnership_goals', true ), 3000 );
+		$message      = $this->posted_text( 'message', true );
 
 		// Length caps.
 		$name    = $this->truncate( $name, 150 );
@@ -192,8 +206,13 @@ final class LCF_Contact_Form extends LCF_Form {
 							'_care_org'     => $org,
 							'_care_email'   => $email,
 							'_care_phone'   => $phone,
-							'_care_type'    => $type,
-							'_care_message' => $message,
+							'_care_type'          => $type,
+							'_care_program'       => $program,
+							'_care_workshop'      => $workshop,
+							'_care_participants'  => $participants,
+							'_care_timeline'      => $timeline,
+							'_care_goals'         => $goals,
+							'_care_message'       => $message,
 						),
 					)
 				),
@@ -216,6 +235,11 @@ final class LCF_Contact_Form extends LCF_Form {
 				'Organization: ' . ( $org ? $org : '—' ),
 				'Email:        ' . $email,
 				'Phone:        ' . ( $phone ? $phone : '—' ),
+				'Program interest: ' . ( $program ? $program : '—' ),
+				'Workshop topic: ' . ( $workshop ? $workshop : '—' ),
+				'Estimated participants: ' . ( $participants ? $participants : '—' ),
+				'Preferred timeline: ' . ( $timeline ? $timeline : '—' ),
+				'Partnership goals: ' . ( $goals ? $goals : '—' ),
 				'',
 				'Message:',
 				$message,
@@ -230,6 +254,16 @@ final class LCF_Contact_Form extends LCF_Form {
 
 		if ( ! $saved && ! $mailed ) {
 			wp_send_json_error( array( 'message' => 'We couldn’t send your message. Please try again.' ), 500 );
+		}
+
+		if ( ! empty( $settings['send_confirmation'] ) ) {
+			$confirmation_subject = __( 'We received your LakeCare inquiry', 'lakecare-forms' );
+			$confirmation_body    = sprintf(
+				__( "Hello %1$s,\n\nLakeCare has received your inquiry about %2$s. This message confirms receipt only; it does not confirm an appointment, enrollment, licensing, or service availability. Our team will review your message and follow up using the contact information you provided.\n\nPlease do not reply with sensitive personal information.\n\nLakeCare", 'lakecare-forms' ),
+				$name,
+				$types[ $type ]
+			);
+			wp_mail( $email, $confirmation_subject, $confirmation_body, array( 'Content-Type: text/plain; charset=UTF-8' ) );
 		}
 
 		wp_send_json_success( array( 'message' => $this->success_message() ) );
@@ -278,6 +312,11 @@ final class LCF_Contact_Form extends LCF_Form {
 			'Name'         => get_post_meta( $post->ID, '_care_name', true ),
 			'Organization' => get_post_meta( $post->ID, '_care_org', true ),
 			'Phone'        => get_post_meta( $post->ID, '_care_phone', true ),
+			'Program Interest' => get_post_meta( $post->ID, '_care_program', true ),
+			'Workshop Topic' => get_post_meta( $post->ID, '_care_workshop', true ),
+			'Estimated Participants' => get_post_meta( $post->ID, '_care_participants', true ),
+			'Preferred Timeline' => get_post_meta( $post->ID, '_care_timeline', true ),
+			'Partnership Goals' => get_post_meta( $post->ID, '_care_goals', true ),
 		);
 		echo '<table class="form-table" role="presentation"><tbody>';
 		foreach ( $rows as $label => $value ) {
@@ -346,6 +385,7 @@ final class LCF_Contact_Form extends LCF_Form {
 			'recipients'     => $recipients,
 			'subject_prefix' => $prefix,
 			'save_entries'   => isset( $input['save_entries'] ) && is_scalar( $input['save_entries'] ) && '1' === (string) $input['save_entries'] ? 1 : 0,
+			'send_confirmation' => isset( $input['send_confirmation'] ) && is_scalar( $input['send_confirmation'] ) && '1' === (string) $input['send_confirmation'] ? 1 : 0,
 			'rate_limit'     => isset( $input['rate_limit'] ) && is_scalar( $input['rate_limit'] ) ? max( 0, (int) $input['rate_limit'] ) : 5,
 			'types'          => $types,
 			'default_type'   => $default,
@@ -409,6 +449,10 @@ final class LCF_Contact_Form extends LCF_Form {
 						</td>
 					</tr>
 					<tr>
+						<th scope="row">Visitor confirmation</th>
+						<td><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[send_confirmation]" value="1" <?php checked( 1, (int) $s['send_confirmation'] ); ?>> Email a receipt to the visitor after a successful inquiry</label></td>
+					</tr>
+					<tr>
 						<th scope="row"><label for="care_rate">Rate limit</label></th>
 						<td>
 							<input type="number" min="0" id="care_rate" class="small-text" name="<?php echo esc_attr( self::OPTION ); ?>[rate_limit]" value="<?php echo esc_attr( (int) $s['rate_limit'] ); ?>">
@@ -418,7 +462,7 @@ final class LCF_Contact_Form extends LCF_Form {
 					<tr>
 						<th scope="row"><label for="care_contact_url">Contact page URL</label></th>
 						<td>
-							<input type="url" id="care_contact_url" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[contact_url]" value="<?php echo esc_attr( $s['contact_url'] ); ?>" placeholder="<?php echo esc_attr( home_url( '/contact/' ) ); ?>">
+							<input type="url" id="care_contact_url" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[contact_url]" value="<?php echo esc_attr( $s['contact_url'] ); ?>" placeholder="<?php echo esc_attr( home_url( '/contact-us/' ) ); ?>">
 							<p class="description">The page where you placed <code>[care_contact_form]</code>. Used to build the direct topic links below.</p>
 						</td>
 					</tr>
@@ -450,7 +494,7 @@ final class LCF_Contact_Form extends LCF_Form {
 							<script>
 							(function () {
 								var OPT  = <?php echo wp_json_encode( self::OPTION ); ?>;
-								var FALLBACK_BASE = <?php echo wp_json_encode( home_url( '/contact/' ) ); ?>;
+								var FALLBACK_BASE = <?php echo wp_json_encode( home_url( '/contact-us/' ) ); ?>;
 								var list = document.getElementById('care-types-list');
 								var tpl  = document.getElementById('care-type-template');
 								var baseInput = document.getElementById('care_contact_url');

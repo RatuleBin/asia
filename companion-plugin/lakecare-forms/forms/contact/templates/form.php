@@ -51,6 +51,27 @@ if ( ! defined( 'ABSPATH' ) ) {
             </select>
           </div>
 
+          <div class="care-form-group">
+            <label for="program_interest" class="care-form-label">Program or service of interest <span class="care-optional">Optional</span></label>
+            <input type="text" id="program_interest" name="program_interest" class="care-control" placeholder="Program or service">
+          </div>
+          <div class="care-form-group">
+            <label for="workshop_topic" class="care-form-label">Workshop topic <span class="care-optional">Optional</span></label>
+            <input type="text" id="workshop_topic" name="workshop_topic" class="care-control" placeholder="Requested workshop">
+          </div>
+          <div class="care-form-group">
+            <label for="estimated_participants" class="care-form-label">Estimated participants <span class="care-optional">Optional</span></label>
+            <input type="text" id="estimated_participants" name="estimated_participants" class="care-control" placeholder="Approximate number or range">
+          </div>
+          <div class="care-form-group">
+            <label for="preferred_timeline" class="care-form-label">Preferred timeline <span class="care-optional">Optional</span></label>
+            <input type="text" id="preferred_timeline" name="preferred_timeline" class="care-control" placeholder="When you hope to begin">
+          </div>
+          <div class="care-form-group full-width">
+            <label for="partnership_goals" class="care-form-label">Partnership goals <span class="care-optional">Optional</span></label>
+            <textarea id="partnership_goals" name="partnership_goals" class="care-control" placeholder="What would you like this partnership to accomplish?"></textarea>
+          </div>
+
           <div class="care-form-group full-width">
             <label for="message" class="care-form-label">Your message <span class="care-required">*</span></label>
             <textarea id="message" name="message" class="care-control" placeholder="Tell us about your organization and what you’re looking for..." required></textarea>

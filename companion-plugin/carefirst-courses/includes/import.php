@@ -36,6 +36,7 @@ function carefirst_lms_import_sample_courses() {
 			continue;
 		}
 		update_post_meta( $post_id, '_carefirst_price', number_format( (float) $c['price'], 2, '.', '' ) );
+		update_post_meta( $post_id, '_carefirst_complimentary', ! empty( $c['complimentary'] ) ? 'yes' : 'no' );
 		update_post_meta( $post_id, '_carefirst_currency', 'usd' );
 		update_post_meta( $post_id, '_carefirst_eyebrow', $c['eyebrow'] );
 		update_post_meta( $post_id, '_carefirst_short_title', $c['shortTitle'] );

@@ -50,7 +50,7 @@
 		}
 
 		function viewServices() {
-			if (!C.services.length) { return '<p class="ssb-hint">No sessions are available to book right now. Please check back soon.</p>'; }
+			if (!C.services.length) { return '<p class="ssb-hint">Appointments are currently being reviewed. <a href="' + esc(C.contactUrl) + '">Contact LakeCare</a> to ask about current availability.</p>'; }
 			var h = '<h3 class="ssb-title">Choose a session</h3><div class="ssb-list">' + C.services.map(function (s) {
 				var r = '<article class="ssb-svc"><div class="ssb-svc-main"><h3>' + esc(s.name) + '</h3>';
 				if (s.subtitle) { r += '<p class="ssb-sub">' + esc(s.subtitle) + '</p>'; }

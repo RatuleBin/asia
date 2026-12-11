@@ -9,7 +9,7 @@ One plugin for all LakeCare website forms.
 
 Admin menu: **LakeCare Forms** → Overview, Inquiries, Intake Forms, Contact Form Settings, Intake Form Settings.
 
-The LakeCare theme uses `[care_contact_form]` on Contact Us and routes CARE Media inquiries to that form. `[care_intake_form]` is embedded on the CARE Advocacy page. The theme templates show a contact fallback if this plugin is not active.
+The LakeCare theme uses `[care_contact_form]` on Contact Us and routes CARE Media inquiries to that form. Partnership and workshop links prefill inquiry details; the form can capture organization, program interest, workshop topic, estimated participants, timeline, and goals. `[care_intake_form]` remains available for approved intake workflows but is not currently advertised as a public service. Theme templates show a fallback if this plugin is not active.
 
 Before accepting submissions, verify recipient addresses and whether database entry storage is enabled in both settings pages, and test WordPress email delivery. Contact entries may include names, email addresses, phone numbers, organizations and messages. Intake entries additionally include organizational program information and a signature upload, which is emailed as an attachment. When saved, signatures are not linked publicly and are served through an administrator-only download action. The plugin writes Apache and IIS access-deny files to the upload folder; confirm the host honors those rules. On Nginx, configure the server to deny direct web requests to `lakecare-intake` under the site's configured uploads directory. Review access and retention practices and the site's Privacy Policy before going live.
 

@@ -55,21 +55,26 @@ function carefirst_lms_render_details_box( $post ) {
 	$learners = get_post_meta( $post->ID, '_carefirst_learners_label', true );
 	$lessons  = get_post_meta( $post->ID, '_carefirst_lessons_label', true );
 	$features = wp_json_encode( carefirst_lms_course_features( $post->ID ) );
-	$open     = get_post_meta( $post->ID, '_carefirst_enrollment_open', true );
-	$open     = ( '' === $open ) ? 'yes' : $open;
+	$open          = get_post_meta( $post->ID, '_carefirst_enrollment_open', true );
+	$open          = ( '' === $open ) ? 'yes' : $open;
+	$complimentary = get_post_meta( $post->ID, '_carefirst_complimentary', true );
 	?>
 	<table class="form-table carefirst-form" role="presentation">
 		<tr>
 			<th><label for="carefirst_price"><?php esc_html_e( 'Price', 'carefirst-courses' ); ?></label></th>
 			<td>
-				<input type="number" step="0.01" min="0.5" id="carefirst_price" name="carefirst_price" value="<?php echo esc_attr( $price ); ?>" class="small-text" placeholder="500">
+				<input type="number" step="0.01" min="0" id="carefirst_price" name="carefirst_price" value="<?php echo esc_attr( $price ); ?>" class="small-text" placeholder="500">
 				<select name="carefirst_currency">
 					<?php foreach ( carefirst_lms_currency_list() as $code => $label ) : ?>
 						<option value="<?php echo esc_attr( $code ); ?>" <?php selected( $currency, $code ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<p class="description"><?php esc_html_e( 'Charged once through Stripe Checkout. Students get lifetime access.', 'carefirst-courses' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Paid courses use Stripe Checkout. Set the price to zero and mark the course complimentary only when approved for free access.', 'carefirst-courses' ); ?></p>
 			</td>
+		</tr>
+		<tr>
+			<th><?php esc_html_e( 'Course access', 'carefirst-courses' ); ?></th>
+			<td><label><input type="checkbox" name="carefirst_complimentary" value="yes" <?php checked( $complimentary, 'yes' ); ?>> <?php esc_html_e( 'This is an approved complimentary course with no payment required', 'carefirst-courses' ); ?></label><p class="description"><?php esc_html_e( 'Only check this for a course LakeCare has approved as complimentary. Unpriced courses stay unavailable.', 'carefirst-courses' ); ?></p></td>
 		</tr>
 		<tr>
 			<th><?php esc_html_e( 'Enrollment', 'carefirst-courses' ); ?></th>
@@ -260,6 +265,7 @@ function carefirst_lms_save_course( $post_id ) {
 
 	$price = isset( $_POST['carefirst_price'] ) ? (float) wp_unslash( $_POST['carefirst_price'] ) : 0; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	update_post_meta( $post_id, '_carefirst_price', $price > 0 ? number_format( $price, 2, '.', '' ) : '' );
+	update_post_meta( $post_id, '_carefirst_complimentary', isset( $_POST['carefirst_complimentary'] ) && 'yes' === wp_unslash( $_POST['carefirst_complimentary'] ) ? 'yes' : 'no' );
 
 	$cur = isset( $_POST['carefirst_currency'] ) ? strtolower( sanitize_text_field( wp_unslash( $_POST['carefirst_currency'] ) ) ) : 'usd';
 	update_post_meta( $post_id, '_carefirst_currency', isset( carefirst_lms_currency_list()[ $cur ] ) ? $cur : 'usd' );

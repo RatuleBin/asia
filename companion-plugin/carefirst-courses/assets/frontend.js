@@ -74,7 +74,7 @@
     return wrap;
   }
 
-  function openModal(courseId, title) {
+  function openModal(courseId, title, isFree) {
     closeModal();
     lastFocus = document.activeElement;
     var overlay = document.createElement('div');
@@ -92,8 +92,8 @@
     form.appendChild(field('cfl-email', t.email, 'email', true));
     form.appendChild(field('cfl-phone', t.phone, 'tel', false));
     var err = document.createElement('p'); err.className = 'cfl-error'; err.setAttribute('role', 'alert'); err.hidden = true;
-    var btn = document.createElement('button'); btn.type = 'submit'; btn.className = 'cfl-btn cfl-btn-block'; btn.textContent = cfg.demo ? t.demoContinue : t.continue;
-    var note = document.createElement('p'); note.className = 'cfl-note'; note.textContent = cfg.demo ? t.demoNote : t.note;
+    var btn = document.createElement('button'); btn.type = 'submit'; btn.className = 'cfl-btn cfl-btn-block'; btn.textContent = isFree ? t.freeContinue : (cfg.demo ? t.demoContinue : t.continue);
+    var note = document.createElement('p'); note.className = 'cfl-note'; note.textContent = isFree ? t.freeNote : (cfg.demo ? t.demoNote : t.note);
     form.appendChild(err); form.appendChild(btn); form.appendChild(note);
 
     form.addEventListener('submit', function (e) {
@@ -110,7 +110,7 @@
           err.appendChild(a);
         }
         err.hidden = false;
-      }, function () { btn.disabled = false; btn.textContent = cfg.demo ? t.demoContinue : t.continue; });
+      }, function () { btn.disabled = false; btn.textContent = isFree ? t.freeContinue : (cfg.demo ? t.demoContinue : t.continue); });
     });
 
     card.appendChild(close); card.appendChild(h); card.appendChild(form);
@@ -130,13 +130,14 @@
     e.preventDefault();
     var id = btn.getAttribute('data-carefirst-enroll');
     var title = btn.getAttribute('data-carefirst-title') || '';
+    var isFree = btn.getAttribute('data-carefirst-free') === '1';
     if (cfg.loggedIn) {
       // Signed-in students skip the form.
       var original = btn.innerHTML;
       btn.disabled = true; btn.setAttribute('aria-busy', 'true');
       go(id, {}, function (data) { toast(data.message || t.error, 'error'); }, function () { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = original; });
     } else {
-      openModal(id, title);
+      openModal(id, title, isFree);
     }
   });
 })();

@@ -615,6 +615,9 @@ function carefirst_lms_reviews_button_html( $card ) {
 	}
 	carefirst_lms_reviews_enqueue( false ); // makes sure the popup script + styles are on the page.
 	$n    = (int) $card['reviews'];
+	if ( $n < 1 ) {
+		return '';
+	}
 	$html = '<button type="button" class="cfr-cardreviews" data-cfr-reviews="' . esc_attr( $card['slug'] ) . '" data-cfr-title="' . esc_attr( isset( $card['title'] ) ? $card['title'] : '' ) . '" aria-haspopup="dialog">';
 	if ( $n ) {
 		$html .= carefirst_lms_stars_html( $card['rating'] );
@@ -708,6 +711,10 @@ add_shortcode( 'carefirst_reviews', function ( $atts ) {
 	$atts   = shortcode_atts( array( 'course' => '' ), $atts, 'carefirst_reviews' );
 	$course = carefirst_lms_get_course( $atts['course'] );
 	if ( ! $course || 'publish' !== $course->post_status || ! carefirst_lms_reviews_enabled() ) {
+		return '';
+	}
+	$summary = carefirst_lms_review_summary( $course->ID );
+	if ( empty( $summary['count'] ) ) {
 		return '';
 	}
 	carefirst_lms_reviews_enqueue( false );

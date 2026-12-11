@@ -12,6 +12,12 @@
 
     // Preselect an inquiry type when a matching URL parameter is supplied.
     var params = new URLSearchParams(window.location.search);
+    var programInterest = root.querySelector('#program_interest');
+    var workshopTopic = root.querySelector('#workshop_topic');
+    var requestedProgram = (params.get('program_interest') || '').trim();
+    var requestedWorkshop = (params.get('workshop_topic') || '').trim();
+    if (programInterest && requestedProgram) programInterest.value = requestedProgram;
+    if (workshopTopic && requestedWorkshop) workshopTopic.value = requestedWorkshop;
     var requestedInquiry = (params.get('inquiry_type') || '').trim().toLowerCase();
     if (requestedInquiry) {
       Array.prototype.forEach.call(inquirySelect.options, function (option) {

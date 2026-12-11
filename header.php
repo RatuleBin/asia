@@ -27,20 +27,20 @@ if (!defined('ABSPATH')) { exit; }
     <nav id="primary-navigation" class="lc-primary-nav" aria-label="<?php esc_attr_e('Main navigation', 'lakecare'); ?>">
       <ul class="lc-menu-list">
         <li class="menu-item <?php echo is_front_page() ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a></li>
-        <li class="menu-item <?php echo is_page('about-lakecare') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/about-lakecare/')); ?>">About LakeCare</a></li>
+        <li class="menu-item <?php echo is_page('about-us') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/about-us/')); ?>">About Us</a></li>
         <li class="menu-item <?php echo is_page('carefirst-academy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">CareFirst Academy</a></li>
         <li class="menu-item <?php echo is_page('care-advocacy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-advocacy/')); ?>">CARE Advocacy</a></li>
-        <li class="menu-item menu-item-has-children <?php echo is_page(array('care-next', 'care-faith', 'care-community', 'sustainability-in-life', 'the-care-project')) ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/')); ?>">CARE Next</a><button class="lc-submenu-toggle" type="button" aria-expanded="false" aria-controls="care-next-submenu" aria-label="Toggle CARE Next submenu"><span aria-hidden="true"></span></button>
+        <li class="menu-item menu-item-has-children <?php echo is_page(array('care-next', 'care-faith', 'care-community')) ? 'is-current' : ''; ?>">
+          <a href="<?php echo esc_url(home_url('/care-next/')); ?>">CARE Next</a><button class="lc-submenu-toggle" type="button" aria-expanded="false" aria-controls="care-next-submenu" aria-label="Toggle CARE Next submenu"><span aria-hidden="true"></span></button>
           <ul id="care-next-submenu" class="sub-menu">
             <li class="lc-submenu-heading"><span>CARE Next pathways</span></li>
-            <li class="menu-item <?php echo is_page('care-faith') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/care-faith/')); ?>">CARE Faith</a></li>
-            <li class="menu-item <?php echo is_page('care-community') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/care-community/')); ?>">CARE Community</a></li>
-            <li class="menu-item <?php echo is_page('sustainability-in-life') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/sustainability-in-life/')); ?>">Sustainability in Life</a></li>
-            <li class="menu-item <?php echo is_page('the-care-project') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/the-care-project/')); ?>">The CARE Project</a></li>
+            <li class="menu-item <?php echo is_page('care-faith') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/care-faith/')); ?>">CARE Faith Youth</a></li>
+            <li class="menu-item <?php echo is_page('care-community') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/care-community/')); ?>">CARE Community Youth</a></li>
           </ul>
         </li>
         <li class="menu-item <?php echo is_page('care-media') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-media/')); ?>">CARE Media</a></li>
-        <li class="menu-item <?php echo is_page('booking-now') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/booking-now/')); ?>">Booking Now</a></li>
+        <li class="menu-item <?php echo is_page('partnership') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/partnership/')); ?>">Partnerships</a></li>
+        <li class="menu-item <?php echo is_page('contact-us') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact</a></li>
       </ul>
     </nav>
   </div>
