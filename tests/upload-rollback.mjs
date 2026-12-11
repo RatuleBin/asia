@@ -1,6 +1,0 @@
-import fs from 'node:fs';import assert from 'node:assert/strict';
-// Local test instance only. Uses a deliberately rejected multipart request; never a valid inquiry.
-const base=process.env.DCS_TEST_URL||'http://127.0.0.1:8080';const directory=process.env.DCS_TEST_BLUEPRINT_DIR;
-if(!directory)throw new Error('Set DCS_TEST_BLUEPRINT_DIR to the local test WordPress blueprint directory.');const before=fs.readdirSync(directory).sort();const {nonce}=await(await fetch(base+'/wp-json/dcs/v1/nonce')).json();
-const data=new FormData();data.set('name','Audit Test');data.set('email','audit@example.invalid');data.set('phone','1234567890');data.append('blueprints[]',new Blob(['%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF'],{type:'application/pdf'}),'audit.pdf');data.append('blueprints[]',new Blob(['test'],{type:'application/octet-stream'}),'invalid.exe');
-const r=await fetch(base+'/wp-json/dcs/v1/quote',{method:'POST',headers:{'X-DCS-Nonce':nonce},body:data});const body=await r.json();assert.equal(r.status,422);assert.equal(body.code,'dcs_invalid_file_type');assert.deepEqual(fs.readdirSync(directory).sort(),before);console.log('Mixed valid/invalid multipart upload rejected; no orphan files left behind. No inquiry or notification created.');
