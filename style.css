@@ -428,6 +428,9 @@ body.admin-bar .lc-site-header{top:32px}
 .lc-booking-unavailable{max-width:720px;margin:0 auto;padding:32px;border:1px solid #E2E8F0;border-top:4px solid #2A8E9C;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.05)}
 .lc-booking-unavailable h2{margin:0 0 10px;color:#646464;font:700 1.6rem/1.25 var(--lc-serif)}
 .lc-booking-unavailable p{margin:0 0 20px;color:#646464;font:400 .98rem/1.65 var(--lc-sans)}
+.lc-booking-setup{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin:0 10px 12px 0;padding:11px 20px;border:1px solid #2A8E9C;border-radius:999px;background:#2A8E9C;color:#fff!important;text-decoration:none;font:600 .92rem/1.3 var(--lc-sans);transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.lc-booking-setup:hover{transform:translateY(-1px);border-color:#1F6D78;background:#1F6D78;color:#fff!important}
+.lc-booking-setup:focus-visible{outline:3px solid rgba(42,142,156,.45);outline-offset:3px}
 .lc-booking-contact{display:inline-flex;align-items:center;min-height:46px;padding:11px 20px;border-radius:999px;background:#2A8E9C;color:#fff;text-decoration:none;font:600 .92rem/1.3 var(--lc-sans)}
 .lc-booking-contact:hover{background:#1F6D78;color:#fff}
 .lc-booking-admin-note{margin:0 0 18px!important;padding:12px 14px;border-left:3px solid var(--lc-primary);border-radius:0 8px 8px 0;background:var(--lc-soft);color:var(--lc-secondary);font-size:.9rem!important}
