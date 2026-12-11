@@ -1,0 +1,96 @@
+/* LakeCare site-wide design system. Loaded after page styles so all divisions share typography and brand colors. */
+:root {
+  --lc-primary: #2A8E9C;
+  --lc-teal: #2A8E9C;
+  --lc-teal-dark: #1F6D78;
+  --lc-secondary: #646464;
+  --lc-ink: #646464;
+  --lc-heading: #646464;
+  --lc-muted: #646464;
+  --lc-border: #E2E8F0;
+  --lc-paper: #FAFCFC;
+  --lc-surface: #FFFFFF;
+  --lc-soft: #F3FAFB;
+  --lc-serif: 'Judson', Georgia, serif;
+  --lc-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --lc-type-body: 1rem;
+  --lc-type-h1: clamp(2.25rem, 4vw, 3rem);
+  --lc-type-h2: clamp(1.75rem, 3vw, 2.125rem);
+  --lc-type-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --lc-type-h4: 1.125rem;
+  --lc-type-small: .875rem;
+}
+
+main.lakecare-page {
+  --primary: var(--lc-primary);
+  --primary-dark: var(--lc-teal-dark);
+  --primary-light: #EBF6F7;
+  --primary-tint: var(--lc-soft);
+  --accent: var(--lc-primary);
+  --font-body: var(--lc-sans);
+  --font-heading: var(--lc-serif);
+  --font-title: var(--lc-serif);
+  --slate-500: var(--lc-secondary);
+  --slate-600: var(--lc-secondary);
+  --slate-700: var(--lc-secondary);
+  --slate-900: var(--lc-secondary);
+  color: var(--lc-secondary);
+  font-family: var(--lc-sans) !important;
+  font-size: var(--lc-type-body) !important;
+  line-height: 1.7 !important;
+}
+
+main.lakecare-page.lakecare-page :is(h1,h2,h3,h4,h5,h6) {
+  font-family: var(--lc-serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: normal !important;
+}
+main.lakecare-page.lakecare-page h1 { font-size: var(--lc-type-h1) !important; line-height: 1.1 !important; }
+main.lakecare-page.lakecare-page h2 { font-size: var(--lc-type-h2) !important; line-height: 1.2 !important; }
+main.lakecare-page.lakecare-page h3 { font-size: var(--lc-type-h3) !important; line-height: 1.3 !important; }
+main.lakecare-page.lakecare-page h4 { font-size: var(--lc-type-h4) !important; line-height: 1.35 !important; }
+main.lakecare-page.lakecare-page h5 { font-size: 1rem !important; line-height: 1.4 !important; }
+main.lakecare-page.lakecare-page h6 { font-size: var(--lc-type-small) !important; line-height: 1.4 !important; }
+main.lakecare-page.lakecare-page :is(p,li,blockquote,figcaption,label,input,select,textarea,button) {
+  font-family: var(--lc-sans) !important;
+  font-size: var(--lc-type-body) !important;
+  line-height: 1.7 !important;
+}
+main.lakecare-page :is(small,.lc-home-kicker,.lc-about-us-kicker,.lc-about-kicker,.lc-academy-kicker,.lc-academy-eyebrow,.care-badge,.care-kicker,.cm-eyebrow,.cm-section-kicker) {
+  font-family: var(--lc-sans) !important;
+  font-size: var(--lc-type-small) !important;
+}
+main.lakecare-page.lakecare-page :is(a,button) {
+  font-family: var(--lc-sans) !important;
+  font-size: var(--lc-type-body) !important;
+  line-height: 1.4 !important;
+}
+
+/* Accent colors are consistent across LakeCare divisions rather than using a different hue per card. */
+main.lakecare-page :is(.lc-home-card-academy,.lc-home-card-advocacy,.lc-home-card-next,.lc-home-card-media,.lc-about-us-card-academy,.lc-about-us-card-advocacy,.lc-about-us-card-next,.lc-about-us-card-media,.care-advocacy-program-card,.lc-offering-card) {
+  --card-accent: var(--lc-primary) !important;
+  --division-accent: var(--lc-primary) !important;
+}
+main.lakecare-page :is(.lc-about-ecosystem,.lc-about-us-beliefs) { background-color: var(--lc-teal-dark) !important; }
+main.lakecare-page :is(.care-advocacy-program-card.is-intro,.care-faith-workshop-featured) {
+  background: var(--lc-soft) !important;
+  border-color: var(--lc-border) !important;
+}
+main.lakecare-page .care-faith-workshop-featured { border-top-color: var(--lc-primary) !important; }
+
+/* CARE Media keeps its warm editorial background; the shared type, scale, and LakeCare teal accents still apply. */
+main.care-media-wrapper {
+  --cm-earth: var(--lc-primary);
+  --cm-charcoal: var(--lc-secondary);
+  --cm-ink: var(--lc-secondary);
+  --cm-muted: var(--lc-secondary);
+  background-color: #F6F3EC !important;
+}
+
+@media (max-width: 680px) {
+  :root {
+    --lc-type-h1: clamp(2rem, 8vw, 2.5rem);
+    --lc-type-h2: clamp(1.625rem, 6vw, 1.875rem);
+    --lc-type-h3: clamp(1.2rem, 4.8vw, 1.375rem);
+  }
+}
