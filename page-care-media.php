@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) { exit; }
 get_header();
 ?>
-<main class="lakecare-page care-media-wrapper">
+<main id="main-content" class="lakecare-page care-media-wrapper">
   <div class="care-media-container">
     <header class="cm-hero">
       <div class="cm-eyebrow"><span class="cm-eyebrow-line"></span><span>LakeCare Storytelling Division</span><span class="cm-eyebrow-line"></span></div>

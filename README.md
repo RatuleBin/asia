@@ -2,11 +2,18 @@
 
 A lightweight, full-bleed WordPress theme for the supplied LakeCare pages. The theme provides three dedicated page templates and creates the corresponding published pages the first time the theme is activated:
 
-- **CARE Media** — `/care-media/`
-- **Partnerships & Organizational Licensing** — `/partnership/`
+- **Home** — `/`
+- **About LakeCare** — `/about-lakecare/`
+- **CareFirst Academy** — `/carefirst-academy/`
 - **CARE Advocacy** — `/care-advocacy/`
+- **CARE Next** — `/care-next/`
+- **CARE Media** — `/care-media/`
+- **Booking Now** — `/booking-now/`
+- **Partnerships** — `/partnership/`
+- **Contact Us** — `/contact-us/`
+- **Privacy Policy** — `/privacy-policy/`
 
-The supplied designs are implemented as scoped page styles with Inter and Judson typography, responsive layouts, and the CARE Media email-inquiry drawer. On activation, existing pages with these slugs are left intact; a template is assigned only if the page does not already have one.
+The supplied designs are implemented as scoped page styles with Inter and Judson typography, responsive layouts, and the CARE Media email-inquiry drawer. The attached LakeCare logo is used in the masthead and footer. The theme provisions the requested main navigation and footer links, creates the named pages when missing, and sets Home as the front page only when no front page is already configured. Existing pages with these slugs are left intact; a template is assigned only if the page does not already have one.
 
 ## Install
 

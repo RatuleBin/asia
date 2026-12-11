@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) { exit; }
 get_header();
 ?>
-<main class="lakecare-page lc-partner">
+<main id="main-content" class="lakecare-page lc-partner">
   <section class="lc-hero"><div class="lc-container"><div class="lc-hero-content">
     <span class="lc-badge">Partnerships &amp; Organizational Licensing</span>
     <h1 class="lc-hero-title">Curriculum Licensing &amp; Organizational Development</h1>

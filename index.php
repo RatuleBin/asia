@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) { exit; }
 get_header();
 ?>
-<main class="lakecare-page" style="min-height:100vh;background:#F8FAFC;padding:72px 24px">
+<main id="main-content" class="lakecare-page" style="min-height:100vh;background:#F8FAFC;padding:72px 24px">
   <div style="max-width:900px;margin:auto">
     <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
       <article <?php post_class(); ?>>
