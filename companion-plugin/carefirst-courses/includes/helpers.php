@@ -26,17 +26,15 @@ function carefirst_lms_option( $key, $default = '' ) {
 }
 
 /**
- * Demo / test mode: until a real Stripe secret key (sk_... or rk_...) is saved, "Enroll" enrolls the student
- * instantly and takes no money. Saving a real key switches the site to real Stripe payments automatically.
- * Settings > Payment mode > "Stripe only" turns demo mode off for good.
+ * Demo mode is available only when Automatic mode is explicitly selected and no valid Stripe secret is configured.
+ * Stripe only is the safe default; approved zero price complimentary courses remain available in either mode.
  */
+function carefirst_lms_stripe_secret_is_valid() {
+	return (bool) preg_match( '/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/', (string) carefirst_lms_option( 'stripe_secret' ) );
+}
+
 function carefirst_lms_demo_mode() {
-	$demo = true;
-	if ( 'stripe' === carefirst_lms_option( 'payment_mode', 'auto' ) ) {
-		$demo = false;
-	} elseif ( preg_match( '/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/', (string) carefirst_lms_option( 'stripe_secret' ) ) ) {
-		$demo = false;
-	}
+	$demo = 'auto' === carefirst_lms_option( 'payment_mode', 'stripe' ) && ! carefirst_lms_stripe_secret_is_valid();
 	return (bool) apply_filters( 'carefirst_lms_demo_mode', $demo );
 }
 

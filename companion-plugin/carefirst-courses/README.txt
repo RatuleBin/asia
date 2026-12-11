@@ -42,15 +42,15 @@ STUDENT DASHBOARD (built in)
   To turn this off: add_filter( 'carefirst_lms_block_admin', '__return_false' ); and
   add_filter( 'carefirst_lms_hide_admin_bar', '__return_false' );
 
-DEMO / TEST MODE (default until Stripe keys are added)
-- With no Stripe secret key saved, paid courses can be enrolled in demo mode without payment. Demo enrollments are labelled,
-  recorded with amount 0, and never counted as revenue. Approved complimentary courses use a separate enrollment flow.
-- As soon as a real secret key (sk_test_... or sk_live_...) is saved, the same button switches to real Stripe Checkout.
+DEMO MODE (explicitly enabled for testing only)
+- Stripe only is the safe default. Paid course enrollment stays unavailable until a valid Stripe secret key is configured.
+- Select Automatic demo mode only while testing. Without a valid Stripe key, paid courses then enroll without payment and are recorded as demo enrollments.
+- Saving a valid secret key switches Automatic mode to real Stripe Checkout. Approved zero price complimentary courses use a separate enrollment flow in either mode.
 
 HAND-OVER CHECKLIST
 1. CareFirst Academy > Settings > Demo enrollments > "Remove all demo enrollments". Delete practice student accounts.
 2. Connect Stripe with your own account (test keys first, then live keys).
-3. Settings > Payment mode > "Stripe only" > Save. Courses can then never be taken for free.
+3. Settings > Payment mode > "Stripe only" > Save. Paid courses then require Stripe checkout; courses explicitly approved as complimentary remain free.
 4. Buy a course once with the Stripe test card 4242 4242 4242 4242, then switch to live keys.
 
 CONNECT STRIPE (about 5 minutes)

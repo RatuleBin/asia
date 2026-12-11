@@ -262,10 +262,17 @@ function lakecare_ensure_pages() {
             if ($parent_id && (int) $existing->post_parent !== (int) $parent_id) {
                 wp_update_post(array('ID' => $existing->ID, 'post_parent' => $parent_id));
             }
-            if (!empty($page['content']) && !has_shortcode($existing->post_content, 'session_booking')) {
+            if (!empty($page['content'])) {
                 $content = trim((string) $existing->post_content);
-                $content = $content ? $content . "\n\n" . $page['content'] : $page['content'];
-                wp_update_post(array('ID' => $existing->ID, 'post_content' => $content));
+                $shortcode = '';
+                if (preg_match('/^\s*\[([A-Za-z0-9_-]+)/', $page['content'], $match)) {
+                    $shortcode = $match[1];
+                }
+                $has_required_shortcode = $shortcode && has_shortcode($content, $shortcode);
+                if (!$has_required_shortcode) {
+                    $content = $content ? $content . "\n\n" . $page['content'] : $page['content'];
+                    wp_update_post(array('ID' => $existing->ID, 'post_content' => $content));
+                }
             }
             continue;
         }

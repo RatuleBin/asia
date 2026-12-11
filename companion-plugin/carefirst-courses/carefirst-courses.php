@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CareFirst Courses
  * Description: The learning system for CareFirst Academy. Sell and deliver online courses. Build courses in WordPress, accept payments with Stripe Checkout, enroll students automatically, and manage student records, payments and progress from the admin.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Author: CareFirst Academy
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CAREFIRST_LMS_VERSION', '1.0.4' );
+define( 'CAREFIRST_LMS_VERSION', '1.0.5' );
 define( 'CAREFIRST_LMS_FILE', __FILE__ );
 define( 'CAREFIRST_LMS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CAREFIRST_LMS_URL', plugin_dir_url( __FILE__ ) );
@@ -46,6 +46,17 @@ add_action( 'plugins_loaded', function () {
 	if ( get_option( 'carefirst_lms_db_version' ) !== CAREFIRST_LMS_VERSION ) {
 		carefirst_lms_install_tables();
 		carefirst_lms_register_role();
+	}
+
+	// Older plugin versions defaulted to free demo enrollments when no Stripe key existed.
+	// Move that implicit default to Stripe only; administrators can explicitly re-enable demo mode for testing.
+	if ( '1' !== get_option( 'carefirst_lms_payment_safety_version' ) ) {
+		$settings = get_option( 'carefirst_lms_settings', array() );
+		if ( is_array( $settings ) && ( ! isset( $settings['payment_mode'] ) || 'auto' === $settings['payment_mode'] ) ) {
+			$settings['payment_mode'] = 'stripe';
+			update_option( 'carefirst_lms_settings', $settings );
+		}
+		update_option( 'carefirst_lms_payment_safety_version', '1' );
 	}
 } );
 

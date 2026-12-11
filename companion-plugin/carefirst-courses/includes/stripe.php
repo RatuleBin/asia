@@ -80,6 +80,9 @@ function carefirst_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 	if ( 0 === $price ) {
 		return new WP_Error( 'no_price', __( 'This course is not configured for complimentary access.', 'carefirst-courses' ) );
 	}
+	if ( ! carefirst_lms_demo_mode() && ! carefirst_lms_stripe_secret_is_valid() ) {
+		return new WP_Error( 'stripe_unavailable', __( 'Secure payment is not available yet. Please contact LakeCare for assistance.', 'carefirst-courses' ) );
+	}
 	if ( $price < 50 && ! carefirst_lms_demo_mode() ) {
 		return new WP_Error( 'no_price', __( 'This course does not have a valid price yet.', 'carefirst-courses' ) );
 	}
@@ -179,6 +182,13 @@ function carefirst_lms_free_enroll( $course, $buyer, $email ) {
 		if ( is_wp_error( $user_id ) ) {
 			return $user_id;
 		}
+		if ( ! $created ) {
+			return new WP_Error(
+				'account_exists',
+				__( 'An account with this email was just created. Please sign in before requesting complimentary access.', 'carefirst-courses' ),
+				array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
+			);
+		}
 	}
 
 	if ( carefirst_lms_user_has_access( $user_id, $course->ID ) ) {
@@ -244,6 +254,13 @@ function carefirst_lms_demo_enroll( $course, $buyer, $email ) {
 		list( $user_id, $created ) = carefirst_lms_find_or_create_user( $email, $buyer['name'], $buyer['phone'] );
 		if ( is_wp_error( $user_id ) ) {
 			return $user_id;
+		}
+		if ( ! $created ) {
+			return new WP_Error(
+				'account_exists',
+				__( 'An account with this email was just created. Please sign in before enrolling.', 'carefirst-courses' ),
+				array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
+			);
 		}
 	}
 
