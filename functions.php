@@ -97,6 +97,113 @@ function lakecare_enqueue_assets() {
     wp_enqueue_script('lakecare-navigation', $theme_uri . '/assets/js/site-navigation.js', array(), file_exists($nav_script) ? (string) filemtime($nav_script) : '1.0.0', true);
 }
 add_action('wp_enqueue_scripts', 'lakecare_enqueue_assets');
+
+/** Bundled plugins required by the booking and contact form pages. */
+function lakecare_companion_plugins() {
+    $bundle_dir = get_template_directory() . '/companion-plugin/';
+    return array(
+        'LakeCare Forms' => array(
+            'main_file' => 'lakecare-forms/lakecare-forms.php',
+            'package' => $bundle_dir . 'lakecare-forms.zip',
+        ),
+        'Session Booking' => array(
+            'main_file' => 'lakecare-session-booking/session-booking.php',
+            'package' => $bundle_dir . 'lakecare-session-booking.zip',
+        ),
+    );
+}
+
+function lakecare_missing_companion_plugins() {
+    if ( ! function_exists( 'is_plugin_active' ) ) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    $missing = array();
+    foreach ( lakecare_companion_plugins() as $name => $plugin ) {
+        if ( ! is_plugin_active( $plugin['main_file'] ) ) {
+            $missing[ $name ] = $plugin;
+        }
+    }
+    return $missing;
+}
+
+/** One click installs and activates only the bundled LakeCare form and booking plugins. */
+function lakecare_companion_plugin_notice() {
+    if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
+        return;
+    }
+    $result = get_transient( 'lakecare_companion_setup_result' );
+    if ( is_array( $result ) ) {
+        delete_transient( 'lakecare_companion_setup_result' );
+        $class = ! empty( $result['ok'] ) ? 'notice-success' : 'notice-error';
+        echo '<div class="notice ' . esc_attr( $class ) . '"><p>' . esc_html( isset( $result['message'] ) ? $result['message'] : '' ) . '</p></div>';
+    }
+    $missing = lakecare_missing_companion_plugins();
+    if ( ! $missing ) {
+        return;
+    }
+    $url = wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_setup_companion_plugins' ), 'lakecare_setup_companion_plugins' );
+    echo '<div class="notice notice-info"><p><strong>LakeCare features:</strong> booking and contact forms need the bundled LakeCare Forms and Session Booking plugins. <a class="button button-primary" href="' . esc_url( $url ) . '">Install and activate required plugins</a></p></div>';
+}
+add_action( 'admin_notices', 'lakecare_companion_plugin_notice' );
+
+function lakecare_setup_companion_plugins() {
+    if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
+        wp_die( esc_html__( 'You are not allowed to install LakeCare plugins.', 'lakecare' ), '', array( 'response' => 403 ) );
+    }
+    check_admin_referer( 'lakecare_setup_companion_plugins' );
+    require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+
+    $errors = array();
+    foreach ( lakecare_missing_companion_plugins() as $name => $plugin ) {
+        if ( 'LakeCare Forms' === $name && ( class_exists( 'LakeCare_Contact_Form' ) || class_exists( 'LakeCare_Intake_Form' ) ) ) {
+            $errors[] = 'Deactivate the old standalone LakeCare contact or intake plugin before activating LakeCare Forms.';
+            continue;
+        }
+        if ( ! file_exists( WP_PLUGIN_DIR . '/' . $plugin['main_file'] ) ) {
+            if ( ! is_readable( $plugin['package'] ) ) {
+                $errors[] = $name . ' package is missing from the theme.';
+                continue;
+            }
+            $temporary_zip = wp_tempnam( basename( $plugin['package'] ) );
+            if ( ! $temporary_zip || ! copy( $plugin['package'], $temporary_zip ) ) {
+                $errors[] = 'Could not prepare the ' . $name . ' package for installation.';
+                continue;
+            }
+            $local_package = static function ( $reply, $package ) use ( $temporary_zip ) {
+                return $package === $temporary_zip ? $temporary_zip : $reply;
+            };
+            add_filter( 'upgrader_pre_download', $local_package, 10, 2 );
+            $upgrader = new Plugin_Upgrader( new Automatic_Upgrader_Skin() );
+            $installed = $upgrader->install( $temporary_zip );
+            remove_filter( 'upgrader_pre_download', $local_package, 10 );
+            if ( file_exists( $temporary_zip ) ) {
+                wp_delete_file( $temporary_zip );
+            }
+            if ( is_wp_error( $installed ) ) {
+                $errors[] = $name . ': ' . $installed->get_error_message();
+                continue;
+            }
+            if ( ! $installed || ! file_exists( WP_PLUGIN_DIR . '/' . $plugin['main_file'] ) ) {
+                $errors[] = 'WordPress could not install ' . $name . '. Check filesystem permissions and try again.';
+                continue;
+            }
+        }
+        $activated = activate_plugin( $plugin['main_file'], '', false, true );
+        if ( is_wp_error( $activated ) ) {
+            $errors[] = $name . ': ' . $activated->get_error_message();
+        }
+    }
+
+    $ok = empty( $errors );
+    $message = $ok ? 'LakeCare Forms and Session Booking are installed and active.' : implode( ' ', $errors );
+    set_transient( 'lakecare_companion_setup_result', array( 'ok' => $ok, 'message' => $message ), MINUTE_IN_SECONDS );
+    wp_safe_redirect( admin_url( 'plugins.php' ) );
+    exit;
+}
+add_action( 'admin_post_lakecare_setup_companion_plugins', 'lakecare_setup_companion_plugins' );
+
 // The theme already loads the LakeCare Inter/Judson font pair used by the companion booking plugin.
 add_filter('ssb_load_google_fonts', '__return_false');
 

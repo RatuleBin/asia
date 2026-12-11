@@ -12,8 +12,8 @@ get_header();
 			<article class="lc-home-program-card">
 				<span class="lc-home-program-index">01 <span aria-hidden="true">/</span> Faith &amp; spiritual care</span>
 				<h2>CARE Advocacy</h2>
-				<h3>Faith &amp; Spiritual Care <span>(Christian-Based | Character Formation &amp; Inner Healing)</span></h3>
-				<p>CARE Advocacy provides faith-centered workshops, consulting, and growth experiences designed to support healing, spiritual formation, character development, and leadership growth within churches, ministries, and Christian organizations.</p>
+				<h3>Faith &amp; Spiritual Care <span>(Christian Based | Character Formation &amp; Inner Healing)</span></h3>
+				<p>CARE Advocacy provides faith centered workshops, consulting, and growth experiences designed to support healing, spiritual formation, character development, and leadership growth within churches, ministries, and Christian organizations.</p>
 				<h4>Focus areas</h4>
 				<ul><li>Spiritual Formation</li><li>Inner Healing</li><li>Character Development</li><li>Leadership Development</li><li>Church Partnerships</li></ul>
 				<a class="lc-home-export-link" href="<?php echo esc_url( home_url( '/care-advocacy/' ) ); ?>">Learn more <span aria-hidden="true">→</span></a>
@@ -23,7 +23,7 @@ get_header();
 				<span class="lc-home-program-index">02 <span aria-hidden="true">/</span> Youth development</span>
 				<h2>CARE Next</h2>
 				<h3>Youth, Young Adults &amp; Development</h3>
-				<p>CARE Next equips youth and young adults with the confidence, character, and life skills needed to thrive through workshops, leadership development, mentorship, and community-based programs.</p>
+				<p>CARE Next equips youth and young adults with the confidence, character, and life skills needed to thrive through workshops, leadership development, mentorship, and community based programs.</p>
 				<h4>Focus areas</h4>
 				<ul><li>Identity &amp; Purpose</li><li>Leadership Development</li><li>Emotional Intelligence</li><li>Career Readiness</li><li>Confidence Building</li></ul>
 				<a class="lc-home-export-link" href="<?php echo esc_url( home_url( '/care-next/' ) ); ?>">Learn more <span aria-hidden="true">→</span></a>
@@ -33,9 +33,9 @@ get_header();
 				<span class="lc-home-program-index">03 <span aria-hidden="true">/</span> Online learning</span>
 				<h2>CareFirst Academy</h2>
 				<h3>Online Learning Platform</h3>
-				<p>CareFirst Academy is the online learning division of LakeCare, providing self-paced courses, guided learning experiences, and practical tools designed to support personal, professional, and spiritual growth.</p>
+				<p>CareFirst Academy is the online learning division of LakeCare, providing self paced courses, guided learning experiences, and practical tools designed to support personal, professional, and spiritual growth.</p>
 				<h4>Focus areas</h4>
-				<ul><li>Personal Development</li><li>Professional Growth</li><li>Leadership Development</li><li>Faith &amp; Spiritual Formation</li><li>Self-Paced Learning</li></ul>
+				<ul><li>Personal Development</li><li>Professional Growth</li><li>Leadership Development</li><li>Faith &amp; Spiritual Formation</li><li>Self Paced Learning</li></ul>
 				<a class="lc-home-export-link" href="<?php echo esc_url( home_url( '/carefirst-academy/' ) ); ?>">Explore courses <span aria-hidden="true">→</span></a>
 			</article>
 
@@ -63,7 +63,7 @@ get_header();
 					<li>Support institutions in improving internal processes, culture, and alignment</li>
 					<li>Develop individuals who lead with capability, accountability, and purpose</li>
 				</ul>
-				<p>Through this care-based approach, we help prepare the next generation of leaders to lead with clarity, integrity, and purpose. We serve churches, ministries, individuals, schools, nonprofits, and community organizations.</p>
+				<p>Through this care based approach, we help prepare the next generation of leaders to lead with clarity, integrity, and purpose. We serve churches, ministries, individuals, schools, nonprofits, and community organizations.</p>
 				<a class="lc-home-export-button" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us <span aria-hidden="true">→</span></a>
 			</div>
 			<div class="lc-home-what-aside" aria-hidden="true"><span>Care first.<br><em>Growth follows.</em></span></div>

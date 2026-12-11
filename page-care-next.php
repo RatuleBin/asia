@@ -8,14 +8,14 @@ get_header();
     <h1>CARE Next</h1>
     <div class="lc-subtitle">Youth, Young Adults &amp; Development</div>
     <p>CARE Next is the youth and young adult development division of LakeCare, dedicated to equipping the next generation with the confidence, character, leadership, life skills, and support needed to thrive in school, the workplace, their communities, and everyday life.</p>
-    <p>Through faith-based and community-based development pathways, CARE Next empowers youth and young adults to grow personally, lead with purpose, build healthy relationships, and make a lasting impact in their communities.</p>
+    <p>Through faith based and community based development pathways, CARE Next empowers youth and young adults to grow personally, lead with purpose, build healthy relationships, and make a lasting impact in their communities.</p>
   </div>
 
   <div class="lc-section-container"><div class="lc-grid-2col">
     <article class="lc-feature-card"><div>
       <div class="lc-card-top-row"><span class="lc-card-tag">Primary Pathway 01</span></div>
       <h3>CARE Faith</h3>
-      <p>Faith-Based Youth &amp; Young Adult Development providing Christ-centered opportunities that encourage spiritual growth, biblical foundations, discipleship, character formation, leadership development, and purpose discovery.</p>
+      <p>Faith Based Youth &amp; Young Adult Development providing Christ centered opportunities that encourage spiritual growth, biblical foundations, discipleship, character formation, leadership development, and purpose discovery.</p>
       <div class="lc-list-title">Programs Include</div>
       <ul><li>Faith Youth</li><li>Save Now What?</li><li>Youth Leadership Development <span class="lc-item-soon">Coming Soon</span></li><li>Young Adult Growth Workshops <span class="lc-item-soon">Coming Soon</span></li></ul>
     </div><a href="<?php echo esc_url(home_url('/care-next/care-faith/')); ?>" class="lc-btn">Explore CARE Faith</a></article>
@@ -23,7 +23,7 @@ get_header();
     <article class="lc-feature-card"><div>
       <div class="lc-card-top-row"><span class="lc-card-tag">Primary Pathway 02</span></div>
       <h3>CARE Community</h3>
-      <p>Community-Based Youth &amp; Young Adult Development equipping youth and young adults with practical life skills, emotional wellness, leadership development, communication skills, career readiness, and personal growth opportunities.</p>
+      <p>Community Based Youth &amp; Young Adult Development equipping youth and young adults with practical life skills, emotional wellness, leadership development, communication skills, career readiness, and personal growth opportunities.</p>
       <div class="lc-list-title">Programs Include</div>
       <ul><li>Empowerment Youth Project</li><li>Rise &amp; Lead College Project</li><li>Beyond the Bars <span class="lc-item-soon">Coming Soon</span></li><li>The Breakthrough Project <span class="lc-item-soon">Coming Soon</span></li><li>Youth Leadership Development <span class="lc-item-soon">Coming Soon</span></li></ul>
     </div><a href="<?php echo esc_url(home_url('/care-next/care-community/')); ?>" class="lc-btn">Explore CARE Community</a></article>
@@ -43,7 +43,7 @@ get_header();
       <h3>Sustainability in Life</h3>
       <p>Empowering individuals with the mindset, life skills, and professional tools needed to achieve personal growth, career readiness, and sustainable success.</p>
       <div class="lc-list-title">Our Pathways</div>
-      <ol><li><strong>Personal Development</strong> – Self-awareness, confidence &amp; emotional intelligence.</li><li><strong>Professional Development</strong> – Workplace skills &amp; career readiness.</li></ol>
+      <ol><li><strong>Personal Development</strong> – Self awareness, confidence &amp; emotional intelligence.</li><li><strong>Professional Development</strong> – Workplace skills &amp; career readiness.</li></ol>
       <div class="lc-list-title">Our Programs</div>
       <ul><li>Born To <span class="lc-item-soon">Coming Soon</span></li><li>Foundational Career Readiness <span class="lc-item-soon">Coming Soon</span></li><li>Keep the Job <span class="lc-item-soon">Coming Soon</span></li></ul>
     </div><a href="<?php echo esc_url(home_url('/care-next/sustainability-in-life/')); ?>" class="lc-btn">Learn More</a></article>

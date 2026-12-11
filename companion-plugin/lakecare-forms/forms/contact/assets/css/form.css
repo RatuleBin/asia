@@ -2,13 +2,13 @@
   --care-teal: #2a8e9c;
   --care-teal-dark: #1f6d78;
   --care-teal-soft: #eaf5f5;
-  --care-ink: #203744;
-  --care-muted: #667985;
+  --care-ink: #646464;
+  --care-muted: #646464;
   --care-line: #d9e3e7;
   --care-bg: #f5f9fa;
   --care-danger: #b42318;
   --care-success: #176b43;
-  font-family: "Inter", sans-serif;
+  font-family: var(--lc-sans, "Inter", sans-serif);
   color: var(--care-ink);
   width: 100%;
   max-width: 980px;
@@ -34,7 +34,7 @@
 #care-contact-form .care-form-heading h3 {
   margin: 0 0 7px;
   color: var(--care-ink);
-  font-family: "Inter", sans-serif;
+  font-family: var(--lc-serif, "Judson", Georgia, serif);
   font-size: 25px;
   font-weight: 600;
   line-height: 1.25;
@@ -61,13 +61,13 @@
   justify-content: space-between;
   gap: 8px;
   margin: 0 0 8px;
-  color: #2b414d;
+  color: #646464;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .015em;
 }
 #care-contact-form .care-required { color: var(--care-teal); }
-#care-contact-form .care-optional { color: #87959d; font-size: 11px; font-weight: 500; }
+#care-contact-form .care-optional { color: #646464; font-size: 11px; font-weight: 500; }
 
 #care-contact-form .care-control {
   display: block;
@@ -84,7 +84,7 @@
   transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
   box-shadow: none;
 }
-#care-contact-form .care-control::placeholder { color: #9aa8ae; opacity: 1; }
+#care-contact-form .care-control::placeholder { color: #646464; opacity: 1; }
 #care-contact-form .care-control:hover { border-color: #a9c2c8; }
 #care-contact-form .care-control:focus {
   border-color: var(--care-teal);
@@ -146,7 +146,7 @@
 
 #care-contact-form .care-form-footnote {
   margin: 12px 0 0;
-  color: #82919a;
+  color: #646464;
   font-size: 11px;
   line-height: 1.6;
   text-align: center;

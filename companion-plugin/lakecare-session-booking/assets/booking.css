@@ -1,7 +1,6 @@
 /*
  * Session Booking front-end styles.
- * Recolor from your theme by overriding the variables on .ssb-app, e.g.
- * .ssb-app { --ssb-accent: #7a3e2b; }
+ * Brand palette is shared with the LakeCare theme; override these variables only for a deliberate client theme.
  */
 .ssb-app {
 	--ssb-accent: #2A8E9C;

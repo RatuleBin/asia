@@ -12,7 +12,7 @@
 }
 .sustainability-page *,.sustainability-page *::before,.sustainability-page *::after { box-sizing: border-box; }
 .sustainability-page .sil-container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-.sustainability-page .sil-hero { position: relative; display: flex; align-items: center; min-height: clamp(490px, 58vw, 660px); overflow: hidden; isolation: isolate; background: #17373d; color: #fff; }
+.sustainability-page .sil-hero { position: relative; display: flex; align-items: center; min-height: clamp(490px, 58vw, 660px); overflow: hidden; isolation: isolate; background: #1F6D78; color: #fff; }
 .sustainability-page .sil-hero-media,.sustainability-page .sil-hero-shade { position: absolute; z-index: -1; inset: 0; }
 .sustainability-page .sil-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
 .sustainability-page .sil-hero-shade { background: linear-gradient(90deg,rgba(9,37,43,.88) 0%,rgba(11,55,62,.76) 46%,rgba(9,37,43,.28) 100%),linear-gradient(0deg,rgba(9,37,43,.28),transparent 60%); }
@@ -68,7 +68,7 @@
 .sustainability-page .sil-cta > p:not(.sil-cta-prompt) { max-width: 700px; margin: 16px auto 0; color: #e5f2f2; font: 400 1rem/1.75 var(--lc-sans); }
 .sustainability-page .sil-cta-prompt { margin: 24px 0 14px; color: #fff; font: 600 .9rem/1.4 var(--lc-sans); }
 .sustainability-page .sil-button-light { border-color: #fff; background: #fff; color: var(--sil-primary-dark); }
-.sustainability-page .sil-button-light:hover { border-color: #dceff0; background: #dceff0; color: #073f46; }
+.sustainability-page .sil-button-light:hover { border-color: #dceff0; background: #dceff0; color: #1F6D78; }
 .sustainability-page .sil-button-hero-primary { border-color: var(--sil-primary); background: var(--sil-primary); color: #fff; }
 .sustainability-page .sil-button-hero-primary:hover { border-color: var(--sil-primary-dark); background: var(--sil-primary-dark); color: #fff; }
 .sustainability-page .sil-button-hero-secondary { border-color: rgba(255,255,255,.72); background: rgba(255,255,255,.08); color: #fff; }

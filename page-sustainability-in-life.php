@@ -35,7 +35,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
       </div>
       <div class="sil-intro-copy">
         <p>Sustainability in Life is LakeCare’s personal and professional development division, created to equip individuals with the mindset, habits, life skills, and practical tools needed to thrive in every stage of life.</p>
-        <p>Whether navigating a life transition, entering the workforce, pursuing personal growth, or seeking greater balance and direction, our resources support long-term success and sustainable growth.</p>
+        <p>Whether navigating a life transition, entering the workforce, pursuing personal growth, or seeking greater balance and direction, our resources support long term success and sustainable growth.</p>
         <p>By combining personal development with professional readiness, we help individuals build strong foundations for life, leadership, and career success.</p>
       </div>
     </div>
@@ -57,7 +57,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
           <div class="sil-pathway-content">
             <span class="sil-pathway-number">Pathway 01</span>
             <h3>Personal Development</h3>
-            <p>Strengthen self-awareness, emotional intelligence, critical thinking, personal responsibility, and character. Develop the practical skills to navigate life’s challenges, build healthy relationships, make wise decisions, and move forward with confidence and purpose.</p>
+            <p>Strengthen self awareness, emotional intelligence, critical thinking, personal responsibility, and character. Develop the practical skills to navigate life’s challenges, build healthy relationships, make wise decisions, and move forward with confidence and purpose.</p>
             <div class="sil-programs">
               <h4>Programs include</h4>
               <ul>
@@ -76,7 +76,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
           <div class="sil-pathway-content">
             <span class="sil-pathway-number">Pathway 02</span>
             <h3>Professional Development</h3>
-            <p>Build the confidence, skills, and workplace readiness to achieve and sustain professional success. Through interactive learning and practical application, discover your strengths, communicate your value, navigate the hiring process, and develop habits for long-term career growth.</p>
+            <p>Build the confidence, skills, and workplace readiness to achieve and sustain professional success. Through interactive learning and practical application, discover your strengths, communicate your value, navigate the hiring process, and develop habits for long term career growth.</p>
             <div class="sil-programs">
               <h4>Programs include</h4>
               <ul>
