@@ -25,15 +25,22 @@ if (!defined('ABSPATH')) { exit; }
       <span class="lc-menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
     <nav id="primary-navigation" class="lc-primary-nav" aria-label="<?php esc_attr_e('Main navigation', 'lakecare'); ?>">
-      <?php
-      wp_nav_menu(array(
-          'theme_location' => 'primary',
-          'container' => false,
-          'menu_class' => 'lc-menu-list',
-          'fallback_cb' => false,
-          'depth' => 1,
-      ));
-      ?>
+      <ul class="lc-menu-list">
+        <li><a href="<?php echo esc_url(home_url('/')); ?>">Home</a></li>
+        <li><a href="<?php echo esc_url(home_url('/about-lakecare/')); ?>">About LakeCare</a></li>
+        <li><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">CAREFirst Academy</a></li>
+        <li><a href="<?php echo esc_url(home_url('/care-advocacy/')); ?>">CARE Advocacy</a></li>
+        <li class="menu-item-has-children"><a href="<?php echo esc_url(home_url('/care-next/')); ?>" aria-haspopup="true">CARE Next</a>
+          <ul class="sub-menu">
+            <li><a href="<?php echo esc_url(home_url('/care-next/care-faith/')); ?>">CARE Faith</a></li>
+            <li><a href="<?php echo esc_url(home_url('/care-next/care-community/')); ?>">CARE Community</a></li>
+            <li><a href="<?php echo esc_url(home_url('/care-next/sustainability-in-life/')); ?>">Sustainability in Life</a></li>
+            <li><a href="<?php echo esc_url(home_url('/care-next/the-care-project/')); ?>">The CARE Project</a></li>
+          </ul>
+        </li>
+        <li><a href="<?php echo esc_url(home_url('/care-media/')); ?>">CARE Media</a></li>
+        <li><a href="<?php echo esc_url(home_url('/booking-now/')); ?>">Booking Now</a></li>
+      </ul>
     </nav>
   </div>
 </header>
