@@ -93,7 +93,7 @@ get_header();
           <span class="cp-sec-num">Section 12</span><h2>12. Contact</h2><p>For questions regarding this Privacy Policy or LakeCare’s privacy practices across any division or program, please contact:</p>
           <div class="cp-contact-card"><h3>LAKECARE</h3><div class="cp-contact-links">
             <a href="mailto:info@lakecare.com" class="cp-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>info@lakecare.com</a>
-            <a href="https://lakecare.com" target="_blank" rel="noopener noreferrer" class="cp-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>lakecare.com</a>
+            <a href="<?php echo esc_url(home_url('/')); ?>" class="cp-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>lakecare.com</a>
           </div></div>
         </section>
       </article>
