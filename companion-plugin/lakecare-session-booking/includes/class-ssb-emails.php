@@ -185,8 +185,9 @@ final class SSB_Emails {
 			$start   = ( new DateTimeImmutable( $r->start_dt, $tz ) )->getTimestamp();
 			$created = ( new DateTimeImmutable( $r->created, $tz ) )->getTimestamp();
 			// Booked inside the reminder window: the confirmation already covers it.
-			if ( $created <= $start - $hours * HOUR_IN_SECONDS ) {
-				self::send( 'client_reminder', $r );
+			// Leave failed deliveries unmarked so the next hourly run can retry them.
+			if ( $created <= $start - $hours * HOUR_IN_SECONDS && ! self::send( 'client_reminder', $r ) ) {
+				continue;
 			}
 			$done[ $r->id ] = $start;
 		}
