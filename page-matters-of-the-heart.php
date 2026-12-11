@@ -20,7 +20,7 @@ $program_url = add_query_arg('inquiry_type', 'Matters of the Heart', home_url('/
   <section id="program-offerings" class="care-sec-padding"><div class="care-wrap">
     <div class="care-header-center"><h2>Program Offerings</h2><p>Begin with our complimentary introductory course or explore the premier Christ-centered spiritual and character formation program.</p></div>
     <div class="care-offerings-grid">
-      <article class="care-offering-card"><div><span class="care-offering-badge">Complimentary Introductory Course</span><h3>The Matter at Hand</h3><p>Discover the biblical foundation of genuine spiritual and character formation beyond outward behavior and religious performance.</p></div><div><button type="button" class="care-btn-line" data-open-course-modal>Request Free Course Access<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button></div></article>
+      <article class="care-offering-card"><div><span class="care-offering-badge">Complimentary Introductory Course</span><h3>The Matter at Hand</h3><p>Discover the biblical foundation of genuine spiritual and character formation beyond outward behavior and religious performance.</p></div><div><button type="button" class="care-btn-line" data-open-course-modal>Request Free Course Access<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button><noscript><p>To request course access, email <a href="mailto:info@lakecare.com">info@lakecare.com</a>. LakeCare will provide next steps; this site does not grant access.</p></noscript></div></article>
       <article class="care-offering-card is-premier"><div><span class="care-offering-badge">Premier Program</span><h3>Matters of the Heart</h3><p>A Christ-centered spiritual and character formation program designed to cultivate inward transformation, spiritual maturity, and Christlike character.</p></div><div><a href="#participation-options" class="care-btn-fill">Explore Participation Options<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div></article>
     </div>
   </div></section>
@@ -30,9 +30,9 @@ $program_url = add_query_arg('inquiry_type', 'Matters of the Heart', home_url('/
     <div class="care-tracks-grid">
       <article class="care-track-card"><div>
         <div class="care-track-header"><div class="care-track-icon" aria-hidden="true"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><span class="care-track-eyebrow">Individual Track</span></div>
-        <h3>Individual Participation</h3><p>Designed for believers seeking intentional, Christ-centered spiritual and character formation in their personal walk.</p>
-        <ul class="care-track-list"><li>Focused on inward renewal, spiritual maturity, and Christlike character</li><li>Cultivates self-awareness and healthier relationships</li><li>Accessible through our dedicated online learning platform</li></ul>
-      </div><div><div class="care-track-note">Program enrollment and learning access are hosted within our protected online learning environment.</div><a href="<?php echo esc_url($individual_url); ?>" class="care-btn-fill">Inquire for Individual Access</a></div></article>
+        <h3>Individual Participation</h3><p>Designed for believers seeking intentional, Christ-centered spiritual and character formation in their personal walk. Contact LakeCare to ask about individual enrollment and access.</p>
+        <ul class="care-track-list"><li>Focused on inward renewal, spiritual maturity, and Christlike character</li><li>Cultivates self-awareness and healthier relationships</li><li>Learning access details are provided directly by LakeCare after inquiry</li></ul>
+      </div><div><div class="care-track-note">This site does not enroll participants or unlock course access. LakeCare will share the appropriate next steps after you inquire.</div><a href="<?php echo esc_url($individual_url); ?>" class="care-btn-fill">Inquire for Individual Access</a></div></article>
 
       <article class="care-track-card is-org"><div>
         <div class="care-track-header"><div class="care-track-icon" aria-hidden="true"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><span class="care-track-eyebrow">Organizational Track</span></div>
@@ -50,10 +50,10 @@ $program_url = add_query_arg('inquiry_type', 'Matters of the Heart', home_url('/
       <span class="care-offering-badge">Complimentary Introductory Course</span>
       <h3 id="careFreeCourseTitle">Request Access to The Matter at Hand</h3>
       <p id="careFreeCourseDescription" class="care-modal-sub">Enter your name and email to prepare an access request addressed to LakeCare. Your details are not saved on this site; they are included in an email draft for you to review and send.</p>
-      <form id="careFreeCourseForm">
-        <div class="care-field"><label for="careRegFirstName">First Name</label><input type="text" id="careRegFirstName" class="care-input" name="first_name" autocomplete="given-name" required></div>
-        <div class="care-field"><label for="careRegLastName">Last Name</label><input type="text" id="careRegLastName" class="care-input" name="last_name" autocomplete="family-name" required></div>
-        <div class="care-field"><label for="careRegEmail">Email Address</label><input type="email" id="careRegEmail" class="care-input" name="email" autocomplete="email" required></div>
+      <form id="careFreeCourseForm" action="mailto:info@lakecare.com" method="post" enctype="text/plain">
+        <div class="care-field"><label for="careRegFirstName">First Name</label><input type="text" id="careRegFirstName" class="care-input" maxlength="100" name="first_name" autocomplete="given-name" required></div>
+        <div class="care-field"><label for="careRegLastName">Last Name</label><input type="text" id="careRegLastName" class="care-input" maxlength="100" name="last_name" autocomplete="family-name" required></div>
+        <div class="care-field"><label for="careRegEmail">Email Address</label><input type="email" id="careRegEmail" class="care-input" maxlength="254" name="email" autocomplete="email" required></div>
         <button type="submit" class="care-btn-fill care-submit-request">Prepare Access Request</button>
       </form>
       <div id="careFreeCourseStatus" class="care-access-notice" role="status" aria-live="polite" tabindex="-1"></div>

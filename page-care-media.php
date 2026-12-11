@@ -62,14 +62,14 @@ get_header();
         <button type="button" class="cm-btn-primary" data-cm-topic="Media / Press Inquiry"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Media Inquiries</button>
         <button type="button" class="cm-btn-secondary" data-cm-topic="Creative Collaboration">Creative Collaborations</button>
       </div>
-      <form id="cmInquiryForm" class="cm-inline-form">
+      <form id="cmInquiryForm" class="cm-inline-form" action="mailto:info@lakecare.com" method="post" enctype="text/plain">
         <div class="cm-form-row">
-          <div class="cm-form-group"><label for="cmName">Your Name</label><input type="text" id="cmName" class="cm-form-control" placeholder="Full name" required></div>
-          <div class="cm-form-group"><label for="cmEmail">Email Address</label><input type="email" id="cmEmail" class="cm-form-control" placeholder="you@example.com" required></div>
+          <div class="cm-form-group"><label for="cmName">Your Name</label><input type="text" id="cmName" name="name" class="cm-form-control" placeholder="Full name" maxlength="120" autocomplete="name" required></div>
+          <div class="cm-form-group"><label for="cmEmail">Email Address</label><input type="email" id="cmEmail" name="email" class="cm-form-control" placeholder="you@example.com" maxlength="254" autocomplete="email" required></div>
         </div>
-        <div class="cm-form-group"><label for="cmTopic">Inquiry Focus</label><select id="cmTopic" class="cm-form-control"><option value="Media / Press Inquiry">Media / Press Inquiry</option><option value="Creative Collaboration">Creative Collaboration</option><option value="Storytelling &amp; Community Voices">Storytelling &amp; Community Voices</option></select></div>
-        <div class="cm-form-group"><label for="cmMessage">Message</label><textarea id="cmMessage" rows="3" class="cm-form-control" placeholder="Share details about your media inquiry or creative collaboration idea..." required></textarea></div>
-        <div class="cm-form-footer"><span class="cm-form-note">Opens your email client addressed to info@lakecare.com.</span><button type="submit" class="cm-btn-primary">Send Inquiry</button></div>
+        <div class="cm-form-group"><label for="cmTopic">Inquiry Focus</label><select id="cmTopic" name="topic" class="cm-form-control"><option value="Media / Press Inquiry">Media / Press Inquiry</option><option value="Creative Collaboration">Creative Collaboration</option><option value="Storytelling &amp; Community Voices">Storytelling &amp; Community Voices</option></select></div>
+        <div class="cm-form-group"><label for="cmMessage">Message</label><textarea id="cmMessage" name="message" rows="3" class="cm-form-control" maxlength="1000" placeholder="Share details about your media inquiry or creative collaboration idea..." required></textarea></div>
+        <div class="cm-form-footer"><span class="cm-form-note">Opens your email client addressed to info@lakecare.com.</span><button type="submit" class="cm-btn-primary">Prepare Email</button></div>
       </form>
     </section>
   </div>

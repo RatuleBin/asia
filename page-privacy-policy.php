@@ -34,7 +34,7 @@ get_header();
         <section id="cp-sec-1" class="cp-section">
           <span class="cp-sec-num">Section 01</span><h2>1. Overview</h2>
           <p>LakeCare (“we,” “our,” or “us”) is committed to protecting your privacy across our entire organization. This Privacy Policy explains how LakeCare collects, uses, stores, and safeguards information when you visit our website, submit inquiries or forms, access our online learning platforms, license curriculum, or participate in any of our divisions, courses, workshops, consulting engagements, or community initiatives.</p>
-          <p>By accessing LakeCare websites, platforms, or services, you agree to the practices described in this Privacy Policy and our <a href="https://olive-koala-859332.hostingersite.com/terms-of-use/" class="cp-inline-link">Terms of Use</a>.</p>
+          <p>By accessing LakeCare websites, platforms, or services, you agree to the practices described in this Privacy Policy and our applicable Terms of Use.</p>
         </section>
 
         <section id="cp-sec-2" class="cp-section">

@@ -26,4 +26,4 @@ The supplied designs are implemented as scoped page styles with Inter and Judson
 2. Activate **LakeCare**.
 3. Visit **Pages** to edit the created page titles or publish state. Use the provided template files for page layout.
 
-The CARE Media inquiry form opens the visitor's configured email application addressed to `info@lakecare.com`. Partnership calls to action use the site's `/contact-us/` URL and expected inquiry query parameters.
+The Contact Us and CARE Media forms, plus the Matters of the Heart course-access request, prepare an email draft addressed to `info@lakecare.com`; visitors must review and send it themselves. The theme does not transmit or store these form details, send messages, enroll participants, or grant course access. The forms have a mail-client fallback and never put names or email addresses in HTTP query strings. Partnership calls to action use the local `/contact-us/` route with a non-sensitive inquiry-type value to preselect the form.

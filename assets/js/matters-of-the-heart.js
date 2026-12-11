@@ -75,14 +75,17 @@
       'Email: ' + email + '\n\nThank you.'
     );
     var mailto = 'mailto:info@lakecare.com?subject=' + subject + '&body=' + body;
+    var tooLong = mailto.length > 1800;
 
-    status.textContent = 'Your email app should open with an access request draft. Review and send it to complete your request. If it does not open, use this link: ';
+    status.textContent = tooLong
+      ? 'These details are too long to prefill reliably. Please email LakeCare directly: '
+      : 'Your email app should open with an access request draft. Review and send it to complete your request. If it does not open, use this link: ';
     var fallbackLink = document.createElement('a');
-    fallbackLink.href = mailto;
-    fallbackLink.textContent = 'Email LakeCare';
+    fallbackLink.href = tooLong ? 'mailto:info@lakecare.com' : mailto;
+    fallbackLink.textContent = tooLong ? 'Email LakeCare' : 'Open email draft';
     status.appendChild(fallbackLink);
     status.classList.add('is-visible');
     status.focus();
-    window.location.href = mailto;
+    if (!tooLong) window.location.href = mailto;
   });
 })();
