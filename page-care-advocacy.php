@@ -16,5 +16,20 @@ get_header();
   </div></div></section>
 
   <section class="care-sec-padding" style="padding-bottom:84px!important"><div class="care-wrap"><div class="care-premier-box"><div><span class="care-premier-kicker">Our Premier Program</span><h2>Matters of the Heart</h2><p>A Christ-centered spiritual and character formation program designed to help individuals recognize and address internal barriers to spiritual growth and cultivate Christlike character.</p></div><div class="care-premier-actions"><a href="<?php echo esc_url(home_url('/matters-of-the-heart/')); ?>" class="care-btn-fill">Explore Matters of the Heart<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a><a href="<?php echo esc_url(home_url('/partnership/')); ?>" class="care-btn-line">Explore Programs &amp; Services</a></div></div></div></section>
+
+  <section id="care-advocacy-intake" class="lc-advocacy-intake" aria-labelledby="lc-advocacy-intake-title">
+    <div class="care-wrap">
+      <div class="lc-advocacy-intake-heading">
+        <span class="care-premier-kicker">Churches &amp; faith-based organizations</span>
+        <h2 id="lc-advocacy-intake-title">Explore an organizational pathway.</h2>
+        <p>Share your organization’s focus and the programs you’re interested in. Our team can follow up about appropriate next steps.</p>
+      </div>
+      <?php if (shortcode_exists('care_intake_form')) : ?>
+        <?php echo do_shortcode('[care_intake_form]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted LakeCare Forms shortcode output. ?>
+      <?php else : ?>
+        <div class="lc-advocacy-intake-fallback"><p>The organizational intake form is not available right now. Please contact LakeCare and mention CARE Advocacy.</p><a href="<?php echo esc_url(add_query_arg('inquiry_type', 'Program Partnership', home_url('/contact-us/')) . '#care-contact-form'); ?>">Contact LakeCare</a></div>
+      <?php endif; ?>
+    </div>
+  </section>
 </main>
 <?php get_footer(); ?>

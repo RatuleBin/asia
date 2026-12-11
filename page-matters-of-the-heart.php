@@ -4,6 +4,7 @@ if (!defined('ABSPATH')) { exit; }
 get_header();
 $individual_url = add_query_arg('inquiry_type', 'Matters of the Heart - Individual', home_url('/contact-us/')) . '#care-contact-form';
 $program_url = add_query_arg('inquiry_type', 'Matters of the Heart', home_url('/contact-us/')) . '#care-contact-form';
+$course_url = add_query_arg('inquiry_type', 'Free Course Access - The Matter at Hand', home_url('/contact-us/')) . '#care-contact-form';
 ?>
 <main id="main-content" class="lakecare-page care-moth-2027">
   <section class="care-hero-sec"><div class="care-wrap"><div class="care-hero-grid">
@@ -20,7 +21,7 @@ $program_url = add_query_arg('inquiry_type', 'Matters of the Heart', home_url('/
   <section id="program-offerings" class="care-sec-padding"><div class="care-wrap">
     <div class="care-header-center"><h2>Program Offerings</h2><p>Begin with our complimentary introductory course or explore the premier Christ-centered spiritual and character formation program.</p></div>
     <div class="care-offerings-grid">
-      <article class="care-offering-card"><div><span class="care-offering-badge">Complimentary Introductory Course</span><h3>The Matter at Hand</h3><p>Discover the biblical foundation of genuine spiritual and character formation beyond outward behavior and religious performance.</p></div><div><button type="button" class="care-btn-line" data-open-course-modal>Request Free Course Access<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button><noscript><p>To request course access, email <a href="mailto:info@lakecare.com">info@lakecare.com</a>. LakeCare will provide next steps; this site does not grant access.</p></noscript></div></article>
+      <article class="care-offering-card"><div><span class="care-offering-badge">Complimentary Introductory Course</span><h3>The Matter at Hand</h3><p>Discover the biblical foundation of genuine spiritual and character formation beyond outward behavior and religious performance.</p></div><div><a href="<?php echo esc_url($course_url); ?>" class="care-btn-line">Request Free Course Access<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div></article>
       <article class="care-offering-card is-premier"><div><span class="care-offering-badge">Premier Program</span><h3>Matters of the Heart</h3><p>A Christ-centered spiritual and character formation program designed to cultivate inward transformation, spiritual maturity, and Christlike character.</p></div><div><a href="#participation-options" class="care-btn-fill">Explore Participation Options<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a></div></article>
     </div>
   </div></section>
@@ -44,20 +45,5 @@ $program_url = add_query_arg('inquiry_type', 'Matters of the Heart', home_url('/
 
   <section class="care-sec-padding"><div class="care-wrap"><div class="care-cta-box"><h2>Connect With LakeCare</h2><p>Have questions about individual enrollment or organizational implementation? Reach out to our team for guidance on the appropriate next step.</p><a href="<?php echo esc_url($program_url); ?>" class="care-btn-fill">Request Program Information</a></div></div></section>
 
-  <div id="careFreeCourseModal" class="care-modal-backdrop" aria-hidden="true" data-course-modal>
-    <section class="care-modal-card" role="dialog" aria-modal="true" aria-labelledby="careFreeCourseTitle" aria-describedby="careFreeCourseDescription" tabindex="-1">
-      <button type="button" class="care-modal-close" aria-label="Close registration window" data-close-course-modal>&times;</button>
-      <span class="care-offering-badge">Complimentary Introductory Course</span>
-      <h3 id="careFreeCourseTitle">Request Access to The Matter at Hand</h3>
-      <p id="careFreeCourseDescription" class="care-modal-sub">Enter your name and email to prepare an access request addressed to LakeCare. Your details are not saved on this site; they are included in an email draft for you to review and send.</p>
-      <form id="careFreeCourseForm" action="mailto:info@lakecare.com" method="post" enctype="text/plain">
-        <div class="care-field"><label for="careRegFirstName">First Name</label><input type="text" id="careRegFirstName" class="care-input" maxlength="100" name="first_name" autocomplete="given-name" required></div>
-        <div class="care-field"><label for="careRegLastName">Last Name</label><input type="text" id="careRegLastName" class="care-input" maxlength="100" name="last_name" autocomplete="family-name" required></div>
-        <div class="care-field"><label for="careRegEmail">Email Address</label><input type="email" id="careRegEmail" class="care-input" maxlength="254" name="email" autocomplete="email" required></div>
-        <button type="submit" class="care-btn-fill care-submit-request">Prepare Access Request</button>
-      </form>
-      <div id="careFreeCourseStatus" class="care-access-notice" role="status" aria-live="polite" tabindex="-1"></div>
-    </section>
-  </div>
 </main>
 <?php get_footer(); ?>
