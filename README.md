@@ -1,12 +1,12 @@
 # LakeCare WordPress Theme
 
-A lightweight, full-bleed WordPress theme for the supplied LakeCare pages. The theme provides three dedicated page templates and creates the corresponding published pages the first time the theme is activated:
+A lightweight, full-bleed WordPress theme for the supplied LakeCare pages. The theme provides dedicated page templates and creates the corresponding published pages the first time the theme is activated:
 
 - **Home** — `/`
 - **About LakeCare** — `/about-lakecare/`
-- **CareFirst Academy** — `/carefirst-academy/`
+- **CAREFirst Academy** — `/carefirst-academy/`
 - **CARE Advocacy** — `/care-advocacy/`
-- **CARE Next** — `/care-next/`
+- **CARE Next** — `/care-next/` (menu dropdown: CARE Faith, CARE Community, Sustainability in Life, The CARE Project)
 - **CARE Media** — `/care-media/`
 - **Booking Now** — `/booking-now/`
 - **Partnerships** — `/partnership/`
