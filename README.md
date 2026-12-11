@@ -1,8 +1,10 @@
 # LakeCare WordPress Theme
 
-A lightweight, full-bleed WordPress theme for the supplied LakeCare pages. The theme provides dedicated page templates and creates the corresponding published pages the first time the theme is activated:
+A lightweight, full-bleed WordPress theme for the supplied LakeCare pages. The theme provides dedicated page templates and creates or reconciles the corresponding published pages on activation and during versioned structure updates:
 
 - **Home** — `/`
+- **About Us** — `/about-us/`
+- **Our Team** — `/our-team/`
 - **About LakeCare** — `/about-lakecare/`
 - **CAREFirst Academy** — `/carefirst-academy/`
 - **CARE Advocacy** — `/care-advocacy/`
@@ -18,7 +20,7 @@ A lightweight, full-bleed WordPress theme for the supplied LakeCare pages. The t
 - **Contact Us** — `/contact-us/`
 - **Privacy Policy** — `/privacy-policy/`
 
-The supplied designs are implemented as scoped page styles with a shared LakeCare palette (primary `#2A8E9C`, secondary `#646464`), Inter and Judson typography, and responsive layouts. About LakeCare, CARE Faith, CARE Community, The CARE Project, and Matters of the Heart use dedicated page templates. The Contact Us page and CARE Media inquiry links use the LakeCare Forms contact form; CARE Advocacy includes the supplied organizational intake form. The icon logo is used in the masthead; the supplied full CARE wordmark and “Rooted in healing, built for growth.” tagline appear in the footer. The Privacy Policy uses its dedicated responsive document template and table of contents. The theme provisions the requested main navigation and footer links, creates the named pages when missing, and sets Home as the front page only when no front page is already configured. Existing page content is preserved. Templates are assigned when a page has no template, while Booking Now is set to its dedicated template to ensure the booking widget renders; the Session Booking companion plugin must also be installed and active.
+The supplied designs are implemented as scoped page styles with a shared LakeCare palette (primary `#2A8E9C`, secondary `#646464`), Inter and Judson typography, and responsive layouts. About Us, Our Team, About LakeCare, CARE Faith, CARE Community, The CARE Project, and Matters of the Heart use dedicated page templates. The Contact Us page and CARE Media inquiry links use the LakeCare Forms contact form; CARE Advocacy includes the supplied organizational intake form. The icon logo is used in the masthead; the supplied full CARE wordmark and “Rooted in healing, built for growth.” tagline appear in the footer. The Privacy Policy uses its dedicated responsive document template and table of contents. The theme provisions the requested main navigation and footer links, creates the named pages when missing, and sets Home as the front page only when no front page is already configured. Existing page content is preserved. During versioned structure migrations, theme-managed pages are reconciled to their dedicated theme templates even if a page builder or stale template had previously been selected—one cause of changes not appearing on the public pages. The Session Booking companion plugin must also be installed and active for the booking widget.
 
 ## Install
 

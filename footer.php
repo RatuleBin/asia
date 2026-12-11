@@ -10,6 +10,9 @@
     <div class="lc-footer-column">
       <h2>Explore</h2>
       <ul>
+        <li><a href="<?php echo esc_url(home_url('/about-us/')); ?>">About Us</a></li>
+        <li><a href="<?php echo esc_url(home_url('/about-lakecare/')); ?>">About LakeCare</a></li>
+        <li><a href="<?php echo esc_url(home_url('/our-team/')); ?>">Our Team</a></li>
         <li><a href="<?php echo esc_url(home_url('/partnership/')); ?>">Partnerships</a></li>
         <li><a href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact Us</a></li>
       </ul>
