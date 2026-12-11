@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Session Booking
  * Description: Appointment booking for discovery calls and one-on-one sessions. Add it to any page with the shortcode [session_booking].
- * Version: 1.5.2
+ * Version: 1.5.3
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSB_VERSION', '1.5.2' );
+define( 'SSB_VERSION', '1.5.3' );
 define( 'SSB_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ssb-emails.php';

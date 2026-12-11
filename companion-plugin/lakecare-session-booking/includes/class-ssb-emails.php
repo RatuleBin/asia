@@ -47,7 +47,7 @@ final class SSB_Emails {
 			'from_name'      => '',
 			'from_email'     => '',
 			'reply_to'       => '',
-			'color'          => '#137a87',
+			'color'          => '#2A8E9C',
 			'logo'           => '',
 			'footer'         => "{site_name}\n{site_url}",
 			'reminder_hours' => 24,
@@ -115,7 +115,7 @@ final class SSB_Emails {
 			$cur['from_name']  = sanitize_text_field( $in['from_name'] ?? '' );
 			$cur['from_email'] = sanitize_email( $in['from_email'] ?? '' );
 			$cur['reply_to']   = sanitize_email( $in['reply_to'] ?? '' );
-			$cur['color']      = sanitize_hex_color( $in['color'] ?? '' ) ?: '#137a87';
+			$cur['color']      = sanitize_hex_color( $in['color'] ?? '' ) ?: '#2A8E9C';
 			$cur['logo']       = esc_url_raw( $in['logo'] ?? '' );
 			$cur['footer']     = sanitize_textarea_field( $in['footer'] ?? '' );
 		} elseif ( isset( $tpl[ $tab ] ) ) {
@@ -288,7 +288,7 @@ final class SSB_Emails {
 	private static function rows_block( $rows, $color ) {
 		$h = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;background:' . esc_attr( self::tint( $color, 0.9 ) ) . ';border-radius:8px;"><tr><td style="padding:16px 20px 6px;">';
 		foreach ( $rows as $label => $value ) {
-			$h .= '<div style="margin:0 0 12px;"><div style="font-size:13px;color:#526a6e;">' . esc_html( $label ) . '</div><div style="font-weight:600;">' . nl2br( esc_html( $value ) ) . '</div></div>';
+			$h .= '<div style="margin:0 0 12px;"><div style="font-size:13px;color:#646464;">' . esc_html( $label ) . '</div><div style="font-weight:600;">' . nl2br( esc_html( $value ) ) . '</div></div>';
 		}
 		return $h . '</td></tr></table>';
 	}
@@ -302,7 +302,7 @@ final class SSB_Emails {
 		$s     = self::get();
 		$t     = $s['templates'][ $key ];
 		$v     = self::values( $b );
-		$color = sanitize_hex_color( $s['color'] ) ?: '#137a87';
+		$color = sanitize_hex_color( $s['color'] ) ?: '#2A8E9C';
 		$info  = trim( (string) SSB::settings()['meeting_info'] );
 		if ( '' === $info && $sample_info ) {
 			$info = 'Your meeting link, phone number or address appears here. Set it under Bookings > Settings > Meeting details.';
@@ -341,7 +341,7 @@ final class SSB_Emails {
 
 		$meeting = '';
 		if ( '' !== $info ) {
-			$meeting = '<h2 style="margin:0 0 8px;font-family:Judson,Georgia,serif;font-size:20px;line-height:1.3;color:#15292d;">How to join</h2><div style="margin:0 0 20px;">' . nl2br( esc_html( $info ) ) . '</div>';
+			$meeting = '<h2 style="margin:0 0 8px;font-family:Judson,Georgia,serif;font-size:20px;line-height:1.3;color:#646464;">How to join</h2><div style="margin:0 0 20px;">' . nl2br( esc_html( $info ) ) . '</div>';
 		}
 
 		$cal_url = add_query_arg( [
@@ -396,11 +396,11 @@ final class SSB_Emails {
 			. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' . esc_attr( self::tint( $color, 0.94 ) ) . ';"><tr><td align="center" style="padding:28px 12px;">'
 			. '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">'
 			. '<tr><td style="background:' . esc_attr( $color ) . ';padding:24px 32px;">' . $head . '</td></tr>'
-			. '<tr><td style="padding:32px 32px 16px;font-family:' . $font . ';font-size:16px;line-height:1.6;color:#15292d;">'
-			. '<h1 style="margin:0 0 20px;font-family:Judson,Georgia,serif;font-size:28px;line-height:1.25;color:#15292d;">' . $heading . '</h1>'
+			. '<tr><td style="padding:32px 32px 16px;font-family:' . $font . ';font-size:16px;line-height:1.6;color:#646464;">'
+			. '<h1 style="margin:0 0 20px;font-family:Judson,Georgia,serif;font-size:28px;line-height:1.25;color:#646464;">' . $heading . '</h1>'
 			. $body
 			. '</td></tr>'
-			. '<tr><td style="padding:20px 32px;background:' . esc_attr( self::tint( $color, 0.94 ) ) . ';font-family:' . $font . ';font-size:13px;line-height:1.5;color:#526a6e;">' . $footer . '</td></tr>'
+			. '<tr><td style="padding:20px 32px;background:' . esc_attr( self::tint( $color, 0.94 ) ) . ';font-family:' . $font . ';font-size:13px;line-height:1.5;color:#646464;">' . $footer . '</td></tr>'
 			. '</table></td></tr></table></body></html>';
 
 		// Plain-text version for mail apps that do not show HTML.
@@ -555,7 +555,7 @@ final class SSB_Emails {
 						<tr><th><label for="ssb_from_name">From name</label></th><td><input type="text" class="regular-text" id="ssb_from_name" name="<?php echo esc_attr( self::OPT ); ?>[from_name]" value="<?php echo esc_attr( $s['from_name'] ); ?>" placeholder="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"></td></tr>
 						<tr><th><label for="ssb_from_email">From email</label></th><td><input type="email" class="regular-text" id="ssb_from_email" name="<?php echo esc_attr( self::OPT ); ?>[from_email]" value="<?php echo esc_attr( $s['from_email'] ); ?>" placeholder="Leave empty to use your site default"><p class="description">Use an address on your own domain, such as hello@yourdomain.com, so messages are less likely to land in spam.</p></td></tr>
 						<tr><th><label for="ssb_reply_to">Reply-to email</label></th><td><input type="email" class="regular-text" id="ssb_reply_to" name="<?php echo esc_attr( self::OPT ); ?>[reply_to]" value="<?php echo esc_attr( $s['reply_to'] ); ?>" placeholder="<?php echo esc_attr( SSB::settings()['admin_email'] ); ?>"><p class="description">Where client replies go. Defaults to your admin email under Bookings &rarr; Settings.</p></td></tr>
-						<tr><th><label for="ssb_color">Brand color</label></th><td><input type="color" id="ssb_color" name="<?php echo esc_attr( self::OPT ); ?>[color]" value="<?php echo esc_attr( sanitize_hex_color( $s['color'] ) ?: '#137a87' ); ?>"></td></tr>
+						<tr><th><label for="ssb_color">Brand color</label></th><td><input type="color" id="ssb_color" name="<?php echo esc_attr( self::OPT ); ?>[color]" value="<?php echo esc_attr( sanitize_hex_color( $s['color'] ) ?: '#2A8E9C' ); ?>"></td></tr>
 						<tr><th><label for="ssb_logo">Logo URL</label></th><td><input type="url" class="regular-text" id="ssb_logo" name="<?php echo esc_attr( self::OPT ); ?>[logo]" value="<?php echo esc_attr( $s['logo'] ); ?>" placeholder="https://"><p class="description">Optional. Shown in the colored header, about 40px tall. Without it, your site name is shown.</p></td></tr>
 						<tr><th><label for="ssb_footer">Footer text</label></th><td><textarea id="ssb_footer" rows="3" class="large-text" name="<?php echo esc_attr( self::OPT ); ?>[footer]"><?php echo esc_textarea( $s['footer'] ); ?></textarea><p class="description">Shown at the bottom of every email. You can use {site_name} and {site_url}.</p></td></tr>
 					</table>
