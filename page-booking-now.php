@@ -12,7 +12,13 @@ get_header();
     </div></section>
     <div class="lc-booking-inner lc-booking-widget">
       <?php if (shortcode_exists('session_booking')) : ?>
-        <?php the_content(); ?>
+        <?php
+        $booking_content = (string) get_post_field('post_content', get_the_ID());
+        the_content();
+        if (!has_shortcode($booking_content, 'session_booking')) {
+            echo do_shortcode('[session_booking]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output is trusted plugin HTML.
+        }
+        ?>
       <?php else : ?>
         <section class="lc-booking-unavailable" role="status" aria-labelledby="lc-booking-unavailable-title">
           <h2 id="lc-booking-unavailable-title">Online booking is being set up</h2>

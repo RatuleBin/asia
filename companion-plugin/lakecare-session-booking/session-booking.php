@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Session Booking
  * Description: Appointment booking for discovery calls and one-on-one sessions. Add it to any page with the shortcode [session_booking].
- * Version: 1.5.3
+ * Version: 1.5.4
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSB_VERSION', '1.5.3' );
+define( 'SSB_VERSION', '1.5.4' );
 define( 'SSB_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ssb-emails.php';
@@ -23,6 +23,8 @@ register_deactivation_hook( __FILE__, function () {
 add_action( 'plugins_loaded', [ 'SSB', 'init' ] );
 
 final class SSB {
+
+	private static $assets_localized = false;
 
 	/* ------------------------------------------------------------------ *
 	 * Setup
@@ -36,6 +38,7 @@ final class SSB {
 		add_filter( 'manage_ssb_session_posts_columns', [ __CLASS__, 'cols' ] );
 		add_action( 'manage_ssb_session_posts_custom_column', [ __CLASS__, 'col_val' ], 10, 2 );
 		add_shortcode( 'session_booking', [ __CLASS__, 'shortcode' ] );
+		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'enqueue_frontend_assets' ], 5 );
 		add_action( 'wp_ajax_ssb_slots', [ __CLASS__, 'ajax_slots' ] );
 		add_action( 'wp_ajax_nopriv_ssb_slots', [ __CLASS__, 'ajax_slots' ] );
 		add_action( 'wp_ajax_ssb_book', [ __CLASS__, 'ajax_book' ] );
@@ -464,48 +467,65 @@ final class SSB {
 	 * Front end
 	 * ------------------------------------------------------------------ */
 
-	public static function shortcode( $atts ) {
-		$a = shortcode_atts( [ 'service' => '' ], $atts );
+	/** Enqueue the widget before wp_head on normal shortcode pages and the dedicated booking page. */
+	public static function enqueue_frontend_assets() {
+		if ( is_admin() || ! is_singular() ) {
+			return;
+		}
+		global $post;
+		$has_shortcode = $post instanceof WP_Post && has_shortcode( $post->post_content, 'session_booking' );
+		if ( ! is_page( 'booking-now' ) && ! $has_shortcode ) {
+			return;
+		}
+		self::enqueue_assets();
+	}
+
+	private static function enqueue_assets() {
 		if ( apply_filters( 'ssb_load_google_fonts', true ) ) {
 			wp_enqueue_style( 'ssb-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Judson:wght@400;700&display=swap', [], null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
 		}
 		wp_enqueue_style( 'ssb', SSB_URL . 'assets/booking.css', [], SSB_VERSION );
 		wp_enqueue_script( 'ssb', SSB_URL . 'assets/booking.js', [], SSB_VERSION, true );
 
-		static $localized = false;
-		if ( ! $localized ) {
-			$localized = true;
-			$s         = self::settings();
-			$tz        = wp_timezone();
-			$now       = new DateTimeImmutable( 'now', $tz );
-			$services  = [];
-			foreach ( self::services() as $id => $svc ) {
-				if ( $svc['enabled'] ) {
-					$services[] = [
-						'id'       => $id,
-						'slug'     => $svc['slug'],
-						'name'     => $svc['name'],
-						'subtitle' => $svc['subtitle'],
-						'tag'      => $svc['tag'],
-						'duration' => $svc['duration'],
-						'prereq'   => $svc['prereq'],
-						'summary'  => $svc['summary'],
-						'points'   => $svc['points'],
-					];
-				}
-			}
-			wp_localize_script( 'ssb', 'SSBData', [
-				'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
-				'privacyUrl' => home_url( '/privacy-policy/' ),
-				'nonce'      => wp_create_nonce( 'ssb_nonce' ),
-				'services' => $services,
-				'days'     => array_map( 'intval', $s['days'] ),
-				'blocked'  => self::blocked_dates(),
-				'today'    => $now->format( 'Y-m-d' ),
-				'maxDate'  => $now->modify( '+' . (int) $s['max_days'] . ' days' )->format( 'Y-m-d' ),
-				'tzLabel'  => $tz->getName(),
-			] );
+		if ( self::$assets_localized ) {
+			return;
 		}
+		self::$assets_localized = true;
+		$s         = self::settings();
+		$tz        = wp_timezone();
+		$now       = new DateTimeImmutable( 'now', $tz );
+		$services  = [];
+		foreach ( self::services() as $id => $svc ) {
+			if ( $svc['enabled'] ) {
+				$services[] = [
+					'id'       => $id,
+					'slug'     => $svc['slug'],
+					'name'     => $svc['name'],
+					'subtitle' => $svc['subtitle'],
+					'tag'      => $svc['tag'],
+					'duration' => $svc['duration'],
+					'prereq'   => $svc['prereq'],
+					'summary'  => $svc['summary'],
+					'points'   => $svc['points'],
+				];
+			}
+		}
+		wp_localize_script( 'ssb', 'SSBData', [
+			'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+			'privacyUrl' => home_url( '/privacy-policy/' ),
+			'nonce'     => wp_create_nonce( 'ssb_nonce' ),
+			'services'  => $services,
+			'days'      => array_map( 'intval', $s['days'] ),
+			'blocked'   => self::blocked_dates(),
+			'today'     => $now->format( 'Y-m-d' ),
+			'maxDate'   => $now->modify( '+' . (int) $s['max_days'] . ' days' )->format( 'Y-m-d' ),
+			'tzLabel'   => $tz->getName(),
+		] );
+	}
+
+	public static function shortcode( $atts ) {
+		$a = shortcode_atts( [ 'service' => '' ], $atts );
+		self::enqueue_assets();
 		return '<div class="ssb-app" data-service="' . esc_attr( sanitize_key( $a['service'] ) ) . '"></div><noscript><p class="ssb-noscript">Online booking needs JavaScript. <a href="' . esc_url( home_url( '/contact-us/' ) ) . '">Contact LakeCare</a> to ask about scheduling.</p></noscript>';
 	}
 
