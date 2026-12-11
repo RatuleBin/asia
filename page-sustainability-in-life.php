@@ -10,7 +10,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
 <main id="main-content" class="lakecare-page sustainability-page">
   <section class="sil-hero" aria-labelledby="sil-title">
     <div class="sil-hero-media" aria-hidden="true">
-      <img src="https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/05/steptodown.com162111.jpg" alt="" fetchpriority="high" decoding="async">
+      <img src="<?php echo esc_url(get_theme_file_uri('/assets/images/sustainability-life-hero.jpg')); ?>" alt="" fetchpriority="high" decoding="async">
     </div>
     <div class="sil-hero-shade" aria-hidden="true"></div>
     <div class="sil-hero-content">
@@ -19,14 +19,20 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
       <p class="sil-hero-subtitle">Personal &amp; Professional Development</p>
       <p class="sil-hero-values">Personal Growth <span aria-hidden="true">·</span> Professional Readiness <span aria-hidden="true">·</span> Leadership <span aria-hidden="true">·</span> Sustainable Success</p>
       <p class="sil-hero-copy">Practical pathways to help you thrive through every stage of life, work, and leadership.</p>
+      <div class="sil-hero-actions">
+        <a class="sil-button sil-button-hero-primary" href="#sil-pathways">Explore our pathways <span aria-hidden="true">→</span></a>
+        <a class="sil-button sil-button-hero-secondary" href="<?php echo esc_url($workshop_url); ?>">Request a workshop</a>
+      </div>
     </div>
     <a class="sil-scroll-cue" href="#sil-pathways" aria-label="Explore our pathways"><span aria-hidden="true">↓</span></a>
   </section>
 
   <section class="sil-intro" aria-labelledby="sil-intro-title">
     <div class="sil-container sil-intro-inner">
-      <div class="sil-section-label">A stronger foundation for what comes next</div>
-      <h2 id="sil-intro-title">Growth that lasts—in life and in work.</h2>
+      <div class="sil-intro-heading">
+        <div class="sil-section-label">A stronger foundation for what comes next</div>
+        <h2 id="sil-intro-title">Growth that lasts—in life and in work.</h2>
+      </div>
       <div class="sil-intro-copy">
         <p>Sustainability in Life is LakeCare’s personal and professional development division, created to equip individuals with the mindset, habits, life skills, and practical tools needed to thrive in every stage of life.</p>
         <p>Whether navigating a life transition, entering the workforce, pursuing personal growth, or seeking greater balance and direction, our resources support long-term success and sustainable growth.</p>
@@ -46,7 +52,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
       <div class="sil-pathway-list">
         <article class="sil-pathway" id="personal-development">
           <div class="sil-pathway-image">
-            <img src="https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/05/steptodown.com885289.jpg" alt="A person taking part in a personal growth activity" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url(get_theme_file_uri('/assets/images/sustainability-personal-development.jpg')); ?>" alt="A mentor listening as a young adult reflects on personal goals" loading="lazy" decoding="async">
           </div>
           <div class="sil-pathway-content">
             <span class="sil-pathway-number">Pathway 01</span>
@@ -65,7 +71,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
 
         <article class="sil-pathway sil-pathway-reversed" id="professional-development">
           <div class="sil-pathway-image">
-            <img src="https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/04/steptodown.com962407.jpg" alt="A professional development and career-readiness setting" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url(get_theme_file_uri('/assets/images/sustainability-professional-development.jpg')); ?>" alt="A career coach helping a learner practice workplace communication" loading="lazy" decoding="async">
           </div>
           <div class="sil-pathway-content">
             <span class="sil-pathway-number">Pathway 02</span>
