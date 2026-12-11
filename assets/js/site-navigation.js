@@ -14,7 +14,7 @@
   });
 
   navigation.addEventListener('click', function (event) {
-    if (event.target.closest('a') && window.matchMedia('(max-width: 920px)').matches) {
+    if (event.target.closest('a') && window.matchMedia('(max-width: 1080px)').matches) {
       setMenuOpen(false);
     }
   });
@@ -34,7 +34,7 @@
   });
 
   window.addEventListener('resize', function () {
-    if (!window.matchMedia('(max-width: 920px)').matches) {
+    if (!window.matchMedia('(max-width: 1080px)').matches) {
       setMenuOpen(false);
     }
   });
