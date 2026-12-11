@@ -2,7 +2,7 @@
 /** Template Name: CARE Faith */
 if (!defined('ABSPATH')) { exit; }
 get_header();
-$workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/contact-us/')) . '#contact-form';
+$workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/contact-us/')) . '#care-contact-form';
 ?>
 <main id="main-content" class="lakecare-page care-faith-2027">
   <section class="care-hero-sec">

@@ -2,7 +2,7 @@
 /** Template Name: CARE Community */
 if (!defined('ABSPATH')) { exit; }
 get_header();
-$workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/contact-us/')) . '#contact-form';
+$workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/contact-us/')) . '#care-contact-form';
 ?>
 <main id="main-content" class="lakecare-page care-community-2027">
   <section class="care-hero"><div class="care-container">

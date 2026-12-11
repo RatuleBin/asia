@@ -647,9 +647,10 @@ final class SSB {
 			wp_die( 'Not allowed.' );
 		}
 		global $wpdb;
-		$id = (int) ( $_GET['id'] ?? 0 );
+		$id = isset( $_POST['id'] ) && is_scalar( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0;
 		check_admin_referer( 'ssb_status_' . $id );
-		$to = sanitize_key( $_GET['to'] ?? '' );
+		$to_value = $_POST['to'] ?? '';
+		$to       = is_string( $to_value ) ? sanitize_key( wp_unslash( $to_value ) ) : '';
 
 		if ( 'delete' === $to ) {
 			$wpdb->delete( self::table(), [ 'id' => $id ] );
@@ -691,9 +692,14 @@ final class SSB {
 				<?php foreach ( $rows as $r ) :
 					$ts = ( new DateTimeImmutable( $r->start_dt, wp_timezone() ) )->getTimestamp();
 					$act = function ( $to, $label ) use ( $r ) {
-						$url = wp_nonce_url( admin_url( 'admin-post.php?action=ssb_status&id=' . $r->id . '&to=' . $to ), 'ssb_status_' . $r->id );
-						$js  = 'delete' === $to ? ' onclick="return confirm(\'Delete this booking?\')"' : '';
-						return '<a href="' . esc_url( $url ) . '"' . $js . '>' . esc_html( $label ) . '</a>';
+						$action  = admin_url( 'admin-post.php' );
+						$nonce   = wp_nonce_field( 'ssb_status_' . $r->id, '_wpnonce', true, false );
+						$confirm = 'delete' === $to ? ' onsubmit="return confirm(&quot;Delete this booking?&quot;)"' : '';
+						return '<form method="post" action="' . esc_url( $action ) . '" style="display:inline"' . $confirm . '>'
+							. '<input type="hidden" name="action" value="ssb_status">'
+							. '<input type="hidden" name="id" value="' . esc_attr( $r->id ) . '">'
+							. '<input type="hidden" name="to" value="' . esc_attr( $to ) . '">' . $nonce
+							. '<button type="submit" class="button-link">' . esc_html( $label ) . '</button></form>';
 					};
 					?>
 					<tr>
