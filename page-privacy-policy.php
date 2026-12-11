@@ -8,7 +8,7 @@ get_header();
     <header class="cp-header">
       <span class="cp-pill">LakeCare &bull; Organizational Policy</span>
       <h1>Privacy Policy</h1>
-      <div class="cp-meta-bar"><span><strong>Effective Date:</strong> 13/04/2026</span></div>
+      <div class="cp-meta-bar"><span><strong>Effective Date:</strong> 11/12/2026</span></div>
     </header>
 
     <div class="cp-layout">
@@ -44,12 +44,13 @@ get_header();
             <div class="cp-sub-box"><h3>Personal &amp; Organizational Information</h3><p>When you complete a form, register for an account or course, submit a partnership or licensing inquiry, or contact LakeCare, we may collect:</p><ul class="cp-list"><li>Full name</li><li>Email address</li><li>Phone number</li><li>City, state, or region</li><li>Organization name, role, and partnership details (where applicable)</li><li>Voluntary intake, inquiry, or reflection responses</li></ul></div>
             <div class="cp-sub-box"><h3>Billing &amp; Transaction Information</h3><p>When you enroll in a paid offering or execute a licensing agreement through LakeCare:</p><ul class="cp-list"><li>Transactions are processed through secure, PCI-compliant third-party payment providers</li><li>LakeCare does not store full credit card or banking credentials on our servers</li></ul></div>
             <div class="cp-sub-box"><h3>Website &amp; Platform Usage Information</h3><p>When you browse our website or access our online learning portals, we may automatically collect:</p><ul class="cp-list"><li>IP address and general location</li><li>Browser type, device type, and operating system</li><li>Pages viewed and navigation paths</li><li>Session duration and technical diagnostics</li></ul><p>This information helps LakeCare maintain security, performance, and usability across our digital properties.</p></div>
+            <div class="cp-sub-box"><h3>Appointment Booking Information</h3><p>If you use the Session Booking form, the site stores your name, email address, optional phone number and notes, chosen session, appointment date and time, booking status, and submission time in its WordPress database. LakeCare uses these details to manage appointments and send booking, confirmation, cancellation, and reminder emails through the site's configured email provider.</p><p>Please do not enter sensitive medical, crisis, or payment information in optional booking notes. The booking form does not collect payment-card details. Booking records remain in the site database until an administrator deletes them or the booking plugin is uninstalled; uninstalling that plugin deletes its booking records and session entries.</p></div>
           </div>
         </section>
 
         <section id="cp-sec-3" class="cp-section">
           <span class="cp-sec-num">Section 03</span><h2>3. How We Use Your Information</h2><p>LakeCare uses collected information to:</p>
-          <ul class="cp-list"><li>Deliver, administer, and support our courses, programs, workshops, and consulting services</li><li>Manage individual enrollments, learning platform access, and organizational licensing accounts</li><li>Respond to inquiries, partnership requests, and support communications</li><li>Maintain and improve our website, curriculum delivery, and user experience</li><li>Send organizational updates, educational resources, or relevant notices (with the option to opt out at any time)</li></ul>
+          <ul class="cp-list"><li>Deliver, administer, and support our courses, programs, workshops, and consulting services</li><li>Schedule, administer, confirm, cancel, and send reminders for appointments</li><li>Manage individual enrollments, learning platform access, and organizational licensing accounts</li><li>Respond to inquiries, partnership requests, and support communications</li><li>Maintain and improve our website, curriculum delivery, and user experience</li><li>Send organizational updates, educational resources, or relevant notices (with the option to opt out at any time)</li></ul>
         </section>
 
         <section id="cp-sec-4" class="cp-section">

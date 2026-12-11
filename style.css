@@ -404,3 +404,17 @@ body.admin-bar .lc-site-header{top:32px}
 .cm-form-status{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(19,122,135,.24);border-radius:9px;background:#F3FAFB;color:#334155;font:400 .92rem/1.6 var(--lc-sans)}
 .cm-form-status a{color:#0B535C;font-weight:700;text-underline-offset:3px}
 .cm-form-status:focus{outline:3px solid rgba(19,122,135,.45);outline-offset:3px}
+.ssb-app{--ssb-accent:#137A87;--ssb-ink:#172c34;--ssb-muted:#526a6e;--ssb-line:#d6e4e6;--ssb-soft:#ebf6f7;--ssb-tag-bg:#eaf5f5;--ssb-tag-text:#0b535c}
+.lc-booking-page{min-height:58vh;padding-bottom:76px;background:linear-gradient(180deg,#F7FAFC 0%,#fff 58%,#F8FAFC 100%);color:#2E4053}
+.lc-booking-inner{max-width:1080px;margin:0 auto;padding:0 24px}
+.lc-booking-intro{padding:56px 24px 30px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(19,122,135,.08),transparent 58%)}
+.lc-booking-eyebrow{color:#137A87;font:700 .75rem/1.4 var(--lc-sans);letter-spacing:.14em;text-transform:uppercase}
+.lc-booking-intro h1{margin:12px 0;color:#172c34;font:700 clamp(2.5rem,4.5vw,3.3rem)/1.15 var(--lc-serif)}
+.lc-booking-intro p{max-width:680px;margin:0 auto;color:#627589;font:400 1.02rem/1.7 var(--lc-sans)}
+.lc-booking-widget{margin:18px auto 0}
+.lc-booking-unavailable{max-width:720px;margin:0 auto;padding:32px;border:1px solid #E2E8F0;border-top:4px solid #137A87;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.05)}
+.lc-booking-unavailable h2{margin:0 0 10px;color:#172c34;font:700 1.6rem/1.25 var(--lc-serif)}
+.lc-booking-unavailable p{margin:0 0 20px;color:#627589;font:400 .98rem/1.65 var(--lc-sans)}
+.lc-booking-contact{display:inline-flex;align-items:center;min-height:46px;padding:11px 20px;border-radius:999px;background:#137A87;color:#fff;text-decoration:none;font:600 .92rem/1.3 var(--lc-sans)}
+.lc-booking-contact:hover{background:#0B535C;color:#fff}
+@media(max-width:600px){.lc-booking-intro{padding:44px 18px 24px}.lc-booking-inner{padding:0 16px}.lc-booking-unavailable{padding:24px 20px}}
