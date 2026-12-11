@@ -16,6 +16,12 @@ final class LCF_Intake_Form extends LCF_Form {
 	const OPTION    = 'care_if_settings';
 	const MAX_BYTES = 5242880; // 5 MB signature upload.
 
+	public function boot() {
+		parent::boot();
+		add_action( 'admin_post_lcf_download_intake_signature', array( $this, 'download_signature' ) );
+		add_action( 'before_delete_post', array( $this, 'delete_signature' ) );
+	}
+
 	protected function config() {
 		return array(
 			'id'             => 'intake',
@@ -85,8 +91,8 @@ final class LCF_Intake_Form extends LCF_Form {
 	}
 
 	private function post_text( $key, $max ) {
-		$v = isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
-		return mb_substr( $v, 0, $max );
+		$v = isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( (string) $_POST[ $key ] ) ) : '';
+		return $this->truncate( $v, $max );
 	}
 
 	/** Single value that must be one of $allowed (or '' ). */
@@ -95,9 +101,16 @@ final class LCF_Intake_Form extends LCF_Form {
 		return in_array( $v, $allowed, true ) ? $v : '';
 	}
 
+	/** Accept only the explicit checked value sent by the form. */
+	private function post_checkbox( $key ) {
+		return isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) && '1' === (string) wp_unslash( (string) $_POST[ $key ] );
+	}
+
 	/** Multi value; unknown values are dropped. */
 	private function post_multi( $key, array $allowed ) {
-		$raw = isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : array();
+		$raw  = isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : array();
+		$raw  = array_filter( $raw, 'is_scalar' );
+		$raw  = array_map( 'strval', $raw );
 		$out = array();
 		foreach ( $raw as $v ) {
 			if ( is_scalar( $v ) ) {
@@ -124,13 +137,13 @@ final class LCF_Intake_Form extends LCF_Form {
 
 	public function handle_submission() {
 		$settings = $this->get_settings();
-		$nonce = isset( $_POST['lcf_nonce'] ) && is_scalar( $_POST['lcf_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['lcf_nonce'] ) ) : '';
+		$nonce = isset( $_POST['lcf_nonce'] ) && is_scalar( $_POST['lcf_nonce'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['lcf_nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, self::ACTION ) ) {
 			$this->fail( 'This form has expired. Please reload the page and try again.', 403 );
 		}
 
 		// Honeypot: pretend success so bots learn nothing.
-		if ( ! empty( $_POST['website_hp'] ) ) {
+		if ( isset( $_POST['website_hp'] ) && is_scalar( $_POST['website_hp'] ) && '' !== (string) wp_unslash( $_POST['website_hp'] ) ) {
 			wp_send_json_success( array( 'message' => $this->success_message() ) );
 		}
 
@@ -148,11 +161,11 @@ final class LCF_Intake_Form extends LCF_Form {
 			'audience_focus'    => $this->post_choice( 'audience_focus', $o['audience_focus'] ),
 			'contact_name'      => $this->post_text( 'contact_name', 150 ),
 			'contact_title'     => $this->post_text( 'contact_title', 150 ),
-			'email'             => isset( $_POST['email_address'] ) ? sanitize_email( wp_unslash( $_POST['email_address'] ) ) : '',
+			'email'             => isset( $_POST['email_address'] ) && is_scalar( $_POST['email_address'] ) ? sanitize_email( wp_unslash( (string) $_POST['email_address'] ) ) : '',
 			'phone'             => $this->post_text( 'phone_number', 40 ),
-			'core_program'      => ! empty( $_POST['core_program'] ),
+			'core_program'      => $this->post_checkbox( 'core_program' ),
 			'matters_format'    => $this->post_choice( 'matters_format', array_keys( $o['matters_format'] ) ),
-			'care_next'         => ! empty( $_POST['care_next'] ),
+			'care_next'         => $this->post_checkbox( 'care_next' ),
 			'care_next_focus'   => $this->post_multi( 'care_next_focus', $o['care_next_focus'] ),
 			'speaking_audience' => $this->post_multi( 'speaking_audience', $o['speaking_audience'] ),
 			'addons'            => $this->post_multi( 'addons', $o['addons'] ),
@@ -163,7 +176,7 @@ final class LCF_Intake_Form extends LCF_Form {
 			'start_date'        => $this->post_text( 'start_date', 10 ),
 			'needs'             => $this->post_multi( 'needs', $o['needs'] ),
 			'needs_other'       => $this->post_text( 'needs_other', 200 ),
-			'notes'             => isset( $_POST['notes'] ) && is_scalar( $_POST['notes'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ), 0, 5000 ) : '',
+			'notes'             => isset( $_POST['notes'] ) && is_scalar( $_POST['notes'] ) ? $this->truncate( sanitize_textarea_field( wp_unslash( (string) $_POST['notes'] ) ), 5000 ) : '',
 			'signature_date'    => $this->post_text( 'signature_date', 10 ),
 		);
 
@@ -201,11 +214,19 @@ final class LCF_Intake_Form extends LCF_Form {
 
 		// Signature upload (validated before anything is written).
 		$sig = isset( $_FILES['signature'] ) && is_array( $_FILES['signature'] ) ? $_FILES['signature'] : null;
-		if ( ! $sig || UPLOAD_ERR_NO_FILE === (int) $sig['error'] ) {
+		if ( ! $sig || ! isset( $sig['error'] ) || ! is_scalar( $sig['error'] ) ) {
 			$this->fail( 'Please upload your signature.' );
 		}
-		if ( UPLOAD_ERR_OK !== (int) $sig['error'] || (int) $sig['size'] > self::MAX_BYTES ) {
+		if ( UPLOAD_ERR_NO_FILE === (int) $sig['error'] ) {
+			$this->fail( 'Please upload your signature.' );
+		}
+		if ( UPLOAD_ERR_OK !== (int) $sig['error'] || ! isset( $sig['size'] ) || ! is_numeric( $sig['size'] ) || (int) $sig['size'] > self::MAX_BYTES ) {
 			$this->fail( 'Your signature file could not be uploaded. Please use a JPG, PNG or PDF under 5 MB.' );
+		}
+		foreach ( array( 'name', 'tmp_name', 'type' ) as $file_key ) {
+			if ( ! isset( $sig[ $file_key ] ) || ! is_scalar( $sig[ $file_key ] ) ) {
+				$this->fail( 'Your signature file could not be uploaded. Please try again.' );
+			}
 		}
 
 		$this->bump_rate_limit();
@@ -214,7 +235,6 @@ final class LCF_Intake_Form extends LCF_Form {
 		if ( is_wp_error( $upload ) ) {
 			$this->fail( $upload->get_error_message() );
 		}
-		$data['signature_url']  = $upload['url'];
 		$data['signature_file'] = $upload['file'];
 
 		$saved = false;
@@ -254,8 +274,11 @@ final class LCF_Intake_Form extends LCF_Form {
 		);
 		$mailed  = wp_mail( $recipients, $subject, implode( "\n", $lines ), $headers, array( $upload['file'] ) );
 
-		if ( ! $saved && ! $mailed ) {
-			$this->fail( 'We couldn’t send your form. Please try again.', 500 );
+		if ( ! $saved ) {
+			wp_delete_file( $upload['file'] );
+			if ( ! $mailed ) {
+				$this->fail( 'We couldn’t send your form. Please try again.', 500 );
+			}
 		}
 
 		wp_send_json_success( array( 'message' => $this->success_message() ) );
@@ -301,13 +324,22 @@ final class LCF_Intake_Form extends LCF_Form {
 			return new WP_Error( 'care_upload', 'Your signature must be a JPG, PNG or PDF file under 5 MB.' );
 		}
 
-		// Keep directory listings off.
-		$index = dirname( $result['file'] ) . '/index.php';
+		// Block direct file access on Apache/IIS. The admin-only download action streams files after authorization.
+		$upload_dir = dirname( $result['file'] );
+		$index      = $upload_dir . '/index.php';
 		if ( ! file_exists( $index ) ) {
-			@file_put_contents( $index, "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+			file_put_contents( $index, "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_file_put_contents
+		}
+		$htaccess = $upload_dir . '/.htaccess';
+		if ( ! file_exists( $htaccess ) ) {
+			file_put_contents( $htaccess, "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_file_put_contents
+		}
+		$web_config = $upload_dir . '/web.config';
+		if ( ! file_exists( $web_config ) ) {
+			file_put_contents( $web_config, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration><system.webServer><authorization><deny users=\"*\" /></authorization></system.webServer></configuration>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_file_put_contents
 		}
 
-		return array( 'file' => $result['file'], 'url' => $result['url'] );
+		return array( 'file' => $result['file'] );
 	}
 
 	/**
@@ -340,7 +372,7 @@ final class LCF_Intake_Form extends LCF_Form {
 			'Needs & Goals'                 => $needs,
 			'Additional Notes'              => $d['notes'],
 			'Signature Date'                => $d['signature_date'],
-			'Signature File'                => isset( $d['signature_url'] ) ? $d['signature_url'] : '',
+			'Signature File'                => ! empty( $d['signature_file'] ) || ! empty( $d['signature_url'] ) ? 'Signature attached' : '',
 		);
 	}
 
@@ -374,7 +406,8 @@ final class LCF_Intake_Form extends LCF_Form {
 		echo '<table class="form-table" role="presentation"><tbody>';
 		foreach ( $this->summary_rows( $d ) as $label => $value ) {
 			if ( 'Signature File' === $label ) {
-				$cell = $value ? '<a href="' . esc_url( $value ) . '" target="_blank" rel="noopener">View uploaded signature</a>' : '—';
+				$url  = wp_nonce_url( add_query_arg( array( 'action' => 'lcf_download_intake_signature', 'post_id' => (int) $post->ID ), admin_url( 'admin-post.php' ) ), 'lcf_intake_signature_' . (int) $post->ID );
+				$cell = $value ? '<a href="' . esc_url( $url ) . '">Download signature (admin only)</a>' : '—';
 			} elseif ( 'Email' === $label && $value ) {
 				$cell = '<a href="mailto:' . esc_attr( $value ) . '">' . esc_html( $value ) . '</a>';
 			} else {
@@ -385,13 +418,64 @@ final class LCF_Intake_Form extends LCF_Form {
 		echo '</tbody></table>';
 	}
 
+	/** Remove an intake signature when its saved record is permanently deleted. */
+	public function delete_signature( $post_id ) {
+		if ( self::CPT !== get_post_type( $post_id ) ) {
+			return;
+		}
+		$data = get_post_meta( $post_id, '_care_if_data', true );
+		$path = is_array( $data ) && ! empty( $data['signature_file'] ) && is_string( $data['signature_file'] ) ? realpath( $data['signature_file'] ) : false;
+		$uploads = wp_upload_dir();
+		$base    = realpath( trailingslashit( $uploads['basedir'] ) . 'lakecare-intake' );
+		if ( $path && $base && 0 === strpos( wp_normalize_path( $path ), trailingslashit( wp_normalize_path( $base ) ) ) && is_file( $path ) ) {
+			wp_delete_file( $path );
+		}
+	}
+
+	/** Stream a signature only to an authorized administrator; never expose the uploads URL. */
+	public function download_signature() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to access this file.', 'lakecare-forms' ), '', array( 'response' => 403 ) );
+		}
+		$post_id = isset( $_GET['post_id'] ) && is_scalar( $_GET['post_id'] ) ? absint( wp_unslash( (string) $_GET['post_id'] ) ) : 0;
+		check_admin_referer( 'lcf_intake_signature_' . $post_id );
+		if ( ! $post_id || self::CPT !== get_post_type( $post_id ) ) {
+			wp_die( esc_html__( 'The requested file is unavailable.', 'lakecare-forms' ), '', array( 'response' => 404 ) );
+		}
+		$data = get_post_meta( $post_id, '_care_if_data', true );
+		$path = is_array( $data ) && ! empty( $data['signature_file'] ) && is_string( $data['signature_file'] ) ? $data['signature_file'] : '';
+		$uploads = wp_upload_dir();
+		$base    = realpath( trailingslashit( $uploads['basedir'] ) . 'lakecare-intake' );
+		$file    = $path ? realpath( $path ) : false;
+		$base    = $base ? trailingslashit( wp_normalize_path( $base ) ) : '';
+		$file    = $file ? wp_normalize_path( $file ) : '';
+		if ( ! $base || ! $file || 0 !== strpos( $file, $base ) || ! is_file( $file ) || ! is_readable( $file ) ) {
+			wp_die( esc_html__( 'The requested file is unavailable.', 'lakecare-forms' ), '', array( 'response' => 404 ) );
+		}
+		$filetype = wp_check_filetype( $file );
+		$types    = array( 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'jpe' => 'image/jpeg', 'png' => 'image/png', 'pdf' => 'application/pdf' );
+		$ext      = strtolower( (string) $filetype['ext'] );
+		if ( ! isset( $types[ $ext ] ) ) {
+			wp_die( esc_html__( 'The requested file type is not allowed.', 'lakecare-forms' ), '', array( 'response' => 415 ) );
+		}
+		nocache_headers();
+		header( 'Content-Type: ' . $types[ $ext ] );
+		header( 'Content-Disposition: attachment; filename="lakecare-signature-' . $post_id . '.' . $ext . '"' );
+		header( 'X-Content-Type-Options: nosniff' );
+		readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_readfile
+		exit;
+	}
+
 	public function sanitize_settings( $input ) {
-		$input = is_array( $input ) ? $input : array();
+		$input      = is_array( $input ) ? $input : array();
+		$recipients = isset( $input['recipients'] ) && is_scalar( $input['recipients'] ) ? sanitize_text_field( (string) $input['recipients'] ) : '';
+		$prefix     = isset( $input['subject_prefix'] ) && is_scalar( $input['subject_prefix'] ) ? sanitize_text_field( (string) $input['subject_prefix'] ) : '';
+		$rate_limit = isset( $input['rate_limit'] ) && is_scalar( $input['rate_limit'] ) ? max( 0, (int) $input['rate_limit'] ) : 5;
 		return array(
-			'recipients'     => isset( $input['recipients'] ) ? sanitize_text_field( $input['recipients'] ) : '',
-			'subject_prefix' => isset( $input['subject_prefix'] ) ? sanitize_text_field( $input['subject_prefix'] ) : '',
-			'save_entries'   => empty( $input['save_entries'] ) ? 0 : 1,
-			'rate_limit'     => isset( $input['rate_limit'] ) ? max( 0, (int) $input['rate_limit'] ) : 5,
+			'recipients'     => $recipients,
+			'subject_prefix' => $prefix,
+			'save_entries'   => isset( $input['save_entries'] ) && is_scalar( $input['save_entries'] ) && '1' === (string) $input['save_entries'] ? 1 : 0,
+			'rate_limit'     => $rate_limit,
 		);
 	}
 

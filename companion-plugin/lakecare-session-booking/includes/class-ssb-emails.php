@@ -104,30 +104,35 @@ final class SSB_Emails {
 	}
 
 	/** Each tab saves only its own fields, so the other tabs keep what they had. */
+	private static function scalar_text( $value ) {
+		return is_scalar( $value ) ? (string) $value : '';
+	}
+
 	public static function sanitize( $in ) {
 		$cur = get_option( self::OPT, [] );
 		$cur = is_array( $cur ) ? $cur : [];
 		$in  = is_array( $in ) ? $in : [];
-		$tab = sanitize_key( $in['_tab'] ?? '' );
+		$tab = sanitize_key( self::scalar_text( $in['_tab'] ?? '' ) );
 		$tpl = self::templates();
 
 		if ( 'general' === $tab ) {
-			$cur['from_name']  = sanitize_text_field( $in['from_name'] ?? '' );
-			$cur['from_email'] = sanitize_email( $in['from_email'] ?? '' );
-			$cur['reply_to']   = sanitize_email( $in['reply_to'] ?? '' );
-			$cur['color']      = sanitize_hex_color( $in['color'] ?? '' ) ?: '#2A8E9C';
-			$cur['logo']       = esc_url_raw( $in['logo'] ?? '' );
-			$cur['footer']     = sanitize_textarea_field( $in['footer'] ?? '' );
+			$cur['from_name']  = sanitize_text_field( self::scalar_text( $in['from_name'] ?? '' ) );
+			$cur['from_email'] = sanitize_email( self::scalar_text( $in['from_email'] ?? '' ) );
+			$cur['reply_to']   = sanitize_email( self::scalar_text( $in['reply_to'] ?? '' ) );
+			$cur['color']      = sanitize_hex_color( self::scalar_text( $in['color'] ?? '' ) ) ?: '#2A8E9C';
+			$cur['logo']       = esc_url_raw( self::scalar_text( $in['logo'] ?? '' ) );
+			$cur['footer']     = sanitize_textarea_field( self::scalar_text( $in['footer'] ?? '' ) );
 		} elseif ( isset( $tpl[ $tab ] ) ) {
 			$t                           = isset( $in['t'] ) && is_array( $in['t'] ) ? $in['t'] : [];
 			$cur['templates'][ $tab ]    = [
 				'enabled' => ! empty( $t['enabled'] ) ? 1 : 0,
-				'subject' => sanitize_text_field( $t['subject'] ?? '' ),
-				'heading' => sanitize_text_field( $t['heading'] ?? '' ),
-				'body'    => wp_kses_post( $t['body'] ?? '' ),
+				'subject' => sanitize_text_field( self::scalar_text( $t['subject'] ?? '' ) ),
+				'heading' => sanitize_text_field( self::scalar_text( $t['heading'] ?? '' ) ),
+				'body'    => wp_kses_post( self::scalar_text( $t['body'] ?? '' ) ),
 			];
 			if ( 'client_reminder' === $tab ) {
-				$cur['reminder_hours'] = max( 1, min( 336, (int) ( $in['reminder_hours'] ?? 24 ) ) );
+				$hours = $in['reminder_hours'] ?? 24;
+				$cur['reminder_hours'] = max( 1, min( 336, is_scalar( $hours ) ? (int) $hours : 24 ) );
 			}
 		}
 		return $cur;
@@ -444,7 +449,7 @@ final class SSB_Emails {
 	}
 
 	public static function do_preview() {
-		$key = sanitize_key( $_GET['tpl'] ?? '' );
+		$key = sanitize_key( isset( $_GET['tpl'] ) && is_scalar( $_GET['tpl'] ) ? wp_unslash( (string) $_GET['tpl'] ) : '' );
 		if ( ! isset( self::templates()[ $key ] ) ) {
 			wp_die( 'Unknown template.' );
 		}
@@ -457,7 +462,7 @@ final class SSB_Emails {
 	}
 
 	public static function do_test() {
-		$key = sanitize_key( $_GET['tpl'] ?? '' );
+		$key = sanitize_key( isset( $_GET['tpl'] ) && is_scalar( $_GET['tpl'] ) ? wp_unslash( (string) $_GET['tpl'] ) : '' );
 		if ( ! isset( self::templates()[ $key ] ) ) {
 			wp_die( 'Unknown template.' );
 		}
@@ -469,7 +474,7 @@ final class SSB_Emails {
 	}
 
 	public static function do_reset() {
-		$key = sanitize_key( $_GET['tpl'] ?? '' );
+		$key = sanitize_key( isset( $_GET['tpl'] ) && is_scalar( $_GET['tpl'] ) ? wp_unslash( (string) $_GET['tpl'] ) : '' );
 		if ( ! isset( self::templates()[ $key ] ) ) {
 			wp_die( 'Unknown template.' );
 		}
@@ -521,12 +526,12 @@ final class SSB_Emails {
 		}
 		$s    = self::get();
 		$tpls = self::templates();
-		$tab  = sanitize_key( $_GET['tab'] ?? 'general' );
+		$tab  = sanitize_key( isset( $_GET['tab'] ) && is_scalar( $_GET['tab'] ) ? wp_unslash( (string) $_GET['tab'] ) : 'general' );
 		if ( 'general' !== $tab && ! isset( $tpls[ $tab ] ) ) {
 			$tab = 'general';
 		}
 		$base   = admin_url( 'admin.php?page=ssb-emails' );
-		$notice = sanitize_key( $_GET['ssb_notice'] ?? '' );
+		$notice = sanitize_key( isset( $_GET['ssb_notice'] ) && is_scalar( $_GET['ssb_notice'] ) ? wp_unslash( (string) $_GET['ssb_notice'] ) : '' );
 		?>
 		<div class="wrap">
 			<h1>Email notifications</h1>

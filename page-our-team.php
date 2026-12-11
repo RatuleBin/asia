@@ -27,6 +27,7 @@ get_header();
             <span class="lc-team-role">Founder <span aria-hidden="true">·</span> Community Program Developer</span>
             <h3>Kewa Lake</h3>
             <p>A Columbia, South Carolina native, Kewa carries her Southern roots and extends a spirit of hospitality into every space she serves.</p>
+            <a class="lc-team-read-more" href="<?php echo esc_url(home_url('/our-team/kewa-lake/')); ?>" aria-label="Read Kewa Lake’s full profile">Read more <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -36,6 +37,7 @@ get_header();
             <span class="lc-team-role">Executive Assistant <span aria-hidden="true">·</span> Lead Content Writer</span>
             <h3>Keziah Kazi</h3>
             <p>Keziah is a freelance executive assistant, operations manager, and content writer.</p>
+            <a class="lc-team-read-more" href="<?php echo esc_url(home_url('/our-team/keziah-kazi/')); ?>" aria-label="Read Keziah Kazi’s full profile">Read more <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -45,6 +47,7 @@ get_header();
             <span class="lc-team-role">Youth Empowerment Leader</span>
             <h3>Nason Buchanan</h3>
             <p>Nason has received community awards from the NAACP Youth Council and Los Angeles Unsung Heroes.</p>
+            <a class="lc-team-read-more" href="<?php echo esc_url(home_url('/our-team/nason-buchanan/')); ?>" aria-label="Read Nason Buchanan’s full profile">Read more <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
