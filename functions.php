@@ -24,6 +24,12 @@ function lakecare_enqueue_assets() {
     wp_enqueue_style('lakecare-google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Judson:ital,wght@0,400;0,700;1,400&display=swap', array(), null);
     wp_enqueue_style('lakecare-theme', get_stylesheet_uri(), array('lakecare-google-fonts'), $theme_css_version);
 
+    if (is_front_page()) {
+        $home_path = $theme_dir . '/assets/css/home-page.css';
+        $home_version = file_exists($home_path) ? (string) filemtime($home_path) : '1.0.0';
+        wp_enqueue_style('lakecare-home-page', $theme_uri . '/assets/css/home-page.css', array('lakecare-theme'), $home_version);
+    }
+
     if (is_page('sustainability-in-life')) {
         $sustainability_path = $theme_dir . '/assets/css/sustainability-in-life.css';
         $sustainability_version = file_exists($sustainability_path) ? (string) filemtime($sustainability_path) : '1.0.0';
@@ -43,6 +49,11 @@ function lakecare_enqueue_assets() {
         $team_path = $theme_dir . '/assets/css/our-team.css';
         $team_version = file_exists($team_path) ? (string) filemtime($team_path) : '1.0.0';
         wp_enqueue_style('lakecare-our-team', $theme_uri . '/assets/css/our-team.css', array('lakecare-theme'), $team_version);
+    }
+    if (is_page(array('kewa-lake', 'keziah-kazi', 'nason-buchanan'))) {
+        $team_profile_path = $theme_dir . '/assets/css/team-profiles.css';
+        $team_profile_version = file_exists($team_profile_path) ? (string) filemtime($team_profile_path) : '1.0.0';
+        wp_enqueue_style('lakecare-team-profiles', $theme_uri . '/assets/css/team-profiles.css', array('lakecare-theme'), $team_profile_version);
     }
     if (is_page('privacy-policy')) {
         $privacy_path = $theme_dir . '/assets/css/privacy-policy.css';
@@ -94,6 +105,9 @@ function lakecare_page_definitions() {
         array('title' => 'Home', 'slug' => 'home'),
         array('title' => 'About Us', 'slug' => 'about-us', 'template' => 'page-about-us.php'),
         array('title' => 'Our Team', 'slug' => 'our-team', 'template' => 'page-our-team.php'),
+        array('title' => 'Kewa Lake', 'slug' => 'kewa-lake', 'parent' => 'our-team', 'template' => 'page-kewa-lake.php'),
+        array('title' => 'Keziah Kazi', 'slug' => 'keziah-kazi', 'parent' => 'our-team', 'template' => 'page-keziah-kazi.php'),
+        array('title' => 'Nason Buchanan', 'slug' => 'nason-buchanan', 'parent' => 'our-team', 'template' => 'page-nason-buchanan.php'),
         array('title' => 'About LakeCare', 'slug' => 'about-lakecare', 'template' => 'page-about-lakecare.php'),
         array('title' => 'CAREFirst Academy', 'slug' => 'carefirst-academy'),
         array('title' => 'CARE Advocacy', 'slug' => 'care-advocacy', 'template' => 'page-care-advocacy.php'),
@@ -160,7 +174,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '15') { return; }
+    if (get_option('lakecare_site_structure_version') === '17') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -171,21 +185,21 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '15') { return; }
+        if (get_option('lakecare_site_structure_version') === '17') { return; }
         $page_ids = lakecare_ensure_pages();
         foreach (lakecare_page_definitions() as $page) {
             if (empty($page_ids[$page['slug']])) { return; }
         }
 
-        // Make Home the front page only if the site has not already selected one.
-        if (!empty($page_ids['home']) && !get_option('page_on_front')) {
+        // The supplied Home design is the requested site front page.
+        if (!empty($page_ids['home'])) {
             update_option('show_on_front', 'page');
             update_option('page_on_front', $page_ids['home']);
         }
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '15');
+        update_option('lakecare_site_structure_version', '17');
     } finally {
         delete_option($lock_option);
     }

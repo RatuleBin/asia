@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Session Booking
  * Description: Appointment booking for discovery calls and one-on-one sessions. Add it to any page with the shortcode [session_booking].
- * Version: 1.5.4
+ * Version: 1.5.5
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SSB_VERSION', '1.5.4' );
+define( 'SSB_VERSION', '1.5.5' );
 define( 'SSB_URL', plugin_dir_url( __FILE__ ) );
 
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-ssb-emails.php';
@@ -177,6 +177,21 @@ final class SSB {
 			'show_in_rest'    => false, // classic editor: simple title + description box.
 			'supports'        => [ 'title', 'editor', 'page-attributes' ],
 			'capability_type' => 'post',
+			'capabilities'    => [
+				'edit_post'              => 'manage_options',
+				'read_post'              => 'manage_options',
+				'delete_post'            => 'manage_options',
+				'edit_posts'             => 'manage_options',
+				'edit_others_posts'      => 'manage_options',
+				'publish_posts'           => 'manage_options',
+				'read_private_posts'     => 'manage_options',
+				'delete_posts'            => 'manage_options',
+				'delete_private_posts'   => 'manage_options',
+				'delete_published_posts' => 'manage_options',
+				'delete_others_posts'    => 'manage_options',
+				'edit_private_posts'     => 'manage_options',
+				'edit_published_posts'   => 'manage_options',
+			],
 			'map_meta_cap'    => true,
 			'has_archive'     => false,
 			'rewrite'         => false,
@@ -297,17 +312,26 @@ final class SSB {
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
 		}
-		if ( ! isset( $_POST['ssb_session_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ssb_session_nonce'] ) ), 'ssb_save_session' ) ) {
+		$nonce = isset( $_POST['ssb_session_nonce'] ) && is_scalar( $_POST['ssb_session_nonce'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['ssb_session_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'ssb_save_session' ) ) {
 			return;
 		}
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		update_post_meta( $post_id, '_ssb_duration', max( 5, (int) ( $_POST['ssb_duration'] ?? 60 ) ) );
-		update_post_meta( $post_id, '_ssb_subtitle', sanitize_text_field( wp_unslash( $_POST['ssb_subtitle'] ?? '' ) ) );
-		update_post_meta( $post_id, '_ssb_tag', sanitize_text_field( wp_unslash( $_POST['ssb_tag'] ?? '' ) ) );
-		update_post_meta( $post_id, '_ssb_points', sanitize_textarea_field( wp_unslash( $_POST['ssb_points'] ?? '' ) ) );
-		update_post_meta( $post_id, '_ssb_prereq', sanitize_textarea_field( wp_unslash( $_POST['ssb_prereq'] ?? '' ) ) );
+		$posted = static function ( $key, $multiline = false ) {
+			if ( ! isset( $_POST[ $key ] ) || ! is_scalar( $_POST[ $key ] ) ) {
+				return '';
+			}
+			$value = wp_unslash( (string) $_POST[ $key ] );
+			return $multiline ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
+		};
+		$duration = isset( $_POST['ssb_duration'] ) && is_scalar( $_POST['ssb_duration'] ) ? (int) wp_unslash( (string) $_POST['ssb_duration'] ) : 60;
+		update_post_meta( $post_id, '_ssb_duration', max( 5, min( 1440, $duration ) ) );
+		update_post_meta( $post_id, '_ssb_subtitle', $posted( 'ssb_subtitle' ) );
+		update_post_meta( $post_id, '_ssb_tag', $posted( 'ssb_tag' ) );
+		update_post_meta( $post_id, '_ssb_points', $posted( 'ssb_points', true ) );
+		update_post_meta( $post_id, '_ssb_prereq', $posted( 'ssb_prereq', true ) );
 	}
 
 	public static function cols( $cols ) {
@@ -339,27 +363,36 @@ final class SSB {
 		$d   = self::default_settings();
 		$in  = is_array( $in ) ? $in : [];
 		$out = [];
+		$text_value = static function ( $key, $default = '' ) use ( $in ) {
+			return isset( $in[ $key ] ) && is_scalar( $in[ $key ] ) ? wp_unslash( (string) $in[ $key ] ) : $default;
+		};
+		$number_value = static function ( $key, $default ) use ( $in ) {
+			return isset( $in[ $key ] ) && is_scalar( $in[ $key ] ) ? (int) wp_unslash( (string) $in[ $key ] ) : $default;
+		};
 
-		$out['days']         = array_values( array_intersect( range( 0, 6 ), array_map( 'intval', (array) ( $in['days'] ?? [] ) ) ) );
+		$days = isset( $in['days'] ) && is_array( $in['days'] ) ? array_filter( $in['days'], 'is_scalar' ) : [];
+		$out['days'] = array_values( array_unique( array_intersect( range( 0, 6 ), array_map( 'intval', $days ) ) ) );
 		$valid_time = static function ( $value ) {
 			return is_string( $value ) && preg_match( '/^(?:[01]\d|2[0-3]):[0-5]\d$/', $value );
 		};
-		$out['start'] = $valid_time( $in['start'] ?? null ) ? $in['start'] : $d['start'];
-		$out['end']   = $valid_time( $in['end'] ?? null ) ? $in['end'] : $d['end'];
+		$start = isset( $in['start'] ) && is_scalar( $in['start'] ) ? (string) $in['start'] : null;
+		$end   = isset( $in['end'] ) && is_scalar( $in['end'] ) ? (string) $in['end'] : null;
+		$out['start'] = $valid_time( $start ) ? $start : $d['start'];
+		$out['end']   = $valid_time( $end ) ? $end : $d['end'];
 		if ( $out['end'] <= $out['start'] ) {
 			$out['start'] = $d['start'];
 			$out['end']   = $d['end'];
 		}
-		$out['interval']     = max( 5, min( 240, (int) ( $in['interval'] ?? 30 ) ) );
-		$out['buffer']       = max( 0, min( 120, (int) ( $in['buffer'] ?? 0 ) ) );
-		$out['min_notice']   = max( 0, min( 720, (int) ( $in['min_notice'] ?? 0 ) ) );
-		$out['max_days']     = max( 1, min( 365, (int) ( $in['max_days'] ?? 60 ) ) );
-		$out['blocked']      = sanitize_textarea_field( $in['blocked'] ?? '' );
+		$out['interval']     = max( 5, min( 240, $number_value( 'interval', 30 ) ) );
+		$out['buffer']       = max( 0, min( 120, $number_value( 'buffer', 0 ) ) );
+		$out['min_notice']   = max( 0, min( 720, $number_value( 'min_notice', 0 ) ) );
+		$out['max_days']     = max( 1, min( 365, $number_value( 'max_days', 60 ) ) );
+		$out['blocked']      = sanitize_textarea_field( $text_value( 'blocked' ) );
 		$out['auto_confirm'] = ! empty( $in['auto_confirm'] ) ? 1 : 0;
-		$out['admin_email']  = sanitize_email( $in['admin_email'] ?? '' ) ?: $d['admin_email'];
-		$out['notify_emails'] = self::sanitize_notify_emails( $in['notify_emails'] ?? '' );
-		$out['meeting_info'] = sanitize_textarea_field( $in['meeting_info'] ?? '' );
-		$out['page_id']      = absint( $in['page_id'] ?? 0 );
+		$out['admin_email']  = sanitize_email( $text_value( 'admin_email' ) ) ?: $d['admin_email'];
+		$out['notify_emails'] = self::sanitize_notify_emails( $text_value( 'notify_emails' ) );
+		$out['meeting_info'] = sanitize_textarea_field( $text_value( 'meeting_info' ) );
+		$out['page_id']      = absint( $number_value( 'page_id', 0 ) );
 
 		return $out;
 	}
@@ -546,7 +579,7 @@ final class SSB {
 		check_ajax_referer( 'ssb_nonce', 'nonce' );
 
 		// Honeypot: bots fill this in, people never see it.
-		if ( ! empty( $_POST['website'] ) ) {
+		if ( isset( $_POST['website'] ) && is_scalar( $_POST['website'] ) && '' !== (string) wp_unslash( (string) $_POST['website'] ) ) {
 			wp_send_json_success( [ 'message' => 'Thank you.' ] );
 		}
 
@@ -572,7 +605,8 @@ final class SSB {
 		if ( $svc['prereq'] ) {
 			$ticked = isset( $_POST['prereq'] ) && is_array( $_POST['prereq'] ) ? $_POST['prereq'] : []; // phpcs:ignore WordPress.Security
 			foreach ( array_keys( $svc['prereq'] ) as $i ) {
-				if ( empty( $ticked[ $i ] ) ) {
+				$accepted = isset( $ticked[ $i ] ) && is_scalar( $ticked[ $i ] ) && '1' === (string) wp_unslash( $ticked[ $i ] );
+				if ( ! $accepted ) {
 					wp_send_json_error( [ 'message' => 'Please confirm all prerequisites to book this session.' ] );
 				}
 			}
@@ -667,7 +701,7 @@ final class SSB {
 			wp_die( 'Not allowed.' );
 		}
 		global $wpdb;
-		$id = isset( $_POST['id'] ) && is_scalar( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0;
+		$id = isset( $_POST['id'] ) && is_scalar( $_POST['id'] ) ? absint( wp_unslash( (string) $_POST['id'] ) ) : 0;
 		check_admin_referer( 'ssb_status_' . $id );
 		$to_value = $_POST['to'] ?? '';
 		$to       = is_string( $to_value ) ? sanitize_key( wp_unslash( $to_value ) ) : '';
@@ -689,7 +723,8 @@ final class SSB {
 			return;
 		}
 		global $wpdb;
-		$filter = sanitize_key( $_GET['status'] ?? '' );
+		$status_value = isset( $_GET['status'] ) && is_scalar( $_GET['status'] ) ? wp_unslash( (string) $_GET['status'] ) : '';
+		$filter = sanitize_key( $status_value );
 		$where  = in_array( $filter, [ 'pending', 'confirmed', 'cancelled' ], true ) ? $wpdb->prepare( 'WHERE status = %s', $filter ) : '';
 		$rows   = $wpdb->get_results( 'SELECT * FROM ' . self::table() . " $where ORDER BY start_dt DESC LIMIT 500" );
 		$svcs   = self::services();

@@ -59,10 +59,19 @@ final class LCF_Contact_Form extends LCF_Form {
 	}
 
 	protected function render_template() {
-		$types    = $this->inquiry_types();
-		$selected = $this->default_inquiry_type();
+		$types      = $this->inquiry_types();
+		$selected   = $this->default_inquiry_type();
 		$form_nonce = wp_create_nonce( self::ACTION );
 		include $this->path( 'templates/form.php' );
+	}
+
+	/** Read scalar request values only, so malformed array payloads fail validation cleanly. */
+	private function posted_text( $key, $multiline = false ) {
+		if ( ! isset( $_POST[ $key ] ) || ! is_scalar( $_POST[ $key ] ) ) {
+			return '';
+		}
+		$value = wp_unslash( (string) $_POST[ $key ] );
+		return $multiline ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
 	}
 
 	/**
@@ -98,8 +107,12 @@ final class LCF_Contact_Form extends LCF_Form {
 		$rows     = ( ! empty( $settings['types'] ) && is_array( $settings['types'] ) ) ? $settings['types'] : array();
 		$types    = array();
 		foreach ( $rows as $row ) {
-			if ( isset( $row['value'], $row['label'] ) ) {
-				$types[ $row['value'] ] = $row['label'];
+			if ( is_array( $row ) && isset( $row['value'], $row['label'] ) && is_scalar( $row['value'] ) && is_scalar( $row['label'] ) ) {
+				$value = $this->truncate( sanitize_text_field( (string) $row['value'] ), 120 );
+				$label = $this->truncate( sanitize_text_field( (string) $row['label'] ), 120 );
+				if ( '' !== $value && '' !== $label ) {
+					$types[ $value ] = $label;
+				}
 			}
 		}
 		foreach ( $this->default_types() as $row ) {
@@ -122,13 +135,13 @@ final class LCF_Contact_Form extends LCF_Form {
 
 	public function handle_submission() {
 		$settings = $this->get_settings();
-		$nonce = isset( $_POST['lcf_nonce'] ) && is_scalar( $_POST['lcf_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['lcf_nonce'] ) ) : '';
+		$nonce = isset( $_POST['lcf_nonce'] ) && is_scalar( $_POST['lcf_nonce'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['lcf_nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, self::ACTION ) ) {
 			wp_send_json_error( array( 'message' => 'This form has expired. Please reload the page and try again.' ), 403 );
 		}
 
 		// Honeypot: pretend success so bots learn nothing.
-		if ( ! empty( $_POST['website_hp'] ) ) {
+		if ( isset( $_POST['website_hp'] ) && is_scalar( $_POST['website_hp'] ) && '' !== (string) wp_unslash( $_POST['website_hp'] ) ) {
 			wp_send_json_success( array( 'message' => $this->success_message() ) );
 		}
 
@@ -139,18 +152,18 @@ final class LCF_Contact_Form extends LCF_Form {
 			);
 		}
 
-		$name    = isset( $_POST['full_name'] ) ? sanitize_text_field( wp_unslash( $_POST['full_name'] ) ) : '';
-		$org     = isset( $_POST['organization_name'] ) ? sanitize_text_field( wp_unslash( $_POST['organization_name'] ) ) : '';
-		$email   = isset( $_POST['email_address'] ) ? sanitize_email( wp_unslash( $_POST['email_address'] ) ) : '';
-		$phone   = isset( $_POST['phone_number'] ) ? sanitize_text_field( wp_unslash( $_POST['phone_number'] ) ) : '';
-		$type    = isset( $_POST['inquiry_type'] ) ? sanitize_text_field( wp_unslash( $_POST['inquiry_type'] ) ) : '';
-		$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+		$name    = $this->posted_text( 'full_name' );
+		$org     = $this->posted_text( 'organization_name' );
+		$email   = sanitize_email( $this->posted_text( 'email_address' ) );
+		$phone   = $this->posted_text( 'phone_number' );
+		$type    = $this->posted_text( 'inquiry_type' );
+		$message = $this->posted_text( 'message', true );
 
 		// Length caps.
-		$name    = mb_substr( $name, 0, 150 );
-		$org     = mb_substr( $org, 0, 200 );
-		$phone   = mb_substr( $phone, 0, 40 );
-		$message = mb_substr( $message, 0, 5000 );
+		$name    = $this->truncate( $name, 150 );
+		$org     = $this->truncate( $org, 200 );
+		$phone   = $this->truncate( $phone, 40 );
+		$message = $this->truncate( $message, 5000 );
 
 		$types = $this->inquiry_types();
 
@@ -286,25 +299,28 @@ final class LCF_Contact_Form extends LCF_Form {
 
 		// Topics.
 		$rows          = ( isset( $input['types'] ) && is_array( $input['types'] ) ) ? $input['types'] : array();
-		$default_index = isset( $input['default_index'] ) ? (int) $input['default_index'] : 0;
+		$default_index = isset( $input['default_index'] ) && is_scalar( $input['default_index'] ) ? (int) $input['default_index'] : 0;
 		$types         = array();
 		$seen          = array();
 		$default       = '';
 
 		foreach ( $rows as $i => $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
 			if ( count( $types ) >= 30 ) {
 				break;
 			}
-			$label = isset( $row['label'] ) ? trim( sanitize_text_field( $row['label'] ) ) : '';
+			$label = isset( $row['label'] ) && is_scalar( $row['label'] ) ? trim( sanitize_text_field( (string) $row['label'] ) ) : '';
 			if ( '' === $label ) {
 				continue;
 			}
-			$value = isset( $row['value'] ) ? trim( sanitize_text_field( $row['value'] ) ) : '';
+			$value = isset( $row['value'] ) && is_scalar( $row['value'] ) ? trim( sanitize_text_field( (string) $row['value'] ) ) : '';
 			if ( '' === $value ) {
 				$value = $label;
 			}
-			$label = mb_substr( $label, 0, 120 );
-			$value = mb_substr( $value, 0, 120 );
+			$label = $this->truncate( $label, 120 );
+			$value = $this->truncate( $value, 120 );
 			if ( isset( $seen[ $value ] ) ) {
 				continue;
 			}
@@ -323,14 +339,17 @@ final class LCF_Contact_Form extends LCF_Form {
 			$default = $types[0]['value'];
 		}
 
+		$recipients = isset( $input['recipients'] ) && is_scalar( $input['recipients'] ) ? sanitize_text_field( (string) $input['recipients'] ) : '';
+		$prefix     = isset( $input['subject_prefix'] ) && is_scalar( $input['subject_prefix'] ) ? sanitize_text_field( (string) $input['subject_prefix'] ) : '';
+		$contact    = isset( $input['contact_url'] ) && is_scalar( $input['contact_url'] ) ? esc_url_raw( trim( (string) $input['contact_url'] ) ) : '';
 		return array(
-			'recipients'     => isset( $input['recipients'] ) ? sanitize_text_field( $input['recipients'] ) : '',
-			'subject_prefix' => isset( $input['subject_prefix'] ) ? sanitize_text_field( $input['subject_prefix'] ) : '',
-			'save_entries'   => empty( $input['save_entries'] ) ? 0 : 1,
-			'rate_limit'     => isset( $input['rate_limit'] ) ? max( 0, (int) $input['rate_limit'] ) : 5,
+			'recipients'     => $recipients,
+			'subject_prefix' => $prefix,
+			'save_entries'   => isset( $input['save_entries'] ) && is_scalar( $input['save_entries'] ) && '1' === (string) $input['save_entries'] ? 1 : 0,
+			'rate_limit'     => isset( $input['rate_limit'] ) && is_scalar( $input['rate_limit'] ) ? max( 0, (int) $input['rate_limit'] ) : 5,
 			'types'          => $types,
 			'default_type'   => $default,
-			'contact_url'    => isset( $input['contact_url'] ) ? esc_url_raw( trim( $input['contact_url'] ) ) : '',
+			'contact_url'    => $contact,
 		);
 	}
 

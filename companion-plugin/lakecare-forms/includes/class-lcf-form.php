@@ -63,6 +63,19 @@ abstract class LCF_Form {
 		return plugins_url( ltrim( $relative, '/' ), $this->config['file'] );
 	}
 
+	/** Truncate text without requiring the optional mbstring extension. */
+	protected function truncate( $text, $length ) {
+		$text   = (string) $text;
+		$length = max( 0, (int) $length );
+		if ( function_exists( 'mb_substr' ) ) {
+			return mb_substr( $text, 0, $length, 'UTF-8' );
+		}
+		if ( false !== preg_match_all( '/./us', $text, $chars ) ) {
+			return implode( '', array_slice( $chars[0], 0, $length ) );
+		}
+		return substr( $text, 0, $length );
+	}
+
 	/* ------------------------------------------------------------------
 	 * Wiring
 	 * ---------------------------------------------------------------- */
@@ -191,7 +204,23 @@ abstract class LCF_Form {
 				'show_in_menu'    => LCF_MENU_SLUG,
 				'supports'        => array( 'title' ),
 				'capability_type' => 'post',
-				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
+				// Inquiry and intake records contain personal information; admins only, including direct edit.php URLs.
+				'capabilities'    => array(
+					'edit_post'              => 'manage_options',
+					'read_post'              => 'manage_options',
+					'delete_post'            => 'manage_options',
+					'edit_posts'             => 'manage_options',
+					'edit_others_posts'      => 'manage_options',
+					'publish_posts'           => 'manage_options',
+					'read_private_posts'     => 'manage_options',
+					'delete_posts'            => 'manage_options',
+					'delete_private_posts'   => 'manage_options',
+					'delete_published_posts' => 'manage_options',
+					'delete_others_posts'    => 'manage_options',
+					'edit_private_posts'     => 'manage_options',
+					'edit_published_posts'   => 'manage_options',
+					'create_posts'           => 'do_not_allow',
+				),
 				'map_meta_cap'    => true,
 			)
 		);
