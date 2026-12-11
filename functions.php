@@ -12,21 +12,33 @@ function lakecare_theme_setup() {
         'flex-width' => true,
     ));
     add_theme_support('html5', array('search-form', 'gallery', 'caption', 'style', 'script'));
-    register_nav_menus(array('primary' => __('Main Menu', 'lakecare')));
 }
 add_action('after_setup_theme', 'lakecare_theme_setup');
 
 function lakecare_enqueue_assets() {
+    $theme_dir = get_template_directory();
+    $theme_uri = get_template_directory_uri();
+    $theme_css_path = get_stylesheet_directory() . '/style.css';
+    $theme_css_version = file_exists($theme_css_path) ? (string) filemtime($theme_css_path) : '1.0.0';
+
     wp_enqueue_style('lakecare-google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Judson:ital,wght@0,400;0,700;1,400&display=swap', array(), null);
-    wp_enqueue_style('lakecare-theme', get_stylesheet_uri(), array('lakecare-google-fonts'), '1.3.0');
+    wp_enqueue_style('lakecare-theme', get_stylesheet_uri(), array('lakecare-google-fonts'), $theme_css_version);
+
     if (is_page('privacy-policy')) {
-        wp_enqueue_style('lakecare-privacy', get_template_directory_uri() . '/assets/css/privacy-policy.css', array('lakecare-theme'), '1.0.0');
+        $privacy_path = $theme_dir . '/assets/css/privacy-policy.css';
+        $privacy_version = file_exists($privacy_path) ? (string) filemtime($privacy_path) : '1.0.0';
+        wp_enqueue_style('lakecare-privacy', $theme_uri . '/assets/css/privacy-policy.css', array('lakecare-theme'), $privacy_version);
     }
     if (is_page('care-next')) {
-        wp_enqueue_style('lakecare-care-next', get_template_directory_uri() . '/assets/css/care-next.css', array('lakecare-theme'), '1.0.0');
+        $care_next_path = $theme_dir . '/assets/css/care-next.css';
+        $care_next_version = file_exists($care_next_path) ? (string) filemtime($care_next_path) : '1.0.0';
+        wp_enqueue_style('lakecare-care-next', $theme_uri . '/assets/css/care-next.css', array('lakecare-theme'), $care_next_version);
     }
-    wp_enqueue_script('lakecare-media', get_template_directory_uri() . '/assets/js/care-media.js', array(), '1.0.0', true);
-    wp_enqueue_script('lakecare-navigation', get_template_directory_uri() . '/assets/js/site-navigation.js', array(), '1.0.0', true);
+
+    $media_script = $theme_dir . '/assets/js/care-media.js';
+    $nav_script = $theme_dir . '/assets/js/site-navigation.js';
+    wp_enqueue_script('lakecare-media', $theme_uri . '/assets/js/care-media.js', array(), file_exists($media_script) ? (string) filemtime($media_script) : '1.0.0', true);
+    wp_enqueue_script('lakecare-navigation', $theme_uri . '/assets/js/site-navigation.js', array(), file_exists($nav_script) ? (string) filemtime($nav_script) : '1.0.0', true);
 }
 add_action('wp_enqueue_scripts', 'lakecare_enqueue_assets');
 
@@ -89,77 +101,37 @@ function lakecare_ensure_pages() {
     return $page_ids;
 }
 
-function lakecare_sync_primary_menu($page_ids) {
-    $locations = get_nav_menu_locations();
-    $menu = !empty($locations['primary']) ? wp_get_nav_menu_object($locations['primary']) : wp_get_nav_menu_object('LakeCare Main Menu');
-    if (!$menu) {
-        $menu_id = wp_create_nav_menu('LakeCare Main Menu');
-        if (is_wp_error($menu_id)) { return; }
-    } else {
-        $menu_id = (int) $menu->term_id;
-        $old_items = wp_get_nav_menu_items($menu_id);
-        if ($old_items) {
-            foreach ($old_items as $old_item) {
-                wp_delete_post($old_item->ID, true);
-            }
-        }
-    }
-
-    $menu_structure = array(
-        array('slug' => 'home', 'label' => 'Home'),
-        array('slug' => 'about-lakecare', 'label' => 'About LakeCare'),
-        array('slug' => 'carefirst-academy', 'label' => 'CAREFirst Academy'),
-        array('slug' => 'care-advocacy', 'label' => 'CARE Advocacy'),
-        array('slug' => 'care-next', 'label' => 'CARE Next', 'children' => array(
-            array('slug' => 'care-faith', 'label' => 'CARE Faith'),
-            array('slug' => 'care-community', 'label' => 'CARE Community'),
-            array('slug' => 'sustainability-in-life', 'label' => 'Sustainability in Life'),
-            array('slug' => 'the-care-project', 'label' => 'The CARE Project'),
-        )),
-        array('slug' => 'care-media', 'label' => 'CARE Media'),
-        array('slug' => 'booking-now', 'label' => 'Booking Now'),
-    );
-    foreach ($menu_structure as $entry) {
-        if (empty($page_ids[$entry['slug']])) { continue; }
-        $parent_item_id = wp_update_nav_menu_item($menu_id, 0, array(
-            'menu-item-title' => $entry['label'],
-            'menu-item-object' => 'page',
-            'menu-item-object-id' => $page_ids[$entry['slug']],
-            'menu-item-type' => 'post_type',
-            'menu-item-status' => 'publish',
-        ));
-        if (empty($entry['children']) || is_wp_error($parent_item_id)) { continue; }
-        foreach ($entry['children'] as $child) {
-            if (empty($page_ids[$child['slug']])) { continue; }
-            wp_update_nav_menu_item($menu_id, 0, array(
-                'menu-item-title' => $child['label'],
-                'menu-item-object' => 'page',
-                'menu-item-object-id' => $page_ids[$child['slug']],
-                'menu-item-type' => 'post_type',
-                'menu-item-status' => 'publish',
-                'menu-item-parent-id' => $parent_item_id,
-            ));
-        }
-    }
-    $locations['primary'] = $menu_id;
-    set_theme_mod('nav_menu_locations', $locations);
-}
-
-/** Provision the requested pages/menu once per theme structure version. */
+/** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '6') { return; }
-    $page_ids = lakecare_ensure_pages();
-    lakecare_sync_primary_menu($page_ids);
+    if (get_option('lakecare_site_structure_version') === '7') { return; }
 
-    // Make Home the front page only if the site has not already selected one.
-    if (!empty($page_ids['home']) && !get_option('page_on_front')) {
-        update_option('show_on_front', 'page');
-        update_option('page_on_front', $page_ids['home']);
+    // Prevent simultaneous first page loads from creating duplicate pages.
+    $lock_option = 'lakecare_site_structure_lock';
+    $lock_time = (int) get_option($lock_option, 0);
+    if ($lock_time && (time() - $lock_time) > 300) {
+        delete_option($lock_option);
     }
-    if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
-        update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
+    if (!add_option($lock_option, time(), '', 'no')) { return; }
+
+    try {
+        if (get_option('lakecare_site_structure_version') === '7') { return; }
+        $page_ids = lakecare_ensure_pages();
+        foreach (lakecare_page_definitions() as $page) {
+            if (empty($page_ids[$page['slug']])) { return; }
+        }
+
+        // Make Home the front page only if the site has not already selected one.
+        if (!empty($page_ids['home']) && !get_option('page_on_front')) {
+            update_option('show_on_front', 'page');
+            update_option('page_on_front', $page_ids['home']);
+        }
+        if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
+            update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
+        }
+        update_option('lakecare_site_structure_version', '7');
+    } finally {
+        delete_option($lock_option);
     }
-    update_option('lakecare_site_structure_version', '6');
 }
 add_action('init', 'lakecare_provision_site', 20);
 add_action('after_switch_theme', 'lakecare_provision_site');
