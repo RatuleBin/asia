@@ -7,6 +7,8 @@ $inquiry_types = array(
     'Program Partnership',
     'Existing Partner Access',
     'Request a Workshop',
+    'Personal Development',
+    'Professional Development',
     'Matters of the Heart - Individual',
     'Matters of the Heart',
     'Free Course Access - The Matter at Hand',

@@ -24,6 +24,11 @@ function lakecare_enqueue_assets() {
     wp_enqueue_style('lakecare-google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Judson:ital,wght@0,400;0,700;1,400&display=swap', array(), null);
     wp_enqueue_style('lakecare-theme', get_stylesheet_uri(), array('lakecare-google-fonts'), $theme_css_version);
 
+    if (is_page('sustainability-in-life')) {
+        $sustainability_path = $theme_dir . '/assets/css/sustainability-in-life.css';
+        $sustainability_version = file_exists($sustainability_path) ? (string) filemtime($sustainability_path) : '1.0.0';
+        wp_enqueue_style('lakecare-sustainability-in-life', $theme_uri . '/assets/css/sustainability-in-life.css', array('lakecare-theme'), $sustainability_version);
+    }
     if (is_page('privacy-policy')) {
         $privacy_path = $theme_dir . '/assets/css/privacy-policy.css';
         $privacy_version = file_exists($privacy_path) ? (string) filemtime($privacy_path) : '1.0.0';
@@ -83,7 +88,7 @@ function lakecare_page_definitions() {
         array('title' => 'CARE Next', 'slug' => 'care-next', 'template' => 'page-care-next.php'),
         array('title' => 'CARE Faith', 'slug' => 'care-faith', 'parent' => 'care-next', 'template' => 'page-care-faith.php'),
         array('title' => 'CARE Community', 'slug' => 'care-community', 'parent' => 'care-next', 'template' => 'page-care-community.php'),
-        array('title' => 'Sustainability in Life', 'slug' => 'sustainability-in-life', 'parent' => 'care-next'),
+        array('title' => 'Sustainability in Life', 'slug' => 'sustainability-in-life', 'parent' => 'care-next', 'template' => 'page-sustainability-in-life.php'),
         array('title' => 'The CARE Project', 'slug' => 'the-care-project', 'parent' => 'care-next', 'template' => 'page-care-project.php'),
         array('title' => 'CARE Media', 'slug' => 'care-media', 'template' => 'page-care-media.php'),
         array('title' => 'Booking Now', 'slug' => 'booking-now', 'template' => 'page-booking-now.php', 'content' => '[session_booking]'),
@@ -141,7 +146,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '11') { return; }
+    if (get_option('lakecare_site_structure_version') === '12') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -152,7 +157,7 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '11') { return; }
+        if (get_option('lakecare_site_structure_version') === '12') { return; }
         $page_ids = lakecare_ensure_pages();
         foreach (lakecare_page_definitions() as $page) {
             if (empty($page_ids[$page['slug']])) { return; }
@@ -166,7 +171,7 @@ function lakecare_provision_site() {
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '11');
+        update_option('lakecare_site_structure_version', '12');
     } finally {
         delete_option($lock_option);
     }
