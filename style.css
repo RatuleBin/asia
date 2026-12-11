@@ -42,7 +42,7 @@ a:hover { color: var(--lc-teal-dark); }
 
 /* CARE Media — matched to the supplied editorial page design */
 .care-media-wrapper {
-  --cm-bg:var(--lc-paper); --cm-surface:var(--lc-surface); --cm-surface-warm:var(--lc-soft); --cm-charcoal:var(--lc-heading); --cm-ink:var(--lc-ink); --cm-muted:var(--lc-muted); --cm-earth:#646464; --cm-border:var(--lc-border); --cm-accent:var(--lc-teal); --cm-accent-dark:var(--lc-teal-dark); --cm-accent-soft:rgba(42, 142, 156,.09);
+  --cm-bg:#F7F4EE; --cm-surface:#FFFEFB; --cm-surface-warm:#EEE8DE; --cm-charcoal:#252A2C; --cm-ink:#3B4142; --cm-muted:#686B69; --cm-earth:#8A765E; --cm-border:#E2D9CC; --cm-accent:var(--lc-primary); --cm-accent-dark:var(--lc-teal-dark); --cm-accent-soft:rgba(42, 142, 156,.08);
   font-family:var(--lc-sans)!important; color:var(--cm-ink)!important; background:radial-gradient(ellipse at 50% 0%,rgba(42, 142, 156,.06) 0%,transparent 55%),var(--cm-bg)!important; line-height:1.75!important; padding:88px 24px 112px!important; width:100%!important; overflow-x:hidden!important; -webkit-font-smoothing:antialiased;
 }
 .care-media-wrapper *,.care-media-wrapper *:before,.care-media-wrapper *:after { box-sizing:border-box!important; }
@@ -414,8 +414,8 @@ body.admin-bar .lc-site-header{top:32px}
 .lc-generic-cta:hover{background:#1F6D78;color:#fff}
 @media(max-width:700px){.lc-home-hero{padding:64px 18px}.lc-home-sections{padding:54px 18px 62px}.lc-home-grid{grid-template-columns:1fr}.lc-home-card{min-height:0}.lc-home-bottom-cta{align-items:flex-start;flex-direction:column;padding:22px}.lc-generic-page{padding:48px 18px}.lc-generic-page-card{padding:28px 22px}}
 @media(prefers-reduced-motion:reduce){.lc-home-primary,.lc-home-secondary,.lc-home-card,.lc-home-card-link b{transition:none}}
-.cm-form-status{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(42, 142, 156,.24);border-radius:9px;background:#F3FAFB;color:#646464;font:400 .92rem/1.6 var(--lc-sans)}
-.cm-form-status a{color:#1F6D78;font-weight:700;text-underline-offset:3px}
+.cm-form-status{margin:14px 0 0;padding:12px 14px;border:1px solid var(--cm-border);border-radius:9px;background:var(--cm-surface-warm);color:var(--cm-ink);font:400 .92rem/1.6 var(--lc-sans)}
+.cm-form-status a{color:var(--cm-accent-dark);font-weight:700;text-underline-offset:3px}
 .cm-form-status:focus{outline:3px solid rgba(42, 142, 156,.45);outline-offset:3px}
 .ssb-app{--ssb-accent:var(--lc-teal);--ssb-ink:var(--lc-heading);--ssb-muted:var(--lc-muted);--ssb-line:var(--lc-border);--ssb-soft:var(--lc-soft);--ssb-tag-bg:#eaf5f5;--ssb-tag-text:var(--lc-teal-dark)}
 .lc-booking-page{min-height:58vh;padding-bottom:76px;background:linear-gradient(180deg,#F7FAFC 0%,#fff 58%,#F8FAFC 100%);color:#646464}
@@ -430,6 +430,7 @@ body.admin-bar .lc-site-header{top:32px}
 .lc-booking-unavailable p{margin:0 0 20px;color:#646464;font:400 .98rem/1.65 var(--lc-sans)}
 .lc-booking-contact{display:inline-flex;align-items:center;min-height:46px;padding:11px 20px;border-radius:999px;background:#2A8E9C;color:#fff;text-decoration:none;font:600 .92rem/1.3 var(--lc-sans)}
 .lc-booking-contact:hover{background:#1F6D78;color:#fff}
+.lc-booking-admin-note{margin:0 0 18px!important;padding:12px 14px;border-left:3px solid var(--lc-primary);border-radius:0 8px 8px 0;background:var(--lc-soft);color:var(--lc-secondary);font-size:.9rem!important}
 @media(max-width:600px){.lc-booking-intro{padding:44px 18px 24px}.lc-booking-inner{padding:0 16px}.lc-booking-unavailable{padding:24px 20px}}
 
 /* Dropdown polish: a persistent hover bridge, clearer states, and a compact pathway panel. */
