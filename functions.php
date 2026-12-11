@@ -113,7 +113,8 @@ function lakecare_ensure_pages() {
                 wp_update_post(array('ID' => $existing->ID, 'post_title' => $page['title']));
             }
             $current_template = get_post_meta($existing->ID, '_wp_page_template', true);
-            if (!empty($page['template']) && (!$current_template || 'default' === $current_template)) {
+            $is_booking_page = 'booking-now' === $page['slug'] && !empty($page['template']);
+            if (!empty($page['template']) && ((!$current_template || 'default' === $current_template) || ($is_booking_page && $current_template !== $page['template']))) {
                 update_post_meta($existing->ID, '_wp_page_template', $page['template']);
             }
             if ($parent_id && (int) $existing->post_parent !== (int) $parent_id) {
@@ -146,7 +147,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '12') { return; }
+    if (get_option('lakecare_site_structure_version') === '13') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -157,7 +158,7 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '12') { return; }
+        if (get_option('lakecare_site_structure_version') === '13') { return; }
         $page_ids = lakecare_ensure_pages();
         foreach (lakecare_page_definitions() as $page) {
             if (empty($page_ids[$page['slug']])) { return; }
@@ -171,7 +172,7 @@ function lakecare_provision_site() {
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '12');
+        update_option('lakecare_site_structure_version', '13');
     } finally {
         delete_option($lock_option);
     }

@@ -21,8 +21,11 @@ get_header();
         ?>
       <?php else : ?>
         <section class="lc-booking-unavailable" role="status" aria-labelledby="lc-booking-unavailable-title">
-          <h2 id="lc-booking-unavailable-title">Online booking is being set up</h2>
-          <p>You can still contact LakeCare to ask about scheduling. Booking requests will not be accepted until the booking service is activated.</p>
+          <h2 id="lc-booking-unavailable-title">Online booking is unavailable</h2>
+          <p>You can still contact LakeCare to ask about scheduling. Booking requests are not being accepted until the Session Booking service is active.</p>
+          <?php if (current_user_can('activate_plugins')) : ?>
+            <p class="lc-booking-admin-note">To restore the booking form, activate <strong>Session Booking</strong> from the Plugins screen.</p>
+          <?php endif; ?>
           <a class="lc-booking-contact" href="<?php echo esc_url(home_url('/contact-us/?inquiry_type=Booking%20Request')); ?>">Contact LakeCare</a>
         </section>
       <?php endif; ?>
