@@ -1,0 +1,361 @@
+#care-intake-form {
+  --care-teal: #2a8e9c;
+  --care-teal-dark: #1f6d78;
+  --care-teal-soft: #eaf5f5;
+  --care-ink: #203744;
+  --care-muted: #667985;
+  --care-line: #d9e3e7;
+  --care-bg: #f5f9fa;
+  --care-danger: #b42318;
+  --care-success: #176b43;
+  font-family: "Inter", sans-serif;
+  color: var(--care-ink);
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+#care-intake-form *,
+#care-intake-form *::before,
+#care-intake-form *::after { box-sizing: border-box; }
+
+#care-intake-form .care-shell {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--care-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(24, 58, 70, .09);
+}
+
+#care-intake-form .care-form-panel { padding: 40px; min-width: 0; }
+
+#care-intake-form .care-form-heading { margin-bottom: 26px; }
+#care-intake-form .care-form-heading h3 {
+  margin: 0 0 7px;
+  color: var(--care-ink);
+  font-family: "Inter", sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+#care-intake-form .care-form-heading p {
+  margin: 0;
+  color: var(--care-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#care-intake-form .care-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 16px;
+}
+
+#care-intake-form .care-form-group { display: flex; flex-direction: column; min-width: 0; }
+#care-intake-form .care-form-group.full-width { grid-column: 1 / -1; }
+
+#care-intake-form .care-form-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #2b414d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+#care-intake-form .care-required { color: var(--care-teal); }
+#care-intake-form .care-optional { color: #87959d; font-size: 11px; font-weight: 500; }
+
+#care-intake-form .care-control {
+  display: block;
+  width: 100%;
+  min-height: 47px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--care-line);
+  border-radius: 9px;
+  outline: none;
+  background-color: #fbfdfd;
+  color: var(--care-ink);
+  font: 400 13px/1.5 "Inter", sans-serif;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  box-shadow: none;
+}
+#care-intake-form .care-control::placeholder { color: #9aa8ae; opacity: 1; }
+#care-intake-form .care-control:hover { border-color: #a9c2c8; }
+#care-intake-form .care-control:focus {
+  border-color: var(--care-teal);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(42,142,156,.13);
+}
+
+#care-intake-form select.care-control {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667985' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+#care-intake-form textarea.care-control { min-height: 116px; resize: vertical; }
+
+#care-intake-form .care-hp-field {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  left: -10000px !important;
+}
+
+#care-intake-form .care-submit-wrap { margin-top: 23px; }
+#care-intake-form .care-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 51px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--care-teal);
+  color: #fff;
+  font: 700 13px/1.2 "Inter", sans-serif;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#care-intake-form .care-submit:hover {
+  background: var(--care-teal-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(14,91,101,.2);
+}
+#care-intake-form .care-submit:focus-visible {
+  outline: 3px solid rgba(42,142,156,.28);
+  outline-offset: 3px;
+}
+#care-intake-form .care-submit:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: none; }
+#care-intake-form .care-submit svg { transition: transform .2s ease; }
+#care-intake-form .care-submit:hover svg { transform: translateX(3px); }
+
+#care-intake-form .care-form-footnote {
+  margin: 12px 0 0;
+  color: #82919a;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#care-intake-form .care-form-status {
+  display: none;
+  margin-top: 17px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#care-intake-form .care-form-status.success {
+  display: block; color: var(--care-success); background: #edf8f1; border: 1px solid #b9e2c8;
+}
+#care-intake-form .care-form-status.error {
+  display: block; color: var(--care-danger); background: #fff1f0; border: 1px solid #f0c5c1;
+}
+
+@media (max-width: 767px) {
+  #care-intake-form .care-shell { border-radius: 16px; }
+  #care-intake-form .care-form-panel { padding: 28px 24px; }
+  #care-intake-form .care-form-heading { margin-bottom: 22px; }
+}
+@media (max-width: 480px) {
+  #care-intake-form .care-form-grid { grid-template-columns: 1fr; gap: 16px; }
+  #care-intake-form .care-form-group.full-width { grid-column: auto; }
+  #care-intake-form .care-form-panel { padding: 25px 20px; }
+}
+#care-contact-form .care-form-footnote a,#care-intake-form .care-form-footnote a{color:var(--care-teal-dark);font-weight:600;text-underline-offset:2px}
+
+@media (prefers-reduced-motion: reduce) {
+  #care-intake-form *, #care-intake-form *::before, #care-intake-form *::after {
+    transition: none !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Intake form additions ===== */
+#care-intake-form .care-form-heading h3 { font-size: 28px; }
+#care-intake-form .care-form-panel { padding: 44px; }
+
+#care-intake-form .care-section {
+  margin: 0 0 34px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+#care-intake-form .care-section legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--care-line);
+  color: var(--care-ink);
+  font-size: 16px;
+  font-weight: 600;
+  float: left;            /* keeps the legend inside the fieldset on all themes */
+}
+#care-intake-form .care-section legend + * { clear: both; }
+#care-intake-form .care-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--care-teal-soft);
+  color: var(--care-teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+#care-intake-form .care-section-note { margin: -4px 0 16px; color: var(--care-muted); font-size: 12px; clear: both; }
+
+/* Choice chips (radio + checkbox) */
+#care-intake-form .care-choices { display: flex; flex-wrap: wrap; gap: 9px; }
+#care-intake-form .care-choice { position: relative; margin: 0; cursor: pointer; }
+#care-intake-form .care-choice input,
+#care-intake-form .care-card input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+#care-intake-form .care-choice span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border: 1px solid var(--care-line);
+  border-radius: 9px;
+  background: #fbfdfd;
+  color: var(--care-ink);
+  font-size: 13px;
+  line-height: 1.35;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+#care-intake-form .care-choice span::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #a9bcc3;
+  background: #fff;
+  transition: all .15s ease;
+}
+#care-intake-form .care-choice input[type="radio"] + span::before { border-radius: 50%; }
+#care-intake-form .care-choice input[type="checkbox"] + span::before { border-radius: 4px; }
+#care-intake-form .care-choice:hover span { border-color: #a9c2c8; }
+#care-intake-form .care-choice input:checked + span {
+  border-color: var(--care-teal);
+  background: var(--care-teal-soft);
+  color: var(--care-teal-dark);
+  font-weight: 600;
+}
+#care-intake-form .care-choice input[type="radio"]:checked + span::before {
+  border-color: var(--care-teal);
+  background: radial-gradient(circle, var(--care-teal) 0 4px, #fff 5px);
+}
+#care-intake-form .care-choice input[type="checkbox"]:checked + span::before {
+  border-color: var(--care-teal);
+  background: var(--care-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 13 10 18 19 7'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+#care-intake-form .care-choice input:focus-visible + span,
+#care-intake-form .care-card input:focus-visible + span {
+  box-shadow: 0 0 0 3px rgba(42,142,156,.22);
+  border-color: var(--care-teal);
+}
+
+/* Conditional panels */
+#care-intake-form .care-subpanel {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--care-line);
+  border-left: 3px solid var(--care-teal);
+  border-radius: 9px;
+  background: var(--care-bg);
+}
+#care-intake-form .care-subpanel[hidden],
+#care-intake-form .care-reveal[hidden] { display: none; }
+#care-intake-form .care-reveal { margin-top: 10px; }
+
+/* Description cards for The Matters of the Heart */
+#care-intake-form .care-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#care-intake-form .care-card { position: relative; margin: 0; cursor: pointer; display: block; }
+#care-intake-form .care-card > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--care-line);
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+#care-intake-form .care-card strong { font-size: 13px; font-weight: 600; color: var(--care-ink); }
+#care-intake-form .care-card em { font-style: normal; font-size: 12px; line-height: 1.5; color: var(--care-muted); }
+#care-intake-form .care-card:hover > span { border-color: #a9c2c8; }
+#care-intake-form .care-card input:checked + span {
+  border-color: var(--care-teal);
+  background: var(--care-teal-soft);
+  box-shadow: inset 0 0 0 1px var(--care-teal);
+}
+
+/* Date input */
+#care-intake-form input[type="date"].care-control { appearance: none; -webkit-appearance: none; }
+
+/* Signature upload */
+#care-intake-form .care-upload {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 47px;
+  padding: 11px 14px;
+  border: 1.5px dashed #a9c2c8;
+  border-radius: 9px;
+  background: #fbfdfd;
+  color: var(--care-muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+#care-intake-form .care-upload svg { flex: 0 0 auto; color: var(--care-teal); }
+#care-intake-form .care-upload-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+#care-intake-form .care-upload:hover { border-color: var(--care-teal); background: var(--care-teal-soft); }
+#care-intake-form .care-file { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+#care-intake-form .care-file:focus-visible + *,
+#care-intake-form .care-upload:focus-within { border-color: var(--care-teal); }
+
+/* Validation highlight */
+#care-intake-form .has-error .care-choice span,
+#care-intake-form .has-error .care-card > span { border-color: #e3a29c; }
+#care-intake-form .care-upload.has-error { border-color: var(--care-danger); }
+
+@media (max-width: 767px) {
+  #care-intake-form .care-form-panel { padding: 28px 22px; }
+  #care-intake-form .care-form-heading h3 { font-size: 24px; }
+}
+@media (max-width: 600px) {
+  #care-intake-form .care-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  #care-intake-form .care-form-panel { padding: 24px 16px; }
+  #care-intake-form .care-choice { flex: 1 1 100%; }
+  #care-intake-form .care-choice span { width: 100%; }
+}

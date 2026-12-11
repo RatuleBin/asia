@@ -1,0 +1,71 @@
+<?php
+/**
+ * Form markup. Variables: $types (value => label), $selected (default value).
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
+<div id="care-contact-form">
+  <div class="care-shell">
+    <div class="care-form-panel">
+      <div class="care-form-heading">
+        <h3>Tell us how we can help</h3>
+        <p>Choose the topic that fits best and share a few details. Fields marked with <span class="care-required">*</span> are required.</p>
+      </div>
+
+      <form id="careCustomContactForm" novalidate>
+        <input type="hidden" name="lcf_nonce" value="<?php echo esc_attr( $form_nonce ); ?>">
+        <div class="care-hp-field" aria-hidden="true">
+          <label for="website_hp">Leave this field empty</label>
+          <input type="text" name="website_hp" id="website_hp" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="care-form-grid">
+          <div class="care-form-group">
+            <label for="full_name" class="care-form-label">Full name <span class="care-required">*</span></label>
+            <input type="text" id="full_name" name="full_name" class="care-control" placeholder="Your full name" autocomplete="name" required>
+          </div>
+
+          <div class="care-form-group">
+            <label for="organization_name" class="care-form-label">Organization <span class="care-optional">Optional</span></label>
+            <input type="text" id="organization_name" name="organization_name" class="care-control" placeholder="School, church, nonprofit, or organization" autocomplete="organization">
+          </div>
+
+          <div class="care-form-group">
+            <label for="email_address" class="care-form-label">Email address <span class="care-required">*</span></label>
+            <input type="email" id="email_address" name="email_address" class="care-control" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="care-form-group">
+            <label for="phone_number" class="care-form-label">Phone number <span class="care-optional">Optional</span></label>
+            <input type="tel" id="phone_number" name="phone_number" class="care-control" placeholder="Your phone number" autocomplete="tel">
+          </div>
+
+          <div class="care-form-group full-width">
+            <label for="inquiry_type" class="care-form-label">What can we help with? <span class="care-required">*</span></label>
+            <select id="inquiry_type" name="inquiry_type" class="care-control" required>
+              <?php foreach ( $types as $value => $label ) : ?>
+                <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $selected, $value ); ?>><?php echo esc_html( $label ); ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="care-form-group full-width">
+            <label for="message" class="care-form-label">Your message <span class="care-required">*</span></label>
+            <textarea id="message" name="message" class="care-control" placeholder="Tell us about your organization and what you’re looking for..." required></textarea>
+          </div>
+        </div>
+
+        <div class="care-submit-wrap">
+          <button type="submit" id="careSubmitBtn" class="care-submit">
+            <span>Send inquiry</span>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <p class="care-form-footnote">Please make sure your email address is correct so we can get back to you. Submissions are emailed to LakeCare and may be saved in the site's WordPress database. See our <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>.</p>
+        </div>
+        <div id="careFormStatus" class="care-form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</div>

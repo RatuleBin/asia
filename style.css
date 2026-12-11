@@ -562,3 +562,14 @@ body.admin-bar .lc-site-header{top:32px}
 @media(prefers-reduced-motion:reduce){
   .lc-site-header,.lc-menu-list a,.lc-menu-list .sub-menu,.lc-menu-list .sub-menu a,.lc-menu-toggle-icon i,.lc-footer-column a,.lc-footer-bottom a{transition:none!important}
 }
+
+/* CARE Advocacy intake form section */
+.care-advocacy-modern .lc-advocacy-intake{padding:72px 0 84px!important;background:linear-gradient(180deg,#F3FAFB 0%,#fff 100%)!important;border-top:1px solid rgba(42,142,156,.12)}
+.care-advocacy-modern .lc-advocacy-intake-heading{max-width:760px;margin:0 auto 30px;text-align:center}
+.care-advocacy-modern .lc-advocacy-intake-heading h2{margin:10px 0!important;font:700 clamp(2rem,3.4vw,2.6rem)/1.2 var(--lc-serif)!important}
+.care-advocacy-modern .lc-advocacy-intake-heading p{margin:0 auto;color:#646464;font:400 1rem/1.7 var(--lc-sans)!important}
+.care-advocacy-modern #care-intake-form{scroll-margin-top:110px}
+.care-advocacy-modern .lc-advocacy-intake-fallback{max-width:800px;margin:0 auto;padding:24px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;text-align:center}
+.care-advocacy-modern .lc-advocacy-intake-fallback p{margin:0 0 12px;color:#646464}
+.care-advocacy-modern .lc-advocacy-intake-fallback a{color:#1F6D78;font-weight:700}
+@media(max-width:640px){.care-advocacy-modern .lc-advocacy-intake{padding:48px 0 56px!important}}

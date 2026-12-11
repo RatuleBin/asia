@@ -1,0 +1,446 @@
+<?php
+/**
+ * Care Advocacy intake form (with signature upload).
+ * Shortcode [care_intake_form]  |  AJAX action care_submit_intake_form
+ * Saved under LakeCare Forms → Intake Forms.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+final class LCF_Intake_Form extends LCF_Form {
+
+	const ACTION    = 'care_submit_intake_form';
+	const CPT       = 'care_intake';
+	const OPTION    = 'care_if_settings';
+	const MAX_BYTES = 5242880; // 5 MB signature upload.
+
+	protected function config() {
+		return array(
+			'id'             => 'intake',
+			'label'          => 'Intake Form',
+			'file'           => __FILE__,
+			'shortcode'      => 'care_intake_form',
+			'action'         => self::ACTION,
+			'cpt'            => self::CPT,
+			'option'         => self::OPTION,
+			'settings_slug'  => 'care-if-settings',
+			'settings_group' => 'care_if_group',
+			'rate_prefix'    => 'care_if_rl_',
+			'js_object'      => 'CareIntakeForm',
+			'asset_handle'   => 'care-if',
+			'cpt_labels'     => array(
+				'name'      => 'Intake Forms',
+				'singular'  => 'Intake Form',
+				'not_found' => 'No intake forms yet.',
+			),
+		);
+	}
+
+
+	protected function default_settings() {
+		return array(
+			'recipients'     => get_option( 'admin_email' ),
+			'subject_prefix' => '[CARE Advocacy Intake]',
+			'save_entries'   => 1,
+			'rate_limit'     => 5, // Max submissions per IP per hour. 0 disables.
+		);
+	}
+
+	protected function localize_data() {
+		return array(
+			'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+			'action'   => self::ACTION,
+			'maxBytes' => self::MAX_BYTES,
+		);
+	}
+
+	protected function render_template() {
+		$opt = $this->options();
+		$form_nonce = wp_create_nonce( self::ACTION );
+		include $this->path( 'templates/form.php' );
+	}
+
+	public function options() {
+		return array(
+			'organization_type' => array( 'Church', 'Faith-Based Organization', 'Faith-Based Non-Profit' ),
+			'ministry_type'     => array( 'Youth Ministry', 'Young Adult Ministry', 'Women’s Ministry', 'Leadership Team', 'Full Congregation', 'Other' ),
+			'audience_focus'    => array( 'Youth (12–18)', 'Young Adults (18–25)', 'Adults', 'Mixed Group' ),
+			'matters_format'    => array(
+				'Online Course Only'         => 'Participants complete the course independently through our online platform.',
+				'In-Person Experience'       => 'CARE Advocacy facilitates sessions on-site with your organization.',
+				'Hybrid (Online + In-Person)' => 'A combination of online course access with in-person facilitation.',
+				'Workshops + Online Course'  => 'Includes interactive workshops along with online course access for continued growth and reinforcement.',
+			),
+			'care_next_focus'   => array( 'Identity', 'Godly Relationships', 'Social Media', 'Purpose', 'Next' ),
+			'speaking_audience' => array( 'Youth', 'Young Adults', 'Adults', 'Leaders' ),
+			'addons'            => array( 'Sozo Inner Healing Group Session', 'Forgiveness Group Session', 'Inner Healing Group Session' ),
+			'law_courses'       => array( 'CARE Law 101: The Law of Legalism', 'CARE Law 102: Living Free in Christ' ),
+			'group_size'        => array( '5–10', '10–50', '50–100', '100+' ),
+			'preferred_format'  => array( 'In-Person', 'Online', 'Hybrid' ),
+			'start_timing'      => array( 'One-Day Workshop', 'Multi-Week Program', 'Ongoing Partnership' ),
+			'needs'             => array( 'Inner Healing', 'Spiritual Growth', 'Leadership Development', 'Youth Development', 'Discipleship', 'Emotional Healing', 'Other' ),
+		);
+	}
+
+	private function post_text( $key, $max ) {
+		$v = isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
+		return mb_substr( $v, 0, $max );
+	}
+
+	/** Single value that must be one of $allowed (or '' ). */
+	private function post_choice( $key, array $allowed ) {
+		$v = $this->post_text( $key, 200 );
+		return in_array( $v, $allowed, true ) ? $v : '';
+	}
+
+	/** Multi value; unknown values are dropped. */
+	private function post_multi( $key, array $allowed ) {
+		$raw = isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : array();
+		$out = array();
+		foreach ( $raw as $v ) {
+			if ( is_scalar( $v ) ) {
+				$v = sanitize_text_field( (string) $v );
+				if ( in_array( $v, $allowed, true ) && ! in_array( $v, $out, true ) ) {
+					$out[] = $v;
+				}
+			}
+		}
+		return $out;
+	}
+
+	private function valid_date( $v ) {
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ) ) {
+			return false;
+		}
+		list( $y, $m, $d ) = array_map( 'intval', explode( '-', $v ) );
+		return checkdate( $m, $d, $y );
+	}
+
+	private function fail( $message, $code = 422 ) {
+		wp_send_json_error( array( 'message' => $message ), $code );
+	}
+
+	public function handle_submission() {
+		$settings = $this->get_settings();
+		$nonce = isset( $_POST['lcf_nonce'] ) && is_scalar( $_POST['lcf_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['lcf_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, self::ACTION ) ) {
+			$this->fail( 'This form has expired. Please reload the page and try again.', 403 );
+		}
+
+		// Honeypot: pretend success so bots learn nothing.
+		if ( ! empty( $_POST['website_hp'] ) ) {
+			wp_send_json_success( array( 'message' => $this->success_message() ) );
+		}
+
+		if ( $this->is_rate_limited( (int) $settings['rate_limit'] ) ) {
+			$this->fail( 'You have sent several forms recently. Please try again later.', 429 );
+		}
+
+		$o = $this->options();
+
+		$data = array(
+			'organization_name' => $this->post_text( 'organization_name', 200 ),
+			'organization_type' => $this->post_choice( 'organization_type', $o['organization_type'] ),
+			'ministry_type'     => $this->post_choice( 'ministry_type', $o['ministry_type'] ),
+			'ministry_other'    => $this->post_text( 'ministry_other', 150 ),
+			'audience_focus'    => $this->post_choice( 'audience_focus', $o['audience_focus'] ),
+			'contact_name'      => $this->post_text( 'contact_name', 150 ),
+			'contact_title'     => $this->post_text( 'contact_title', 150 ),
+			'email'             => isset( $_POST['email_address'] ) ? sanitize_email( wp_unslash( $_POST['email_address'] ) ) : '',
+			'phone'             => $this->post_text( 'phone_number', 40 ),
+			'core_program'      => ! empty( $_POST['core_program'] ),
+			'matters_format'    => $this->post_choice( 'matters_format', array_keys( $o['matters_format'] ) ),
+			'care_next'         => ! empty( $_POST['care_next'] ),
+			'care_next_focus'   => $this->post_multi( 'care_next_focus', $o['care_next_focus'] ),
+			'speaking_audience' => $this->post_multi( 'speaking_audience', $o['speaking_audience'] ),
+			'addons'            => $this->post_multi( 'addons', $o['addons'] ),
+			'law_courses'       => $this->post_multi( 'law_courses', $o['law_courses'] ),
+			'group_size'        => $this->post_choice( 'group_size', $o['group_size'] ),
+			'preferred_format'  => $this->post_choice( 'preferred_format', $o['preferred_format'] ),
+			'start_timing'      => $this->post_choice( 'start_timing', $o['start_timing'] ),
+			'start_date'        => $this->post_text( 'start_date', 10 ),
+			'needs'             => $this->post_multi( 'needs', $o['needs'] ),
+			'needs_other'       => $this->post_text( 'needs_other', 200 ),
+			'notes'             => isset( $_POST['notes'] ) && is_scalar( $_POST['notes'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['notes'] ) ), 0, 5000 ) : '',
+			'signature_date'    => $this->post_text( 'signature_date', 10 ),
+		);
+
+		// Sub-options only count when their parent program is selected.
+		if ( ! $data['core_program'] ) {
+			$data['matters_format'] = '';
+		}
+		if ( ! $data['care_next'] ) {
+			$data['care_next_focus'] = array();
+		}
+		if ( 'Other' !== $data['ministry_type'] ) {
+			$data['ministry_other'] = '';
+		}
+		if ( ! in_array( 'Other', $data['needs'], true ) ) {
+			$data['needs_other'] = '';
+		}
+
+		// Required fields.
+		if (
+			'' === $data['organization_name'] || '' === $data['organization_type'] || '' === $data['ministry_type'] ||
+			'' === $data['contact_name'] || ! is_email( $data['email'] ) ||
+			'' === $data['group_size'] || '' === $data['preferred_format'] || '' === $data['start_timing']
+		) {
+			$this->fail( 'Please complete all required fields and enter a valid email address.' );
+		}
+		if ( $data['core_program'] && '' === $data['matters_format'] ) {
+			$this->fail( 'Please choose how you would like to experience The Matters of the Heart.' );
+		}
+		if ( '' !== $data['start_date'] && ! $this->valid_date( $data['start_date'] ) ) {
+			$this->fail( 'Please enter a valid preferred start date.' );
+		}
+		if ( ! $this->valid_date( $data['signature_date'] ) ) {
+			$this->fail( 'Please enter the date of your signature.' );
+		}
+
+		// Signature upload (validated before anything is written).
+		$sig = isset( $_FILES['signature'] ) && is_array( $_FILES['signature'] ) ? $_FILES['signature'] : null;
+		if ( ! $sig || UPLOAD_ERR_NO_FILE === (int) $sig['error'] ) {
+			$this->fail( 'Please upload your signature.' );
+		}
+		if ( UPLOAD_ERR_OK !== (int) $sig['error'] || (int) $sig['size'] > self::MAX_BYTES ) {
+			$this->fail( 'Your signature file could not be uploaded. Please use a JPG, PNG or PDF under 5 MB.' );
+		}
+
+		$this->bump_rate_limit();
+
+		$upload = $this->store_signature( $sig );
+		if ( is_wp_error( $upload ) ) {
+			$this->fail( $upload->get_error_message() );
+		}
+		$data['signature_url']  = $upload['url'];
+		$data['signature_file'] = $upload['file'];
+
+		$saved = false;
+
+		// 1. Save to the database.
+		if ( ! empty( $settings['save_entries'] ) ) {
+			$post_id = wp_insert_post(
+				wp_slash(
+					array(
+						'post_type'   => self::CPT,
+						'post_status' => 'publish',
+						'post_title'  => sprintf( '%s — %s', $data['organization_name'], $data['contact_name'] ),
+						'meta_input'  => array(
+							'_care_if_org'     => $data['organization_name'],
+							'_care_if_contact' => $data['contact_name'],
+							'_care_if_email'   => $data['email'],
+							'_care_if_data'    => $data,
+						),
+					)
+				),
+				true
+			);
+			$saved = ! is_wp_error( $post_id ) && $post_id > 0;
+		}
+
+		// 2. Email the team (signature attached).
+		$recipients = $this->recipients( $settings['recipients'] );
+
+		$subject = trim( sprintf( '%s %s – %s', $settings['subject_prefix'], $data['organization_name'], $data['contact_name'] ) );
+		$lines   = array( 'New Care Advocacy Intake Form submitted on the website', '' );
+		foreach ( $this->summary_rows( $data ) as $label => $value ) {
+			$lines[] = $label . ': ' . ( '' === $value ? '—' : $value );
+		}
+		$headers = array(
+			'Content-Type: text/plain; charset=UTF-8',
+			'Reply-To: ' . $data['contact_name'] . ' <' . $data['email'] . '>',
+		);
+		$mailed  = wp_mail( $recipients, $subject, implode( "\n", $lines ), $headers, array( $upload['file'] ) );
+
+		if ( ! $saved && ! $mailed ) {
+			$this->fail( 'We couldn’t send your form. Please try again.', 500 );
+		}
+
+		wp_send_json_success( array( 'message' => $this->success_message() ) );
+	}
+
+	private function success_message() {
+		return 'Thank you! Your Care Advocacy intake form has been submitted successfully. Our team will be in touch soon.';
+	}
+
+	/**
+	 * Move the uploaded signature into uploads/lakecare-intake/ under a random name.
+	 * Only JPG, PNG and PDF are accepted (type is verified against the file contents).
+	 */
+	private function store_signature( array $file ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+
+		$dir_filter = function ( $dirs ) {
+			$dirs['subdir'] = '/lakecare-intake';
+			$dirs['path']   = $dirs['basedir'] . $dirs['subdir'];
+			$dirs['url']    = $dirs['baseurl'] . $dirs['subdir'];
+			return $dirs;
+		};
+		add_filter( 'upload_dir', $dir_filter );
+
+		$result = wp_handle_upload(
+			$file,
+			array(
+				'test_form'                => false,
+				'mimes'                    => array(
+					'jpg|jpeg|jpe' => 'image/jpeg',
+					'png'          => 'image/png',
+					'pdf'          => 'application/pdf',
+				),
+				'unique_filename_callback' => function ( $dir, $name, $ext ) {
+					return 'signature-' . wp_generate_password( 20, false, false ) . strtolower( $ext );
+				},
+			)
+		);
+
+		remove_filter( 'upload_dir', $dir_filter );
+
+		if ( ! is_array( $result ) || isset( $result['error'] ) ) {
+			return new WP_Error( 'care_upload', 'Your signature must be a JPG, PNG or PDF file under 5 MB.' );
+		}
+
+		// Keep directory listings off.
+		$index = dirname( $result['file'] ) . '/index.php';
+		if ( ! file_exists( $index ) ) {
+			@file_put_contents( $index, "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		}
+
+		return array( 'file' => $result['file'], 'url' => $result['url'] );
+	}
+
+	/**
+	 * Label => text rows. Used for the email and the admin view.
+	 */
+	public function summary_rows( array $d ) {
+		$list = function ( $v ) {
+			return is_array( $v ) ? implode( ', ', $v ) : (string) $v;
+		};
+		$ministry = $d['ministry_type'] . ( ! empty( $d['ministry_other'] ) ? ' (' . $d['ministry_other'] . ')' : '' );
+		$needs    = $list( $d['needs'] ) . ( ! empty( $d['needs_other'] ) ? ' (Other: ' . $d['needs_other'] . ')' : '' );
+
+		return array(
+			'Organization Name'             => $d['organization_name'],
+			'Organization Type'             => $d['organization_type'],
+			'Ministry / Group Type'         => $ministry,
+			'Audience Focus'                => $d['audience_focus'],
+			'Primary Contact'               => $d['contact_name'],
+			'Title / Role'                  => $d['contact_title'],
+			'Email'                         => $d['email'],
+			'Phone'                         => $d['phone'],
+			'The Matters of the Heart'      => ! empty( $d['core_program'] ) ? 'Yes — ' . $d['matters_format'] : '',
+			'CARE Next Youth'               => ! empty( $d['care_next'] ) ? 'Yes' . ( $d['care_next_focus'] ? ' — ' . $list( $d['care_next_focus'] ) : '' ) : '',
+			'Speaking Engagement Audience'  => $list( $d['speaking_audience'] ),
+			'Add-On Services'               => $list( $d['addons'] ),
+			'CARE Law School'               => $list( $d['law_courses'] ),
+			'Group Size'                    => $d['group_size'],
+			'Preferred Format'              => $d['preferred_format'],
+			'Preferred Start'               => $d['start_timing'] . ( ! empty( $d['start_date'] ) ? ' (target date: ' . $d['start_date'] . ')' : '' ),
+			'Needs & Goals'                 => $needs,
+			'Additional Notes'              => $d['notes'],
+			'Signature Date'                => $d['signature_date'],
+			'Signature File'                => isset( $d['signature_url'] ) ? $d['signature_url'] : '',
+		);
+	}
+
+	public function admin_columns( $columns ) {
+		return array(
+			'cb'             => $columns['cb'],
+			'title'          => 'Organization',
+			'care_if_contact' => 'Contact',
+			'care_if_email'  => 'Email',
+			'date'           => $columns['date'],
+		);
+	}
+
+	public function admin_column_content( $column, $post_id ) {
+		if ( 'care_if_contact' === $column ) {
+			echo esc_html( get_post_meta( $post_id, '_care_if_contact', true ) );
+		} elseif ( 'care_if_email' === $column ) {
+			$email = get_post_meta( $post_id, '_care_if_email', true );
+			if ( $email ) {
+				printf( '<a href="mailto:%1$s">%1$s</a>', esc_attr( $email ) );
+			}
+		}
+	}
+
+	public function render_meta_box( $post ) {
+		$d = get_post_meta( $post->ID, '_care_if_data', true );
+		if ( ! is_array( $d ) ) {
+			echo '<p>No data found.</p>';
+			return;
+		}
+		echo '<table class="form-table" role="presentation"><tbody>';
+		foreach ( $this->summary_rows( $d ) as $label => $value ) {
+			if ( 'Signature File' === $label ) {
+				$cell = $value ? '<a href="' . esc_url( $value ) . '" target="_blank" rel="noopener">View uploaded signature</a>' : '—';
+			} elseif ( 'Email' === $label && $value ) {
+				$cell = '<a href="mailto:' . esc_attr( $value ) . '">' . esc_html( $value ) . '</a>';
+			} else {
+				$cell = wp_kses_post( wpautop( esc_html( '' === $value ? '—' : $value ) ) );
+			}
+			printf( '<tr><th scope="row">%s</th><td>%s</td></tr>', esc_html( $label ), $cell ); // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+		echo '</tbody></table>';
+	}
+
+	public function sanitize_settings( $input ) {
+		$input = is_array( $input ) ? $input : array();
+		return array(
+			'recipients'     => isset( $input['recipients'] ) ? sanitize_text_field( $input['recipients'] ) : '',
+			'subject_prefix' => isset( $input['subject_prefix'] ) ? sanitize_text_field( $input['subject_prefix'] ) : '',
+			'save_entries'   => empty( $input['save_entries'] ) ? 0 : 1,
+			'rate_limit'     => isset( $input['rate_limit'] ) ? max( 0, (int) $input['rate_limit'] ) : 5,
+		);
+	}
+
+	public function render_settings_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$s = $this->get_settings();
+		?>
+		<div class="wrap">
+			<h1>Intake Form Settings</h1>
+			<p>Place the form on any page with the shortcode <code>[care_intake_form]</code> (use an Elementor <em>Shortcode</em> widget).</p>
+			<form method="post" action="options.php">
+				<?php settings_fields( 'care_if_group' ); ?>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="care_if_recipients">Send intake forms to</label></th>
+						<td>
+							<input type="text" id="care_if_recipients" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[recipients]" value="<?php echo esc_attr( $s['recipients'] ); ?>">
+							<p class="description">One or more email addresses, separated by commas.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="care_if_prefix">Email subject prefix</label></th>
+						<td><input type="text" id="care_if_prefix" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[subject_prefix]" value="<?php echo esc_attr( $s['subject_prefix'] ); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row">Save submissions</th>
+						<td>
+							<label>
+								<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[save_entries]" value="1" <?php checked( 1, (int) $s['save_entries'] ); ?>>
+								Keep a copy of each intake form in the WordPress admin (Intake Forms)
+							</label>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="care_if_rate">Rate limit</label></th>
+						<td>
+							<input type="number" min="0" id="care_if_rate" class="small-text" name="<?php echo esc_attr( self::OPTION ); ?>[rate_limit]" value="<?php echo esc_attr( (int) $s['rate_limit'] ); ?>">
+							<p class="description">Max submissions per visitor IP per hour. Use 0 to disable.</p>
+						</td>
+					</tr>
+				</table>
+				<?php submit_button(); ?>
+			</form>
+		</div>
+		<?php
+	}
+
+}
+
+return 'LCF_Intake_Form';
