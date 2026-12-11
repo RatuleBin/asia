@@ -8,7 +8,7 @@ get_header();
     <div class="lc-team-wrap">
       <span class="lc-team-eyebrow">The people behind LakeCare</span>
       <h1 id="lc-team-title">Our Team</h1>
-      <p>Presented collectively in alignment with our approach to community, collaboration, and shared impact.</p>
+      <p>Meet the people working with individuals and communities to support healing, growth, and opportunity.</p>
     </div>
   </section>
 
@@ -22,7 +22,9 @@ get_header();
 
       <div class="lc-team-grid">
         <article class="lc-team-card">
-          <div class="lc-team-portrait lc-team-portrait-kewa" aria-hidden="true"><span>KL</span></div>
+          <figure class="lc-team-portrait lc-team-portrait-kewa">
+            <img src="<?php echo esc_url('https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/05/Kewa.png'); ?>" alt="Kewa Lake" loading="lazy" decoding="async">
+          </figure>
           <div class="lc-team-card-body">
             <span class="lc-team-role">Founder <span aria-hidden="true">·</span> Community Program Developer</span>
             <h3>Kewa Lake</h3>
@@ -32,7 +34,9 @@ get_header();
         </article>
 
         <article class="lc-team-card">
-          <div class="lc-team-portrait lc-team-portrait-keziah" aria-hidden="true"><span>KK</span></div>
+          <figure class="lc-team-portrait lc-team-portrait-keziah">
+            <img src="<?php echo esc_url('https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/04/Kezi.png'); ?>" alt="Keziah Kazi" loading="lazy" decoding="async">
+          </figure>
           <div class="lc-team-card-body">
             <span class="lc-team-role">Executive Assistant <span aria-hidden="true">·</span> Lead Content Writer</span>
             <h3>Keziah Kazi</h3>
@@ -42,7 +46,9 @@ get_header();
         </article>
 
         <article class="lc-team-card">
-          <div class="lc-team-portrait lc-team-portrait-nason" aria-hidden="true"><span>NB</span></div>
+          <figure class="lc-team-portrait lc-team-portrait-nason">
+            <img src="<?php echo esc_url('https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/04/Nason-Buchanan.png'); ?>" alt="Nason Buchanan" loading="lazy" decoding="async">
+          </figure>
           <div class="lc-team-card-body">
             <span class="lc-team-role">Youth Empowerment Leader</span>
             <h3>Nason Buchanan</h3>
