@@ -1,0 +1,43 @@
+.lc-partnership-page{--partner-deep:#29494C;--partner-teal:#2A8E9C;--partner-muted:#667579;background:#F7FAF9!important}
+.lc-partnership-page .lc-hero{position:relative;overflow:hidden;padding:clamp(70px,8vw,106px) 0 78px!important;background:linear-gradient(118deg,#F0F7F5 0%,#FAFCFA 63%,#EAF2EF 100%)!important;text-align:left!important;border-bottom:1px solid #E2EBE8}
+.lc-partnership-page .lc-hero:after{position:absolute;right:-160px;top:-205px;width:470px;height:470px;border:1px solid rgba(42,142,156,.15);border-radius:50%;box-shadow:0 0 0 44px rgba(42,142,156,.025),0 0 0 95px rgba(42,142,156,.018);content:"";pointer-events:none}
+.lc-partnership-page .lc-hero .lc-container{position:relative;z-index:1;max-width:1030px!important}
+.lc-partnership-page .lc-eyebrow{display:inline-flex;margin-bottom:15px;padding:7px 13px;border:1px solid rgba(42,142,156,.2);border-radius:999px;background:rgba(255,255,255,.74);color:#24737C;font:700 .73rem/1.4 var(--lc-sans);letter-spacing:.13em;text-transform:uppercase}
+.lc-partnership-page .lc-hero h1{max-width:850px;margin:0 0 17px!important;color:var(--partner-deep)!important;font:700 clamp(2.75rem,5vw,4.2rem)/1.07 var(--lc-serif)!important;letter-spacing:-.035em!important}
+.lc-partnership-page .lc-hero p{max-width:780px;margin:0 0 26px!important;color:#52666A!important;font:400 clamp(1rem,1.5vw,1.13rem)/1.8 var(--lc-sans)!important}
+.lc-partnership-page .lc-hero .lc-btn{min-height:50px;padding:13px 23px!important}
+.lc-partnership-page .lc-section{padding:clamp(62px,7vw,88px) 0!important}
+.lc-partnership-page .lc-partnership-capabilities{background:#fff}
+.lc-partnership-page .lc-section-header{max-width:780px;margin-bottom:37px!important}
+.lc-partnership-page .lc-section-title{margin:0 0 11px!important;color:var(--partner-deep)!important;font-size:clamp(2.1rem,3.6vw,2.75rem)!important;letter-spacing:-.025em!important}
+.lc-partnership-page .lc-section-subtitle{color:var(--partner-muted)!important;font-size:1rem!important;line-height:1.75!important}
+.lc-partnership-page .lc-offerings-grid{gap:17px!important}
+.lc-partnership-page .lc-offering-card{min-height:190px;padding:29px 30px!important;border:1px solid #E0E8E6!important;border-radius:16px!important;background:linear-gradient(145deg,#fff 0%,#F8FBFA 100%)!important;box-shadow:0 10px 28px rgba(32,57,58,.045)!important}
+.lc-partnership-page .lc-offering-card:before{position:absolute;top:0;left:0;width:4px;height:100%;border-radius:16px 0 0 16px;background:var(--partner-teal);content:""}
+.lc-partnership-page .lc-offering-card:nth-child(2):before{background:#A4825C}.lc-partnership-page .lc-offering-card:nth-child(3):before{background:#718C65}.lc-partnership-page .lc-offering-card:nth-child(4):before{background:#7D7896}
+.lc-partnership-page .lc-offering-card:hover{transform:translateY(-3px);border-color:rgba(42,142,156,.3)!important;box-shadow:0 18px 38px rgba(32,57,58,.08)!important}
+.lc-partnership-page .lc-offering-card h3{margin:0 0 10px!important;color:#33494C!important;font-size:1.35rem!important;line-height:1.22!important}
+.lc-partnership-page .lc-offering-card p{margin:0!important;color:#5F6F72!important;font-size:.94rem!important;line-height:1.72!important}
+.lc-partnership-page .lc-partnership-tracks{background:#F3F7F6}
+.lc-partnership-page .lc-tracks-grid{gap:16px!important}
+.lc-partnership-page .lc-track{position:relative;min-height:250px;padding:27px 24px!important;border:1px solid #E1E9E7!important;border-radius:15px!important;background:#fff!important;box-shadow:0 8px 24px rgba(32,57,58,.035)!important}
+.lc-partnership-page .lc-track:hover{transform:translateY(-3px);border-color:rgba(42,142,156,.32)!important;box-shadow:0 16px 32px rgba(32,57,58,.075)!important}
+.lc-partnership-page .lc-track h3{margin:0 0 9px!important;color:var(--partner-deep)!important;font-size:1.28rem!important;line-height:1.22!important}
+.lc-partnership-page .lc-track-desc{color:#687579!important;font-size:.91rem!important;line-height:1.68!important}
+.lc-partnership-page .lc-list li{color:#526267!important;font-size:.88rem!important}
+.lc-partnership-page .lc-list li:before{border-color:#2A8E9C}
+.lc-partnership-page .lc-partnership-process{background:#fff}
+.lc-partnership-page .lc-steps{gap:15px!important}
+.lc-partnership-page .lc-step{min-height:205px;padding:25px 21px!important;border:1px solid #E1E9E7!important;border-radius:14px!important;background:linear-gradient(150deg,#fff 0%,#F7FAF9 100%)!important;box-shadow:0 8px 24px rgba(32,57,58,.035)!important}
+.lc-partnership-page .lc-step-num{width:39px;height:39px;margin-bottom:17px!important;background:#2A8E9C!important;box-shadow:0 5px 12px rgba(42,142,156,.2)}
+.lc-partnership-page .lc-step h3{margin:0 0 8px!important;color:var(--partner-deep)!important;font-size:1.2rem!important}
+.lc-partnership-page .lc-step p{color:#647276!important;font-size:.9rem!important;line-height:1.65!important}
+.lc-partnership-page .lc-partnership-access{background:#F3F7F6}
+.lc-partnership-page .lc-cta{max-width:980px;margin:0 auto;padding:clamp(36px,5vw,58px) clamp(23px,5vw,46px)!important;border:1px solid rgba(42,142,156,.17)!important;border-radius:20px!important;background:linear-gradient(130deg,#EAF3F1 0%,#F8FAF8 100%)!important;text-align:left!important}
+.lc-partnership-page .lc-cta h2{max-width:none;margin:0 0 12px!important;color:var(--partner-deep)!important;font-size:clamp(1.85rem,3.2vw,2.45rem)!important}
+.lc-partnership-page .lc-cta p{max-width:780px;margin:0 0 22px!important;color:#586A6D!important;font-size:.98rem!important;line-height:1.76!important}
+.lc-partnership-page .lc-hero-actions{justify-content:flex-start!important}
+.lc-partnership-page a:focus-visible{outline:3px solid rgba(42,142,156,.58);outline-offset:4px}
+@media(max-width:900px){.lc-partnership-page .lc-tracks-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.lc-partnership-page .lc-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:680px){.lc-partnership-page .lc-hero{padding:56px 0 48px!important}.lc-partnership-page .lc-section{padding:54px 0!important}.lc-partnership-page .lc-offerings-grid,.lc-partnership-page .lc-tracks-grid,.lc-partnership-page .lc-steps{grid-template-columns:1fr!important}.lc-partnership-page .lc-track,.lc-partnership-page .lc-step{min-height:0}.lc-partnership-page .lc-section-header{text-align:left;margin:0 0 26px!important}.lc-partnership-page .lc-cta{text-align:left!important}.lc-partnership-page .lc-hero-actions{align-items:stretch!important;flex-direction:column!important}}
+@media(prefers-reduced-motion:reduce){.lc-partnership-page *{transition:none!important}}

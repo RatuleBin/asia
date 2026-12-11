@@ -46,3 +46,27 @@
 @media(max-width:992px){.care-faith-2027 .care-hero-grid,.care-faith-2027 .care-audience-card,.care-faith-2027 .care-programs-grid{grid-template-columns:1fr!important}.care-faith-2027 .care-hero-sec h1{font-size:2.6rem!important}.care-faith-2027 .care-hero-img-container{max-width:700px;margin:0 auto;width:100%}}
 @media(max-width:640px){.care-faith-2027 .care-prog-card,.care-faith-2027 .care-audience-card,.care-faith-2027 .care-journey-cta{padding:32px 20px!important}.care-faith-2027 .care-hero-sec{padding:40px 0 32px!important}.care-faith-2027 .care-sec-tight{padding:36px 0!important}.care-faith-2027 .care-hero-actions{flex-direction:column!important}.care-faith-2027 .care-hero-actions a{width:100%!important}.care-faith-2027 .care-programs-grid{grid-template-columns:1fr!important}.care-faith-2027 .care-hero-img-container img{height:300px!important}.care-faith-2027 .care-header-center h2{font-size:2rem!important}.care-faith-2027 .care-journey-cta h2{font-size:1.9rem!important}.care-faith-2027 .care-wrap{padding-left:18px!important;padding-right:18px!important}}
 @media(prefers-reduced-motion:reduce){.care-faith-2027 *{transition:none!important;scroll-behavior:auto!important}}
+
+/* Editorial refinements for the CARE Faith pathway page. */
+.care-faith-2027 .care-hero-sec{position:relative;overflow:hidden;background:linear-gradient(122deg,#F0F7F5 0%,#FBFCFA 64%,#EAF3F1 100%);padding-top:clamp(54px,7vw,84px)!important}
+.care-faith-2027 .care-hero-sec:after{position:absolute;right:-150px;bottom:-190px;width:390px;height:390px;border:1px solid rgba(42,142,156,.13);border-radius:50%;box-shadow:0 0 0 38px rgba(42,142,156,.023),0 0 0 82px rgba(42,142,156,.018);content:"";pointer-events:none}
+.care-faith-2027 .care-hero-grid{position:relative;z-index:1}
+.care-faith-2027 .care-tag-pill{display:inline-flex!important;align-items:center;gap:8px;padding:8px 14px!important;border:1px solid rgba(42,142,156,.18)!important;background:rgba(255,255,255,.76)!important;color:#286F78!important;font-size:.72rem!important;letter-spacing:.11em!important}
+.care-faith-2027 .care-hero-sec h1{font-size:clamp(2.9rem,5vw,4rem)!important;letter-spacing:-.035em!important}
+.care-faith-2027 .care-hero-subtitle{font-size:clamp(1.3rem,2vw,1.58rem)!important;color:#2E6268!important;font-style:normal!important}
+.care-faith-2027 .care-hero-img-container{padding:8px;border:1px solid rgba(42,142,156,.15);background:rgba(255,255,255,.7);box-shadow:0 24px 56px rgba(27,56,58,.14)!important}
+.care-faith-2027 .care-hero-img-container img{border-radius:14px;aspect-ratio:1.5;object-position:center;}
+.care-faith-2027 .care-sec-tight#care-faith-programs{padding-top:clamp(58px,7vw,82px)!important;background:linear-gradient(180deg,#fff 0%,#F8FAF9 100%)}
+.care-faith-2027 .care-header-center h2{font-size:clamp(2.15rem,3.6vw,2.75rem)!important;letter-spacing:-.025em!important}
+.care-faith-2027 .care-programs-grid{gap:18px!important}
+.care-faith-2027 .care-prog-card{min-height:225px!important;padding:30px 29px!important;border:1px solid #DFE8E7!important;border-top:4px solid var(--primary)!important;border-radius:16px!important;box-shadow:0 10px 28px rgba(27,56,58,.045)!important}
+.care-faith-2027 .care-prog-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(27,56,58,.09)!important}
+.care-faith-2027 .care-faith-workshop-featured{background:linear-gradient(150deg,#FBF7EF,#fff 75%)!important;border-color:#E8DDCD!important;border-top-color:#A4825C!important}
+.care-faith-2027 .care-faith-workshop-featured .care-prog-format{color:#846543!important}
+.care-faith-2027 .care-faith-workshop-featured .care-btn-line{margin-top:20px!important;align-self:flex-start}
+.care-faith-2027 .care-faith-audience-section{background:#F3F7F6}
+.care-faith-2027 .care-faith-audience-section .care-audience-card{border-color:#DFE8E6!important;box-shadow:0 18px 42px rgba(27,56,58,.06)!important}
+.care-faith-2027>p.care-wrap{max-width:1200px!important;padding:24px!important}
+.care-faith-2027>p.care-wrap a{display:inline-flex;padding:9px 14px;border:1px solid #D7E5E3;border-radius:999px;background:#fff;color:#1F6D78;font-weight:700;text-decoration:none}
+.care-faith-2027>p.care-wrap a:hover{background:#EBF6F7}
+@media(max-width:640px){.care-faith-2027 .care-prog-card{min-height:0!important;padding:25px 22px!important}.care-faith-2027 .care-faith-workshop-featured .care-btn-line{align-self:stretch}.care-faith-2027>p.care-wrap{padding:18px!important}}

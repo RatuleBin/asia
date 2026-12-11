@@ -14,14 +14,14 @@ $workshop_url = add_query_arg(array('inquiry_type' => 'Workshop Request', 'works
       <p class="care-hero-desc care-hero-desc-last">We connect faith with everyday life through age appropriate learning, reflection, and supportive community.</p>
       <div class="care-hero-actions"><a href="#care-faith-programs" class="care-btn-fill">What We Offer</a><a href="<?php echo esc_url(add_query_arg('inquiry_type', 'Program Partnership', home_url('/contact-us/')) . '#care-contact-form'); ?>" class="care-btn-line">Ask About a Partnership</a></div>
     </div>
-    <div class="care-hero-img-container"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="A diverse group of young people learning together" loading="eager" fetchpriority="high" decoding="async"></div>
+    <div class="care-hero-img-container"><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/care-faith-youth.jpg')); ?>" alt="Young people and a facilitator sharing a discussion around open books" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async"></div>
   </div></div></section>
   <section id="care-faith-programs" class="care-sec-tight"><div class="care-wrap">
     <div class="care-header-center"><h2>Faith for Life</h2><p>Learning and group experiences shaped around the needs of each partner community.</p></div>
     <div class="care-programs-grid">
       <article class="care-prog-card"><h3>Biblical Foundations</h3><p>Build understanding of scripture and connect biblical teaching with daily choices.</p></article>
       <article class="care-prog-card"><h3>Identity and Discipleship</h3><p>Encourage identity in Christ, spiritual growth, and supportive peer relationships.</p></article>
-      <article class="care-prog-card"><h3>Saved, Now What?</h3><p>An interactive workshop and open forum for honest questions and practical next steps in following Christ.</p><a href="<?php echo esc_url($workshop_url); ?>" class="care-btn-line">Request this workshop</a></article>
+      <article class="care-prog-card care-faith-workshop-featured"><span class="care-prog-format">Interactive workshop &amp; open forum</span><h3>Saved, Now What?</h3><p>An interactive workshop and open forum for honest questions and practical next steps in following Christ.</p><a href="<?php echo esc_url($workshop_url); ?>" class="care-btn-line">Request this workshop</a></article>
       <article class="care-prog-card"><h3>Faith, Character, and Leadership</h3><p>Explore how faith informs character, relationships, service, and leadership in everyday settings.</p></article>
     </div>
   </div></section>
