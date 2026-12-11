@@ -200,7 +200,8 @@ function lakecare_setup_companion_plugins() {
                 continue;
             }
         }
-        $activated = activate_plugin( $plugin['main_file'], '', false, true );
+        // Keep activation hooks enabled: bundled plugins create their database tables and defaults there.
+        $activated = activate_plugin( $plugin['main_file'], '', false, false );
         if ( is_wp_error( $activated ) ) {
             $errors[] = $name . ': ' . $activated->get_error_message();
         }
