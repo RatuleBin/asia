@@ -10,7 +10,7 @@ A lightweight, full-bleed WordPress theme for the supplied LakeCare pages. The t
 - **CARE Next** — `/care-next/`
   - **CARE Faith** — `/care-next/care-faith/`
   - **CARE Community** — `/care-next/care-community/`
-  - Sustainability in Life — `/care-next/sustainability-in-life/`
+  - **Sustainability in Life** — `/care-next/sustainability-in-life/` (dedicated responsive page with personal and professional development pathways)
   - The CARE Project — `/care-next/the-care-project/`
 - **CARE Media** — `/care-media/`
 - **Booking Now** — `/booking-now/`

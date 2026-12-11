@@ -1,0 +1,111 @@
+/* Sustainability in Life — aligned with the shared LakeCare teal, slate, and editorial type system. */
+.sustainability-page {
+  --sil-primary: var(--lc-teal);
+  --sil-primary-dark: var(--lc-teal-dark);
+  --sil-ink: var(--lc-ink);
+  --sil-heading: var(--lc-heading);
+  --sil-muted: var(--lc-muted);
+  --sil-line: var(--lc-border);
+  --sil-soft: var(--lc-soft);
+  background: var(--lc-paper);
+  color: var(--sil-ink);
+}
+.sustainability-page *,.sustainability-page *::before,.sustainability-page *::after { box-sizing: border-box; }
+.sustainability-page .sil-container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.sustainability-page .sil-hero { position: relative; display: flex; align-items: center; min-height: clamp(490px, 58vw, 660px); overflow: hidden; isolation: isolate; background: #17373d; color: #fff; }
+.sustainability-page .sil-hero-media,.sustainability-page .sil-hero-shade { position: absolute; z-index: -1; inset: 0; }
+.sustainability-page .sil-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+.sustainability-page .sil-hero-shade { background: linear-gradient(90deg,rgba(9,37,43,.88) 0%,rgba(11,55,62,.76) 46%,rgba(9,37,43,.28) 100%),linear-gradient(0deg,rgba(9,37,43,.28),transparent 60%); }
+.sustainability-page .sil-hero-content { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 92px 0 108px; }
+.sustainability-page .sil-eyebrow,.sustainability-page .sil-section-label,.sustainability-page .sil-pathway-number,.sustainability-page .sil-cta-kicker { display: block; font: 700 .75rem/1.4 var(--lc-sans); letter-spacing: .15em; text-transform: uppercase; }
+.sustainability-page .sil-eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 22px; color: #d9eeee; }
+.sustainability-page .sil-eyebrow span { width: 24px; height: 1px; background: #82c8cc; }
+.sustainability-page .sil-hero h1 { max-width: 850px; margin: 0; color: #fff; font: 700 clamp(3rem,7vw,5.9rem)/.98 var(--lc-serif); letter-spacing: -.025em; }
+.sustainability-page .sil-hero-subtitle { margin: 15px 0 24px; color: #d6eded; font: 400 clamp(1.25rem,2.5vw,1.8rem)/1.3 var(--lc-serif); }
+.sustainability-page .sil-hero-values { max-width: 760px; margin: 0 0 14px; color: #fff; font: 600 .86rem/1.8 var(--lc-sans); letter-spacing: .06em; }
+.sustainability-page .sil-hero-values span { padding: 0 7px; color: #9bd4d6; }
+.sustainability-page .sil-hero-copy { max-width: 640px; margin: 0; color: #e1eeee; font: 400 1.08rem/1.7 var(--lc-sans); }
+.sustainability-page .sil-scroll-cue { position: absolute; right: max(24px,calc((100vw - 1160px)/2)); bottom: 28px; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; color: #fff; text-decoration: none; font: 400 1.35rem/1 var(--lc-sans); transition: background .2s ease,transform .2s ease; }
+.sustainability-page .sil-scroll-cue:hover { background: rgba(255,255,255,.15); color: #fff; transform: translateY(2px); }
+.sustainability-page .sil-scroll-cue:focus-visible { outline-color: #fff; }
+.sustainability-page .sil-intro { padding: clamp(64px,9vw,112px) 0; background: #fff; }
+.sustainability-page .sil-intro-inner { display: grid; grid-template-columns: minmax(220px,.8fr) minmax(0,1.2fr); column-gap: clamp(40px,8vw,110px); align-items: start; }
+.sustainability-page .sil-section-label { margin: 4px 0 14px; color: var(--sil-primary); }
+.sustainability-page .sil-intro h2,.sustainability-page .sil-section-heading h2,.sustainability-page .sil-cta h2 { margin: 0; color: var(--sil-heading); font: 700 clamp(2.2rem,4vw,3.15rem)/1.12 var(--lc-serif); letter-spacing: -.015em; }
+.sustainability-page .sil-intro-copy p { margin: 0 0 16px; color: #526273; font: 400 1rem/1.8 var(--lc-sans); }
+.sustainability-page .sil-intro-copy p:last-child { margin-bottom: 0; }
+.sustainability-page .sil-pathways { padding: clamp(64px,8vw,96px) 0 clamp(76px,9vw,112px); background: linear-gradient(180deg,#f7fafb 0%,var(--lc-paper) 100%); scroll-margin-top: 110px; }
+.sustainability-page .sil-section-heading { max-width: 700px; margin: 0 auto 46px; text-align: center; }
+.sustainability-page .sil-section-heading .sil-section-label { margin-bottom: 12px; }
+.sustainability-page .sil-section-heading h2 { margin-bottom: 12px; }
+.sustainability-page .sil-section-heading p { margin: 0; color: var(--sil-muted); font: 400 1rem/1.65 var(--lc-sans); }
+.sustainability-page .sil-pathway-list { display: grid; gap: 26px; }
+.sustainability-page .sil-pathway { display: grid; grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); min-height: 440px; overflow: hidden; border: 1px solid var(--sil-line); border-radius: 20px; background: #fff; box-shadow: 0 14px 36px rgba(15,45,52,.06); }
+.sustainability-page .sil-pathway-reversed .sil-pathway-image { order: 2; }
+.sustainability-page .sil-pathway-reversed .sil-pathway-content { order: 1; }
+.sustainability-page .sil-pathway-image { position: relative; min-height: 100%; background: var(--sil-soft); }
+.sustainability-page .sil-pathway-image::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg,rgba(13,53,60,.12),transparent 55%); pointer-events: none; }
+.sustainability-page .sil-pathway-image img { display: block; width: 100%; height: 100%; min-height: 440px; object-fit: cover; }
+.sustainability-page .sil-pathway-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(30px,5vw,62px); }
+.sustainability-page .sil-pathway-number { margin-bottom: 12px; color: var(--sil-primary); }
+.sustainability-page .sil-pathway-content h3 { margin: 0 0 16px; color: var(--sil-heading); font: 700 clamp(1.9rem,3vw,2.55rem)/1.12 var(--lc-serif); }
+.sustainability-page .sil-pathway-content > p { margin: 0 0 23px; color: #526273; font: 400 .98rem/1.75 var(--lc-sans); }
+.sustainability-page .sil-programs { width: 100%; margin: 0 0 25px; padding: 18px 20px; border-left: 3px solid var(--sil-primary); border-radius: 0 10px 10px 0; background: var(--sil-soft); }
+.sustainability-page .sil-programs h4 { margin: 0 0 9px; color: var(--sil-heading); font: 700 .8rem/1.4 var(--lc-sans); letter-spacing: .08em; text-transform: uppercase; }
+.sustainability-page .sil-programs ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sustainability-page .sil-programs li { position: relative; padding: 7px 12px 7px 24px; border: 1px solid rgba(19,122,135,.16); border-radius: 999px; background: #fff; color: #39515a; font: 500 .84rem/1.3 var(--lc-sans); }
+.sustainability-page .sil-programs li::before { position: absolute; top: 50%; left: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--sil-primary); content: ""; transform: translateY(-50%); }
+.sustainability-page .sil-button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 12px; padding: 12px 20px; border: 1px solid var(--sil-primary); border-radius: 999px; font: 600 .9rem/1.3 var(--lc-sans); text-align: center; text-decoration: none; transition: background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease; }
+.sustainability-page .sil-button span { font-size: 1.08rem; transition: transform .18s ease; }
+.sustainability-page .sil-button:hover span { transform: translateX(3px); }
+.sustainability-page .sil-button-outline { background: #fff; color: var(--sil-primary-dark); }
+.sustainability-page .sil-button-outline:hover { background: var(--sil-primary); color: #fff; }
+.sustainability-page .sil-cta-section { padding: 8px 0 clamp(72px,9vw,112px); background: var(--lc-paper); }
+.sustainability-page .sil-cta { position: relative; overflow: hidden; padding: clamp(42px,7vw,76px) clamp(26px,7vw,86px); border: 1px solid rgba(19,122,135,.18); border-radius: 22px; background: radial-gradient(circle at 100% 0%,rgba(255,255,255,.18),transparent 36%),linear-gradient(125deg,#0b535c 0%,#137a87 100%); box-shadow: 0 20px 45px rgba(11,83,92,.16); color: #fff; text-align: center; }
+.sustainability-page .sil-cta-kicker { margin-bottom: 12px; color: #c9e9e9; }
+.sustainability-page .sil-cta h2 { color: #fff; }
+.sustainability-page .sil-cta > p:not(.sil-cta-prompt) { max-width: 700px; margin: 16px auto 0; color: #e5f2f2; font: 400 1rem/1.75 var(--lc-sans); }
+.sustainability-page .sil-cta-prompt { margin: 24px 0 14px; color: #fff; font: 600 .9rem/1.4 var(--lc-sans); }
+.sustainability-page .sil-button-light { border-color: #fff; background: #fff; color: var(--sil-primary-dark); }
+.sustainability-page .sil-button-light:hover { border-color: #dceff0; background: #dceff0; color: #073f46; }
+.sustainability-page a:focus-visible { outline-color: #0b535c; outline-offset: 4px; }
+.sustainability-page .sil-scroll-cue:focus-visible,.sustainability-page .sil-button-light:focus-visible { outline-color: #fff; }
+@media (max-width: 860px) {
+  .sustainability-page .sil-hero { min-height: 540px; }
+  .sustainability-page .sil-hero-shade { background: linear-gradient(90deg,rgba(9,37,43,.86),rgba(9,37,43,.45)),linear-gradient(0deg,rgba(9,37,43,.28),transparent 65%); }
+  .sustainability-page .sil-intro-inner { grid-template-columns: 1fr; row-gap: 20px; }
+  .sustainability-page .sil-pathway { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); min-height: 0; }
+  .sustainability-page .sil-pathway-image img { min-height: 100%; }
+  .sustainability-page .sil-pathway-content { padding: 32px; }
+}
+@media (max-width: 620px) {
+  .sustainability-page .sil-container,.sustainability-page .sil-hero-content { width: calc(100% - 36px); max-width: 1160px; }
+  .sustainability-page .sil-hero { min-height: 570px; align-items: flex-end; }
+  .sustainability-page .sil-hero-media img { object-position: 58% center; }
+  .sustainability-page .sil-hero-shade { background: linear-gradient(0deg,rgba(8,38,44,.9) 0%,rgba(8,38,44,.68) 55%,rgba(8,38,44,.28) 100%); }
+  .sustainability-page .sil-hero-content { padding: 82px 0 94px; }
+  .sustainability-page .sil-eyebrow { align-items: flex-start; font-size: .66rem; letter-spacing: .11em; }
+  .sustainability-page .sil-hero h1 { font-size: clamp(2.7rem,13vw,4rem); }
+  .sustainability-page .sil-hero-values { max-width: 340px; font-size: .77rem; line-height: 1.9; }
+  .sustainability-page .sil-hero-copy { font-size: .98rem; }
+  .sustainability-page .sil-scroll-cue { right: 18px; bottom: 20px; width: 40px; height: 40px; }
+  .sustainability-page .sil-intro { padding: 58px 0; }
+  .sustainability-page .sil-intro h2,.sustainability-page .sil-section-heading h2,.sustainability-page .sil-cta h2 { font-size: clamp(2rem,9vw,2.65rem); }
+  .sustainability-page .sil-pathways { padding: 60px 0 74px; }
+  .sustainability-page .sil-section-heading { margin-bottom: 30px; text-align: left; }
+  .sustainability-page .sil-pathway { grid-template-columns: 1fr; border-radius: 16px; }
+  .sustainability-page .sil-pathway-reversed .sil-pathway-image,.sustainability-page .sil-pathway-reversed .sil-pathway-content { order: initial; }
+  .sustainability-page .sil-pathway-image { height: 245px; }
+  .sustainability-page .sil-pathway-image img { height: 100%; min-height: 0; }
+  .sustainability-page .sil-pathway-content { padding: 26px 22px 28px; }
+  .sustainability-page .sil-pathway-content h3 { font-size: 2rem; }
+  .sustainability-page .sil-programs { padding: 16px; }
+  .sustainability-page .sil-programs li { font-size: .8rem; }
+  .sustainability-page .sil-button { width: 100%; }
+  .sustainability-page .sil-cta-section { padding-bottom: 72px; }
+  .sustainability-page .sil-cta { padding: 42px 22px; border-radius: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.sustainability-page) { scroll-behavior: auto; }
+  .sustainability-page .sil-scroll-cue,.sustainability-page .sil-button,.sustainability-page .sil-button span { transition: none; }
+}
