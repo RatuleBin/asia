@@ -15,6 +15,18 @@ function lakecare_theme_setup() {
 }
 add_action('after_setup_theme', 'lakecare_theme_setup');
 
+/** Use the LakeCare logo as the public site icon when the theme renders the page head. */
+function lakecare_theme_favicon() {
+    remove_action('wp_head', 'wp_site_icon', 99);
+    $favicon_url = get_theme_file_uri('/assets/images/lakecare-favicon.png');
+    $favicon_ico_url = get_theme_file_uri('/assets/images/lakecare-favicon.ico');
+    $touch_icon_url = get_theme_file_uri('/assets/images/apple-touch-icon.png');
+    printf('<link rel="icon" type="image/png" sizes="64x64" href="%s">' . "\n", esc_url($favicon_url));
+    printf('<link rel="shortcut icon" href="%s">' . "\n", esc_url($favicon_ico_url));
+    printf('<link rel="apple-touch-icon" sizes="180x180" href="%s">' . "\n", esc_url($touch_icon_url));
+}
+add_action('wp_head', 'lakecare_theme_favicon', 1);
+
 function lakecare_enqueue_assets() {
     $theme_dir = get_template_directory();
     $theme_uri = get_template_directory_uri();
