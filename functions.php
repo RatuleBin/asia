@@ -34,6 +34,16 @@ function lakecare_enqueue_assets() {
         $about_version = file_exists($about_path) ? (string) filemtime($about_path) : '1.0.0';
         wp_enqueue_style('lakecare-about-lakecare', $theme_uri . '/assets/css/about-lakecare.css', array('lakecare-theme'), $about_version);
     }
+    if (is_page('about-us')) {
+        $about_us_path = $theme_dir . '/assets/css/about-us.css';
+        $about_us_version = file_exists($about_us_path) ? (string) filemtime($about_us_path) : '1.0.0';
+        wp_enqueue_style('lakecare-about-us', $theme_uri . '/assets/css/about-us.css', array('lakecare-theme'), $about_us_version);
+    }
+    if (is_page('our-team')) {
+        $team_path = $theme_dir . '/assets/css/our-team.css';
+        $team_version = file_exists($team_path) ? (string) filemtime($team_path) : '1.0.0';
+        wp_enqueue_style('lakecare-our-team', $theme_uri . '/assets/css/our-team.css', array('lakecare-theme'), $team_version);
+    }
     if (is_page('privacy-policy')) {
         $privacy_path = $theme_dir . '/assets/css/privacy-policy.css';
         $privacy_version = file_exists($privacy_path) ? (string) filemtime($privacy_path) : '1.0.0';
@@ -82,6 +92,8 @@ add_filter('ssb_load_google_fonts', '__return_false');
 function lakecare_page_definitions() {
     return array(
         array('title' => 'Home', 'slug' => 'home'),
+        array('title' => 'About Us', 'slug' => 'about-us', 'template' => 'page-about-us.php'),
+        array('title' => 'Our Team', 'slug' => 'our-team', 'template' => 'page-our-team.php'),
         array('title' => 'About LakeCare', 'slug' => 'about-lakecare', 'template' => 'page-about-lakecare.php'),
         array('title' => 'CAREFirst Academy', 'slug' => 'carefirst-academy'),
         array('title' => 'CARE Advocacy', 'slug' => 'care-advocacy', 'template' => 'page-care-advocacy.php'),
@@ -114,8 +126,8 @@ function lakecare_ensure_pages() {
                 wp_update_post(array('ID' => $existing->ID, 'post_title' => $page['title']));
             }
             $current_template = get_post_meta($existing->ID, '_wp_page_template', true);
-            $is_booking_page = 'booking-now' === $page['slug'] && !empty($page['template']);
-            if (!empty($page['template']) && ((!$current_template || 'default' === $current_template) || ($is_booking_page && $current_template !== $page['template']))) {
+            // These pages have first-party templates; restore them if Elementor or a stale template was selected.
+            if (!empty($page['template']) && $current_template !== $page['template']) {
                 update_post_meta($existing->ID, '_wp_page_template', $page['template']);
             }
             if ($parent_id && (int) $existing->post_parent !== (int) $parent_id) {
@@ -148,7 +160,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '14') { return; }
+    if (get_option('lakecare_site_structure_version') === '15') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -159,7 +171,7 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '14') { return; }
+        if (get_option('lakecare_site_structure_version') === '15') { return; }
         $page_ids = lakecare_ensure_pages();
         foreach (lakecare_page_definitions() as $page) {
             if (empty($page_ids[$page['slug']])) { return; }
@@ -173,7 +185,7 @@ function lakecare_provision_site() {
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '14');
+        update_option('lakecare_site_structure_version', '15');
     } finally {
         delete_option($lock_option);
     }

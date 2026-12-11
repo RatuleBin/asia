@@ -27,7 +27,14 @@ if (!defined('ABSPATH')) { exit; }
     <nav id="primary-navigation" class="lc-primary-nav" aria-label="<?php esc_attr_e('Main navigation', 'lakecare'); ?>">
       <ul class="lc-menu-list">
         <li class="menu-item <?php echo is_front_page() ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a></li>
-        <li class="menu-item <?php echo is_page('about-lakecare') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/about-lakecare/')); ?>">About LakeCare</a></li>
+        <li class="menu-item menu-item-has-children <?php echo is_page(array('about-us', 'about-lakecare', 'our-team')) ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/about-us/')); ?>" aria-haspopup="true">About Us</a>
+          <ul class="sub-menu">
+            <li class="lc-submenu-heading"><span>Get to know LakeCare</span></li>
+            <li class="menu-item <?php echo is_page('about-us') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/about-us/')); ?>">About Us</a></li>
+            <li class="menu-item <?php echo is_page('about-lakecare') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/about-lakecare/')); ?>">About LakeCare</a></li>
+            <li class="menu-item <?php echo is_page('our-team') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/our-team/')); ?>">Our Team</a></li>
+          </ul>
+        </li>
         <li class="menu-item <?php echo is_page('carefirst-academy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">CAREFirst Academy</a></li>
         <li class="menu-item <?php echo is_page('care-advocacy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-advocacy/')); ?>">CARE Advocacy</a></li>
         <li class="menu-item menu-item-has-children <?php echo is_page(array('care-next', 'care-faith', 'care-community', 'sustainability-in-life', 'the-care-project')) ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/')); ?>" aria-haspopup="true">CARE Next</a>
