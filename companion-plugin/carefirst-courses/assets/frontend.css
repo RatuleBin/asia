@@ -1,0 +1,73 @@
+/* CareFirst Courses: website styles (course cards, enroll popup). Primary #206d77, Judson headings, Inter text. */
+:root{--cfl-primary:#206d77;--cfl-deep:#17525a;--cfl-ink:#12343a;--cfl-tint:#e4f0f1;--cfl-muted:#5a7377;--cfl-line:rgba(18,52,58,.12);
+  --cfl-serif:"Judson",Georgia,"Times New Roman",serif;--cfl-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html.cfl-lock{overflow:hidden}
+
+/* ---- buttons (white text always, whatever the theme does to links and buttons) ---- */
+.cfl-btn,.cfl-btn:visited{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;background:var(--cfl-primary);color:#fff!important;padding:.85rem 1.5rem;font:600 .92rem/1 var(--cfl-sans);letter-spacing:0;text-decoration:none!important;cursor:pointer;box-shadow:0 6px 18px rgba(32,109,119,.28);transition:background .18s,transform .18s,box-shadow .18s}
+.cfl-btn:hover,.cfl-btn:focus-visible{background:var(--cfl-deep);color:#fff!important;transform:translateY(-1px);box-shadow:0 10px 24px rgba(32,109,119,.34)}
+.cfl-btn:focus-visible{outline:3px solid var(--cfl-primary);outline-offset:3px}
+.cfl-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.cfl-btn-block{width:100%;padding:1.05rem 1.3rem}
+
+/* ---- course grid ---- */
+.cfl-wrap{box-sizing:border-box;margin:2rem 0;font-family:var(--cfl-sans);color:var(--cfl-ink)}
+/* Wide (default): centre the grid on the page and let it grow past a narrow theme column. The !important rules beat
+   block themes that force a content width and auto margins on everything inside the post content. */
+.cfl-wrap:not(.cfl-wrap--inherit){position:relative;left:50%;width:min(1200px,calc(100vw - 3rem));max-width:none!important;margin:2rem 0!important;transform:translateX(-50%)}
+.cfl-wrap--inherit{width:auto}
+.cfl-wrap *,.cfl-wrap *::before,.cfl-wrap *::after{box-sizing:border-box}
+.cfl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.75rem;align-items:stretch}
+.cfl-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--cfl-line);border-radius:1.5rem;background:#fff;box-shadow:0 2px 6px rgba(18,52,58,.04),0 14px 40px rgba(18,52,58,.06);transition:transform .25s,box-shadow .25s}
+.cfl-card:hover{transform:translateY(-4px);box-shadow:0 4px 10px rgba(18,52,58,.05),0 24px 56px rgba(18,52,58,.12)}
+.cfl-card-img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;background:linear-gradient(135deg,var(--cfl-deep),var(--cfl-primary))}
+.cfl-card-body{display:flex;flex-direction:column;flex:1;padding:1.5rem 1.5rem 1.35rem}
+.cfl-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .75rem;min-height:0}
+.cfl-badges:empty{display:none}
+.cfl-badge{display:inline-block;padding:.3rem .75rem;border-radius:99px;background:var(--cfl-tint);color:var(--cfl-deep);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cfl-card-body h3{margin:0 0 .6rem;font-family:var(--cfl-serif);font-size:1.7rem;font-weight:700;line-height:1.15;letter-spacing:0;color:var(--cfl-ink)}
+.cfl-card-body p{margin:0 0 .9rem;font-size:.95rem;line-height:1.6;color:var(--cfl-muted)}
+.cfl-meta{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:0 0 1rem!important;font-size:.8rem!important;font-weight:600;color:var(--cfl-deep)!important}
+.cfl-meta span{display:inline-flex;align-items:center;gap:.4rem}
+.cfl-meta span+span::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
+.cfl-features{list-style:none;margin:0 0 1rem;padding:0}
+.cfl-features li{position:relative;padding:.3rem 0 .3rem 1.6rem;font-size:.9rem}
+.cfl-features li::before{content:"";position:absolute;left:.25rem;top:.62rem;width:.32rem;height:.62rem;border:solid var(--cfl-primary);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cfl-features small{display:block;opacity:.7;font-size:.78rem}
+.cfl-card-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:1.15rem;border-top:1px solid var(--cfl-line)}
+.cfl-card-foot strong{font-family:var(--cfl-serif);font-size:2rem;font-weight:700;line-height:1;color:var(--cfl-ink)}
+
+/* ---- enroll popup ---- */
+.cfl-overlay,.cfl-overlay *,.cfl-overlay *::before,.cfl-overlay *::after{box-sizing:border-box}
+.cfl-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:1rem;background:rgba(18,52,58,.6);backdrop-filter:blur(4px)}
+.cfl-modal{position:relative;width:100%;max-width:460px;max-height:calc(100vh - 2rem);overflow:auto;border-radius:1.5rem;background:#fff;color:var(--cfl-ink);padding:2.25rem 2rem 2rem;box-shadow:0 30px 90px rgba(18,52,58,.4);font-family:var(--cfl-sans);animation:cflpop .22s ease-out}
+@keyframes cflpop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.cfl-modal h2{margin:0 2.5rem 1.4rem 0;font-family:var(--cfl-serif);font-size:1.75rem;font-weight:700;line-height:1.15;letter-spacing:0;color:var(--cfl-ink)}
+.cfl-close{position:absolute;right:1.1rem;top:1.1rem;width:2.4rem;height:2.4rem;border:0;border-radius:50%;background:var(--cfl-tint);color:var(--cfl-ink);font-size:1.5rem;line-height:1;cursor:pointer;transition:background .15s}
+.cfl-close:hover{background:#d3e6e8}
+.cfl-field{display:block;margin-bottom:1rem}
+.cfl-field span{display:block;margin-bottom:.35rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4d6569}
+.cfl-field input{width:100%;border:1px solid rgba(18,52,58,.2);border-radius:.85rem;background:#fff;padding:.9rem 1rem;font:500 1rem var(--cfl-sans);color:var(--cfl-ink);transition:border-color .15s,box-shadow .15s}
+.cfl-field input:focus{outline:none;border-color:var(--cfl-primary);box-shadow:0 0 0 4px rgba(32,109,119,.18)}
+.cfl-error{margin:.25rem 0 1rem;padding:.75rem .95rem;border-radius:.85rem;background:#fdecea;color:#a33b2d;font-size:.875rem;font-weight:600}
+.cfl-error a{color:#a33b2d;text-decoration:underline}
+.cfl-note{margin:1rem 0 0;font-size:.78rem;line-height:1.55;color:#6b7f82;text-align:center}
+.cfl-toast{position:fixed;left:50%;bottom:1.5rem;z-index:100001;transform:translateX(-50%);max-width:min(92vw,520px);border-radius:1rem;padding:.95rem 1.25rem;background:var(--cfl-ink);color:#fff;font:600 .9rem/1.45 var(--cfl-sans);box-shadow:0 18px 50px rgba(18,52,58,.3);transition:opacity .5s}
+.cfl-toast-ok{background:var(--cfl-deep)}.cfl-toast-error{background:#a33b2d}.cfl-toast-out{opacity:0}
+
+@media(max-width:640px){
+  .cfl-wrap:not(.cfl-wrap--inherit){width:calc(100vw - 2rem)}
+  .cfl-card-body{padding:1.25rem}
+  .cfl-modal{padding:1.75rem 1.25rem 1.5rem}
+}
+@media(prefers-reduced-motion:reduce){.cfl-card,.cfl-btn,.cfl-modal{transition:none;animation:none}.cfl-card:hover{transform:none}}
+
+/* ---- Improved Enroll Now button: brand teal #206d77, white text, arrow, clear hover/focus ---- */
+.cfl-btn,.cfl-btn:visited{background:linear-gradient(135deg,#2a8793 0%,#206d77 55%,#1a5d66 100%);color:#fff!important;padding:.95rem 1.7rem;font-weight:700;font-size:.95rem;letter-spacing:.01em;box-shadow:0 8px 20px rgba(32,109,119,.34),inset 0 1px 0 rgba(255,255,255,.22)}
+.cfl-card-foot .cfl-btn::after,.cfl-btn[data-carefirst-enroll]::after{content:"\2192";font-size:1.05em;line-height:1;transition:transform .18s}
+.cfl-btn:hover,.cfl-btn:focus-visible{background:linear-gradient(135deg,#206d77 0%,#17525a 100%);color:#fff!important;transform:translateY(-2px);box-shadow:0 12px 28px rgba(32,109,119,.46),inset 0 1px 0 rgba(255,255,255,.18)}
+.cfl-card-foot .cfl-btn:hover::after,.cfl-btn[data-carefirst-enroll]:hover::after{transform:translateX(3px)}
+.cfl-btn:active{transform:translateY(0);box-shadow:0 4px 12px rgba(32,109,119,.4)}
+.cfl-btn:focus-visible{outline:3px solid #206d77;outline-offset:3px}
+/* no arrow on the popup submit button */
+.cfl-btn-block::after,.cfl-modal .cfl-btn::after{content:none}

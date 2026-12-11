@@ -1,0 +1,215 @@
+[
+  {
+    "slug": "faith-spiritual-growth",
+    "title": "Faith & Spiritual Growth",
+    "shortTitle": "Faith & Spiritual Growth",
+    "instructor": "CareFirst Academy Team",
+    "description": "Grow deeper in your faith with a guided journey through the heart and the freedom found in Christ.",
+    "image": "faith-spiritual-growth.jpg",
+    "eyebrow": "Start here",
+    "price": 39,
+    "modules": [
+      {
+        "id": "lessons",
+        "title": "Lessons",
+        "description": "",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "The Hidden Heart",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-2",
+            "title": "The Open Heart",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-3",
+            "title": "The Clean Heart",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-4",
+            "title": "CARE Law 101: The Law of Legalism",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-5",
+            "title": "CARE Law 102: Living Free in Christ",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "personal-development",
+    "title": "Personal Development",
+    "shortTitle": "Personal Development",
+    "instructor": "CareFirst Academy Team",
+    "description": "Discover the purpose you were made for and build a clear plan to start living it.",
+    "image": "personal-development.jpg",
+    "eyebrow": "",
+    "price": 39,
+    "modules": [
+      {
+        "id": "lessons",
+        "title": "Lessons",
+        "description": "",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Born To",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "professional-development",
+    "title": "Professional Development",
+    "shortTitle": "Professional Development",
+    "instructor": "CareFirst Academy Team",
+    "description": "Everything you need to find, win and keep the job: from career readiness to interviews and growing in your role.",
+    "image": "professional-development.jpg",
+    "eyebrow": "",
+    "price": 49,
+    "modules": [
+      {
+        "id": "lessons",
+        "title": "Lessons",
+        "description": "",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Foundational Career Readiness",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-2",
+            "title": "Unique You",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-3",
+            "title": "The Calling Card",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-4",
+            "title": "Marketing U",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-5",
+            "title": "Interview: The Value Fit",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-6",
+            "title": "Keep the Job",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          }
+        ]
+      }
+    ]
+  }
+]

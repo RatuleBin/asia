@@ -35,7 +35,7 @@ if (!defined('ABSPATH')) { exit; }
             <li class="menu-item <?php echo is_page(array('our-team', 'kewa-lake', 'keziah-kazi', 'nason-buchanan')) ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/our-team/')); ?>">Our Team</a></li>
           </ul>
         </li>
-        <li class="menu-item <?php echo is_page('carefirst-academy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">CAREFirst Academy</a></li>
+        <li class="menu-item <?php echo is_page('carefirst-academy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">CareFirst Academy</a></li>
         <li class="menu-item <?php echo is_page('care-advocacy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-advocacy/')); ?>">CARE Advocacy</a></li>
         <li class="menu-item menu-item-has-children <?php echo is_page(array('care-next', 'care-faith', 'care-community', 'sustainability-in-life', 'the-care-project')) ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/')); ?>" aria-haspopup="true">CARE Next</a>
           <ul class="sub-menu">

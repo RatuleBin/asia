@@ -85,6 +85,12 @@ function lakecare_enqueue_assets() {
         $moth_version = file_exists($moth_path) ? (string) filemtime($moth_path) : '1.0.0';
         wp_enqueue_style('lakecare-matters-of-the-heart', $theme_uri . '/assets/css/matters-of-the-heart.css', array('lakecare-theme'), $moth_version);
     }
+    if (is_page('carefirst-academy')) {
+        $academy_path = $theme_dir . '/assets/css/carefirst-academy.css';
+        $academy_version = file_exists($academy_path) ? (string) filemtime($academy_path) : '1.0.0';
+        wp_enqueue_style('lakecare-carefirst-academy', $theme_uri . '/assets/css/carefirst-academy.css', array('lakecare-theme'), $academy_version);
+    }
+
     if (is_page('contact-us')) {
         $contact_path = $theme_dir . '/assets/css/contact-us.css';
         $contact_version = file_exists($contact_path) ? (string) filemtime($contact_path) : '1.0.0';
@@ -109,6 +115,10 @@ function lakecare_companion_plugins() {
         'Session Booking' => array(
             'main_file' => 'lakecare-session-booking/session-booking.php',
             'package' => $bundle_dir . 'lakecare-session-booking.zip',
+        ),
+        'CareFirst Courses' => array(
+            'main_file' => 'carefirst-courses/carefirst-courses.php',
+            'package' => $bundle_dir . 'carefirst-courses.zip',
         ),
     );
 }
@@ -142,7 +152,7 @@ function lakecare_companion_plugin_notice() {
         return;
     }
     $url = wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_setup_companion_plugins' ), 'lakecare_setup_companion_plugins' );
-    echo '<div class="notice notice-info"><p><strong>LakeCare features:</strong> booking and contact forms need the bundled LakeCare Forms and Session Booking plugins. <a class="button button-primary" href="' . esc_url( $url ) . '">Install and activate required plugins</a></p></div>';
+    echo '<div class="notice notice-info"><p><strong>LakeCare features:</strong> booking, contact forms, and CareFirst Academy courses use the bundled plugins. <a class="button button-primary" href="' . esc_url( $url ) . '">Install and activate required plugins</a></p></div>';
 }
 add_action( 'admin_notices', 'lakecare_companion_plugin_notice' );
 
@@ -197,7 +207,7 @@ function lakecare_setup_companion_plugins() {
     }
 
     $ok = empty( $errors );
-    $message = $ok ? 'LakeCare Forms and Session Booking are installed and active.' : implode( ' ', $errors );
+    $message = $ok ? 'LakeCare Forms, Session Booking, and CareFirst Courses are installed and active.' : implode( ' ', $errors );
     set_transient( 'lakecare_companion_setup_result', array( 'ok' => $ok, 'message' => $message ), MINUTE_IN_SECONDS );
     wp_safe_redirect( admin_url( 'plugins.php' ) );
     exit;
@@ -216,7 +226,7 @@ function lakecare_page_definitions() {
         array('title' => 'Keziah Kazi', 'slug' => 'keziah-kazi', 'parent' => 'our-team', 'template' => 'page-keziah-kazi.php'),
         array('title' => 'Nason Buchanan', 'slug' => 'nason-buchanan', 'parent' => 'our-team', 'template' => 'page-nason-buchanan.php'),
         array('title' => 'About LakeCare', 'slug' => 'about-lakecare', 'template' => 'page-about-lakecare.php'),
-        array('title' => 'CAREFirst Academy', 'slug' => 'carefirst-academy'),
+        array('title' => 'CareFirst Academy', 'slug' => 'carefirst-academy', 'template' => 'page-carefirst-academy.php', 'content' => '[carefirst_courses]'),
         array('title' => 'CARE Advocacy', 'slug' => 'care-advocacy', 'template' => 'page-care-advocacy.php'),
         array('title' => 'Matters of the Heart', 'slug' => 'matters-of-the-heart', 'template' => 'page-matters-of-the-heart.php'),
         array('title' => 'CARE Next', 'slug' => 'care-next', 'template' => 'page-care-next.php'),
@@ -281,7 +291,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '17') { return; }
+    if (get_option('lakecare_site_structure_version') === '18') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -292,7 +302,7 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '17') { return; }
+        if (get_option('lakecare_site_structure_version') === '18') { return; }
         $page_ids = lakecare_ensure_pages();
         foreach (lakecare_page_definitions() as $page) {
             if (empty($page_ids[$page['slug']])) { return; }
@@ -306,7 +316,7 @@ function lakecare_provision_site() {
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '17');
+        update_option('lakecare_site_structure_version', '18');
     } finally {
         delete_option($lock_option);
     }

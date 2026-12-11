@@ -37,8 +37,8 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
   </div></section>
 
   <section class="care-academy-section"><div class="care-container"><div class="care-academy-banner">
-    <img class="care-academy-img" src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" alt="Student engaged with CAREFirst Academy online learning" loading="lazy">
-    <div class="care-academy-content"><h2>Explore CAREFirst Academy</h2><p>Discover additional online courses, interactive workshops, and personal development programs available through CAREFirst Academy.</p><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>" class="care-btn-outline">Explore CAREFirst Academy</a></div>
+    <img class="care-academy-img" src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" alt="Student engaged with CareFirst Academy online learning" loading="lazy">
+    <div class="care-academy-content"><h2>Explore CareFirst Academy</h2><p>Discover additional online courses, interactive workshops, and personal development programs available through CareFirst Academy.</p><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>" class="care-btn-outline">Explore CareFirst Academy</a></div>
   </div></div></section>
 </main>
 <?php get_footer(); ?>
