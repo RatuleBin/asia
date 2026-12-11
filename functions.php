@@ -19,6 +19,9 @@ add_action('after_setup_theme', 'lakecare_theme_setup');
 function lakecare_enqueue_assets() {
     wp_enqueue_style('lakecare-google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Judson:ital,wght@0,400;0,700;1,400&display=swap', array(), null);
     wp_enqueue_style('lakecare-theme', get_stylesheet_uri(), array('lakecare-google-fonts'), '1.2.0');
+    if (is_page('privacy-policy')) {
+        wp_enqueue_style('lakecare-privacy', get_template_directory_uri() . '/assets/css/privacy-policy.css', array('lakecare-theme'), '1.0.0');
+    }
     wp_enqueue_script('lakecare-media', get_template_directory_uri() . '/assets/js/care-media.js', array(), '1.0.0', true);
     wp_enqueue_script('lakecare-navigation', get_template_directory_uri() . '/assets/js/site-navigation.js', array(), '1.0.0', true);
 }
@@ -35,7 +38,7 @@ function lakecare_page_definitions() {
         array('title' => 'Booking Now', 'slug' => 'booking-now'),
         array('title' => 'Partnerships', 'slug' => 'partnership', 'template' => 'page-partnership.php'),
         array('title' => 'Contact Us', 'slug' => 'contact-us'),
-        array('title' => 'Privacy Policy', 'slug' => 'privacy-policy'),
+        array('title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'template' => 'page-privacy-policy.php'),
     );
 }
 
@@ -108,7 +111,7 @@ function lakecare_sync_primary_menu($page_ids) {
 
 /** Provision the requested pages/menu once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '2') { return; }
+    if (get_option('lakecare_site_structure_version') === '3') { return; }
     $page_ids = lakecare_ensure_pages();
     lakecare_sync_primary_menu($page_ids);
 
@@ -120,7 +123,7 @@ function lakecare_provision_site() {
     if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
         update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
     }
-    update_option('lakecare_site_structure_version', '2');
+    update_option('lakecare_site_structure_version', '3');
 }
 add_action('init', 'lakecare_provision_site', 20);
 add_action('after_switch_theme', 'lakecare_provision_site');

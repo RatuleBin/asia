@@ -3,8 +3,9 @@
   <div class="lc-footer-inner">
     <div class="lc-footer-brand">
       <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="LakeCare home">
-        <img src="<?php echo esc_url(get_theme_file_uri('/assets/images/lakecare-logo.png')); ?>" width="350" height="392" alt="LakeCare logo" loading="lazy">
+        <img src="<?php echo esc_url(get_theme_file_uri('/assets/images/lakecare-footer-logo.png')); ?>" width="381" height="546" alt="LakeCare" loading="lazy">
       </a>
+      <p class="lc-footer-tagline">Rooted in healing, built for growth.</p>
     </div>
     <div class="lc-footer-column">
       <h2>Explore</h2>
