@@ -5,10 +5,18 @@ get_header();
 ?>
 <main id="main-content" class="lakecare-page care-privacy-2026">
   <div class="cp-wrap">
-    <header class="cp-header">
-      <span class="cp-pill">LakeCare &bull; Organizational Policy</span>
-      <h1>Privacy Policy</h1>
-      <div class="cp-meta-bar"><span><strong>Effective Date:</strong> 11/12/2026</span></div>
+    <header class="cp-header" aria-labelledby="cp-page-title">
+      <div class="cp-header-copy">
+        <span class="cp-pill"><span class="cp-pill-mark" aria-hidden="true">LC</span> LakeCare privacy &amp; data</span>
+        <h1 id="cp-page-title">Privacy Policy</h1>
+        <p class="cp-header-intro">A clear guide to how LakeCare handles information across this website, our forms, programs, and online services.</p>
+      </div>
+      <aside class="cp-header-meta" aria-label="Policy details">
+        <span class="cp-meta-label">Policy details</span>
+        <div class="cp-meta-date"><span>Effective date</span><strong>11/12/2026</strong></div>
+        <p>Applies to LakeCare’s website and online services.</p>
+        <a href="#cp-sec-1">Read the policy <span aria-hidden="true">↓</span></a>
+      </aside>
     </header>
 
     <div class="cp-layout">

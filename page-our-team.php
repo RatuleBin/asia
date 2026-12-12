@@ -2,6 +2,7 @@
 /** Template Name: Our Team */
 if (!defined('ABSPATH')) { exit; }
 get_header();
+$team_upload_base = trailingslashit(wp_upload_dir()['baseurl']);
 ?>
 <main id="main-content" class="lakecare-page lc-our-team-page">
   <section class="lc-team-hero" aria-labelledby="lc-team-title">
@@ -23,7 +24,7 @@ get_header();
       <div class="lc-team-grid">
         <article class="lc-team-card">
           <figure class="lc-team-portrait lc-team-portrait-kewa">
-            <img src="<?php echo esc_url('https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/05/Kewa.png'); ?>" alt="Kewa Lake" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url($team_upload_base . '2026/05/Kewa.png'); ?>" alt="Kewa Lake" loading="lazy" decoding="async">
           </figure>
           <div class="lc-team-card-body">
             <span class="lc-team-role">Founder <span aria-hidden="true">·</span> Community Program Developer</span>
@@ -35,7 +36,7 @@ get_header();
 
         <article class="lc-team-card">
           <figure class="lc-team-portrait lc-team-portrait-keziah">
-            <img src="<?php echo esc_url('https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/04/Kezi.png'); ?>" alt="Keziah Kazi" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url($team_upload_base . '2026/04/Kezi.png'); ?>" alt="Keziah Kazi" loading="lazy" decoding="async">
           </figure>
           <div class="lc-team-card-body">
             <span class="lc-team-role">Executive Assistant <span aria-hidden="true">·</span> Lead Content Writer</span>
@@ -47,7 +48,7 @@ get_header();
 
         <article class="lc-team-card">
           <figure class="lc-team-portrait lc-team-portrait-nason">
-            <img src="<?php echo esc_url('https://olive-koala-859332.hostingersite.com/wp-content/uploads/2026/04/Nason-Buchanan.png'); ?>" alt="Nason Buchanan" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url($team_upload_base . '2026/04/Nason-Buchanan.png'); ?>" alt="Nason Buchanan" loading="lazy" decoding="async">
           </figure>
           <div class="lc-team-card-body">
             <span class="lc-team-role">Youth Empowerment Leader</span>
