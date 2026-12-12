@@ -14,7 +14,7 @@ get_header();
       <?php if (shortcode_exists('care_contact_form')) : ?>
         <?php echo do_shortcode('[care_contact_form]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted LakeCare Forms shortcode output. ?>
       <?php else : ?>
-        <div class="lc-contact-plugin-note"><h2>Contact form temporarily unavailable</h2><p>The online inquiry form is not available right now. Please try again later.</p><p class="lc-contact-admin-note">LakeCare Forms must be active to receive website inquiries.</p></div>
+        <div class="lc-contact-plugin-note"><h2>Online inquiries temporarily unavailable</h2><p>The website contact and intake forms are currently disabled. Please check back later for updates.</p><p class="lc-contact-admin-note">To restore online submissions, enable the embedded forms module or activate the standalone LakeCare Forms plugin.</p></div>
       <?php endif; ?>
     </section>
     <aside class="lc-contact-details" aria-label="LakeCare inquiry guidance"><h2>Choose a pathway</h2>
