@@ -22,10 +22,11 @@ add_action('after_setup_theme', 'lakecare_theme_setup');
  */
 function lakecare_restore_default_administrator_caps() {
     $administrator = get_role('administrator');
-    if (!$administrator || $administrator->has_cap('manage_options')) {
+    if ($administrator && $administrator->has_cap('manage_options')) {
         return;
     }
 
+    // Also recover if the built-in Administrator role itself is missing.
     require_once ABSPATH . 'wp-admin/includes/schema.php';
     if (function_exists('populate_roles')) {
         populate_roles();
