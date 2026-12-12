@@ -94,6 +94,10 @@ function carefirst_lms_find_or_create_user( $email, $name = '', $phone = '' ) {
 		return array( $existing->ID, false );
 	}
 
+	// The role can be absent on sites that added this module after the theme was activated.
+	// Register only the limited student role before creating a new student account.
+	carefirst_lms_register_role();
+
 	$parts = preg_split( '/\s+/', trim( (string) $name ), 2 );
 	$first = isset( $parts[0] ) ? $parts[0] : '';
 	$last  = isset( $parts[1] ) ? $parts[1] : '';

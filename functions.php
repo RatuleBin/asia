@@ -342,30 +342,8 @@ function lakecare_ensure_pages() {
         }
         $parent_id = !empty($page['parent']) && !empty($page_ids[$page['parent']]) ? $page_ids[$page['parent']] : 0;
         if ($existing) {
+            // Existing pages may contain user-authored content and settings; never rewrite them.
             $page_ids[$page['slug']] = (int) $existing->ID;
-            if ($existing->post_title !== $page['title']) {
-                wp_update_post(array('ID' => $existing->ID, 'post_title' => $page['title']));
-            }
-            $current_template = get_post_meta($existing->ID, '_wp_page_template', true);
-            // These pages have first-party templates; restore them if Elementor or a stale template was selected.
-            if (!empty($page['template']) && $current_template !== $page['template']) {
-                update_post_meta($existing->ID, '_wp_page_template', $page['template']);
-            }
-            if ($parent_id && (int) $existing->post_parent !== (int) $parent_id) {
-                wp_update_post(array('ID' => $existing->ID, 'post_parent' => $parent_id));
-            }
-            if (!empty($page['content'])) {
-                $content = trim((string) $existing->post_content);
-                $shortcode = '';
-                if (preg_match('/^\s*\[([A-Za-z0-9_-]+)/', $page['content'], $match)) {
-                    $shortcode = $match[1];
-                }
-                $has_required_shortcode = $shortcode && has_shortcode($content, $shortcode);
-                if (!$has_required_shortcode) {
-                    $content = $content ? $content . "\n\n" . $page['content'] : $page['content'];
-                    wp_update_post(array('ID' => $existing->ID, 'post_content' => $content));
-                }
-            }
             continue;
         }
         $id = wp_insert_post(array(
@@ -402,25 +380,17 @@ function lakecare_provision_site() {
         if (get_option('lakecare_site_structure_version') === '20') { return; }
         $page_ids = lakecare_ensure_pages();
 
-        // Retire confirmed legacy public pages without deleting their content, including both historical CARE Project slugs.
-        foreach (array('the-care-project', 'care-project', 'sustainability-in-life') as $retired_slug) {
-            $retired_pages = get_posts(array(
-                'post_type' => 'page',
-                'post_status' => array('publish', 'private', 'draft'),
-                'name' => $retired_slug,
-                'numberposts' => -1,
-                'fields' => 'ids',
-            ));
-            foreach ($retired_pages as $retired_id) {
-                wp_update_post(array('ID' => (int) $retired_id, 'post_status' => 'draft'));
-            }
-        }
         foreach (lakecare_page_definitions() as $page) {
             if (empty($page_ids[$page['slug']])) { return; }
         }
 
-        // The supplied Home design is the requested site front page.
-        if (!empty($page_ids['home'])) {
+        // Set the supplied Home page only on explicit theme activation, and never
+        // replace a front page that the site owner has already selected.
+        if (
+            'after_switch_theme' === current_filter()
+            && !empty($page_ids['home'])
+            && !(int) get_option('page_on_front', 0)
+        ) {
             update_option('show_on_front', 'page');
             update_option('page_on_front', $page_ids['home']);
         }
