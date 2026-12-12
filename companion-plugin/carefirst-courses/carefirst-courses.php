@@ -55,7 +55,6 @@ function carefirst_lms_activate() {
 function carefirst_lms_maybe_upgrade() {
 	if ( get_option( 'carefirst_lms_db_version' ) !== CAREFIRST_LMS_VERSION ) {
 		carefirst_lms_install_tables();
-		carefirst_lms_register_role();
 	}
 
 	if ( '1' !== get_option( 'carefirst_lms_payment_safety_version' ) ) {
@@ -69,11 +68,10 @@ function carefirst_lms_maybe_upgrade() {
 }
 
 if ( defined( 'CAREFIRST_LMS_THEME_MODE' ) && CAREFIRST_LMS_THEME_MODE ) {
-	// Theme code loads after plugins_loaded, so initialize the version checks now.
-	if ( get_option( 'carefirst_lms_db_version' ) !== CAREFIRST_LMS_VERSION ) {
-		carefirst_lms_activate();
-	}
+	// The theme bootstrap runs after plugins_loaded; run data migrations now, but
+	// reserve role registration and activation setup for an actual theme switch.
 	carefirst_lms_maybe_upgrade();
+	add_action( 'after_switch_theme', 'carefirst_lms_activate' );
 } else {
 	register_activation_hook( __FILE__, 'carefirst_lms_activate' );
 	add_action( 'plugins_loaded', 'carefirst_lms_maybe_upgrade' );
