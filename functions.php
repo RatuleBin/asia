@@ -47,7 +47,10 @@ add_action('init', 'lakecare_restore_default_administrator_caps', 1);
  * own the bootstrap for this request to avoid duplicate classes and hooks.
  */
 function lakecare_boot_embedded_forms() {
-    // Temporary diagnostic/compatibility switch; define true in wp-config.php to disable this bundled module.
+    // Contact and intake forms are disabled by default; explicitly opt in from wp-config.php to load them.
+    if (!defined('LAKECARE_ENABLE_EMBEDDED_FORMS') || true !== LAKECARE_ENABLE_EMBEDDED_FORMS) {
+        return;
+    }
     if (defined('LAKECARE_DISABLE_EMBEDDED_FORMS') && true === LAKECARE_DISABLE_EMBEDDED_FORMS) {
         return;
     }
@@ -79,7 +82,10 @@ add_action('after_setup_theme', 'lakecare_boot_embedded_forms', 20);
 
 /** Load Session Booking from the theme when its standalone plugin is inactive. */
 function lakecare_boot_embedded_session_booking() {
-    // Temporary diagnostic/compatibility switch; define true in wp-config.php to disable this bundled module.
+    // Online booking is disabled by default; explicitly opt in from wp-config.php to load it.
+    if (!defined('LAKECARE_ENABLE_EMBEDDED_SESSION_BOOKING') || true !== LAKECARE_ENABLE_EMBEDDED_SESSION_BOOKING) {
+        return;
+    }
     if (defined('LAKECARE_DISABLE_EMBEDDED_SESSION_BOOKING') && true === LAKECARE_DISABLE_EMBEDDED_SESSION_BOOKING) {
         return;
     }
@@ -115,63 +121,6 @@ function lakecare_boot_embedded_carefirst_courses() {
     require_once $plugin_file;
 }
 add_action('after_setup_theme', 'lakecare_boot_embedded_carefirst_courses', 22);
-
-/** One-time, nonce-protected handoff from active companion plugins to theme modules. */
-function lakecare_theme_modules_notice() {
-    if (!is_admin() || !current_user_can('activate_plugins')) {
-        return;
-    }
-    if (isset($_GET['lakecare_theme_modules']) && is_string($_GET['lakecare_theme_modules']) && 'switched' === sanitize_key(wp_unslash($_GET['lakecare_theme_modules']))) {
-        echo '<div class="notice notice-success is-dismissible"><p>LakeCare now provides its forms, booking, and course features through the active theme.</p></div>';
-    }
-    if (!function_exists('is_plugin_active')) {
-        require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    }
-
-    $plugin_files = array(
-        'lakecare-forms/lakecare-forms.php',
-        'lakecare-session-booking/session-booking.php',
-        'carefirst-courses/carefirst-courses.php',
-    );
-    $active = array();
-    foreach ($plugin_files as $plugin_file) {
-        if (is_plugin_active($plugin_file)) {
-            $active[] = $plugin_file;
-        }
-    }
-    if (!$active) {
-        return;
-    }
-
-    $url = wp_nonce_url(admin_url('admin-post.php?action=lakecare_switch_to_theme_modules'), 'lakecare_switch_to_theme_modules');
-    echo '<div class="notice notice-info"><p><strong>LakeCare features are built into this theme.</strong> Standalone companion plugins are still active. Switch them off to use the theme modules; their saved data and settings are retained. <a class="button" href="' . esc_url($url) . '">Switch to theme-integrated features</a></p></div>';
-}
-add_action('admin_notices', 'lakecare_theme_modules_notice');
-
-function lakecare_switch_to_theme_modules() {
-    if (!current_user_can('activate_plugins')) {
-        wp_die(esc_html__('You are not allowed to deactivate LakeCare companion plugins.', 'lakecare'), '', array('response' => 403));
-    }
-    check_admin_referer('lakecare_switch_to_theme_modules');
-    require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    $plugin_files = array(
-        'lakecare-forms/lakecare-forms.php',
-        'lakecare-session-booking/session-booking.php',
-        'carefirst-courses/carefirst-courses.php',
-    );
-    $active = array();
-    foreach ($plugin_files as $plugin_file) {
-        if (is_plugin_active($plugin_file)) {
-            $active[] = $plugin_file;
-        }
-    }
-    if ($active) {
-        deactivate_plugins($active, false);
-    }
-    wp_safe_redirect(add_query_arg('lakecare_theme_modules', 'switched', admin_url('plugins.php')));
-    exit;
-}
-add_action('admin_post_lakecare_switch_to_theme_modules', 'lakecare_switch_to_theme_modules');
 
 /**
  * Keep the CareFirst student-only wp-admin redirect from blocking users who

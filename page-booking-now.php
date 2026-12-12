@@ -22,11 +22,10 @@ get_header();
       <?php else : ?>
         <section class="lc-booking-unavailable" role="status" aria-labelledby="lc-booking-unavailable-title">
           <h2 id="lc-booking-unavailable-title">Online booking is unavailable</h2>
-          <p>You can still contact LakeCare to ask about scheduling. Booking requests are not being accepted until the theme booking feature is available.</p>
+          <p>Online scheduling is currently disabled. Booking requests are not being accepted through this website. Please check back later for updates.</p>
           <?php if (current_user_can('manage_options')) : ?>
-            <p class="lc-booking-admin-note">The theme-integrated booking module did not load. Confirm the latest LakeCare theme files are deployed, then contact site support if booking remains unavailable.</p>
+            <p class="lc-booking-admin-note">To restore online scheduling, enable the embedded Session Booking module or activate its standalone plugin.</p>
           <?php endif; ?>
-          <a class="lc-booking-contact" href="<?php echo esc_url(home_url('/contact-us/?inquiry_type=Booking%20Request')); ?>">Contact LakeCare</a>
         </section>
       <?php endif; ?>
     </div>
