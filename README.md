@@ -19,16 +19,17 @@ LakeCare is the parent organization for four divisions: CareFirst Academy, CARE 
 - Contact — `/contact-us/`
 - Privacy Policy — `/privacy-policy/`
 
-Legacy About LakeCare URLs redirect to About Us. The CARE Project and Sustainability in Life pages are moved to draft during the theme structure migration, retaining their saved content for internal review.
+Legacy About LakeCare URLs redirect to About Us. Existing pages and their content, templates, and hierarchy are preserved during theme setup; the theme does not automatically draft legacy pages.
 
 ## Setup
 
-1. Upload this folder as a theme under `wp-content/themes/lakecare` and activate **LakeCare**.
+1. Upload this theme to the fixed folder `wp-content/themes/kewa-main` and activate **LakeCare**.
 2. Contact, CARE Advocacy Intake, Session Booking, and CareFirst Academy course features load from the theme; no separate LakeCare companion plugins are required. If standalone companion plugins are active, use the theme’s admin notice to switch to integrated modules. This deactivates them without deleting saved data or settings.
-3. Review form recipient and retention settings. The Contact form supports individual, partnership, workshop, media, production, and story inquiries; it captures organization, program interest, workshop topic, estimated participant count, timeline, partnership goals, and message, and can email the visitor a receipt.
-4. Review CareFirst Academy course titles, descriptions, curriculum, enrollment, and prices before publishing. A published zero price course can enroll students only after an administrator explicitly marks it complimentary. Add and approve the complimentary course content before promoting registration. Configure and test Stripe before accepting paid enrollments.
-5. Legacy Session Booking offerings are retained as drafts pending service approval. Add or update approved session names, descriptions, durations, and prerequisites before publishing them. Availability is restricted to Monday through Friday. Configure the site timezone, notification recipients, meeting details, and email delivery before accepting bookings.
-6. The organizational resource portal is not implemented or advertised as available. Do not publish or share licensed curriculum until an authorized access workflow and agreements are in place.
+3. For troubleshooting, each embedded module can be disabled temporarily by defining one boolean constant as `true` in `wp-config.php`: `LAKECARE_DISABLE_EMBEDDED_FORMS`, `LAKECARE_DISABLE_EMBEDDED_SESSION_BOOKING`, or `LAKECARE_DISABLE_EMBEDDED_CAREFIRST_COURSES`. Disable one at a time, test, then remove the constant to restore that feature. This does not deactivate a separately installed standalone plugin.
+4. Review form recipient and retention settings. The Contact form supports individual, partnership, workshop, media, production, and story inquiries; it captures organization, program interest, workshop topic, estimated participant count, timeline, partnership goals, and message, and can email the visitor a receipt.
+5. Review CareFirst Academy course titles, descriptions, curriculum, enrollment, and prices before publishing. A published zero price course can enroll students only after an administrator explicitly marks it complimentary. Add and approve the complimentary course content before promoting registration. Configure and test Stripe before accepting paid enrollments.
+6. Legacy Session Booking offerings are retained as drafts pending service approval. Add or update approved session names, descriptions, durations, and prerequisites before publishing them. Availability is restricted to Monday through Friday. Configure the site timezone, notification recipients, meeting details, and email delivery before accepting bookings.
+7. The organizational resource portal is not implemented or advertised as available. Do not publish or share licensed curriculum until an authorized access workflow and agreements are in place.
 
 ## Verification limits
 
