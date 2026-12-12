@@ -47,6 +47,10 @@ add_action('init', 'lakecare_restore_default_administrator_caps', 1);
  * own the bootstrap for this request to avoid duplicate classes and hooks.
  */
 function lakecare_boot_embedded_forms() {
+    // Temporary diagnostic/compatibility switch; define true in wp-config.php to disable this bundled module.
+    if (defined('LAKECARE_DISABLE_EMBEDDED_FORMS') && true === LAKECARE_DISABLE_EMBEDDED_FORMS) {
+        return;
+    }
     if (class_exists('LCF_Registry', false)) {
         return;
     }
@@ -75,6 +79,10 @@ add_action('after_setup_theme', 'lakecare_boot_embedded_forms', 20);
 
 /** Load Session Booking from the theme when its standalone plugin is inactive. */
 function lakecare_boot_embedded_session_booking() {
+    // Temporary diagnostic/compatibility switch; define true in wp-config.php to disable this bundled module.
+    if (defined('LAKECARE_DISABLE_EMBEDDED_SESSION_BOOKING') && true === LAKECARE_DISABLE_EMBEDDED_SESSION_BOOKING) {
+        return;
+    }
     if (class_exists('SSB', false)) {
         return;
     }
@@ -89,6 +97,10 @@ add_action('after_setup_theme', 'lakecare_boot_embedded_session_booking', 21);
 
 /** Load CareFirst Courses from the theme when its standalone plugin is inactive. */
 function lakecare_boot_embedded_carefirst_courses() {
+    // Temporary diagnostic/compatibility switch; define true in wp-config.php to disable this bundled module.
+    if (defined('LAKECARE_DISABLE_EMBEDDED_CAREFIRST_COURSES') && true === LAKECARE_DISABLE_EMBEDDED_CAREFIRST_COURSES) {
+        return;
+    }
     if (function_exists('carefirst_lms_activate')) {
         return;
     }
