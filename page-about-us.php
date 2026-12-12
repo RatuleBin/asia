@@ -28,7 +28,12 @@ get_header();
   </div></section>
   <section class="lc-about-us-beliefs" aria-labelledby="lc-about-us-beliefs-title"><div class="lc-about-us-wrap">
     <div class="lc-about-us-section-head lc-about-us-section-head-inverse"><span class="lc-about-us-kicker">Our approach</span><h2 id="lc-about-us-beliefs-title">Care and development belong together.</h2></div>
-    <ul class="lc-about-us-belief-grid"><li><span>01</span><p>Listen to people and organizations before shaping a response.</p></li><li><span>02</span><p>Support growth with clarity, respect, and practical application.</p></li><li><span>03</span><p>Protect learning materials and provide access only as authorized.</p></li><li><span>04</span><p>Build partnerships around shared goals and agreed responsibilities.</p></li></ul>
+    <ul class="lc-about-us-belief-grid">
+      <li><span>01</span><h3>Listen first</h3><p>Understand people and organizations before shaping a response.</p></li>
+      <li><span>02</span><h3>Make growth practical</h3><p>Support meaningful progress with clarity, respect, and useful next steps.</p></li>
+      <li><span>03</span><h3>Honor trust</h3><p>Protect learning materials and provide access only as authorized.</p></li>
+      <li><span>04</span><h3>Build together</h3><p>Shape partnerships around shared goals and agreed responsibilities.</p></li>
+    </ul>
   </div></section>
   <section class="lc-about-us-cta"><div class="lc-about-us-wrap lc-about-us-cta-inner"><div><span class="lc-about-us-kicker">Connect with LakeCare</span><h2>Let’s find the right next step.</h2><p>Tell us whether you are seeking individual support, an organizational partnership, an Academy course, or a media collaboration.</p></div><a class="lc-about-us-button" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact Us <span aria-hidden="true">→</span></a></div></section>
 </main>

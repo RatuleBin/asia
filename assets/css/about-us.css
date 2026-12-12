@@ -59,3 +59,25 @@
 @media(max-width:680px){.lc-about-us-wrap{width:min(100% - 36px,560px)}.lc-about-us-hero{padding:52px 0 58px}.lc-about-us-hero-grid{grid-template-columns:1fr;gap:32px}.lc-about-us-hero h1{font-size:clamp(2.65rem,10vw,3.7rem)}.lc-about-us-visual{max-width:520px}.lc-about-us-visual img{height:320px}.lc-about-us-audience{padding:62px 0 68px}.lc-about-us-lists{grid-template-columns:1fr}.lc-about-us-list-card{padding:25px 23px}.lc-about-us-why{padding:62px 0}.lc-about-us-why-grid{grid-template-columns:1fr;gap:18px}.lc-about-us-beliefs{padding:62px 0 68px}.lc-about-us-belief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-about-us-cta-inner{align-items:flex-start;flex-direction:column}.lc-about-us-cta .lc-about-us-button{width:100%}}
 @media(max-width:430px){.lc-about-us-wrap{width:calc(100% - 30px)}.lc-about-us-actions .lc-about-us-button{width:100%}.lc-about-us-visual img{height:270px}.lc-about-us-belief-grid{grid-template-columns:1fr}.lc-about-us-belief-grid li{min-height:0}.lc-about-us-belief-grid li p{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.lc-about-us-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Our Approach: clear principle cards with a stronger editorial hierarchy. */
+.lc-about-us-beliefs{position:relative;isolation:isolate;overflow:hidden;padding:clamp(64px,8vw,100px) 0;background:linear-gradient(128deg,#164f56 0%,#1d6870 54%,#2a8790 100%);color:#fff}
+.lc-about-us-beliefs:after{position:absolute;z-index:-1;top:-230px;right:-100px;width:470px;height:470px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 42px rgba(255,255,255,.035),0 0 0 86px rgba(255,255,255,.025);content:"";pointer-events:none}
+.lc-about-us-beliefs .lc-about-us-wrap{position:relative;display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(32px,6vw,82px)}
+.lc-about-us-beliefs .lc-about-us-section-head{max-width:470px;margin:0;text-align:left}
+.lc-about-us-beliefs .lc-about-us-kicker{color:#c8e7e2;letter-spacing:.16em}
+.lc-about-us-beliefs .lc-about-us-kicker:before{display:none}
+.lc-about-us-beliefs .lc-about-us-kicker:after{width:34px;background:#9ad0ca}
+.lc-about-us-beliefs h2{margin:18px 0 0;color:#fff;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.06;letter-spacing:-.03em}
+.lc-about-us-beliefs .lc-about-us-section-head:after{display:block;max-width:370px;margin-top:22px;color:#deeeeb;font:400 1rem/1.75 var(--lc-sans);content:"A thoughtful response begins with listening, practical care, trust, and shared purpose."}
+.lc-about-us-belief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.lc-about-us-belief-grid li{position:relative;min-height:190px;padding:22px 22px 21px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.09);box-shadow:0 12px 30px rgba(10,47,50,.1);backdrop-filter:blur(6px);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.lc-about-us-belief-grid li:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.14)}
+.lc-about-us-belief-grid li>span{display:block;width:auto;height:auto;border-radius:0;background:none;color:#aee0d9;font:700 .76rem/1 var(--lc-sans);letter-spacing:.16em}
+.lc-about-us-belief-grid li h3{margin:20px 0 8px;color:#fff;font:700 1.28rem/1.2 var(--lc-serif);letter-spacing:-.01em}
+.lc-about-us-belief-grid li p{margin:0;color:#e7f2f0;font:400 .94rem/1.65 var(--lc-sans)}
+.lc-about-us-belief-grid li:after{position:absolute;top:24px;right:22px;width:8px;height:8px;border-top:1.5px solid #aee0d9;border-right:1.5px solid #aee0d9;content:"";transform:rotate(45deg)}
+@media(max-width:950px){.lc-about-us-beliefs .lc-about-us-wrap{grid-template-columns:minmax(210px,.72fr) minmax(0,1.28fr);gap:28px}.lc-about-us-belief-grid li{min-height:180px;padding:20px}}
+@media(max-width:700px){.lc-about-us-beliefs{padding:62px 0 68px}.lc-about-us-beliefs .lc-about-us-wrap{grid-template-columns:1fr;gap:28px}.lc-about-us-beliefs .lc-about-us-section-head{max-width:590px}.lc-about-us-beliefs .lc-about-us-section-head:after{margin-top:15px}.lc-about-us-belief-grid{gap:11px}.lc-about-us-belief-grid li{min-height:168px;padding:19px 18px}.lc-about-us-belief-grid li h3{margin-top:17px;font-size:1.2rem}}
+@media(max-width:450px){.lc-about-us-belief-grid{grid-template-columns:1fr}.lc-about-us-belief-grid li{min-height:0;padding:19px 18px}.lc-about-us-belief-grid li h3{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.lc-about-us-belief-grid li{transition:none!important}}
