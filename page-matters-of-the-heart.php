@@ -17,7 +17,7 @@ $course_url = home_url('/academy-courses/');
       <p class="care-hero-desc"><strong>Scripture Foundation:</strong> Romans 8:29: Conformed to the image of His Son.</p>
       <div class="care-hero-actions"><a href="#participation-options" class="care-btn-fill">Explore Participation Options<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a><a href="#program-offerings" class="care-btn-line">View Program Offerings</a></div>
     </div>
-    <div class="care-hero-visual"><div class="care-hero-img-container"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A classroom setting representing spiritual and character formation" fetchpriority="high" decoding="async"></div></div>
+    <div class="care-hero-visual"><div class="care-hero-img-container"><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/matters-of-the-heart-reflection.jpg')); ?>" alt="A woman reflecting and writing in a journal beside a Bible" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async"></div></div>
   </div></div></section>
 
   <section id="program-offerings" class="care-sec-padding"><div class="care-wrap">

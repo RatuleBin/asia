@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) { exit; }
 $catalog = shortcode_exists('carefirst_courses') ? do_shortcode('[carefirst_courses]') : '';
 get_header();
 ?>
-<main id="main-content" class="lakecare-page lc-academy-platform">
+<main id="main-content" class="lakecare-page lc-academy-page lc-academy-platform">
   <section class="lc-academy-hero"><div class="lc-academy-wrap">
     <span class="lc-academy-eyebrow">CareFirst Academy platform</span>
     <h1>Explore Courses</h1>
