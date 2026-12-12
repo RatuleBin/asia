@@ -16,9 +16,9 @@ function lakecare_theme_setup() {
 add_action('after_setup_theme', 'lakecare_theme_setup');
 
 /**
- * Repair a damaged built-in Administrator role only when LakeCare is activated.
- * WordPress core populates its canonical default role capabilities additively;
- * this does not remove or overwrite existing roles or capabilities.
+ * Repair a damaged built-in Administrator role at the start of a request only
+ * when manage_options is missing. Core role defaults are restored additively;
+ * an already-correct role causes no writes.
  */
 function lakecare_restore_default_administrator_caps() {
     $administrator = get_role('administrator');
@@ -38,7 +38,7 @@ function lakecare_restore_default_administrator_caps() {
         $administrator->add_cap('manage_options');
     }
 }
-add_action('after_switch_theme', 'lakecare_restore_default_administrator_caps');
+add_action('init', 'lakecare_restore_default_administrator_caps', 1);
 
 /**
  * Load LakeCare Forms from the theme so contact and intake forms do not require
