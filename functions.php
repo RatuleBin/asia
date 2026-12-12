@@ -97,7 +97,7 @@ function lakecare_enqueue_assets() {
         $care_community_version = file_exists($care_community_path) ? (string) filemtime($care_community_path) : '1.0.0';
         wp_enqueue_style('lakecare-care-community', $theme_uri . '/assets/css/care-community.css', array('lakecare-theme'), $care_community_version);
     }
-    if (is_page('the-care-project')) {
+    if (is_page(array('the-care-project', 'care-project'))) {
         $project_path = $theme_dir . '/assets/css/care-project.css';
         $project_version = file_exists($project_path) ? (string) filemtime($project_path) : '1.0.0';
         wp_enqueue_style('lakecare-care-project', $theme_uri . '/assets/css/care-project.css', array('lakecare-theme'), $project_version);
@@ -107,7 +107,7 @@ function lakecare_enqueue_assets() {
         $moth_version = file_exists($moth_path) ? (string) filemtime($moth_path) : '1.0.0';
         wp_enqueue_style('lakecare-matters-of-the-heart', $theme_uri . '/assets/css/matters-of-the-heart.css', array('lakecare-theme'), $moth_version);
     }
-    if (is_page('carefirst-academy')) {
+    if (is_page(array('carefirst-academy', 'academy-courses'))) {
         $academy_path = $theme_dir . '/assets/css/carefirst-academy.css';
         $academy_version = file_exists($academy_path) ? (string) filemtime($academy_path) : '1.0.0';
         wp_enqueue_style('lakecare-carefirst-academy', $theme_uri . '/assets/css/carefirst-academy.css', array('lakecare-theme'), $academy_version);
@@ -331,7 +331,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '19') { return; }
+    if (get_option('lakecare_site_structure_version') === '20') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -342,11 +342,11 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '19') { return; }
+        if (get_option('lakecare_site_structure_version') === '20') { return; }
         $page_ids = lakecare_ensure_pages();
 
-        // Retire confirmed legacy public pages without deleting their content, so it remains available for review.
-        foreach (array('the-care-project', 'sustainability-in-life') as $retired_slug) {
+        // Retire confirmed legacy public pages without deleting their content, including both historical CARE Project slugs.
+        foreach (array('the-care-project', 'care-project', 'sustainability-in-life') as $retired_slug) {
             $retired_pages = get_posts(array(
                 'post_type' => 'page',
                 'post_status' => array('publish', 'private', 'draft'),
@@ -370,7 +370,7 @@ function lakecare_provision_site() {
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '19');
+        update_option('lakecare_site_structure_version', '20');
     } finally {
         delete_option($lock_option);
     }

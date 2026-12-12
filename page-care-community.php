@@ -12,7 +12,7 @@ $workshop_url = add_query_arg(array('inquiry_type' => 'Workshop Request', 'works
       <p class="care-hero-desc">CARE Community Youth partners with schools, colleges, nonprofits, and community organizations to support young people’s personal and character development, emotional wellness, leadership, communication, career readiness, and practical life skills.</p>
       <div class="care-hero-buttons"><a href="#care-community-offerings" class="care-btn-primary">Explore Development Topics</a><a href="<?php echo esc_url(add_query_arg('inquiry_type', 'Program Partnership', home_url('/contact-us/')) . '#care-contact-form'); ?>" class="care-btn-outline">Discuss an Organizational Partnership</a></div>
     </div>
-    <div class="care-hero-img-box"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=2000&amp;q=90" alt="A diverse group of teenagers and young adults collaborating" loading="eager" fetchpriority="high" decoding="async"></div>
+    <div class="care-hero-img-box"><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/care-community-youth.jpg')); ?>" alt="Young people working together in a neighborhood garden" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async"></div>
   </div></section>
   <section id="care-community-offerings" class="care-section"><div class="care-container">
     <div class="care-section-header"><h2 class="care-section-title">Practical Skills for Life</h2><p class="care-section-subtitle">Workshop topics can be shaped with each school or community partner.</p></div>
