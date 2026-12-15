@@ -123,3 +123,74 @@ main.lakecare-page :is(th,td) { overflow-wrap: anywhere; }
 @media(hover:none) and (min-width:1081px){.lc-menu-list>.menu-item-has-children:hover>.sub-menu{opacity:0;visibility:hidden;pointer-events:none}.lc-menu-list>.menu-item-has-children.submenu-open>.sub-menu,.lc-menu-list>.menu-item-has-children:focus-within>.sub-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}}
 @media(max-width:1080px){.lc-menu-list>.menu-item-has-children>.lc-submenu-toggle{width:44px;height:44px}.lc-menu-list>.menu-item-has-children>.sub-menu a{min-height:46px}.lc-menu-list>.menu-item-has-children:not(.submenu-open)>.sub-menu{display:none!important}.lc-menu-list>.menu-item-has-children.submenu-open>.sub-menu{display:block!important}}
 @media(prefers-reduced-motion:reduce){.lc-menu-list .sub-menu a{transition:none!important}}
+/* Subtle viewport reveals and tactile hover feedback; no-JS content remains visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .lc-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity .62s cubic-bezier(.2,.65,.25,1), transform .62s cubic-bezier(.2,.65,.25,1);
+    will-change: opacity, transform;
+  }
+  .lc-reveal.lc-reveal-visible { opacity: 1; transform: translate3d(0,0,0); }
+  .lc-team-card, .lc-home-card, .lc-about-us-list-card, .lc-offering-card,
+  .care-advocacy-program-card, .lc-menu-list .sub-menu a {
+    transition: transform .24s cubic-bezier(.2,.65,.25,1), box-shadow .24s ease, border-color .24s ease, background-color .24s ease;
+  }
+  .lc-team-card:hover, .lc-home-card:hover, .lc-about-us-list-card:hover,
+  .lc-offering-card:hover, .care-advocacy-program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(29, 69, 72, .12);
+  }
+  .lc-team-button, .lc-about-us-button, .lc-home-button, .lc-menu-toggle,
+  .lc-submenu-toggle, .lc-site-footer a {
+    transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .lc-team-button:hover, .lc-about-us-button:hover, .lc-home-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(31, 109, 120, .2);
+  }
+  .lc-team-card:focus-within, .lc-home-card:focus-within,
+  .lc-about-us-list-card:focus-within, .lc-offering-card:focus-within {
+    outline: 2px solid rgba(42, 142, 156, .55);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-reveal { opacity: 1 !important; transform: none !important; }
+  .lc-team-card, .lc-home-card, .lc-about-us-list-card, .lc-offering-card,
+  .care-advocacy-program-card, .lc-menu-list .sub-menu a, .lc-team-button,
+  .lc-about-us-button, .lc-home-button, .lc-menu-toggle, .lc-submenu-toggle,
+  .lc-site-footer a { transition: none !important; }
+}
+
+/* Shared LakeCare typography and semantic text palette across all page templates. */
+:root {
+  --lc-heading: #263f42;
+  --lc-ink: #263f42;
+  --lc-secondary: #596b6d;
+  --lc-body-text: #596b6d;
+  --lc-muted: #6b7b7d;
+  --lc-focus: #1f6d78;
+}
+main.lakecare-page { color: var(--lc-body-text); }
+main.lakecare-page.lakecare-page :is(h1,h2,h3,h4,h5,h6) {
+  color: var(--lc-heading) !important;
+  font-family: var(--lc-serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.015em !important;
+}
+main.lakecare-page.lakecare-page :is(p,li,blockquote,figcaption,label,input,select,textarea,legend,summary,dd,dt) {
+  color: var(--lc-body-text);
+  font-family: var(--lc-sans) !important;
+}
+main.lakecare-page.lakecare-page :is(button,a) { font-family: var(--lc-sans) !important; }
+main.lakecare-page.lakecare-page :is(a:not([class]), .cp-inline-link) { color: var(--lc-focus); }
+main.lakecare-page.lakecare-page :is(a:not([class]), .cp-inline-link):hover { color: var(--lc-teal-dark); }
+main.lakecare-page :is(input,select,textarea) { color: var(--lc-heading); }
+
+/* One brand palette for borders, surfaces, and focus states without flattening section art direction. */
+main.lakecare-page :is(input,select,textarea,fieldset) { border-color: var(--lc-border); }
+main.lakecare-page :is(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline-color: var(--lc-primary);
+}

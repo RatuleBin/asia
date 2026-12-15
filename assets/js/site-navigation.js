@@ -1,5 +1,25 @@
 (function () {
   'use strict';
+  // Reveal key content gently as it enters the viewport. If IntersectionObserver
+  // is unavailable, content stays visible and fully usable.
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealTargets = document.querySelectorAll(
+      'main.lakecare-page > section, .lc-team-card, .lc-home-card, .lc-about-us-list-card, .lc-offering-card, .cp-toc, .cp-doc-card'
+    );
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('lc-reveal-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealTargets.forEach(function (target) {
+      target.classList.add('lc-reveal');
+      revealObserver.observe(target);
+    });
+  }
+
   var button = document.querySelector('.lc-menu-toggle');
   var navigation = document.getElementById('primary-navigation');
   if (!button || !navigation) return;
