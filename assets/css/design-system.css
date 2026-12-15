@@ -163,3 +163,34 @@ main.lakecare-page :is(th,td) { overflow-wrap: anywhere; }
   .lc-about-us-button, .lc-home-button, .lc-menu-toggle, .lc-submenu-toggle,
   .lc-site-footer a { transition: none !important; }
 }
+
+/* Shared LakeCare typography and semantic text palette across all page templates. */
+:root {
+  --lc-heading: #263f42;
+  --lc-ink: #263f42;
+  --lc-secondary: #596b6d;
+  --lc-body-text: #596b6d;
+  --lc-muted: #6b7b7d;
+  --lc-focus: #1f6d78;
+}
+main.lakecare-page { color: var(--lc-body-text); }
+main.lakecare-page.lakecare-page :is(h1,h2,h3,h4,h5,h6) {
+  color: var(--lc-heading) !important;
+  font-family: var(--lc-serif) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.015em !important;
+}
+main.lakecare-page.lakecare-page :is(p,li,blockquote,figcaption,label,input,select,textarea,legend,summary,dd,dt) {
+  color: var(--lc-body-text);
+  font-family: var(--lc-sans) !important;
+}
+main.lakecare-page.lakecare-page :is(button,a) { font-family: var(--lc-sans) !important; }
+main.lakecare-page.lakecare-page :is(a:not([class]), .cp-inline-link) { color: var(--lc-focus); }
+main.lakecare-page.lakecare-page :is(a:not([class]), .cp-inline-link):hover { color: var(--lc-teal-dark); }
+main.lakecare-page :is(input,select,textarea) { color: var(--lc-heading); }
+
+/* One brand palette for borders, surfaces, and focus states without flattening section art direction. */
+main.lakecare-page :is(input,select,textarea,fieldset) { border-color: var(--lc-border); }
+main.lakecare-page :is(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline-color: var(--lc-primary);
+}
