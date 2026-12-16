@@ -21,7 +21,7 @@ $academy_learning_image = get_theme_file_uri('/assets/images/carefirst-academy-l
           <a class="lc-academy-button" href="#academy-course-catalog">Browse the catalog <span aria-hidden="true">&#8595;</span></a>
           <a class="lc-academy-button lc-academy-button-outline" href="<?php echo esc_url($academy_student_url); ?>"><?php echo esc_html($academy_student_label); ?></a>
         </div>
-        <a class="lc-academy-platform-partner-link" href="<?php echo esc_url(home_url('/partnership/#partner-access-status')); ?>">Looking for organizational partner access? <span aria-hidden="true">&#8594;</span></a>
+        <a class="lc-academy-platform-partner-link" href="<?php echo esc_url(home_url('/partnership/')); ?>">Learn about organizational partnerships <span aria-hidden="true">&#8594;</span></a>
       </div>
       <figure class="lc-academy-platform-hero-image">
         <img src="<?php echo esc_url($academy_learning_image); ?>" alt="A learner studying online and taking notes" fetchpriority="high">

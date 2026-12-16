@@ -111,10 +111,18 @@ function carefirst_lms_rest_register( WP_REST_Request $req ) {
 		return new WP_REST_Response( array( 'message' => __( 'We could not create your account. Please try again.', 'carefirst-courses' ) ), 400 );
 	}
 	delete_user_meta( $user_id, 'carefirst_welcome_pending' );
-	if ( 'no' !== carefirst_lms_option( 'send_emails', 'yes' ) ) {
+	$email_enabled = 'no' !== carefirst_lms_option( 'send_emails', 'yes' );
+	if ( $email_enabled ) {
 		wp_new_user_notification( $user_id, null, 'user' );
 	}
-	return new WP_REST_Response( array( 'created' => true, 'message' => __( 'Account created. Check your email for a secure link to set your password, then sign in to access your student dashboard.', 'carefirst-courses' ) ), 201 );
+	$message = $email_enabled
+		? __( 'Account created. We sent a password-setup link to your email. If it does not arrive, check your spam folder or use Forgot your password on Student Login.', 'carefirst-courses' )
+		: __( 'Your account was created, but Academy emails are disabled. Open Student Login and use Forgot your password to set a password before signing in.', 'carefirst-courses' );
+	$response = array( 'created' => true, 'message' => $message );
+	if ( ! $email_enabled ) {
+		$response['login'] = carefirst_lms_student_login_url( carefirst_lms_dashboard_url() );
+	}
+	return new WP_REST_Response( $response, 201 );
 }
 
 function carefirst_lms_rest_checkout( WP_REST_Request $req ) {

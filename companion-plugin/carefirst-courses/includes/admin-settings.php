@@ -40,7 +40,9 @@ function carefirst_lms_sanitize_settings( $in ) {
 	$out['payment_mode'] = ( isset( $in['payment_mode'] ) && 'auto' === $in['payment_mode'] ) ? 'auto' : 'stripe';
 	$allowed_methods = array( 'card', 'cashapp', 'klarna', 'afterpay_clearpay', 'us_bank_account', 'ideal', 'bancontact', 'sepa_debit', 'paypal' );
 	$selected_methods = isset( $in['stripe_payment_methods'] ) ? (array) $in['stripe_payment_methods'] : array();
-	$out['stripe_payment_methods'] = array_values( array_intersect( $allowed_methods, array_map( 'sanitize_key', $selected_methods ) ) );
+	$selected_methods = array_filter( $selected_methods, 'is_scalar' );
+	$selected_methods = array_map( 'sanitize_key', array_map( 'strval', $selected_methods ) );
+	$out['stripe_payment_methods'] = array_values( array_intersect( $allowed_methods, $selected_methods ) );
 	if ( ! empty( $in['clear_stripe'] ) ) {
 		$out['stripe_secret']         = '';
 		$out['stripe_webhook_secret'] = '';
