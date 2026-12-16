@@ -5,8 +5,8 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /**
- * A "student-only" account has no staff capabilities (students, subscribers, customers).
- * Editors, authors, shop managers and administrators are never treated as students.
+ * Only the explicit Academy Student, Subscriber, or Customer roles can be treated as student-only.
+ * Unknown/custom staff roles are never redirected just because they lack a capability in this list.
  */
 function carefirst_lms_is_student_only( $user = null ) {
 	if ( null === $user ) {
@@ -25,23 +25,20 @@ function carefirst_lms_is_student_only( $user = null ) {
 	// wp-admin after activating the Academy plugin. This does not grant access;
 	// WordPress still enforces each admin page's own capabilities.
 	$staff_capabilities = array(
-		'edit_posts',
-		'edit_pages',
-		'manage_options',
-		'manage_woocommerce',
-		'activate_plugins',
-		'install_plugins',
-		'update_plugins',
-		'edit_plugins',
-		'switch_themes',
-		'edit_users',
+		'edit_posts', 'edit_pages', 'edit_theme_options', 'edit_css', 'customize',
+		'manage_options', 'manage_woocommerce', 'activate_plugins', 'install_plugins',
+		'update_plugins', 'edit_plugins', 'switch_themes', 'edit_users', 'list_users',
+		'create_users', 'delete_users', 'promote_users', 'upload_files', 'manage_categories',
+		'moderate_comments', 'update_core', 'export', 'import',
 	);
 	foreach ( $staff_capabilities as $capability ) {
 		if ( user_can( $user, $capability ) ) {
 			return false;
 		}
 	}
-	return true;
+	// Do not treat unrelated custom roles (for example, a website designer role)
+	// as students simply because their capabilities are not known to the LMS.
+	return (bool) array_intersect( array( 'carefirst_student', 'subscriber', 'customer' ), (array) $user->roles );
 }
 
 /* ----------------------------------------------------------- admin toolbar */
