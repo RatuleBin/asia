@@ -88,8 +88,14 @@ final class LCF_Contact_Form extends LCF_Form {
 			array( 'value' => 'CareFirst Academy', 'label' => 'CareFirst Academy learning inquiry' ),
 			array( 'value' => 'CARE Advocacy', 'label' => 'CARE Advocacy inquiry' ),
 			array( 'value' => 'Matters of the Heart', 'label' => 'Matters of the Heart inquiry' ),
+			array( 'value' => 'Matters of the Heart - Individual', 'label' => 'Matters of the Heart: individual participation' ),
 			array( 'value' => 'CARE Next', 'label' => 'CARE Next inquiry' ),
-			array( 'value' => 'CARE Media', 'label' => 'CARE Media, press, or story inquiry' ),
+			array( 'value' => 'CARE Media', 'label' => 'CARE Media inquiry' ),
+			array( 'value' => 'Media and Press Inquiry', 'label' => 'Media and press inquiry' ),
+			array( 'value' => 'Media General Inquiry', 'label' => 'General media inquiry' ),
+			array( 'value' => 'Creative Collaboration', 'label' => 'Creative collaboration' ),
+			array( 'value' => 'Production Partnership', 'label' => 'Production partnership' ),
+			array( 'value' => 'Story Submission', 'label' => 'Story submission' ),
 			array( 'value' => 'Existing Partner Access', 'label' => 'Existing organizational partner access' ),
 		);
 	}

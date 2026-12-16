@@ -59,8 +59,11 @@ if ( ! defined( 'ABSPATH' ) ) {
               <option value="CARE Advocacy">CARE Advocacy</option>
               <option value="Matters of the Heart">Matters of the Heart</option>
               <option value="CARE Next">CARE Next</option>
+              <option value="CARE Faith Youth">CARE Faith Youth</option>
+              <option value="CARE Community Youth">CARE Community Youth</option>
               <option value="CARE Media">CARE Media</option>
               <option value="Organizational partnership">Organizational partnership</option>
+              <option value="Organizational partnership and licensing">Organizational partnership and licensing</option>
               <option value="Workshop or training">Workshop or training</option>
               <option value="Not sure yet">I’m not sure yet</option>
             </select>
