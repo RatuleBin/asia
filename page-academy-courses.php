@@ -20,16 +20,15 @@ $academy_catalog = $academy_platform_available ? trim((string) do_shortcode('[ca
     </div>
   </div></section>
   <section id="academy-course-catalog" class="lc-academy-courses" aria-labelledby="academy-course-catalog-title"><div class="lc-academy-wrap lc-academy-course-catalog">
-    <header class="lc-academy-catalog-heading"><span class="lc-academy-kicker">CareFirst Academy</span><h2 id="academy-course-catalog-title">Course catalog</h2><p>Choose a course card to review its learning information and available next steps. Demo cards are layout previews only.</p></header>
+    <header class="lc-academy-catalog-heading"><span class="lc-academy-kicker">CareFirst Academy</span><h2 id="academy-course-catalog-title">Course catalog</h2><p>Approved course information and enrollment options appear here when they are published in the Academy platform.</p></header>
     <?php if ($academy_catalog !== '') : ?>
       <?php echo $academy_catalog; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted CareFirst Courses shortcode output. ?>
     <?php else : ?>
       <?php if (!$academy_platform_available) : ?>
-        <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>The Academy course platform is currently unavailable. These cards are layout previews only; browsing, enrollment, and student sign-in require the platform to be active. <a href="<?php echo esc_url(add_query_arg('inquiry_type', 'CareFirst Academy', home_url('/contact-us/')) . '#care-contact-form'); ?>">Contact LakeCare</a> for assistance.</p></div>
+        <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>The Academy course catalog is currently unavailable. <a href="<?php echo esc_url(add_query_arg('inquiry_type', 'CareFirst Academy', home_url('/contact-us/')) . '#care-contact-form'); ?>">Contact LakeCare</a> for assistance.</p></div>
       <?php else : ?>
         <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>No approved courses are currently available in the Academy catalog.</p></div>
       <?php endif; ?>
-      <p class="lc-academy-platform-note" role="status">Approved courses will appear here when the Academy platform is available. Course details, pricing, and enrollment are not displayed as public placeholders.</p>
     <?php endif; ?>
   </div></section>
   <p class="lc-academy-wrap"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">Back to CareFirst Academy information</a></p>

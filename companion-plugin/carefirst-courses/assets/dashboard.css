@@ -1,6 +1,6 @@
 /* CareFirst Courses: student dashboard. Every class starts with cfd- so nothing clashes with a theme. */
 .cfd-body-page{margin:0;background:#FAFCFC}
-.cfd-app{--p:#2A8E9C;--deep:#1F6D78;--ink:#646464;--tint:#F3FAFB;--bg:#FAFCFC;--muted:#646464;--line:#E2E8F0;--gold:#f5a623;
+.cfd-app{--p:#1F6D78;--deep:#174F57;--ink:#263F42;--tint:#EAF3F3;--bg:#FAFCFC;--muted:#65777A;--line:#E2E8F0;--gold:#f5a623;
   min-height:100vh;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background:var(--bg);box-sizing:border-box}
 .cfd-app *,.cfd-app *::before,.cfd-app *::after{box-sizing:border-box}
 .cfd-app h1,.cfd-app h2,.cfd-app h3{font-family:"Judson",Georgia,"Times New Roman",serif;color:var(--ink);font-weight:700;letter-spacing:0;margin:0}

@@ -1,5 +1,5 @@
 /* CareFirst Courses: website styles (course cards, enroll popup). Primary #206d77, Judson headings, Inter text. */
-:root{--cfl-primary:#206d77;--cfl-deep:#17525a;--cfl-ink:#12343a;--cfl-tint:#e4f0f1;--cfl-muted:#5a7377;--cfl-line:rgba(18,52,58,.12);
+:root{--cfl-primary:#1F6D78;--cfl-deep:#174F57;--cfl-ink:#263F42;--cfl-tint:#EAF3F3;--cfl-muted:#65777A;--cfl-line:rgba(18,52,58,.12);
   --cfl-serif:"Judson",Georgia,"Times New Roman",serif;--cfl-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 html.cfl-lock{overflow:hidden}
 
@@ -63,11 +63,11 @@ html.cfl-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.cfl-card,.cfl-btn,.cfl-modal{transition:none;animation:none}.cfl-card:hover{transform:none}}
 
 /* ---- Improved Enroll Now button: brand teal #206d77, white text, arrow, clear hover/focus ---- */
-.cfl-btn,.cfl-btn:visited{background:linear-gradient(135deg,#2a8793 0%,#206d77 55%,#1a5d66 100%);color:#fff!important;padding:.95rem 1.7rem;font-weight:700;font-size:.95rem;letter-spacing:.01em;box-shadow:0 8px 20px rgba(32,109,119,.34),inset 0 1px 0 rgba(255,255,255,.22)}
+.cfl-btn,.cfl-btn:visited{background:#1F6D78;color:#fff!important;padding:.95rem 1.7rem;font-weight:700;font-size:.95rem;letter-spacing:.01em;box-shadow:0 6px 18px rgba(23,79,87,.22)}
 .cfl-card-foot .cfl-btn::after,.cfl-btn[data-carefirst-enroll]::after{content:"\2192";font-size:1.05em;line-height:1;transition:transform .18s}
-.cfl-btn:hover,.cfl-btn:focus-visible{background:linear-gradient(135deg,#206d77 0%,#17525a 100%);color:#fff!important;transform:translateY(-2px);box-shadow:0 12px 28px rgba(32,109,119,.46),inset 0 1px 0 rgba(255,255,255,.18)}
+.cfl-btn:hover,.cfl-btn:focus-visible{background:#174F57;color:#fff!important;transform:translateY(-2px);box-shadow:0 9px 22px rgba(23,79,87,.28)}
 .cfl-card-foot .cfl-btn:hover::after,.cfl-btn[data-carefirst-enroll]:hover::after{transform:translateX(3px)}
 .cfl-btn:active{transform:translateY(0);box-shadow:0 4px 12px rgba(32,109,119,.4)}
-.cfl-btn:focus-visible{outline:3px solid #206d77;outline-offset:3px}
+.cfl-btn:focus-visible{outline:3px solid #1F6D78;outline-offset:3px}
 /* no arrow on the popup submit button */
 .cfl-btn-block::after,.cfl-modal .cfl-btn::after{content:none}

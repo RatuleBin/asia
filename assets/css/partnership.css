@@ -1,4 +1,4 @@
-.lc-partnership-page{--partner-deep:#29494C;--partner-teal:#2A8E9C;--partner-muted:#667579;background:#F7FAF9!important}
+.lc-partnership-page{--partner-deep:#29494C;--partner-teal:var(--lc-primary);--partner-muted:#667579;background:#F7FAF9!important}
 .lc-partnership-page .lc-hero{position:relative;overflow:hidden;padding:clamp(70px,8vw,106px) 0 78px!important;background:linear-gradient(118deg,#F0F7F5 0%,#FAFCFA 63%,#EAF2EF 100%)!important;text-align:left!important;border-bottom:1px solid #E2EBE8}
 .lc-partnership-page .lc-hero:after{position:absolute;right:-160px;top:-205px;width:470px;height:470px;border:1px solid rgba(42,142,156,.15);border-radius:50%;box-shadow:0 0 0 44px rgba(42,142,156,.025),0 0 0 95px rgba(42,142,156,.018);content:"";pointer-events:none}
 .lc-partnership-page .lc-hero .lc-container{position:relative;z-index:1;max-width:1030px!important}
@@ -25,11 +25,11 @@
 .lc-partnership-page .lc-track h3{margin:0 0 9px!important;color:var(--partner-deep)!important;font-size:1.28rem!important;line-height:1.22!important}
 .lc-partnership-page .lc-track-desc{color:#687579!important;font-size:.91rem!important;line-height:1.68!important}
 .lc-partnership-page .lc-list li{color:#526267!important;font-size:.88rem!important}
-.lc-partnership-page .lc-list li:before{border-color:#2A8E9C}
+.lc-partnership-page .lc-list li:before{border-color:var(--lc-primary)}
 .lc-partnership-page .lc-partnership-process{background:#fff}
 .lc-partnership-page .lc-steps{gap:15px!important}
 .lc-partnership-page .lc-step{min-height:205px;padding:25px 21px!important;border:1px solid #E1E9E7!important;border-radius:14px!important;background:linear-gradient(150deg,#fff 0%,#F7FAF9 100%)!important;box-shadow:0 8px 24px rgba(32,57,58,.035)!important}
-.lc-partnership-page .lc-step-num{width:39px;height:39px;margin-bottom:17px!important;background:#2A8E9C!important;box-shadow:0 5px 12px rgba(42,142,156,.2)}
+.lc-partnership-page .lc-step-num{width:39px;height:39px;margin-bottom:17px!important;background:var(--lc-primary)!important;box-shadow:0 5px 12px rgba(42,142,156,.2)}
 .lc-partnership-page .lc-step h3{margin:0 0 8px!important;color:var(--partner-deep)!important;font-size:1.2rem!important}
 .lc-partnership-page .lc-step p{color:#647276!important;font-size:.9rem!important;line-height:1.65!important}
 .lc-partnership-page .lc-partnership-access{background:#F3F7F6}
