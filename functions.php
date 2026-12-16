@@ -144,23 +144,7 @@ function lakecare_boot_embedded_session_booking() {
 }
 add_action('after_setup_theme', 'lakecare_boot_embedded_session_booking', 21);
 
-/** Load CareFirst Courses by default; an explicit disable flag remains available. */
-function lakecare_boot_embedded_carefirst_courses() {
-    if (lakecare_is_companion_setup_request()) { return; }
-    if (defined('LAKECARE_DISABLE_EMBEDDED_CAREFIRST_COURSES') && true === LAKECARE_DISABLE_EMBEDDED_CAREFIRST_COURSES) {
-        return;
-    }
-    if (function_exists('carefirst_lms_activate')) {
-        return;
-    }
-    $plugin_file = trailingslashit(get_template_directory()) . 'companion-plugin/carefirst-courses/carefirst-courses.php';
-    if (!is_readable($plugin_file)) {
-        return;
-    }
-    if (!defined('CAREFIRST_LMS_THEME_MODE')) { define('CAREFIRST_LMS_THEME_MODE', true); }
-    require_once $plugin_file;
-}
-add_action('after_setup_theme', 'lakecare_boot_embedded_carefirst_courses', 22);
+/** CareFirst Academy runs only as its separately installed WordPress plugin, never embedded by the theme. */
 
 /** Explain where theme-integrated tools live and offer their current standalone packages. */
 function lakecare_embedded_modules_admin_notice() {
@@ -173,9 +157,9 @@ function lakecare_embedded_modules_admin_notice() {
     }
     $forms_zip = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-forms.zip';
     $courses_zip = trailingslashit(get_template_directory()) . 'companion-plugin/carefirst-courses.zip';
-    echo '<div class="notice notice-info"><p><strong>LakeCare tools are loaded from the active theme.</strong> Manage form submissions under <a href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">LakeCare Forms</a>, Academy courses/students/payments under <a href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">CareFirst Academy</a>, and configuration under <a href="' . esc_url(admin_url('admin.php?page=carefirst-settings')) . '">Academy Settings</a>. Theme-loaded modules do not appear as separate rows in this Plugins list.';
+    echo '<div class="notice notice-info"><p><strong>LakeCare Forms are loaded from the active theme.</strong> Academy is a separate plugin: install and activate CareFirst Courses to manage courses, students, payments, and Academy settings. Theme-loaded forms do not appear as a separate row in this Plugins list.';
     if (current_user_can('install_plugins') && is_readable($forms_zip) && is_readable($courses_zip)) {
-        echo ' If you specifically need standalone plugin entries, download the current packages: <a href="' . esc_url(get_template_directory_uri() . '/companion-plugin/lakecare-forms.zip') . '">LakeCare Forms</a> · <a href="' . esc_url(get_template_directory_uri() . '/companion-plugin/carefirst-courses.zip') . '">CareFirst Courses</a>.';
+        echo ' Download the plugin packages: <a href="' . esc_url(get_template_directory_uri() . '/companion-plugin/lakecare-forms.zip') . '">LakeCare Forms</a> · <a href="' . esc_url(get_template_directory_uri() . '/companion-plugin/carefirst-courses.zip') . '">CareFirst Courses (standalone)</a>.';
     }
     echo '</p></div>';
 }
@@ -203,7 +187,7 @@ add_action('admin_notices', 'lakecare_bundled_module_update_notices', 5);
 function lakecare_modules_dashboard_widget() {
     if (!current_user_can('manage_options')) { return; }
     wp_add_dashboard_widget('lakecare_modules_widget', 'LakeCare Website Tools', function () {
-        echo '<p>Manage contact form submissions and Academy courses from the WordPress dashboard:</p><p><a class="button button-primary" href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">Open LakeCare Forms</a> <a class="button" href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">Open CareFirst Academy</a> <a class="button" href="' . esc_url(admin_url('admin.php?page=carefirst-settings')) . '">Academy Settings</a></p><p class="description">These tools are loaded from the LakeCare theme, so they may not appear as separate plugins in the Plugins list.</p>';
+        echo '<p>Manage LakeCare forms and the separately installed Academy plugin:</p><p><a class="button button-primary" href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">Open LakeCare Forms</a> <a class="button" href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">Open CareFirst Academy</a> <a class="button" href="' . esc_url(admin_url('admin.php?page=carefirst-settings')) . '">Academy Settings</a></p><p class="description">CareFirst Courses must be installed and activated separately from Plugins.</p>';
     });
 }
 add_action('wp_dashboard_setup', 'lakecare_modules_dashboard_widget');
@@ -218,7 +202,6 @@ function lakecare_bundled_plugin_packages() {
     $root = trailingslashit(get_template_directory());
     return array(
         'LakeCare Forms' => array('plugin' => 'lakecare-forms/lakecare-forms.php', 'package' => $root . 'companion-plugin/lakecare-forms.zip'),
-        'CareFirst Courses' => array('plugin' => 'carefirst-courses/carefirst-courses.php', 'package' => $root . 'companion-plugin/carefirst-courses.zip'),
         'Session Booking' => array('plugin' => 'lakecare-session-booking/session-booking.php', 'package' => $root . 'companion-plugin/lakecare-session-booking.zip'),
     );
 }
