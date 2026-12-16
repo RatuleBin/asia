@@ -123,6 +123,31 @@
 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
+  /* ---------- standalone student registration ---------- */
+  document.addEventListener('submit', function (e) {
+    var form = e.target.closest('[data-carefirst-register]');
+    if (!form) return;
+    e.preventDefault();
+    var button = form.querySelector('button[type="submit"]');
+    var message = form.querySelector('.cfl-register-message');
+    button.disabled = true;
+    message.hidden = true;
+    fetch(cfg.rest + 'register', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: form.elements['name'].value.trim(), email: form.elements['email'].value.trim() })
+    }).then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (res) {
+        message.textContent = res.data.message || t.error;
+        message.hidden = false;
+        if (res.data.login) {
+          var link = document.createElement('a'); link.href = res.data.login; link.textContent = ' ' + t.signin; message.appendChild(link);
+        }
+        if (res.ok && res.data.created) form.reset();
+      }).catch(function () { message.textContent = t.error; message.hidden = false; })
+      .then(function () { button.disabled = false; });
+  });
+
   /* ---------- triggers ---------- */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-carefirst-enroll]');

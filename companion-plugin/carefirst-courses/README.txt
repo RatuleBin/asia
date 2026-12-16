@@ -10,8 +10,8 @@ INSTALL
 1. Plugins > Add New > Upload Plugin > carefirst-courses.zip > Install > Activate.
    (A "Student Dashboard" page is created for you automatically.)
 2. CareFirst Academy > Settings > "Import starter courses" to add the three starter outlines as drafts. They stay out of the public catalog until an administrator replaces the placeholder content/prices, reviews them, and publishes them.
-3. The public course platform is `/academy-courses/`; course details and enrollment stay there rather than on the Academy landing page.
-4. Connect Stripe (below) when you are ready for real payments.
+3. The public course platform is `/academy-courses/`; it includes free student account registration, course details and course enrollment. Account registration alone does not grant course access.
+4. Connect Stripe (below) when you are ready for real payments. Stripe Checkout displays payment methods enabled for your Stripe account and supported by the selected currency/region.
 
 STARTER COURSES (3 courses)
   Faith & Spiritual Growth: The Hidden Heart, The Open Heart, The Clean Heart,
@@ -32,6 +32,7 @@ SHORTCODES (any page, including Elementor's Shortcode widget)
   [carefirst_courses]                                  grid of all published courses with Enroll buttons (wide, centred)
   [carefirst_courses width="inherit"]                   keep the theme's narrower content width instead
   [carefirst_enroll course="faith-spiritual-growth" label="Enroll now"]
+  [carefirst_student_register]                       standalone account form; does not grant course access
   [carefirst_reviews course="faith-spiritual-growth"]   public reviews of one course
   [carefirst_dashboard]                                the student dashboard (already on the Student Dashboard page)
 

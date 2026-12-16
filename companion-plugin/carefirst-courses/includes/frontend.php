@@ -161,6 +161,14 @@ add_shortcode( 'carefirst_enroll', function ( $atts ) {
 	);
 } );
 
+/** Standalone student account registration; registration does not grant course access. */
+add_shortcode( 'carefirst_student_register', function () {
+	if ( is_user_logged_in() ) {
+		return '<p class="cfl-register-status" role="status">' . esc_html__( 'You are signed in. Open your student dashboard to continue.', 'carefirst-courses' ) . ' <a href="' . esc_url( carefirst_lms_dashboard_url() ) . '">' . esc_html__( 'Student Dashboard', 'carefirst-courses' ) . '</a></p>';
+	}
+	return '<form class="cfl-register-form" data-carefirst-register><h3>' . esc_html__( 'Create your student account', 'carefirst-courses' ) . '</h3><p>' . esc_html__( 'An account lets you sign in to the Academy. You will still need to enroll in a course to access its lessons.', 'carefirst-courses' ) . '</p><label class="cfl-field"><span>' . esc_html__( 'Full name', 'carefirst-courses' ) . '</span><input name="name" type="text" autocomplete="name" required maxlength="190"></label><label class="cfl-field"><span>' . esc_html__( 'Email address', 'carefirst-courses' ) . '</span><input name="email" type="email" autocomplete="email" required maxlength="190"></label><p class="cfl-register-message" role="status" aria-live="polite" hidden></p><button class="cfl-btn" type="submit">' . esc_html__( 'Create account', 'carefirst-courses' ) . '</button><p>' . esc_html__( 'Already registered?', 'carefirst-courses' ) . ' <a href="' . esc_url( carefirst_lms_student_login_url( carefirst_lms_dashboard_url() ) ) . '">' . esc_html__( 'Sign in', 'carefirst-courses' ) . '</a></p></form>';
+} );
+
 /** One course card (used by the grid). */
 function carefirst_lms_render_card( $c ) {
 	$is_demo = ! empty( $c['is_demo'] );

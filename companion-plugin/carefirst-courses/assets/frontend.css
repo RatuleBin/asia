@@ -37,6 +37,16 @@ html.cfl-lock{overflow:hidden}
 .cfl-card-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:1.15rem;border-top:1px solid var(--cfl-line)}
 .cfl-card-foot strong{font-family:var(--cfl-serif);font-size:2rem;font-weight:700;line-height:1;color:var(--cfl-ink)}
 
+/* ---- standalone student registration ---- */
+.cfl-register-form{max-width:620px;margin:1.5rem auto;padding:clamp(1.25rem,4vw,2rem);border:1px solid var(--cfl-line);border-radius:1.25rem;background:#fff;box-shadow:0 14px 40px rgba(18,52,58,.06);font-family:var(--cfl-sans);color:var(--cfl-ink)}
+.cfl-register-form h3{margin:0 0 .5rem;font:700 1.6rem/1.2 var(--cfl-serif);color:var(--cfl-ink)}
+.cfl-register-form>p{font-size:.9rem;line-height:1.55;color:var(--cfl-muted)}
+.cfl-register-form>p:last-child{margin:1rem 0 0}
+.cfl-register-form a,.cfl-register-status a{color:var(--cfl-deep);font-weight:700;text-underline-offset:3px}
+.cfl-register-message{padding:.8rem 1rem;border-radius:.75rem;background:var(--cfl-tint);color:var(--cfl-deep)!important;font-weight:600}
+.cfl-register-message[hidden]{display:none}
+.cfl-register-form button{min-height:48px}
+
 /* ---- enroll popup ---- */
 .cfl-overlay,.cfl-overlay *,.cfl-overlay *::before,.cfl-overlay *::after{box-sizing:border-box}
 .cfl-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:1rem;background:rgba(18,52,58,.6);backdrop-filter:blur(4px)}
