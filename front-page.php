@@ -9,9 +9,10 @@ $home_partner_image = get_theme_file_uri('/assets/images/lakecare-home-partnersh
   <section class="lc-home-hero lc-home-hero-redesign" aria-labelledby="lakecare-home-title">
     <div class="lc-home-export-wrap lc-home-hero-layout">
       <header class="lc-home-hero-copy">
-        <span class="lc-home-export-kicker">LakeCare <span aria-hidden="true">·</span> Learn. Care. Grow.</span>
+        <span class="lc-home-export-kicker">LakeCare <span aria-hidden="true">·</span> Rooted in Healing. Built for Growth.</span>
         <h1 id="lakecare-home-title">Care and development for people and communities.</h1>
-        <p class="lc-home-hero-lead">LakeCare serves individuals, churches and ministries, schools, nonprofits, and community organizations through four connected divisions.</p>
+        <p class="lc-home-hero-lead">LakeCare develops intentional programs, resources and partnerships that support spiritual formation, character development, personal growth and life readiness. We believe meaningful, sustainable growth begins with addressing the internal foundations that shape how people think, respond, make decisions and navigate life.</p>
+        <p>We serve individuals, churches and ministries, schools, nonprofits, and community organizations through four connected divisions.</p>
         <div class="lc-home-hero-actions">
           <a class="lc-home-export-button" href="#lakecare-divisions">Explore our programs <span aria-hidden="true">↓</span></a>
           <a class="lc-home-text-link" href="<?php echo esc_url(home_url('/contact-us/')); ?>">Talk with our team <span aria-hidden="true">→</span></a>

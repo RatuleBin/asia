@@ -14,7 +14,7 @@ get_header();
         <span class="lc-care-next-eyebrow">LakeCare · Youth &amp; young adult development</span>
         <h1 id="care-next-title">CARE Next — Youth &amp; Young Adult Development</h1>
         <p class="lc-care-next-lead">Equipping the Next Generation for Life, Leadership &amp; Purpose.</p>
-        <p class="lc-care-next-lead">CARE Next supports young people as they grow in character, confidence, healthy relationships, practical skills, and purpose through two pathways: CARE Faith Youth and CARE Community Youth.</p>
+        <p class="lc-care-next-lead">CARE Next equips young people with the internal foundations and practical skills needed to navigate life with confidence and purpose. We focus on the mindsets, character, decision-making, communication, and life skills that help youth and young adults sustain healthy relationships, academic progress, career readiness, and personal growth.</p>
         <p class="lc-care-next-audience"><strong>Who we serve:</strong> churches, youth ministries, Christian schools, schools, colleges, nonprofits, and community organizations.</p>
         <a class="lc-btn lc-care-next-partner-link" href="<?php echo esc_url($partnership_url); ?>">Discuss an organizational partnership <span aria-hidden="true">→</span></a>
       </div>

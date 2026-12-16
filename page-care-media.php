@@ -10,12 +10,12 @@ $media_url = static function ($type) { return add_query_arg('inquiry_type', $typ
       <div class="cm-eyebrow"><span class="cm-eyebrow-line"></span><span>LakeCare Storytelling Division</span><span class="cm-eyebrow-line"></span></div>
       <h1>CARE Media</h1>
       <div class="cm-tagline">Real People. Real Stories. Real Conversations.</div>
-      <div class="cm-intro-copy"><p>CARE Media is LakeCare’s storytelling division, creating space for people and communities to share their experiences in their own voices.</p></div>
+      <div class="cm-intro-copy"><p>CARE Media creates authentic stories and meaningful conversations that explore the experiences, decisions, and circumstances that shape people’s lives. Our original productions invite audiences to reflect on the stories behind outcomes and consider the impact of personal growth, awareness, and intentional choices.</p></div>
     </header>
     <section class="cm-originals-section" aria-label="Productions in development">
       <div class="cm-section-head"><span class="cm-section-kicker">Original Slate</span><h2>Productions in Development</h2></div>
-      <article class="cm-production-feature cm-production-feature-text"><div class="cm-production-body"><div class="cm-prod-meta"><span>In Development</span></div><h3>How I Got Here — Documentary Series</h3></div></article>
-      <article class="cm-production-feature cm-production-feature-text"><div class="cm-production-body"><div class="cm-prod-meta"><span>In Development</span></div><h3>Hear Us Out — CARE Talks: Youth Edition</h3></div></article>
+      <article class="cm-production-feature cm-production-feature-text"><div class="cm-production-body"><div class="cm-prod-meta"><span>In Development · First Production Priority</span></div><h3>How I Got Here — Documentary Series</h3></div></article>
+      <article class="cm-production-feature cm-production-feature-text"><div class="cm-production-body"><div class="cm-prod-meta"><span>In Development · Future Production</span></div><h3>Hear Us Out — CARE Talks: Youth Edition</h3></div></article>
     </section>
     <section class="cm-future-section" aria-label="Future productions"><div class="cm-section-head is-centered"><span class="cm-section-kicker">Future Productions</span><h2>More Stories to Come</h2><p>Future documentaries, original series, and collaborative projects will be shared here as they are confirmed.</p></div></section>
     <section class="cm-inquiry-box" aria-label="CARE Media inquiries">
