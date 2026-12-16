@@ -95,6 +95,8 @@ final class LCF_Contact_Form extends LCF_Form {
 			array( 'value' => 'Production Partnership', 'label' => 'Production partnership' ),
 			array( 'value' => 'Story Submission', 'label' => 'Story submission' ),
 			array( 'value' => 'Individual Service Inquiry', 'label' => 'Individual service inquiry' ),
+			array( 'value' => 'Personal Development', 'label' => 'Personal development' ),
+			array( 'value' => 'Professional Development', 'label' => 'Professional development' ),
 			array( 'value' => 'Workshop Request', 'label' => 'Workshop request' ),
 			array( 'value' => 'CareFirst Academy', 'label' => 'CareFirst Academy support' ),
 		);

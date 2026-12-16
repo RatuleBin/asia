@@ -10,7 +10,7 @@ get_header();
     <p>Choose the inquiry type that best fits your needs. Individual service questions, organizational partnerships, media inquiries, and workshop requests are routed separately.</p>
   </div></section>
   <div class="lc-contact-inner lc-contact-layout">
-    <section class="lc-contact-form-slot" aria-label="LakeCare inquiry form">
+    <section id="<?php echo shortcode_exists('care_contact_form') ? 'contact-form-slot' : 'care-contact-form'; ?>" class="lc-contact-form-slot" aria-label="LakeCare inquiry form">
       <?php if (shortcode_exists('care_contact_form')) : ?>
         <?php echo do_shortcode('[care_contact_form]'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted LakeCare Forms shortcode output. ?>
       <?php else : ?>
