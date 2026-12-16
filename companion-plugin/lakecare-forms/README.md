@@ -7,7 +7,7 @@ One plugin for all LakeCare website forms.
 | Contact form | `[care_contact_form]` | LakeCare Forms → Inquiries |
 | Care Advocacy Intake | `[care_intake_form]` | LakeCare Forms → Intake Forms |
 
-Admin menu: **LakeCare Forms** → Overview, Inquiries, Intake Forms, Contact Form Settings, Intake Form Settings.
+Admin menu: **LakeCare Forms** → Overview, Inquiries, Intake Forms, Contact Form Settings, Intake Form Settings. Inquiries can be searched by title, name, organization, email, phone, or topic; intake entries can be searched by contact, organization, or email. Open a record to review its saved details; WordPress bulk actions can move selected records to Trash. These private submission lists and records require administrator-level `manage_options` access.
 
 The LakeCare theme uses `[care_contact_form]` on Contact Us and routes CARE Media inquiries to that form. Partnership and workshop links prefill inquiry details; the form can capture organization, program interest, workshop topic, estimated participants, timeline, and goals. `[care_intake_form]` remains available for approved intake workflows but is not currently advertised as a public service. Theme templates show a fallback if this plugin is not active.
 

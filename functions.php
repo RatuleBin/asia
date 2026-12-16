@@ -76,7 +76,7 @@ function lakecare_boot_embedded_forms() {
         return;
     }
 
-    if (!defined('LCF_VERSION')) { define('LCF_VERSION', '1.3.1'); }
+    if (!defined('LCF_VERSION')) { define('LCF_VERSION', '1.3.2'); }
     if (!defined('LCF_FILE')) { define('LCF_FILE', $forms_dir . 'lakecare-forms.php'); }
     if (!defined('LCF_DIR')) { define('LCF_DIR', $forms_dir); }
     if (!defined('LCF_MENU_SLUG')) { define('LCF_MENU_SLUG', 'lakecare-forms'); }
