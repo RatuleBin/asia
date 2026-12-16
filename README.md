@@ -31,6 +31,10 @@ Legacy About LakeCare URLs redirect to About Us. Existing pages and their conten
 6. Legacy Session Booking offerings are retained as drafts pending service approval. Add or update approved session names, descriptions, durations, and prerequisites before publishing them. Availability is restricted to Monday through Friday. Configure the site timezone, notification recipients, meeting details, and email delivery before accepting bookings.
 7. The organizational resource portal is not implemented or advertised as available. Do not publish or share licensed curriculum until an authorized access workflow and agreements are in place.
 
+## Cache refresh
+
+The theme requests cache purges from supported WordPress cache integrations when public content is saved, the theme is switched or upgraded, and from the administrator-only **Tools → LakeCare Cache** screen. Integrations currently supported are LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, SiteGround Optimizer, and Autoptimize. Theme stylesheet and script URLs also use file-modified versions for browser cache busting. The theme does not delete transients or flush shared object-cache data. Host-level, CDN, and browser caches can only be cleared when their provider exposes an integration or through that provider’s controls.
+
 ## Verification limits
 
 Static checks can verify source syntax, bundled archive integrity, and source/archive synchronization. Live account creation, password recovery email, Stripe transactions, form delivery, appointment notifications, role permissions, and responsive rendering require a configured WordPress environment and must be tested there. See [FUNCTIONAL-STATUS.md](FUNCTIONAL-STATUS.md) for implementation state and client inputs still needed.

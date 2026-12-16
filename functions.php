@@ -374,3 +374,128 @@ function lakecare_provision_site() {
 }
 add_action('init', 'lakecare_provision_site', 20);
 add_action('after_switch_theme', 'lakecare_provision_site');
+
+/** Return the cache integrations that the theme can safely request to purge. */
+function lakecare_cache_integrations() {
+    $integrations = array();
+    if (defined('LSCWP_V')) { $integrations[] = 'LiteSpeed Cache'; }
+    if (function_exists('rocket_clean_domain')) { $integrations[] = 'WP Rocket'; }
+    if (function_exists('w3tc_flush_all')) { $integrations[] = 'W3 Total Cache'; }
+    if (function_exists('wp_cache_clear_cache')) { $integrations[] = 'WP Super Cache'; }
+    if (function_exists('sg_cachepress_purge_cache')) { $integrations[] = 'SiteGround Optimizer'; }
+    if (class_exists('autoptimizeCache')) { $integrations[] = 'Autoptimize'; }
+    return $integrations;
+}
+
+/** Purge supported page/asset caches without deleting transients or flushing shared object caches. */
+function lakecare_purge_supported_caches() {
+    static $purged_this_request = null;
+    if (is_array($purged_this_request)) { return $purged_this_request; }
+    $purged = array();
+    $run = static function ($name, $callback) use (&$purged) {
+        try {
+            $callback();
+            $purged[] = $name;
+        } catch (Throwable $error) {
+            // Cache plugins must not break page publishing or theme updates.
+            error_log('LakeCare cache purge failed for ' . $name . '.');
+        }
+    };
+
+    if (defined('LSCWP_V')) {
+        $run('LiteSpeed Cache', static function () { do_action('litespeed_purge_all'); });
+    }
+    if (function_exists('rocket_clean_domain')) {
+        $run('WP Rocket', static function () { rocket_clean_domain(); });
+    }
+    if (function_exists('w3tc_flush_all')) {
+        $run('W3 Total Cache', static function () { w3tc_flush_all(); });
+    }
+    if (function_exists('wp_cache_clear_cache')) {
+        $run('WP Super Cache', static function () { wp_cache_clear_cache(); });
+    }
+    if (function_exists('sg_cachepress_purge_cache')) {
+        $run('SiteGround Optimizer', static function () { sg_cachepress_purge_cache(); });
+    }
+    if (class_exists('autoptimizeCache') && is_callable(array('autoptimizeCache', 'clearall'))) {
+        $run('Autoptimize', static function () { autoptimizeCache::clearall(); });
+    }
+    $purged_this_request = $purged;
+    return $purged_this_request;
+}
+
+/** Automatically refresh supported page caches when public content changes. */
+function lakecare_purge_cache_after_public_save($post_id, $post, $update) {
+    if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id) || ! ($post instanceof WP_Post)) { return; }
+    if ('publish' === $post->post_status) { lakecare_purge_supported_caches(); }
+}
+add_action('save_post', 'lakecare_purge_cache_after_public_save', 20, 3);
+function lakecare_purge_cache_after_status_change($new_status, $old_status, $post) {
+    if (($new_status === $old_status) || ! ($post instanceof WP_Post)) { return; }
+    if ('publish' === $new_status || 'publish' === $old_status) { lakecare_purge_supported_caches(); }
+}
+add_action('transition_post_status', 'lakecare_purge_cache_after_status_change', 10, 3);
+function lakecare_purge_cache_after_public_delete($post_id, $post) {
+    if ($post instanceof WP_Post && 'publish' === $post->post_status) { lakecare_purge_supported_caches(); }
+}
+add_action('deleted_post', 'lakecare_purge_cache_after_public_delete', 10, 2);
+add_action('customize_save_after', 'lakecare_purge_supported_caches');
+add_action('after_switch_theme', 'lakecare_purge_supported_caches', 20);
+
+/** Purge caches after WordPress updates the active LakeCare theme. */
+function lakecare_purge_cache_after_theme_update($upgrader, $options) {
+    if (!is_array($options) || empty($options['type']) || 'theme' !== $options['type'] || empty($options['themes']) || ! is_array($options['themes'])) { return; }
+    if (in_array(get_stylesheet(), $options['themes'], true) || in_array(get_template(), $options['themes'], true)) {
+        lakecare_purge_supported_caches();
+    }
+}
+add_action('upgrader_process_complete', 'lakecare_purge_cache_after_theme_update', 10, 2);
+
+/** Add a tools screen for administrator-requested cache purges. */
+function lakecare_cache_tools_menu() {
+    add_management_page('LakeCare Cache', 'LakeCare Cache', 'manage_options', 'lakecare-cache-tools', 'lakecare_cache_tools_page');
+}
+add_action('admin_menu', 'lakecare_cache_tools_menu');
+
+function lakecare_cache_tools_page() {
+    if (!current_user_can('manage_options')) { return; }
+    $result_key = 'lakecare_cache_purge_result_' . get_current_user_id();
+    $result = get_transient($result_key);
+    if (is_array($result)) { delete_transient($result_key); }
+    ?>
+    <div class="wrap">
+      <h1><?php esc_html_e('LakeCare Cache', 'lakecare'); ?></h1>
+      <p><?php esc_html_e('Supported page and asset caches are requested to clear automatically when public content is updated, the theme is switched, or the active theme is upgraded.', 'lakecare'); ?></p>
+      <?php if (is_array($result)) : ?>
+        <?php if (!empty($result['providers'])) : ?>
+          <div class="notice notice-success is-dismissible"><p><?php echo esc_html(sprintf(__('Cache purge requested from: %s.', 'lakecare'), implode(', ', $result['providers']))); ?></p></div>
+        <?php else : ?>
+          <div class="notice notice-warning is-dismissible"><p><?php esc_html_e('No supported cache plugin was detected. The theme cannot clear a host, CDN, or browser cache unless its provider exposes a WordPress integration.', 'lakecare'); ?></p></div>
+        <?php endif; ?>
+      <?php endif; ?>
+      <h2><?php esc_html_e('Detected integrations', 'lakecare'); ?></h2>
+      <?php $integrations = lakecare_cache_integrations(); ?>
+      <?php if ($integrations) : ?>
+        <p><?php echo esc_html(implode(', ', $integrations)); ?></p>
+      <?php else : ?>
+        <p><?php esc_html_e('No supported cache integration detected.', 'lakecare'); ?></p>
+      <?php endif; ?>
+      <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <input type="hidden" name="action" value="lakecare_clear_cache">
+        <?php wp_nonce_field('lakecare_clear_cache'); ?>
+        <?php submit_button(__('Clear supported caches now', 'lakecare'), 'primary'); ?>
+      </form>
+      <p class="description"><?php esc_html_e('This does not delete WordPress content, settings, transients, or shared object-cache data.', 'lakecare'); ?></p>
+    </div>
+    <?php
+}
+
+function lakecare_handle_cache_clear_request() {
+    if (!current_user_can('manage_options')) { wp_die(esc_html__('You are not allowed to clear site caches.', 'lakecare'), '', array('response' => 403)); }
+    check_admin_referer('lakecare_clear_cache');
+    $providers = lakecare_purge_supported_caches();
+    set_transient('lakecare_cache_purge_result_' . get_current_user_id(), array('providers' => $providers), MINUTE_IN_SECONDS);
+    wp_safe_redirect(admin_url('tools.php?page=lakecare-cache-tools'));
+    exit;
+}
+add_action('admin_post_lakecare_clear_cache', 'lakecare_handle_cache_clear_request');
