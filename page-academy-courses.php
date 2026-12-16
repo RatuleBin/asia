@@ -19,6 +19,14 @@ $academy_catalog = $academy_platform_available ? trim((string) do_shortcode('[ca
       <a class="lc-academy-button lc-academy-button-outline" href="<?php echo esc_url(home_url('/partnership/#partner-access-status')); ?>">Organizational Partner Access</a>
     </div>
   </div></section>
+  <section class="lc-academy-enrollment-info" aria-labelledby="academy-enrollment-title"><div class="lc-academy-wrap">
+    <header class="lc-academy-section-heading"><span class="lc-academy-kicker">Student registration and access</span><h2 id="academy-enrollment-title">How Academy enrollment works</h2><p>Registration is connected to a published course enrollment rather than a standalone public signup.</p></header>
+    <div class="lc-academy-feature-grid">
+      <article class="lc-academy-feature-card"><span class="lc-academy-kicker">01 · Choose</span><h3>Select a published course</h3><p>Course details, price, and enrollment status are shown here when a course is approved and available.</p></article>
+      <article class="lc-academy-feature-card"><span class="lc-academy-kicker">02 · Register</span><h3>Start enrollment</h3><p>Enter your name and email from an available course enrollment button. New student accounts are created through enrollment. If you already have an account or course access, use Student Login; complimentary enrollment with an existing account requires sign-in.</p></article>
+      <article class="lc-academy-feature-card"><span class="lc-academy-kicker">03 · Access</span><h3>Continue in your dashboard</h3><p>For paid courses, secure Stripe checkout must be configured and the available payment methods appear there. Approved complimentary courses do not require payment. New students receive an email to set their password.</p></article>
+    </div>
+  </div></section>
   <section id="academy-course-catalog" class="lc-academy-courses" aria-labelledby="academy-course-catalog-title"><div class="lc-academy-wrap lc-academy-course-catalog">
     <header class="lc-academy-catalog-heading"><span class="lc-academy-kicker">CareFirst Academy</span><h2 id="academy-course-catalog-title">Course catalog</h2><p>Approved course information and enrollment options appear here when they are published in the Academy platform.</p></header>
     <?php if ($academy_catalog !== '') : ?>
@@ -27,7 +35,7 @@ $academy_catalog = $academy_platform_available ? trim((string) do_shortcode('[ca
       <?php if (!$academy_platform_available) : ?>
         <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>The Academy course catalog is currently unavailable. <a href="<?php echo esc_url(add_query_arg('inquiry_type', 'CareFirst Academy', home_url('/contact-us/')) . '#care-contact-form'); ?>">Contact LakeCare</a> for assistance.</p></div>
       <?php else : ?>
-        <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>No approved courses are currently available in the Academy catalog.</p></div>
+        <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>No approved courses are currently published in the Academy catalog. Enrollment buttons appear only for courses open to enrollment; paid checkout also requires Stripe configuration. Available payment methods are shown securely at checkout. <a href="<?php echo esc_url(add_query_arg('inquiry_type', 'CareFirst Academy', home_url('/contact-us/')) . '#care-contact-form'); ?>">Contact LakeCare</a> for course availability information.</p></div>
       <?php endif; ?>
     <?php endif; ?>
   </div></section>
