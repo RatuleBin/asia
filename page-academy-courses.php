@@ -5,19 +5,22 @@ get_header();
 $academy_platform_available = shortcode_exists('carefirst_courses') && shortcode_exists('carefirst_dashboard');
 $academy_dashboard_url = function_exists('carefirst_lms_dashboard_url') ? carefirst_lms_dashboard_url() : home_url('/student-dashboard/');
 $academy_login_url = add_query_arg('redirect_to', $academy_dashboard_url, home_url('/student-login/'));
+$academy_student_url = is_user_logged_in() ? $academy_dashboard_url : $academy_login_url;
+$academy_student_label = is_user_logged_in() ? 'Student Dashboard' : 'Student Login';
 $academy_catalog = $academy_platform_available ? trim((string) do_shortcode('[carefirst_courses]')) : '';
 ?>
 <main id="main-content" class="lakecare-page lc-academy-page lc-academy-platform">
   <section class="lc-academy-hero"><div class="lc-academy-wrap">
     <span class="lc-academy-eyebrow">CareFirst Academy</span>
     <h1>Explore Courses</h1>
-    <p>Course descriptions, detailed learning information, pricing, and enrollment are provided within the Academy platform.</p>
+    <p>Browse the course catalog below. Sign in whenever you’re ready to continue learning.</p>
     <div class="lc-academy-actions">
-      <a class="lc-academy-button" href="<?php echo esc_url($academy_login_url); ?>">Student Login</a>
+      <a class="lc-academy-button" href="<?php echo esc_url($academy_student_url); ?>"><?php echo esc_html($academy_student_label); ?></a>
       <a class="lc-academy-button lc-academy-button-outline" href="<?php echo esc_url(home_url('/partnership/#partner-access-status')); ?>">Organizational Partner Access</a>
     </div>
   </div></section>
-  <section class="lc-academy-courses"><div class="lc-academy-wrap lc-academy-course-catalog">
+  <section id="academy-course-catalog" class="lc-academy-courses" aria-labelledby="academy-course-catalog-title"><div class="lc-academy-wrap lc-academy-course-catalog">
+    <header class="lc-academy-catalog-heading"><span class="lc-academy-kicker">CareFirst Academy</span><h2 id="academy-course-catalog-title">Course catalog</h2><p>Choose a course card to review its learning information and available next steps. Demo cards are layout previews only.</p></header>
     <?php if ($academy_catalog !== '') : ?>
       <?php echo $academy_catalog; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted CareFirst Courses shortcode output. ?>
     <?php else : ?>

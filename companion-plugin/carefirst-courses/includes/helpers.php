@@ -11,6 +11,12 @@ function carefirst_lms_substr( $value, $start, $length = null ) {
 }
 
 /* ---------------------------------------------------------------- options */
+/** URL for the theme's branded student login page, preserving an internal return destination. */
+function carefirst_lms_student_login_url( $redirect_to = '' ) {
+	$url = home_url( '/student-login/' );
+	return $redirect_to ? add_query_arg( 'redirect_to', $redirect_to, $url ) : $url;
+}
+
 function carefirst_lms_option( $key, $default = '' ) {
 	// Secrets can live in wp-config.php instead of the database:
 	//   define( 'CAREFIRST_LMS_STRIPE_SECRET', 'sk_live_...' );

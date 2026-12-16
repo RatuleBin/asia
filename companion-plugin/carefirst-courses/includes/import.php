@@ -2,10 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /**
- * Import starter course outlines or only the marked complimentary enrollment demo course.
+ * Import starter course outlines or only the marked demo layout-preview course.
  * Sample content is added explicitly by an administrator and should be replaced with approved materials before launch.
  *
- * @param bool $demo_only Import only the clearly labeled complimentary demo course.
+ * @param bool $demo_only Import only the clearly labeled demo preview course.
  * @return int Number of courses created.
  */
 function carefirst_lms_import_sample_courses( $demo_only = false ) {

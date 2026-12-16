@@ -15,6 +15,7 @@ $dashboard_url = function_exists( 'carefirst_lms_dashboard_url' ) ? carefirst_lm
 $redirect_candidate = isset( $_REQUEST['redirect_to'] ) && is_string( $_REQUEST['redirect_to'] ) ? wp_unslash( $_REQUEST['redirect_to'] ) : '';
 $redirect_to        = wp_validate_redirect( $redirect_candidate, $dashboard_url );
 $error_message = '';
+$payment_notice = isset( $_GET['carefirst_notice'] ) && is_string( $_GET['carefirst_notice'] ) && 'paid_login' === sanitize_key( wp_unslash( $_GET['carefirst_notice'] ) );
 $username      = '';
 
 if ( is_user_logged_in() ) {
@@ -53,6 +54,7 @@ get_header();
 	</div></section>
 	<section class="lc-student-login-section"><div class="lc-student-login-card">
 		<h2>Welcome back</h2>
+		<?php if ( $payment_notice ) : ?><div class="lc-login-success" role="status">Payment received. Please check your email for a link to set your password, then sign in here to continue.</div><?php endif; ?>
 		<?php if ( $error_message ) : ?><div class="lc-login-error" role="alert"><?php echo esc_html( $error_message ); ?></div><?php endif; ?>
 		<form method="post" action="<?php echo esc_url( get_permalink() ); ?>" class="lc-student-login-form">
 			<input type="hidden" name="redirect_to" value="<?php echo esc_url( $redirect_to ); ?>">

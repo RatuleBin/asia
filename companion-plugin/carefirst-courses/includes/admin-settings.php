@@ -64,7 +64,7 @@ function carefirst_lms_page_settings() {
 	if ( isset( $_POST['carefirst_import_complimentary_demo'] ) && check_admin_referer( 'carefirst_import_complimentary_demo' ) ) {
 		$n = carefirst_lms_import_sample_courses( true );
 		if ( $n ) {
-			printf( '<div class="notice notice-success"><p>%s</p></div>', esc_html__( 'The complimentary enrollment demo course was added and published on the course platform.', 'carefirst-courses' ) );
+			printf( '<div class="notice notice-success"><p>%s</p></div>', esc_html__( 'The clearly labeled demo layout preview was published. It has no price or enrollment option.', 'carefirst-courses' ) );
 		} else {
 			printf( '<div class="notice notice-info"><p>%s</p></div>', esc_html__( 'No demo course was added. It may already exist, or the sample course data may be unavailable.', 'carefirst-courses' ) );
 		}
@@ -236,12 +236,12 @@ function carefirst_lms_page_settings() {
 		</form>
 
 		<hr>
-		<h2><?php esc_html_e( 'Complimentary enrollment demo', 'carefirst-courses' ); ?></h2>
-		<p><?php esc_html_e( 'Add only the temporary The Matter at Hand: Beyond Performance sample course for testing the zero-price enrollment flow. This action publishes the clearly labeled demo course on the course platform. Use staging or review the demo notice before exposing it to visitors; replace all sample copy with client-approved content before launch.', 'carefirst-courses' ); ?></p>
+		<h2><?php esc_html_e( 'Demo course layout preview', 'carefirst-courses' ); ?></h2>
+		<p><?php esc_html_e( 'Add a temporary sample card to preview the public course catalog. Visitors will see a clear demo label but cannot view it as an offering, see a price, or enroll. Use a separate staging course to test enrollment; replace or remove the sample before launch.', 'carefirst-courses' ); ?></p>
 		<form method="post">
 			<?php wp_nonce_field( 'carefirst_import_complimentary_demo' ); ?>
 			<input type="hidden" name="carefirst_import_complimentary_demo" value="1">
-			<?php submit_button( __( 'Add complimentary demo course', 'carefirst-courses' ), 'secondary', 'submit', false ); ?>
+			<?php submit_button( __( 'Add demo layout preview', 'carefirst-courses' ), 'secondary', 'submit', false ); ?>
 		</form>
 
 		<hr>

@@ -22,10 +22,10 @@ STARTER COURSES (3 courses)
 Each item above is a sample video lesson outline. Add approved lesson text, videos, files and quiz questions from the course editor.
 IMPORTANT: descriptions and prices ($39 / $39 / $49) are placeholders. Edit course content and set approved prices before public offering.
 
-COMPLIMENTARY ENROLLMENT DEMO (optional)
-- CareFirst Academy > Settings > "Add complimentary demo course" imports only The Matter at Hand: Beyond Performance with zero price, the complimentary flag, a clear DEMO badge, temporary sample text, and a knowledge check. It publishes immediately on `/academy-courses/` so the whole zero-price enrollment path can be exercised; use staging or review it before allowing visitors to access it.
-- Replace the demo description and lessons with client-approved materials before launch. In Course details, uncheck "Mark as a temporary test course" when converting it to the real course. This makes future complimentary enrollments regular free enrollments rather than test enrollments, so demo cleanup will not remove them.
-- "Remove all demo enrollments" deletes test enrollments and their test progress but keeps student accounts; it includes enrollments made in this marked sample course.
+DEMO CATALOG PREVIEW (optional)
+- CareFirst Academy > Settings > "Add demo layout preview" imports the clearly marked sample course card with temporary copy and artwork. It can appear on `/academy-courses/` to demonstrate the layout, but its title and description are replaced with generic preview copy, it has no price or reviews, and enrollment is blocked in both the interface and checkout handler.
+- Replace the sample material with client-approved content before converting a course into a real offering. Uncheck "Mark as a temporary demo preview" only after all placeholder copy and lesson content have been replaced.
+- To test complimentary enrollment, use a separate staging course. Automatic demo payment mode remains available for payment-flow testing and records test enrollments; "Remove all demo enrollments" deletes those test enrollments and progress but keeps student accounts.
 The cover images are generated in your brand colours; replace any with a photo using the "Course image" box.
 
 SHORTCODES (any page, including Elementor's Shortcode widget)
