@@ -174,11 +174,6 @@ function lakecare_enqueue_assets() {
         wp_enqueue_style('lakecare-home-page', $theme_uri . '/assets/css/home-page.css', array('lakecare-theme'), $home_version);
     }
 
-    if (is_page('sustainability-in-life')) {
-        $sustainability_path = $theme_dir . '/assets/css/sustainability-in-life.css';
-        $sustainability_version = file_exists($sustainability_path) ? (string) filemtime($sustainability_path) : '1.0.0';
-        wp_enqueue_style('lakecare-sustainability-in-life', $theme_uri . '/assets/css/sustainability-in-life.css', array('lakecare-theme'), $sustainability_version);
-    }
     if (is_page('about-lakecare')) {
         $about_path = $theme_dir . '/assets/css/about-lakecare.css';
         $about_version = file_exists($about_path) ? (string) filemtime($about_path) : '1.0.0';
@@ -267,14 +262,18 @@ add_action('wp_enqueue_scripts', 'lakecare_enqueue_design_system', 100);
 // The theme already loads the LakeCare Inter/Judson font pair used by the companion booking plugin.
 add_filter('ssb_load_google_fonts', '__return_false');
 
-/** Keep legacy The CARE Project URLs from rendering unpublished legacy copy. */
-function lakecare_redirect_legacy_care_project_page() {
+/** Keep retired or placement-pending initiatives from rendering as public offerings. */
+function lakecare_redirect_unapproved_initiative_pages() {
     if (is_page(array('the-care-project', 'care-project'))) {
         wp_safe_redirect(home_url('/care-next/'), 301);
         exit;
     }
+    if (is_page('sustainability-in-life')) {
+        wp_safe_redirect(home_url('/about-us/'), 301);
+        exit;
+    }
 }
-add_action('template_redirect', 'lakecare_redirect_legacy_care_project_page', 0);
+add_action('template_redirect', 'lakecare_redirect_unapproved_initiative_pages', 0);
 
 function lakecare_page_definitions() {
     return array(
