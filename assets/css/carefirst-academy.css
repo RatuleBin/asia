@@ -49,7 +49,7 @@ body.page-carefirst-academy .cfr-modal-title,body.page-carefirst-academy .cfr-ey
 .lc-academy-section-heading{max-width:740px;margin:0 auto 42px;text-align:center}
 .lc-academy-section-heading h2{margin-top:10px}
 .lc-academy-section-heading>p{max-width:640px;margin:13px auto 0;color:var(--academy-muted);font:400 .98rem/1.75 var(--lc-sans)}
-.lc-academy-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lc-academy-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lc-academy-feature-card{min-height:250px;padding:25px 22px 23px;border:1px solid var(--academy-border);border-radius:15px;background:#fff;box-shadow:0 9px 26px rgba(28,56,57,.04);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .lc-academy-feature-card:hover{transform:translateY(-4px);border-color:rgba(42,142,156,.4);box-shadow:0 16px 32px rgba(28,56,57,.08)}
 .lc-academy-feature-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(42,142,156,.17);border-radius:14px;background:#f1f8f8;color:var(--academy-primary)}
@@ -62,7 +62,7 @@ body.page-carefirst-academy .cfr-modal-title,body.page-carefirst-academy .cfr-ey
 .lc-academy-empty>span{display:grid;flex:0 0 34px;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(42,142,156,.12);color:var(--academy-deep);font-weight:700}
 .lc-academy-empty p{margin:0}
 .lc-academy-audience{padding:clamp(66px,8vw,95px) 0;background:var(--academy-paper)}
-.lc-academy-audience-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:0;padding:0;list-style:none}
+.lc-academy-audience-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:0;padding:0;list-style:none}
 .lc-academy-audience-list li{display:grid;place-items:center;min-height:66px;padding:13px 15px;border:1px solid var(--academy-border);border-radius:12px;background:#fff;color:var(--academy-deep);text-align:center;font:600 .9rem/1.4 var(--lc-sans)}
 .lc-academy-partner-note{margin:27px auto 0;color:var(--academy-muted);text-align:center;font-size:.94rem}
 .lc-academy-partner-note a{color:var(--academy-deep);font-weight:700;text-underline-offset:3px}
@@ -78,6 +78,11 @@ body.page-carefirst-academy .cfr-modal-title,body.page-carefirst-academy .cfr-ey
 .lc-academy-page .cfl-wrap:not(.cfl-wrap--inherit){position:static;left:auto;width:100%;max-width:100%!important;margin:0 auto!important;transform:none}
 .lc-academy-page .cfl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .lc-academy-page .cfl-card{min-width:0;border:1px solid var(--lc-border);border-radius:16px;background:#fff;box-shadow:var(--lc-shadow);overflow:hidden}
+.lc-academy-page .cfl-card-preview{border:2px dashed #b6c8c3;background:#f7faf9;box-shadow:none}
+.lc-academy-page .cfl-badge-preview{background:#fff3df;border:1px solid #e8c98f;color:#624716;font-weight:700}
+.lc-academy-page .cfl-card-preview .cfl-card-body{background:#f7faf9}
+.lc-academy-page .cfl-preview-note{margin:16px 0 0;padding:11px 13px;border-radius:8px;background:#eaf1ef;color:#435d58;font-size:.84rem;font-weight:700;line-height:1.5}
+.lc-academy-page .cfl-card-preview:hover{transform:none;border-color:#8ea9a1;box-shadow:none}
 .lc-academy-page .cfl-card:hover{border-color:rgba(42,142,156,.32);box-shadow:0 18px 42px rgba(35,72,73,.12);transform:translateY(-4px)}
 .lc-academy-page .cfl-card-img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .lc-academy-page .cfl-card-body{padding:22px 22px 20px;background:#fff}
@@ -136,3 +141,15 @@ body.page-carefirst-academy .cfr-modal-title,body.page-carefirst-academy .cfr-ey
 .lc-login-help{margin:18px 0 0;color:#42534a;line-height:1.6}
 .lc-login-help a{color:#176342;font-weight:600;text-underline-offset:3px}
 .lc-login-error{margin:0 0 20px;padding:13px 15px;border-left:4px solid #a63832;border-radius:4px;background:#fff2f0;color:#76251f;line-height:1.5}
+.lc-login-success{margin:0 0 20px;padding:13px 15px;border-left:4px solid #26734d;border-radius:4px;background:#eff8f2;color:#20573a;line-height:1.5}
+
+/* Clear, responsive catalog and actionable learning pathways. */
+.lc-academy-catalog-heading{max-width:760px;margin:0 auto 34px;text-align:center}
+.lc-academy-catalog-heading h2{margin:8px 0;color:var(--academy-ink);font:700 clamp(1.9rem,3.4vw,2.6rem)/1.15 var(--lc-serif)}
+.lc-academy-catalog-heading p{margin:0;color:var(--academy-muted)}
+.lc-academy-feature-card{display:flex;flex-direction:column}
+.lc-academy-feature-card p{margin-bottom:22px}
+.lc-academy-feature-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;color:var(--academy-deep);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.lc-academy-feature-link:hover{color:var(--academy-primary)}
+.lc-academy-feature-link:focus-visible{outline:3px solid rgba(42,142,156,.45);outline-offset:4px;border-radius:3px}
+@media(max-width:680px){.lc-academy-catalog-heading{margin-bottom:26px;text-align:left}.lc-academy-feature-link{min-height:44px}}

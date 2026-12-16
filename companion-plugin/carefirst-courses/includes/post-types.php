@@ -83,7 +83,7 @@ function carefirst_lms_render_details_box( $post ) {
 		</tr>
 		<tr>
 			<th><?php esc_html_e( 'Demo course', 'carefirst-courses' ); ?></th>
-			<td><label><input type="checkbox" name="carefirst_demo_course" value="yes" <?php checked( $demo_course, 'yes' ); ?>> <?php esc_html_e( 'Mark as a temporary test course', 'carefirst-courses' ); ?></label><p class="description"><?php esc_html_e( 'Demo course enrollments are tracked as test enrollments and removed by “Remove all demo enrollments.” Uncheck this before replacing the sample with approved public course content.', 'carefirst-courses' ); ?></p></td>
+			<td><label><input type="checkbox" name="carefirst_demo_course" value="yes" <?php checked( $demo_course, 'yes' ); ?>> <?php esc_html_e( 'Mark as a temporary demo preview', 'carefirst-courses' ); ?></label><p class="description"><?php esc_html_e( 'Demo-marked courses are shown as layout previews only, with prices, reviews, and enrollment disabled. Uncheck this only after replacing all sample content with approved public course information.', 'carefirst-courses' ); ?></p></td>
 		</tr>
 		<tr>
 			<th><label for="carefirst_eyebrow"><?php esc_html_e( 'Badge text', 'carefirst-courses' ); ?></label></th>

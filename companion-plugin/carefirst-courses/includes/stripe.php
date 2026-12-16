@@ -60,6 +60,9 @@ function carefirst_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 	if ( 'publish' !== $course->post_status ) {
 		return new WP_Error( 'unavailable', __( 'This course is not available.', 'carefirst-courses' ) );
 	}
+	if ( 'yes' === get_post_meta( $course_id, '_carefirst_demo_course', true ) ) {
+		return new WP_Error( 'demo_preview', __( 'This sample card is a layout preview only and is not available for enrollment.', 'carefirst-courses' ) );
+	}
 	if ( 'no' === get_post_meta( $course_id, '_carefirst_enrollment_open', true ) ) {
 		return new WP_Error( 'closed', __( 'Enrollment for this course is closed.', 'carefirst-courses' ) );
 	}
@@ -69,7 +72,7 @@ function carefirst_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 	}
 	$existing = get_user_by( 'email', $email );
 	if ( $existing && carefirst_lms_user_has_access( $existing->ID, $course_id ) ) {
-		return new WP_Error( 'already', __( 'This email already has access to the course. Please sign in to open your dashboard.', 'carefirst-courses' ), array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) ) );
+		return new WP_Error( 'already', __( 'This email already has access to the course. Please sign in to open your dashboard.', 'carefirst-courses' ), array( 'login' => carefirst_lms_student_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) ) );
 	}
 
 	// Only an explicitly approved zero price course is complimentary.
@@ -175,7 +178,7 @@ function carefirst_lms_free_enroll( $course, $buyer, $email ) {
 			return new WP_Error(
 				'account_exists',
 				__( 'An account with this email already exists. Please sign in first, then request complimentary access.', 'carefirst-courses' ),
-				array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
+				array( 'login' => carefirst_lms_student_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
 			);
 		}
 		list( $user_id, $created ) = carefirst_lms_find_or_create_user( $email, $buyer['name'], $buyer['phone'] );
@@ -186,7 +189,7 @@ function carefirst_lms_free_enroll( $course, $buyer, $email ) {
 			return new WP_Error(
 				'account_exists',
 				__( 'An account with this email was just created. Please sign in before requesting complimentary access.', 'carefirst-courses' ),
-				array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
+				array( 'login' => carefirst_lms_student_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
 			);
 		}
 	}
@@ -249,7 +252,7 @@ function carefirst_lms_demo_enroll( $course, $buyer, $email ) {
 			return new WP_Error(
 				'account_exists',
 				__( 'An account with this email already exists. Please sign in first, then click Enroll.', 'carefirst-courses' ),
-				array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
+				array( 'login' => carefirst_lms_student_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
 			);
 		}
 		list( $user_id, $created ) = carefirst_lms_find_or_create_user( $email, $buyer['name'], $buyer['phone'] );
@@ -260,7 +263,7 @@ function carefirst_lms_demo_enroll( $course, $buyer, $email ) {
 			return new WP_Error(
 				'account_exists',
 				__( 'An account with this email was just created. Please sign in before enrolling.', 'carefirst-courses' ),
-				array( 'login' => wp_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
+				array( 'login' => carefirst_lms_student_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) )
 			);
 		}
 	}
@@ -509,14 +512,6 @@ function carefirst_lms_handle_return() {
 		}
 	}
 
-	wp_safe_redirect( add_query_arg( 'carefirst_notice', 'paid_login', wp_login_url( $target ) ) );
+	wp_safe_redirect( add_query_arg( 'carefirst_notice', 'paid_login', carefirst_lms_student_login_url( $target ) ) );
 	exit;
 }
-
-/* Friendly message on the WordPress login page after a purchase. */
-add_filter( 'login_message', function ( $message ) {
-	if ( isset( $_GET['carefirst_notice'] ) && 'paid_login' === $_GET['carefirst_notice'] ) { // phpcs:ignore WordPress.Security.NonceVerification
-		$message .= '<p class="message">' . esc_html__( 'Payment received! We emailed you a link to set your password. After that, sign in to open your course.', 'carefirst-courses' ) . '</p>';
-	}
-	return $message;
-} );

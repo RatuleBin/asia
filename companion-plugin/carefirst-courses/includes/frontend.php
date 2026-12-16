@@ -59,6 +59,7 @@ function carefirst_lms_cards() {
 		$cards[] = array(
 			'id'          => $post->ID,
 			'slug'        => $post->post_name,
+			'is_demo'     => 'yes' === get_post_meta( $post->ID, '_carefirst_demo_course', true ),
 			'title'       => $post->post_title,
 			'description' => wp_strip_all_tags( get_the_excerpt( $post ) ),
 			'eyebrow'     => get_post_meta( $post->ID, '_carefirst_eyebrow', true ),
@@ -162,39 +163,53 @@ add_shortcode( 'carefirst_enroll', function ( $atts ) {
 
 /** One course card (used by the grid). */
 function carefirst_lms_render_card( $c ) {
-	$out  = '<article class="cfl-card">';
+	$is_demo = ! empty( $c['is_demo'] );
+	$class   = $is_demo ? 'cfl-card cfl-card-preview' : 'cfl-card';
+	$title   = $is_demo ? __( 'Demo Course: Card Preview', 'carefirst-courses' ) : $c['title'];
+	$summary = $is_demo
+		? __( 'Sample artwork and layout only. This is not an available course; enrollment is turned off.', 'carefirst-courses' )
+		: $c['description'];
+	$out    = '<article class="' . esc_attr( $class ) . '">';
 	if ( $c['image_url'] ) {
 		$out .= '<img class="cfl-card-img" src="' . esc_url( $c['image_url'] ) . '" alt="" loading="lazy">';
 	}
 	$out .= '<div class="cfl-card-body">';
 	$out .= '<div class="cfl-badges">';
-	if ( $c['eyebrow'] ) { $out .= '<span class="cfl-badge">' . esc_html( $c['eyebrow'] ) . '</span>'; }
+	if ( $is_demo ) {
+		$out .= '<span class="cfl-badge cfl-badge-preview">' . esc_html__( 'Demo · Layout preview', 'carefirst-courses' ) . '</span>';
+	} elseif ( $c['eyebrow'] ) {
+		$out .= '<span class="cfl-badge">' . esc_html( $c['eyebrow'] ) . '</span>';
+	}
 	$out .= '</div>';
-	$out .= '<h3>' . esc_html( $c['title'] ) . '</h3>';
-	$out .= '<p>' . esc_html( $c['description'] ) . '</p>';
-	if ( ! empty( $c['features'] ) ) {
-		$out .= '<ul class="cfl-features">';
-		foreach ( $c['features'] as $f ) {
-			$out .= '<li><span>' . esc_html( $f['title'] ) . '</span>' . ( $f['desc'] ? '<small>' . esc_html( $f['desc'] ) . '</small>' : '' ) . '</li>';
-		}
-		$out .= '</ul>';
+	$out .= '<h3>' . esc_html( $title ) . '</h3>';
+	$out .= '<p>' . esc_html( $summary ) . '</p>';
+	if ( $is_demo ) {
+		$out .= '<p class="cfl-preview-note" role="note">' . esc_html__( 'Preview only · no price or enrollment', 'carefirst-courses' ) . '</p>';
 	} else {
-		$out .= '<p class="cfl-meta"><span>' . esc_html( $c['lessons'] ) . '</span>' . ( $c['students'] ? '<span>' . esc_html( $c['students'] ) . '</span>' : '' ) . '<span>' . esc_html__( 'Self paced', 'carefirst-courses' ) . '</span></p>';
+		if ( ! empty( $c['features'] ) ) {
+			$out .= '<ul class="cfl-features">';
+			foreach ( $c['features'] as $f ) {
+				$out .= '<li><span>' . esc_html( $f['title'] ) . '</span>' . ( $f['desc'] ? '<small>' . esc_html( $f['desc'] ) . '</small>' : '' ) . '</li>';
+			}
+			$out .= '</ul>';
+		} else {
+			$out .= '<p class="cfl-meta"><span>' . esc_html( $c['lessons'] ) . '</span>' . ( $c['students'] ? '<span>' . esc_html( $c['students'] ) . '</span>' : '' ) . '<span>' . esc_html__( 'Self paced', 'carefirst-courses' ) . '</span></p>';
+		}
+		$out .= '<div class="cfl-card-foot">';
+		if ( ! empty( $c['is_free'] ) ) {
+			$out .= '<strong>' . esc_html__( 'Complimentary', 'carefirst-courses' ) . '</strong>';
+		} elseif ( $c['price'] ) {
+			$out .= '<strong>' . esc_html( $c['price'] ) . '</strong>';
+		}
+		if ( $c['owned'] ) {
+			$out .= '<a class="cfl-btn" href="' . esc_url( $c['dashboard'] ) . '">' . esc_html__( 'Open course', 'carefirst-courses' ) . '</a>';
+		} elseif ( $c['open'] ) {
+			$out .= '<button type="button" class="cfl-btn" data-carefirst-enroll="' . (int) $c['id'] . '" data-carefirst-title="' . esc_attr( $c['title'] ) . '" data-carefirst-free="' . ( ! empty( $c['is_free'] ) ? '1' : '0' ) . '">' . esc_html( ! empty( $c['is_free'] ) ? __( 'Get complimentary access', 'carefirst-courses' ) : __( 'Enroll now', 'carefirst-courses' ) ) . '</button>';
+		}
+		$out .= '</div>';
+		// Public reviews under each genuine course: "Check reviews" opens a popup.
+		$out .= carefirst_lms_reviews_button_html( $c );
 	}
-	$out .= '<div class="cfl-card-foot">';
-	if ( ! empty( $c['is_free'] ) ) {
-		$out .= '<strong>' . esc_html__( 'Complimentary', 'carefirst-courses' ) . '</strong>';
-	} elseif ( $c['price'] ) {
-		$out .= '<strong>' . esc_html( $c['price'] ) . '</strong>';
-	}
-	if ( $c['owned'] ) {
-		$out .= '<a class="cfl-btn" href="' . esc_url( $c['dashboard'] ) . '">' . esc_html__( 'Open course', 'carefirst-courses' ) . '</a>';
-	} elseif ( $c['open'] ) {
-		$out .= '<button type="button" class="cfl-btn" data-carefirst-enroll="' . (int) $c['id'] . '" data-carefirst-title="' . esc_attr( $c['title'] ) . '" data-carefirst-free="' . ( ! empty( $c['is_free'] ) ? '1' : '0' ) . '">' . esc_html( ! empty( $c['is_free'] ) ? __( 'Get complimentary access', 'carefirst-courses' ) : __( 'Enroll now', 'carefirst-courses' ) ) . '</button>';
-	}
-	$out .= '</div>';
-	// Public reviews under each course: "Check reviews" opens a popup.
-	$out .= carefirst_lms_reviews_button_html( $c );
 	$out .= '</div></article>';
 	return $out;
 }

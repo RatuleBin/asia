@@ -7,6 +7,8 @@ $academy_community_image = get_theme_file_uri('/assets/images/carefirst-academy-
 $academy_courses_url = home_url('/academy-courses/');
 $academy_dashboard_url = function_exists('carefirst_lms_dashboard_url') ? carefirst_lms_dashboard_url() : home_url('/student-dashboard/');
 $academy_login_url = add_query_arg('redirect_to', $academy_dashboard_url, home_url('/student-login/'));
+$academy_student_url = is_user_logged_in() ? $academy_dashboard_url : $academy_login_url;
+$academy_student_label = is_user_logged_in() ? 'Student Dashboard' : 'Student Login';
 $academy_platform_available = shortcode_exists('carefirst_courses') && shortcode_exists('carefirst_dashboard');
 ?>
 <main id="main-content" class="lakecare-page lc-academy-page">
@@ -17,7 +19,7 @@ $academy_platform_available = shortcode_exists('carefirst_courses') && shortcode
       <p class="lc-academy-lead">Learning experiences that support spiritual, personal, and practical growth. Explore available courses or sign in to continue learning.</p>
       <div class="lc-academy-actions">
         <a class="lc-academy-button" href="<?php echo esc_url($academy_courses_url); ?>">Explore Courses <span aria-hidden="true">&#8594;</span></a>
-        <a class="lc-academy-button lc-academy-button-outline" href="<?php echo esc_url($academy_login_url); ?>">Student Login</a>
+        <a class="lc-academy-button lc-academy-button-outline" href="<?php echo esc_url($academy_student_url); ?>"><?php echo esc_html($academy_student_label); ?></a>
         <a class="lc-academy-text-link" href="<?php echo esc_url(home_url('/partnership/#partner-access-status')); ?>">Organizational partner access &amp; licensing</a>
       </div>
       <?php if (!$academy_platform_available) : ?>
@@ -36,9 +38,9 @@ $academy_platform_available = shortcode_exists('carefirst_courses') && shortcode
   <section class="lc-academy-features"><div class="lc-academy-wrap">
     <header class="lc-academy-section-heading"><span class="lc-academy-kicker">Learning experience</span><h2>Learn in a supported environment</h2><p>Course descriptions, detailed learning information, pricing, and enrollment are available within the Academy platform.</p></header>
     <div class="lc-academy-feature-grid">
-      <article class="lc-academy-feature-card"><h3>Flexible learning</h3><p>Explore learning experiences designed to support growth at different stages.</p></article>
-      <article class="lc-academy-feature-card"><h3>Student learning space</h3><p>Students can sign in to access courses and continue their learning.</p></article>
-      <article class="lc-academy-feature-card"><h3>Organizational learning</h3><p>Churches, schools, nonprofits, and community organizations can ask about curriculum licensing.</p></article>
+      <article class="lc-academy-feature-card"><h3>Flexible learning</h3><p>Explore learning experiences designed to support growth at different stages.</p><a class="lc-academy-feature-link" href="<?php echo esc_url($academy_courses_url); ?>">Browse courses <span aria-hidden="true">→</span></a></article>
+      <article class="lc-academy-feature-card"><h3>Student learning space</h3><p>Students can sign in to access courses and continue their learning.</p><a class="lc-academy-feature-link" href="<?php echo esc_url($academy_student_url); ?>"><?php echo esc_html($academy_student_label); ?> <span aria-hidden="true">→</span></a></article>
+      <article class="lc-academy-feature-card"><h3>Organizational learning</h3><p>Churches, schools, nonprofits, and community organizations can ask about curriculum licensing.</p><a class="lc-academy-feature-link" href="<?php echo esc_url(home_url('/partnership/#partner-access-status')); ?>">Ask about licensing <span aria-hidden="true">→</span></a></article>
     </div>
   </div></section>
 
