@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
   <div class="care-shell">
     <div class="care-form-panel">
       <div class="care-form-heading">
-        <h3>Tell us how we can help</h3>
-        <p>Choose the topic that fits best and share a few details. Fields marked with <span class="care-required">*</span> are required.</p>
+        <h3>Let’s find the right LakeCare pathway</h3>
+        <p>Tell us which program or kind of support you’re interested in. We’ll review your message and follow up about relevant next steps. Fields marked with <span class="care-required">*</span> are required.</p>
       </div>
 
       <form id="careCustomContactForm" novalidate>
@@ -52,8 +52,18 @@ if ( ! defined( 'ABSPATH' ) ) {
           </div>
 
           <div class="care-form-group">
-            <label for="program_interest" class="care-form-label">Program or service of interest <span class="care-optional">Optional</span></label>
-            <input type="text" id="program_interest" name="program_interest" class="care-control" placeholder="Program or service">
+            <label for="program_interest" class="care-form-label">Program or service <span class="care-optional">Optional</span></label>
+            <select id="program_interest" name="program_interest" class="care-control">
+              <option value="">Choose a LakeCare program</option>
+              <option value="CareFirst Academy">CareFirst Academy</option>
+              <option value="CARE Advocacy">CARE Advocacy</option>
+              <option value="Matters of the Heart">Matters of the Heart</option>
+              <option value="CARE Next">CARE Next</option>
+              <option value="CARE Media">CARE Media</option>
+              <option value="Organizational partnership">Organizational partnership</option>
+              <option value="Workshop or training">Workshop or training</option>
+              <option value="Not sure yet">I’m not sure yet</option>
+            </select>
           </div>
           <div class="care-form-group">
             <label for="workshop_topic" class="care-form-label">Workshop topic <span class="care-optional">Optional</span></label>
