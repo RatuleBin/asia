@@ -16,11 +16,12 @@ function carefirst_lms_student_login_url( $redirect_to = '' ) {
 	// The branded page template only resolves if the site has a published page at this slug.
 	// Fall back to WordPress's built-in login instead of sending learners to a 404.
 	$page = get_page_by_path( 'student-login', OBJECT, 'page' );
-	$url  = ( $page instanceof WP_Post && 'publish' === $page->post_status )
-		? get_permalink( $page )
-		: wp_login_url( $redirect_to );
+	$has_branded_login = $page instanceof WP_Post
+		&& 'publish' === $page->post_status
+		&& 'page-student-login.php' === get_page_template_slug( $page->ID );
+	$url  = $has_branded_login ? get_permalink( $page ) : wp_login_url( $redirect_to );
 
-	if ( $redirect_to && $page instanceof WP_Post && 'publish' === $page->post_status ) {
+	if ( $redirect_to && $has_branded_login ) {
 		$url = add_query_arg( 'redirect_to', $redirect_to, $url );
 	}
 	return $url;

@@ -27,22 +27,9 @@ $academy_catalog = $academy_platform_available ? trim((string) do_shortcode('[ca
       <?php if (!$academy_platform_available) : ?>
         <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>The Academy course platform is currently unavailable. These cards are layout previews only; browsing, enrollment, and student sign-in require the platform to be active. <a href="<?php echo esc_url(add_query_arg('inquiry_type', 'CareFirst Academy', home_url('/contact-us/')) . '#care-contact-form'); ?>">Contact LakeCare</a> for assistance.</p></div>
       <?php else : ?>
-        <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>These clearly marked demo cards preview the course layout only. They are not available courses and do not accept enrollment.</p></div>
+        <div class="lc-academy-empty" role="status"><span aria-hidden="true">i</span><p>No approved courses are currently available in the Academy catalog.</p></div>
       <?php endif; ?>
-      <div class="cfl-wrap lc-academy-demo-grid"><div class="cfl-grid">
-        <article class="cfl-card cfl-card-demo">
-          <img class="cfl-card-img" src="<?php echo esc_url(get_theme_file_uri('/companion-plugin/carefirst-courses/assets/img/faith-spiritual-growth.jpg')); ?>" alt="" width="650" height="366" loading="lazy" decoding="async">
-          <div class="cfl-card-body"><div class="cfl-badges"><span class="cfl-badge">Demo · Layout preview</span></div><h3>Demo Course: Foundations for Growth</h3><p>Preview how a high-level course summary and course image will appear in the Academy.</p></div>
-        </article>
-        <article class="cfl-card cfl-card-demo">
-          <img class="cfl-card-img" src="<?php echo esc_url(get_theme_file_uri('/companion-plugin/carefirst-courses/assets/img/personal-development.jpg')); ?>" alt="" width="650" height="366" loading="lazy" decoding="async">
-          <div class="cfl-card-body"><div class="cfl-badges"><span class="cfl-badge">Demo · Layout preview</span></div><h3>Demo Course: Learning with Purpose</h3><p>Sample placeholder copy to demonstrate the course-card structure. Replace it with approved information.</p></div>
-        </article>
-        <article class="cfl-card cfl-card-demo">
-          <img class="cfl-card-img" src="<?php echo esc_url(get_theme_file_uri('/companion-plugin/carefirst-courses/assets/img/professional-development.jpg')); ?>" alt="" width="650" height="366" loading="lazy" decoding="async">
-          <div class="cfl-card-body"><div class="cfl-badges"><span class="cfl-badge">Demo · Layout preview</span></div><h3>Demo Course: Skills for the Journey</h3><p>Sample placeholder copy to demonstrate course imagery and summary placement; no real course is offered here.</p></div>
-        </article>
-      </div></div>
+      <p class="lc-academy-platform-note" role="status">Approved courses will appear here when the Academy platform is available. Course details, pricing, and enrollment are not displayed as public placeholders.</p>
     <?php endif; ?>
   </div></section>
   <p class="lc-academy-wrap"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">Back to CareFirst Academy information</a></p>
