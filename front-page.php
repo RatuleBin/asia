@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) { exit; }
 get_header();
 $home_hero = get_template_directory_uri() . '/assets/images/lakecare-home-hero.jpg';
-$home_partner_image = get_theme_file_uri('/assets/images/lakecare-home-partnership.jpg');
+$home_partner_image = get_theme_file_uri('/assets/images/lakecare-home-partnership-retouched.jpg');
 ?>
 <main id="main-content" class="lakecare-page lc-home-export">
   <section class="lc-home-hero lc-home-hero-redesign" aria-labelledby="lakecare-home-title">
