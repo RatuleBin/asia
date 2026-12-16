@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CareFirst Courses
  * Description: The learning system for CareFirst Academy. Sell and deliver online courses. Build courses in WordPress, accept payments with Stripe Checkout, enroll students automatically, and manage student records, payments and progress from the admin.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: CareFirst Academy
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 if ( ! defined( 'CAREFIRST_LMS_VERSION' ) ) {
-	define( 'CAREFIRST_LMS_VERSION', '1.1.0' );
+	define( 'CAREFIRST_LMS_VERSION', '1.1.1' );
 }
 if ( ! defined( 'CAREFIRST_LMS_FILE' ) ) {
 	define( 'CAREFIRST_LMS_FILE', __FILE__ );
