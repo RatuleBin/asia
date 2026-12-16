@@ -101,12 +101,8 @@ function lakecare_boot_embedded_session_booking() {
 }
 add_action('after_setup_theme', 'lakecare_boot_embedded_session_booking', 21);
 
-/** Load CareFirst Courses only when explicitly enabled and its standalone plugin is inactive. */
+/** Load CareFirst Courses by default; an explicit disable flag remains available. */
 function lakecare_boot_embedded_carefirst_courses() {
-    // The Academy course platform is disabled by default; explicitly opt in from wp-config.php to load it.
-    if (!defined('LAKECARE_ENABLE_EMBEDDED_CAREFIRST_COURSES') || true !== LAKECARE_ENABLE_EMBEDDED_CAREFIRST_COURSES) {
-        return;
-    }
     if (defined('LAKECARE_DISABLE_EMBEDDED_CAREFIRST_COURSES') && true === LAKECARE_DISABLE_EMBEDDED_CAREFIRST_COURSES) {
         return;
     }

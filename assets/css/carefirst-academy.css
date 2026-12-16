@@ -23,6 +23,9 @@ body.page-carefirst-academy .cfr-modal-title,body.page-carefirst-academy .cfr-ey
 .lc-academy-button:hover{transform:translateY(-2px);background:var(--academy-deep);border-color:var(--academy-deep);color:#fff!important}
 .lc-academy-button-outline{background:transparent;color:var(--academy-deep)!important}
 .lc-academy-button-outline:hover{background:#fff;color:var(--academy-deep)!important}
+.lc-academy-text-link{display:inline-flex;min-height:44px;align-items:center;padding:8px 4px;color:var(--academy-deep);font:700 .9rem/1.4 var(--lc-sans);text-underline-offset:4px}
+.lc-academy-text-link:hover{color:var(--academy-primary)}
+.lc-academy-platform-note{max-width:640px;margin:18px 0 0;padding:12px 15px;border-left:3px solid #b47b3e;background:#fff9f1;color:#635443;font-size:.88rem;line-height:1.6}
 .lc-academy-note{margin:16px 0 0;color:#707b7c;font-size:.84rem}
 .lc-academy-hero-art{position:relative;display:grid;place-items:center;min-height:390px;isolation:isolate}
 .lc-academy-art-orbit{position:absolute;z-index:-1;border:1px solid rgba(42,142,156,.17);border-radius:50%;aspect-ratio:1}

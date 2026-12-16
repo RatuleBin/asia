@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) { exit; }
 get_header();
 $individual_url = add_query_arg('inquiry_type', 'Matters of the Heart - Individual', home_url('/contact-us/')) . '#care-contact-form';
 $program_url = add_query_arg('inquiry_type', 'Matters of the Heart', home_url('/contact-us/')) . '#care-contact-form';
-$course_url = add_query_arg('inquiry_type', 'CareFirst Academy Program Inquiry', home_url('/contact-us/')) . '#care-contact-form';
+$course_url = add_query_arg('inquiry_type', 'CareFirst Academy', home_url('/contact-us/')) . '#care-contact-form';
 ?>
 <main id="main-content" class="lakecare-page care-moth-2027">
   <section class="care-hero-sec"><div class="care-wrap"><div class="care-hero-grid">
