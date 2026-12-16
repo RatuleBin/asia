@@ -60,6 +60,11 @@ function carefirst_lms_course_payload( $post ) {
 add_action( 'rest_api_init', function () {
 	$ns = 'carefirst/v1';
 
+	register_rest_route( $ns, '/register', array(
+		'methods'             => 'POST',
+		'callback'            => 'carefirst_lms_rest_register',
+		'permission_callback' => '__return_true',
+	) );
 	register_rest_route( $ns, '/checkout', array(
 		'methods'             => 'POST',
 		'callback'            => 'carefirst_lms_rest_checkout',
@@ -81,6 +86,36 @@ add_action( 'rest_api_init', function () {
 		'permission_callback' => function () { return is_user_logged_in(); },
 	) );
 } );
+
+/** Create a student account without enrolling them in a course. */
+function carefirst_lms_rest_register( WP_REST_Request $req ) {
+	if ( is_user_logged_in() ) {
+		return new WP_REST_Response( array( 'message' => __( 'You are already signed in.', 'carefirst-courses' ), 'redirect' => carefirst_lms_dashboard_url() ), 200 );
+	}
+	$key   = 'carefirst_reg_' . md5( carefirst_lms_client_ip() );
+	$tries = (int) get_transient( $key );
+	if ( $tries >= 5 ) {
+		return new WP_REST_Response( array( 'message' => __( 'Too many attempts. Please wait and try again.', 'carefirst-courses' ) ), 429 );
+	}
+	set_transient( $key, $tries + 1, 15 * MINUTE_IN_SECONDS );
+	$name  = sanitize_text_field( (string) $req->get_param( 'name' ) );
+	$email = sanitize_email( (string) $req->get_param( 'email' ) );
+	if ( '' === trim( $name ) || ! is_email( $email ) ) {
+		return new WP_REST_Response( array( 'message' => __( 'Enter your name and a valid email address.', 'carefirst-courses' ) ), 400 );
+	}
+	if ( get_user_by( 'email', $email ) ) {
+		return new WP_REST_Response( array( 'message' => __( 'An account may already exist for this email. Try signing in or resetting your password.', 'carefirst-courses' ), 'login' => carefirst_lms_student_login_url( carefirst_lms_dashboard_url() ) ), 200 );
+	}
+	list( $user_id, $created ) = carefirst_lms_find_or_create_user( $email, $name, '' );
+	if ( is_wp_error( $user_id ) || ! $created ) {
+		return new WP_REST_Response( array( 'message' => __( 'We could not create your account. Please try again.', 'carefirst-courses' ) ), 400 );
+	}
+	delete_user_meta( $user_id, 'carefirst_welcome_pending' );
+	if ( 'no' !== carefirst_lms_option( 'send_emails', 'yes' ) ) {
+		wp_new_user_notification( $user_id, null, 'user' );
+	}
+	return new WP_REST_Response( array( 'created' => true, 'message' => __( 'Account created. Check your email for a secure link to set your password, then sign in to access your student dashboard.', 'carefirst-courses' ) ), 201 );
+}
 
 function carefirst_lms_rest_checkout( WP_REST_Request $req ) {
 	// Light rate limit: 12 attempts per 10 minutes per IP.

@@ -20,13 +20,19 @@ $academy_catalog = $academy_platform_available ? trim((string) do_shortcode('[ca
     </div>
   </div></section>
   <section class="lc-academy-enrollment-info" aria-labelledby="academy-enrollment-title"><div class="lc-academy-wrap">
-    <header class="lc-academy-section-heading"><span class="lc-academy-kicker">Student registration and access</span><h2 id="academy-enrollment-title">How Academy enrollment works</h2><p>Registration is connected to a published course enrollment rather than a standalone public signup.</p></header>
+    <header class="lc-academy-section-heading"><span class="lc-academy-kicker">Student registration and access</span><h2 id="academy-enrollment-title">How Academy enrollment works</h2><p>Students can create a free account here or register during course enrollment. An account alone does not grant course access.</p></header>
     <div class="lc-academy-feature-grid">
       <article class="lc-academy-feature-card"><span class="lc-academy-kicker">01 · Choose</span><h3>Select a published course</h3><p>Course details, price, and enrollment status are shown here when a course is approved and available.</p></article>
-      <article class="lc-academy-feature-card"><span class="lc-academy-kicker">02 · Register</span><h3>Start enrollment</h3><p>Enter your name and email from an available course enrollment button. New student accounts are created through enrollment. If you already have an account or course access, use Student Login; complimentary enrollment with an existing account requires sign-in.</p></article>
+      <article class="lc-academy-feature-card"><span class="lc-academy-kicker">02 · Register</span><h3>Start enrollment</h3><p>Create an account here or enter your details during course enrollment. An account does not grant course access. If you already have an account, use Student Login; complimentary enrollment with an existing account requires sign-in.</p></article>
       <article class="lc-academy-feature-card"><span class="lc-academy-kicker">03 · Access</span><h3>Continue in your dashboard</h3><p>For paid courses, secure Stripe checkout must be configured and the available payment methods appear there. Approved complimentary courses do not require payment. New students receive an email to set their password.</p></article>
     </div>
   </div></section>
+  <?php if ($academy_platform_available) : ?>
+  <section class="lc-academy-enrollment-info" aria-labelledby="academy-account-title"><div class="lc-academy-wrap">
+    <header class="lc-academy-section-heading"><span class="lc-academy-kicker">New to the Academy?</span><h2 id="academy-account-title">Create a student account</h2><p>Account registration is free and does not itself enroll you in a course. Enroll in an available course below to gain course access.</p></header>
+    <?php echo do_shortcode('[carefirst_student_register]'); ?>
+  </div></section>
+  <?php endif; ?>
   <section id="academy-course-catalog" class="lc-academy-courses" aria-labelledby="academy-course-catalog-title"><div class="lc-academy-wrap lc-academy-course-catalog">
     <header class="lc-academy-catalog-heading"><span class="lc-academy-kicker">CareFirst Academy</span><h2 id="academy-course-catalog-title">Course catalog</h2><p>Approved course information and enrollment options appear here when they are published in the Academy platform.</p></header>
     <?php if ($academy_catalog !== '') : ?>
