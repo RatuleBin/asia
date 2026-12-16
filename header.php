@@ -26,21 +26,21 @@ if (!defined('ABSPATH')) { exit; }
     </button>
     <nav id="primary-navigation" class="lc-primary-nav" aria-label="<?php esc_attr_e('Main navigation', 'lakecare'); ?>">
       <ul class="lc-menu-list">
-        <li class="menu-item <?php echo is_front_page() ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a></li>
-        <li class="menu-item <?php echo is_page('about-us') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/about-us/')); ?>">About Us</a></li>
-        <li class="menu-item <?php echo is_page('carefirst-academy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">CareFirst Academy</a></li>
-        <li class="menu-item <?php echo is_page('care-advocacy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-advocacy/')); ?>">CARE Advocacy</a></li>
+        <li class="menu-item <?php echo is_front_page() ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/')); ?>"<?php echo lakecare_current_page_attribute(is_front_page()); ?>>Home</a></li>
+        <li class="menu-item <?php echo is_page('about-us') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/about-us/')); ?>"<?php echo lakecare_current_page_attribute(is_page('about-us')); ?>>About Us</a></li>
+        <li class="menu-item <?php echo is_page('carefirst-academy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>"<?php echo lakecare_current_page_attribute(is_page('carefirst-academy')); ?>>CareFirst Academy</a></li>
+        <li class="menu-item <?php echo is_page('care-advocacy') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-advocacy/')); ?>"<?php echo lakecare_current_page_attribute(is_page('care-advocacy')); ?>>CARE Advocacy</a></li>
         <li class="menu-item menu-item-has-children <?php echo is_page(array('care-next', 'care-faith', 'care-community')) ? 'is-current' : ''; ?>">
-          <a href="<?php echo esc_url(home_url('/care-next/')); ?>">CARE Next</a><button class="lc-submenu-toggle" type="button" aria-expanded="false" aria-controls="care-next-submenu" aria-label="Toggle CARE Next submenu"><span aria-hidden="true"></span></button>
+          <a href="<?php echo esc_url(home_url('/care-next/')); ?>"<?php echo lakecare_current_page_attribute(is_page('care-next')); ?>>CARE Next</a><button class="lc-submenu-toggle" type="button" aria-expanded="false" aria-controls="care-next-submenu" aria-label="Show CARE Next pathways"><span aria-hidden="true"></span></button>
           <ul id="care-next-submenu" class="sub-menu">
             <li class="lc-submenu-heading"><span>CARE Next pathways</span></li>
-            <li class="menu-item <?php echo is_page('care-faith') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/care-faith/')); ?>">CARE Faith Youth</a></li>
-            <li class="menu-item <?php echo is_page('care-community') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/care-community/')); ?>">CARE Community Youth</a></li>
+            <li class="menu-item <?php echo is_page('care-faith') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/care-faith/')); ?>"<?php echo lakecare_current_page_attribute(is_page('care-faith')); ?>>CARE Faith Youth</a></li>
+            <li class="menu-item <?php echo is_page('care-community') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-next/care-community/')); ?>"<?php echo lakecare_current_page_attribute(is_page('care-community')); ?>>CARE Community Youth</a></li>
           </ul>
         </li>
-        <li class="menu-item <?php echo is_page('care-media') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-media/')); ?>">CARE Media</a></li>
-        <li class="menu-item <?php echo is_page('partnership') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/partnership/')); ?>">Partnerships</a></li>
-        <li class="menu-item <?php echo is_page('contact-us') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact</a></li>
+        <li class="menu-item <?php echo is_page('care-media') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/care-media/')); ?>"<?php echo lakecare_current_page_attribute(is_page('care-media')); ?>>CARE Media</a></li>
+        <li class="menu-item <?php echo is_page('partnership') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/partnership/')); ?>"<?php echo lakecare_current_page_attribute(is_page('partnership')); ?>>Partnerships</a></li>
+        <li class="menu-item <?php echo is_page('contact-us') ? 'is-current' : ''; ?>"><a href="<?php echo esc_url(home_url('/contact-us/')); ?>"<?php echo lakecare_current_page_attribute(is_page('contact-us')); ?>>Contact</a></li>
       </ul>
     </nav>
   </div>

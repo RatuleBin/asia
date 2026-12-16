@@ -15,6 +15,13 @@ function lakecare_theme_setup() {
 }
 add_action('after_setup_theme', 'lakecare_theme_setup');
 
+/** Return a semantic current-page marker for links in the shared site navigation. */
+if (!function_exists('lakecare_current_page_attribute')) {
+    function lakecare_current_page_attribute($is_current) {
+        return $is_current ? ' aria-current="page"' : '';
+    }
+}
+
 /**
  * Repair a damaged built-in Administrator role at the start of a request only
  * when manage_options is missing. Core role defaults are restored additively;
