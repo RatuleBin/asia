@@ -7,7 +7,7 @@ body.page-carefirst-academy .cfl-toast{background:var(--lc-secondary)}
 body.page-carefirst-academy .cfl-toast-ok{background:var(--lc-teal-dark)}
 body.page-carefirst-academy .cfr-modal-head{background:linear-gradient(135deg,var(--lc-teal-dark),var(--lc-primary));border-color:var(--lc-border)}
 body.page-carefirst-academy .cfr-modal-title,body.page-carefirst-academy .cfr-eyebrow{color:#fff}
-.lc-academy-page{--academy-primary:var(--lc-primary);--academy-deep:var(--lc-teal-dark);--academy-ink:var(--lc-secondary);--academy-muted:#646464;--academy-paper:#f7faf9;--academy-border:var(--lc-border);background:#fff;color:var(--academy-ink);font-family:var(--lc-sans);line-height:1.7}
+.lc-academy-page{--academy-primary:var(--lc-primary);--academy-deep:var(--lc-teal-dark);--academy-ink:var(--lc-secondary);--academy-muted:var(--lc-muted);--academy-paper:#f7faf9;--academy-border:var(--lc-border);background:#fff;color:var(--academy-ink);font-family:var(--lc-sans);line-height:1.7}
 .lc-academy-page *{box-sizing:border-box}
 .lc-academy-wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
 .lc-academy-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(64px,8vw,108px) 0 clamp(66px,8vw,100px);background:linear-gradient(120deg,#f7faf9 0%,#f3f8f8 55%,#e9f3f3 100%)}
