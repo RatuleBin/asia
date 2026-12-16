@@ -129,17 +129,17 @@ body.page-carefirst-academy .cfr-modal-title,body.page-carefirst-academy .cfr-ey
 
 /* Branded student sign-in page */
 .lc-student-login-section{padding:clamp(48px,8vw,96px) 20px;background:#f6f8f7}
-.lc-student-login-card{box-sizing:border-box;width:min(100%,520px);margin:0 auto;padding:clamp(28px,5vw,48px);background:#fff;border:1px solid #e2e9e5;border-radius:18px;box-shadow:0 14px 42px rgba(20,55,42,.09)}
-.lc-student-login-card h2{margin:0 0 24px;color:#153f32;font-family:Judson,Georgia,serif;font-size:clamp(1.8rem,4vw,2.3rem)}
+.lc-student-login-card{box-sizing:border-box;width:min(100%,520px);margin:0 auto;padding:clamp(28px,5vw,48px);background:#fff;border:1px solid var(--lc-border);border-radius:18px;box-shadow:0 14px 42px rgba(23,79,87,.09)}
+.lc-student-login-card h2{margin:0 0 24px;color:var(--lc-heading);font-family:var(--lc-serif);font-size:clamp(1.8rem,4vw,2.3rem)}
 .lc-student-login-form{display:grid;gap:10px}
-.lc-student-login-form>label:not(.lc-login-remember){margin-top:10px;color:#253c33;font-weight:600}
-.lc-student-login-form input[type=text],.lc-student-login-form input[type=password]{box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;border:1px solid #b9c9c0;border-radius:8px;background:#fff;color:#18251f;font:inherit}
-.lc-student-login-form input:focus{outline:3px solid rgba(33,112,79,.2);border-color:#21704f}
-.lc-login-remember{display:flex;align-items:center;gap:9px;margin:8px 0;color:#394a42}
-.lc-login-remember input{width:18px;height:18px;accent-color:#21704f}
+.lc-student-login-form>label:not(.lc-login-remember){margin-top:10px;color:var(--lc-heading);font-weight:600}
+.lc-student-login-form input[type=text],.lc-student-login-form input[type=password]{box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;border:1px solid #b9ccca;border-radius:8px;background:#fff;color:var(--lc-heading);font:inherit}
+.lc-student-login-form input:focus{outline:3px solid rgba(31,109,120,.2);border-color:var(--lc-primary)}
+.lc-login-remember{display:flex;align-items:center;gap:9px;margin:8px 0;color:var(--lc-secondary)}
+.lc-login-remember input{width:18px;height:18px;accent-color:var(--lc-primary)}
 .lc-student-login-form .lc-academy-button{width:100%;min-height:50px;margin-top:8px;border:0;cursor:pointer;font:inherit;font-weight:700}
-.lc-login-help{margin:18px 0 0;color:#42534a;line-height:1.6}
-.lc-login-help a{color:#176342;font-weight:600;text-underline-offset:3px}
+.lc-login-help{margin:18px 0 0;color:var(--lc-secondary);line-height:1.6}
+.lc-login-help a{color:var(--lc-teal-dark);font-weight:600;text-underline-offset:3px}
 .lc-login-error{margin:0 0 20px;padding:13px 15px;border-left:4px solid #a63832;border-radius:4px;background:#fff2f0;color:#76251f;line-height:1.5}
 .lc-login-success{margin:0 0 20px;padding:13px 15px;border-left:4px solid #26734d;border-radius:4px;background:#eff8f2;color:#20573a;line-height:1.5}
 
