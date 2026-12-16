@@ -7,8 +7,8 @@ get_header();
   <section class="lc-about-us-hero" aria-labelledby="lc-about-us-title"><div class="lc-about-us-wrap lc-about-us-hero-grid">
     <div class="lc-about-us-copy"><span class="lc-about-us-eyebrow">About LakeCare</span>
       <h1 id="lc-about-us-title">Care that supports meaningful growth.</h1>
-      <p class="lc-about-us-lead">LakeCare is a parent organization supporting individual growth and organizational development through four connected divisions.</p>
-      <p>We work with people and organizations to create thoughtful pathways for spiritual formation, youth development, learning, and storytelling.</p>
+      <p class="lc-about-us-lead">Rooted in Healing. Built for Growth.</p>
+      <p>LakeCare develops intentional programs, resources, and partnerships that support spiritual formation, character development, personal growth, and life readiness through four connected divisions.</p>
       <div class="lc-about-us-actions"><a class="lc-about-us-button" href="<?php echo esc_url(home_url('/partnership/')); ?>">Explore Partnerships <span aria-hidden="true">→</span></a><a class="lc-about-us-button lc-about-us-button-light" href="<?php echo esc_url(home_url('/our-team/')); ?>">Meet Our Team <span aria-hidden="true">→</span></a></div>
     </div>
     <figure class="lc-about-us-visual"><img src="<?php echo esc_url(get_theme_file_uri('/assets/images/sustainability-life-hero.jpg')); ?>" alt="A diverse group collaborating during a learning workshop" fetchpriority="high" decoding="async"><figcaption>Care, learning, and meaningful growth.</figcaption></figure>
