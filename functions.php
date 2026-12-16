@@ -54,8 +54,9 @@ add_action('init', 'lakecare_restore_default_administrator_caps', 1);
  * own the bootstrap for this request to avoid duplicate classes and hooks.
  */
 function lakecare_boot_embedded_forms() {
-    // Contact and intake forms are disabled by default; explicitly opt in from wp-config.php to load them.
-    if (!defined('LAKECARE_ENABLE_EMBEDDED_FORMS') || true !== LAKECARE_ENABLE_EMBEDDED_FORMS) {
+    // Forms load by default so the Contact page has its shortcode; hosts may disable
+    // the embedded module explicitly, or define ENABLE_EMBEDDED_FORMS as false.
+    if (defined('LAKECARE_ENABLE_EMBEDDED_FORMS') && true !== LAKECARE_ENABLE_EMBEDDED_FORMS) {
         return;
     }
     if (defined('LAKECARE_DISABLE_EMBEDDED_FORMS') && true === LAKECARE_DISABLE_EMBEDDED_FORMS) {
