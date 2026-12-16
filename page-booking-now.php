@@ -24,7 +24,7 @@ get_header();
           <h2 id="lc-booking-unavailable-title">Online booking is unavailable</h2>
           <p>Online scheduling is currently disabled. Booking requests are not being accepted through this website. Please check back later for updates.</p>
           <?php if (current_user_can('manage_options')) : ?>
-            <p class="lc-booking-admin-note">To restore online scheduling, enable the embedded Session Booking module or activate its standalone plugin.</p>
+            <p class="lc-booking-admin-note">To restore online scheduling, install and activate the standalone Session Booking plugin from Plugins.</p>
           <?php endif; ?>
         </section>
       <?php endif; ?>
