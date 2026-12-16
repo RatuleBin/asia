@@ -238,6 +238,11 @@ function lakecare_enqueue_assets() {
         $academy_version = file_exists($academy_path) ? (string) filemtime($academy_path) : '1.0.0';
         wp_enqueue_style('lakecare-carefirst-academy', $theme_uri . '/assets/css/carefirst-academy.css', array('lakecare-theme'), $academy_version);
     }
+    if (is_page('academy-courses')) {
+        $academy_courses_path = $theme_dir . '/assets/css/carefirst-academy-courses.css';
+        $academy_courses_version = file_exists($academy_courses_path) ? (string) filemtime($academy_courses_path) : '1.0.0';
+        wp_enqueue_style('lakecare-carefirst-academy-courses', $theme_uri . '/assets/css/carefirst-academy-courses.css', array('lakecare-carefirst-academy'), $academy_courses_version);
+    }
 
     if (is_page('contact-us')) {
         $contact_path = $theme_dir . '/assets/css/contact-us.css';
