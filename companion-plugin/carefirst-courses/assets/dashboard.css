@@ -62,7 +62,7 @@
 .cfd-bar span{display:block;height:100%;border-radius:99px;background:var(--p);transition:width .3s}
 
 /* overview cards */
-.cfd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.25rem}
+.cfd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.25rem}
 .cfd-card{overflow:hidden;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 32px rgba(18,52,58,.05)}
 .cfd-card img,.cfd-card-ph{display:block;width:100%;height:160px;object-fit:cover;background:linear-gradient(135deg,var(--p),var(--deep))}
 .cfd-card-body{display:grid;gap:.6rem;padding:1.2rem}
