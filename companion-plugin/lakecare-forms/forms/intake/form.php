@@ -36,6 +36,7 @@ final class LCF_Intake_Form extends LCF_Form {
 			'rate_prefix'    => 'care_if_rl_',
 			'js_object'      => 'CareIntakeForm',
 			'asset_handle'   => 'care-if',
+			'search_meta_keys' => array( '_care_if_org', '_care_if_contact', '_care_if_email' ),
 			'cpt_labels'     => array(
 				'name'      => 'Intake Forms',
 				'singular'  => 'Intake Form',

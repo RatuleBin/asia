@@ -71,7 +71,7 @@ final class LCF_Registry {
 		?>
 		<div class="wrap">
 			<h1>LakeCare Forms</h1>
-			<p>All LakeCare forms live in this one plugin. Place a form on any page with its shortcode (in Elementor use a <em>Shortcode</em> widget).</p>
+			<p>Manage contact inquiries and other form submissions here. Open a submissions list to search by title, name, organization, email, phone, or topic, review individual records, or use WordPress bulk actions to trash records. Form settings control recipients, confirmation emails, and whether entries are saved. Place a form on a page with its shortcode (in Elementor use a <em>Shortcode</em> widget).</p>
 			<table class="widefat striped" style="max-width:900px">
 				<thead>
 					<tr><th>Form</th><th>Shortcode</th><th>Submissions</th><th>Settings</th></tr>

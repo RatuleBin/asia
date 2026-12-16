@@ -92,6 +92,7 @@ abstract class LCF_Form {
 		add_action( 'wp_ajax_nopriv_' . $this->action(), array( $this, 'handle_submission' ) );
 
 		add_action( 'init', array( $this, 'register_post_type' ) );
+		add_filter( 'posts_search', array( $this, 'search_submission_meta' ), 10, 2 );
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ), 20 );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
@@ -124,6 +125,28 @@ abstract class LCF_Form {
 			$this->option(),
 			array( 'sanitize_callback' => array( $this, 'sanitize_settings' ) )
 		);
+	}
+
+	/** Search title and configured private fields on the admin submissions list. */
+	public function search_submission_meta( $search, $query ) {
+		if ( ! is_admin() || ! $query->is_main_query() || ! $query->is_search() || empty( $this->config['search_meta_keys'] ) ) {
+			return $search;
+		}
+		$post_type = $query->get( 'post_type' );
+		$post_types = is_array( $post_type ) ? $post_type : array( $post_type );
+		if ( ! in_array( $this->cpt(), $post_types, true ) ) {
+			return $search;
+		}
+		$term = sanitize_text_field( (string) $query->get( 's' ) );
+		if ( '' === $term ) {
+			return $search;
+		}
+		global $wpdb;
+		$keys = array_map( 'sanitize_key', (array) $this->config['search_meta_keys'] );
+		$in   = implode( ', ', array_fill( 0, count( $keys ), '%s' ) );
+		$sql  = " AND ({$wpdb->posts}.post_title LIKE %s OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} lcf_pm WHERE lcf_pm.post_id = {$wpdb->posts}.ID AND lcf_pm.meta_key IN ($in) AND lcf_pm.meta_value LIKE %s))";
+		$args = array_merge( array( '%' . $wpdb->esc_like( $term ) . '%' ), $keys, array( '%' . $wpdb->esc_like( $term ) . '%' ) );
+		return $wpdb->prepare( $sql, $args ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	/* ------------------------------------------------------------------

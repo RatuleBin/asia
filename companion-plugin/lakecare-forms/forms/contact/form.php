@@ -30,6 +30,7 @@ final class LCF_Contact_Form extends LCF_Form {
 			'rate_prefix'    => 'care_cf_rl_',
 			'js_object'      => 'CareContactForm',
 			'asset_handle'   => 'care-cf',
+			'search_meta_keys' => array( '_care_name', '_care_org', '_care_email', '_care_phone', '_care_type' ),
 			'cpt_labels'     => array(
 				'name'      => 'Inquiries',
 				'singular'  => 'Inquiry',
