@@ -290,6 +290,7 @@ function lakecare_page_definitions() {
         array('title' => 'About LakeCare', 'slug' => 'about-lakecare', 'template' => 'page-about-lakecare.php'),
         array('title' => 'CareFirst Academy', 'slug' => 'carefirst-academy', 'template' => 'page-carefirst-academy.php'),
         array('title' => 'Academy Courses', 'slug' => 'academy-courses', 'template' => 'page-academy-courses.php', 'content' => '[carefirst_courses]'),
+        array('title' => 'Student Login', 'slug' => 'student-login', 'template' => 'page-student-login.php'),
         array('title' => 'CARE Advocacy', 'slug' => 'care-advocacy', 'template' => 'page-care-advocacy.php'),
         array('title' => 'Matters of the Heart', 'slug' => 'matters-of-the-heart', 'template' => 'page-matters-of-the-heart.php'),
         array('title' => 'CARE Next', 'slug' => 'care-next', 'template' => 'page-care-next.php'),
@@ -314,6 +315,16 @@ function lakecare_ensure_pages() {
         $parent_id = !empty($page['parent']) && !empty($page_ids[$page['parent']]) ? $page_ids[$page['parent']] : 0;
         if ($existing) {
             // Existing pages may contain user-authored content and settings; never rewrite them.
+            // Student Login is a required system route: attach its branded template if this page
+            // was created earlier without the expected template, without changing its content.
+            if ('student-login' === $page['slug']) {
+                if ('page-student-login.php' !== get_page_template_slug($existing->ID)) {
+                    update_post_meta($existing->ID, '_wp_page_template', 'page-student-login.php');
+                }
+                if ('publish' !== $existing->post_status) {
+                    wp_update_post(array('ID' => (int) $existing->ID, 'post_status' => 'publish'));
+                }
+            }
             $page_ids[$page['slug']] = (int) $existing->ID;
             continue;
         }
@@ -337,7 +348,7 @@ function lakecare_ensure_pages() {
 
 /** Provision the requested pages once per theme structure version. */
 function lakecare_provision_site() {
-    if (get_option('lakecare_site_structure_version') === '20') { return; }
+    if (get_option('lakecare_site_structure_version') === '21') { return; }
 
     // Prevent simultaneous first page loads from creating duplicate pages.
     $lock_option = 'lakecare_site_structure_lock';
@@ -348,7 +359,7 @@ function lakecare_provision_site() {
     if (!add_option($lock_option, time(), '', 'no')) { return; }
 
     try {
-        if (get_option('lakecare_site_structure_version') === '20') { return; }
+        if (get_option('lakecare_site_structure_version') === '21') { return; }
         $page_ids = lakecare_ensure_pages();
 
         foreach (lakecare_page_definitions() as $page) {
@@ -368,7 +379,7 @@ function lakecare_provision_site() {
         if (!empty($page_ids['privacy-policy']) && !get_option('wp_page_for_privacy_policy')) {
             update_option('wp_page_for_privacy_policy', $page_ids['privacy-policy']);
         }
-        update_option('lakecare_site_structure_version', '20');
+        update_option('lakecare_site_structure_version', '21');
     } finally {
         delete_option($lock_option);
     }
