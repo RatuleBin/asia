@@ -225,7 +225,7 @@ function lakecare_enqueue_assets() {
         $moth_version = file_exists($moth_path) ? (string) filemtime($moth_path) : '1.0.0';
         wp_enqueue_style('lakecare-matters-of-the-heart', $theme_uri . '/assets/css/matters-of-the-heart.css', array('lakecare-theme'), $moth_version);
     }
-    if (is_page(array('carefirst-academy', 'academy-courses'))) {
+    if (is_page(array('carefirst-academy', 'academy-courses', 'student-login'))) {
         $academy_path = $theme_dir . '/assets/css/carefirst-academy.css';
         $academy_version = file_exists($academy_path) ? (string) filemtime($academy_path) : '1.0.0';
         wp_enqueue_style('lakecare-carefirst-academy', $theme_uri . '/assets/css/carefirst-academy.css', array('lakecare-theme'), $academy_version);

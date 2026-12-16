@@ -6,7 +6,7 @@ $academy_learner_image = get_theme_file_uri('/assets/images/carefirst-academy-le
 $academy_community_image = get_theme_file_uri('/assets/images/carefirst-academy-community.jpg');
 $academy_courses_url = home_url('/academy-courses/');
 $academy_dashboard_url = function_exists('carefirst_lms_dashboard_url') ? carefirst_lms_dashboard_url() : home_url('/student-dashboard/');
-$academy_login_url = wp_login_url($academy_dashboard_url);
+$academy_login_url = add_query_arg('redirect_to', $academy_dashboard_url, home_url('/student-login/'));
 $academy_platform_available = shortcode_exists('carefirst_courses') && shortcode_exists('carefirst_dashboard');
 ?>
 <main id="main-content" class="lakecare-page lc-academy-page">
