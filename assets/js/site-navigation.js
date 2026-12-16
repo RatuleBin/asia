@@ -30,6 +30,7 @@
     submenuButtons.forEach(function (submenuButton) {
       if (submenuButton === except) return;
       submenuButton.setAttribute('aria-expanded', 'false');
+      submenuButton.setAttribute('aria-label', 'Show CARE Next pathways');
       submenuButton.closest('.menu-item-has-children').classList.remove('submenu-open');
     });
   }
@@ -37,6 +38,8 @@
   function setMenuOpen(open) {
     button.setAttribute('aria-expanded', String(open));
     navigation.classList.toggle('is-open', open);
+    var menuLabel = button.querySelector('.lc-menu-toggle-label');
+    if (menuLabel) menuLabel.textContent = open ? 'Close menu' : 'Menu';
     if (!open) closeSubmenus();
   }
 
@@ -49,6 +52,7 @@
       var open = submenuButton.getAttribute('aria-expanded') !== 'true';
       closeSubmenus(submenuButton);
       submenuButton.setAttribute('aria-expanded', String(open));
+      submenuButton.setAttribute('aria-label', open ? 'Hide CARE Next pathways' : 'Show CARE Next pathways');
       submenuButton.closest('.menu-item-has-children').classList.toggle('submenu-open', open);
     });
   });
