@@ -81,24 +81,16 @@ final class LCF_Contact_Form extends LCF_Form {
 	 */
 	public function default_types() {
 		return array(
-			array( 'value' => 'General Inquiry', 'label' => 'General inquiry' ),
-			array( 'value' => 'Program Partnership', 'label' => 'Program partnership' ),
-			array( 'value' => 'Existing Partner Access', 'label' => 'Existing partner access' ),
-			array( 'value' => 'Request a Workshop', 'label' => 'Workshop request' ),
-			array( 'value' => 'Matters of the Heart - Individual', 'label' => 'Matters of the Heart: individual' ),
-			array( 'value' => 'Matters of the Heart', 'label' => 'Matters of the Heart' ),
-			array( 'value' => 'Free Course Access - The Matter at Hand', 'label' => 'Free course access: The Matter at Hand' ),
-			array( 'value' => 'Booking Request', 'label' => 'Booking request' ),
-			array( 'value' => 'Media and Press Inquiry', 'label' => 'Media and press inquiry' ),
-			array( 'value' => 'Media General Inquiry', 'label' => 'General media inquiry' ),
-			array( 'value' => 'Creative Collaboration', 'label' => 'Creative collaboration' ),
-			array( 'value' => 'Production Partnership', 'label' => 'Production partnership' ),
-			array( 'value' => 'Story Submission', 'label' => 'Story submission' ),
+			array( 'value' => 'General Inquiry', 'label' => 'General question' ),
 			array( 'value' => 'Individual Service Inquiry', 'label' => 'Individual service inquiry' ),
-			array( 'value' => 'Personal Development', 'label' => 'Personal development' ),
-			array( 'value' => 'Professional Development', 'label' => 'Professional development' ),
-			array( 'value' => 'Workshop Request', 'label' => 'Workshop request' ),
-			array( 'value' => 'CareFirst Academy', 'label' => 'CareFirst Academy support' ),
+			array( 'value' => 'Program Partnership', 'label' => 'Organizational partnership' ),
+			array( 'value' => 'Workshop Request', 'label' => 'Workshop or training inquiry' ),
+			array( 'value' => 'CareFirst Academy', 'label' => 'CareFirst Academy learning inquiry' ),
+			array( 'value' => 'CARE Advocacy', 'label' => 'CARE Advocacy inquiry' ),
+			array( 'value' => 'Matters of the Heart', 'label' => 'Matters of the Heart inquiry' ),
+			array( 'value' => 'CARE Next', 'label' => 'CARE Next inquiry' ),
+			array( 'value' => 'CARE Media', 'label' => 'CARE Media, press, or story inquiry' ),
+			array( 'value' => 'Existing Partner Access', 'label' => 'Existing organizational partner access' ),
 		);
 	}
 
