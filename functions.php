@@ -57,9 +57,11 @@ function lakecare_boot_embedded_forms() {
     // Forms load by default so the Contact page has its shortcode; hosts may disable
     // the embedded module explicitly, or define ENABLE_EMBEDDED_FORMS as false.
     if (defined('LAKECARE_ENABLE_EMBEDDED_FORMS') && true !== LAKECARE_ENABLE_EMBEDDED_FORMS) {
+        $GLOBALS['lakecare_forms_boot_issue'] = 'Embedded forms are explicitly disabled by LAKECARE_ENABLE_EMBEDDED_FORMS.';
         return;
     }
     if (defined('LAKECARE_DISABLE_EMBEDDED_FORMS') && true === LAKECARE_DISABLE_EMBEDDED_FORMS) {
+        $GLOBALS['lakecare_forms_boot_issue'] = 'Embedded forms are explicitly disabled by LAKECARE_DISABLE_EMBEDDED_FORMS.';
         return;
     }
     if (class_exists('LCF_Registry', false)) {
@@ -68,11 +70,13 @@ function lakecare_boot_embedded_forms() {
 
     // Avoid duplicate shortcodes if either legacy standalone form is active.
     if (class_exists('LakeCare_Contact_Form', false) || class_exists('LakeCare_Intake_Form', false)) {
+        $GLOBALS['lakecare_forms_boot_issue'] = 'A legacy standalone LakeCare contact or intake plugin is active and is blocking the consolidated forms module.';
         return;
     }
 
     $forms_dir = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-forms/';
     if (!is_readable($forms_dir . 'includes/class-lcf-form.php') || !is_readable($forms_dir . 'includes/class-lcf-registry.php')) {
+        $GLOBALS['lakecare_forms_boot_issue'] = 'LakeCare Forms files are missing from the active theme.';
         return;
     }
 
@@ -87,6 +91,30 @@ function lakecare_boot_embedded_forms() {
     LCF_Registry::instance()->boot();
 }
 add_action('after_setup_theme', 'lakecare_boot_embedded_forms', 20);
+
+/** Keep a visible Forms admin entry even when the embedded module is disabled or blocked. */
+function lakecare_forms_fallback_admin_menu() {
+    if (!current_user_can('manage_options') || class_exists('LCF_Registry', false)) { return; }
+    add_menu_page('LakeCare Forms Status', 'LakeCare Forms', 'manage_options', 'lakecare-forms', 'lakecare_forms_fallback_admin_page', 'dashicons-feedback', 26);
+}
+add_action('admin_menu', 'lakecare_forms_fallback_admin_menu', 99);
+
+function lakecare_forms_fallback_admin_page() {
+    if (!current_user_can('manage_options')) { return; }
+    $issue = isset($GLOBALS['lakecare_forms_boot_issue']) ? $GLOBALS['lakecare_forms_boot_issue'] : 'The consolidated LakeCare Forms module did not register on this request.';
+    $zip_path = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-forms.zip';
+    ?>
+    <div class="wrap">
+      <h1>LakeCare Forms</h1>
+      <div class="notice notice-warning inline"><p><strong>The forms manager is not active.</strong> <?php echo esc_html($issue); ?></p></div>
+      <p>To avoid duplicate form handlers, deactivate any old standalone LakeCare Contact Form or Care Advocacy Intake plugins, then reload this page. Your saved submissions and settings are retained.</p>
+      <?php if (is_readable($zip_path) && current_user_can('install_plugins')) : ?>
+        <p><a class="button button-primary" href="<?php echo esc_url(get_template_directory_uri() . '/companion-plugin/lakecare-forms.zip'); ?>">Download the current LakeCare Forms plugin</a></p>
+      <?php endif; ?>
+      <p><a href="<?php echo esc_url(admin_url('plugins.php')); ?>">Open Plugins</a></p>
+    </div>
+    <?php
+}
 
 /** Load Session Booking from the theme when its standalone plugin is inactive. */
 function lakecare_boot_embedded_session_booking() {
