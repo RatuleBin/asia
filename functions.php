@@ -137,7 +137,7 @@ function lakecare_embedded_modules_admin_notice() {
     }
     $forms_zip = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-forms.zip';
     $courses_zip = trailingslashit(get_template_directory()) . 'companion-plugin/carefirst-courses.zip';
-    echo '<div class="notice notice-info"><p><strong>LakeCare tools are loaded from the active theme.</strong> Manage form submissions under <a href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">LakeCare Forms</a> and Academy courses, students, payments, and settings under <a href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">CareFirst Academy</a>. Theme-loaded modules do not appear as separate rows in this Plugins list.';
+    echo '<div class="notice notice-info"><p><strong>LakeCare tools are loaded from the active theme.</strong> Manage form submissions under <a href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">LakeCare Forms</a>, Academy courses/students/payments under <a href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">CareFirst Academy</a>, and configuration under <a href="' . esc_url(admin_url('admin.php?page=carefirst-settings')) . '">Academy Settings</a>. Theme-loaded modules do not appear as separate rows in this Plugins list.';
     if (current_user_can('install_plugins') && is_readable($forms_zip) && is_readable($courses_zip)) {
         echo ' If you specifically need standalone plugin entries, download the current packages: <a href="' . esc_url(get_template_directory_uri() . '/companion-plugin/lakecare-forms.zip') . '">LakeCare Forms</a> · <a href="' . esc_url(get_template_directory_uri() . '/companion-plugin/carefirst-courses.zip') . '">CareFirst Courses</a>.';
     }
@@ -167,7 +167,7 @@ add_action('admin_notices', 'lakecare_bundled_module_update_notices', 5);
 function lakecare_modules_dashboard_widget() {
     if (!current_user_can('manage_options')) { return; }
     wp_add_dashboard_widget('lakecare_modules_widget', 'LakeCare Website Tools', function () {
-        echo '<p>Manage contact form submissions and Academy courses from the WordPress dashboard:</p><p><a class="button button-primary" href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">Open LakeCare Forms</a> <a class="button" href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">Open CareFirst Academy</a></p><p class="description">These tools are loaded from the LakeCare theme, so they may not appear as separate plugins in the Plugins list.</p>';
+        echo '<p>Manage contact form submissions and Academy courses from the WordPress dashboard:</p><p><a class="button button-primary" href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">Open LakeCare Forms</a> <a class="button" href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">Open CareFirst Academy</a> <a class="button" href="' . esc_url(admin_url('admin.php?page=carefirst-settings')) . '">Academy Settings</a></p><p class="description">These tools are loaded from the LakeCare theme, so they may not appear as separate plugins in the Plugins list.</p>';
     });
 }
 add_action('wp_dashboard_setup', 'lakecare_modules_dashboard_widget');
