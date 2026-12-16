@@ -28,6 +28,11 @@
 .care-advocacy-modern .care-advocacy-platform-link:hover{text-decoration:underline;text-underline-offset:3px}
 .care-advocacy-modern .care-advocacy-status{display:inline-flex;margin-top:auto;padding:7px 11px;border:1px solid #D8DEE1;border-radius:999px;background:#F2F4F5;color:#626D70;font:700 .7rem/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase}
 .care-advocacy-modern #advocacy-offerings{scroll-margin-top:110px}
+.care-advocacy-modern .care-advocacy-youth-pathway{margin-top:28px;padding:24px 28px;border:1px solid #d8e7e4;border-left:4px solid #2a8e9c;border-radius:14px;background:#f5faf8}
+.care-advocacy-modern .care-advocacy-youth-pathway h2{margin:0 0 8px;color:#33494c;font-size:1.3rem}
+.care-advocacy-modern .care-advocacy-youth-pathway p{margin:0 0 12px;color:#5f6e70;line-height:1.65}
+.care-advocacy-modern .care-advocacy-youth-pathway a{color:#176b78;font-weight:700;text-decoration:none}
+.care-advocacy-modern .care-advocacy-youth-pathway a:hover{text-decoration:underline;text-underline-offset:3px}
 .care-advocacy-modern a:focus-visible{outline:3px solid rgba(42,142,156,.55);outline-offset:4px}
 @media(max-width:980px){.care-advocacy-modern .care-advocacy-program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.care-advocacy-modern .care-hero-img-container img{height:370px!important}}
 @media(max-width:640px){.care-advocacy-modern .care-hero-sec{padding:46px 0 40px!important}.care-advocacy-modern .care-hero-img-container img{height:280px!important}.care-advocacy-modern .care-advocacy-program-grid{grid-template-columns:1fr;gap:13px}.care-advocacy-modern .care-advocacy-program-card{min-height:0;padding:23px 21px}.care-advocacy-modern .care-advocacy-card-actions{align-items:flex-start;flex-direction:column}.care-advocacy-modern .care-advocacy-program-card>.care-btn-line{width:auto!important}.care-advocacy-modern .care-advocacy-section-heading{text-align:left}.care-advocacy-modern .care-advocacy-section-heading p{margin:0}}

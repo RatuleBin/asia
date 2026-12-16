@@ -5,7 +5,10 @@ get_header();
 
 $personal_inquiry_url = add_query_arg('inquiry_type', 'Personal Development', home_url('/contact-us/')) . '#care-contact-form';
 $professional_inquiry_url = add_query_arg('inquiry_type', 'Professional Development', home_url('/contact-us/')) . '#care-contact-form';
-$workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/contact-us/')) . '#care-contact-form';
+$workshop_url = add_query_arg(
+    array('inquiry_type' => 'Request a Workshop', 'workshop_topic' => 'Sustainability in Life'),
+    home_url('/contact-us/')
+) . '#care-contact-form';
 ?>
 <main id="main-content" class="lakecare-page sustainability-page">
   <section class="sil-hero" aria-labelledby="sil-title">
@@ -34,8 +37,8 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
         <h2 id="sil-intro-title">Growth that lasts in life and in work.</h2>
       </div>
       <div class="sil-intro-copy">
-        <p>Sustainability in Life is LakeCare’s personal and professional development division, created to equip individuals with the mindset, habits, life skills, and practical tools needed to thrive in every stage of life.</p>
-        <p>Whether navigating a life transition, entering the workforce, pursuing personal growth, or seeking greater balance and direction, our resources support long term success and sustainable growth.</p>
+        <p>Sustainability in Life is a LakeCare personal and professional development initiative, alongside the organization’s four primary divisions. It equips individuals with the mindset, habits, life skills, and practical tools needed to thrive in every stage of life.</p>
+        <p>Whether navigating a life transition, entering the workforce, pursuing personal growth, or seeking greater balance and direction, our resources support long-term success and sustainable growth.</p>
         <p>By combining personal development with professional readiness, we help individuals build strong foundations for life, leadership, and career success.</p>
       </div>
     </div>
@@ -61,8 +64,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
             <div class="sil-programs">
               <h4>Programs include</h4>
               <ul>
-                <li>Born To</li>
-                <li>The CARE Project</li>
+                <li>Personal growth resources</li>
               </ul>
             </div>
             <a class="sil-button sil-button-outline" href="<?php echo esc_url($personal_inquiry_url); ?>">Explore Personal Development <span aria-hidden="true">→</span></a>
@@ -76,7 +78,7 @@ $workshop_url = add_query_arg('inquiry_type', 'Request a Workshop', home_url('/c
           <div class="sil-pathway-content">
             <span class="sil-pathway-number">Pathway 02</span>
             <h3>Professional Development</h3>
-            <p>Build the confidence, skills, and workplace readiness to achieve and sustain professional success. Through interactive learning and practical application, discover your strengths, communicate your value, navigate the hiring process, and develop habits for long term career growth.</p>
+            <p>Build the confidence, skills, and workplace readiness to achieve and sustain professional success. Through interactive learning and practical application, discover your strengths, communicate your value, navigate the hiring process, and develop habits for long-term career growth.</p>
             <div class="sil-programs">
               <h4>Programs include</h4>
               <ul>

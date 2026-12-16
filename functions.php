@@ -229,11 +229,6 @@ function lakecare_enqueue_assets() {
         $care_community_version = file_exists($care_community_path) ? (string) filemtime($care_community_path) : '1.0.0';
         wp_enqueue_style('lakecare-care-community', $theme_uri . '/assets/css/care-community.css', array('lakecare-theme'), $care_community_version);
     }
-    if (is_page(array('the-care-project', 'care-project'))) {
-        $project_path = $theme_dir . '/assets/css/care-project.css';
-        $project_version = file_exists($project_path) ? (string) filemtime($project_path) : '1.0.0';
-        wp_enqueue_style('lakecare-care-project', $theme_uri . '/assets/css/care-project.css', array('lakecare-theme'), $project_version);
-    }
     if (is_page('matters-of-the-heart')) {
         $moth_path = $theme_dir . '/assets/css/matters-of-the-heart.css';
         $moth_version = file_exists($moth_path) ? (string) filemtime($moth_path) : '1.0.0';
@@ -271,6 +266,15 @@ add_action('wp_enqueue_scripts', 'lakecare_enqueue_design_system', 100);
 
 // The theme already loads the LakeCare Inter/Judson font pair used by the companion booking plugin.
 add_filter('ssb_load_google_fonts', '__return_false');
+
+/** Keep legacy The CARE Project URLs from rendering unpublished legacy copy. */
+function lakecare_redirect_legacy_care_project_page() {
+    if (is_page(array('the-care-project', 'care-project'))) {
+        wp_safe_redirect(home_url('/care-next/'), 301);
+        exit;
+    }
+}
+add_action('template_redirect', 'lakecare_redirect_legacy_care_project_page', 0);
 
 function lakecare_page_definitions() {
     return array(
