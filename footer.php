@@ -20,12 +20,6 @@
       <li><a href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact LakeCare</a></li>
       <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a></li>
     </ul></nav>
-    <section class="lc-footer-contact" aria-labelledby="lc-footer-help-title">
-      <h2 id="lc-footer-help-title">Looking for the right next step?</h2>
-      <p>Tell us what you’re looking for and we’ll help direct your inquiry to the right LakeCare team.</p>
-      <p class="lc-footer-action"><a href="<?php echo esc_url(home_url('/contact-us/')); ?>">Contact LakeCare <span aria-hidden="true">→</span></a></p>
-      <p class="lc-footer-action lc-footer-action-secondary"><a href="<?php echo esc_url(home_url('/carefirst-academy/')); ?>">Explore CareFirst Academy</a></p>
-    </section>
   </div>
   <div class="lc-footer-bottom"><p>Copyright &copy; <?php echo esc_html(wp_date('Y')); ?> LakeCare</p></div>
 </footer>
