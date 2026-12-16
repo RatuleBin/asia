@@ -321,5 +321,10 @@
   .lc-home-partnership-redesign .lc-home-partnership-button{width:100%}
 }
 
-/* The partnership image should read as a square portrait at every breakpoint. */
-.lc-home-partnership-redesign .lc-home-partnership-visual img{aspect-ratio:1/1;object-fit:cover}
+/* Force a square image box (not only a preferred ratio) so the source photo's 3:2 size cannot render as a horizontal banner. */
+.lc-home-partnership-redesign .lc-home-partnership-visual{display:grid;width:min(100%,430px);height:auto;aspect-ratio:1/1;align-self:center;justify-self:center;padding:0}
+.lc-home-partnership-redesign .lc-home-partnership-visual img{grid-area:1/1;width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;border-radius:22px}
+.lc-home-partnership-redesign .lc-home-partnership-visual figcaption{z-index:2;right:12px;bottom:12px;max-width:calc(100% - 24px)}
+@media(max-width:900px){.lc-home-partnership-redesign .lc-home-partnership-visual{width:min(100%,430px);justify-self:start}}
+@media(max-width:680px){.lc-home-partnership-redesign .lc-home-partnership-visual{width:min(100%,390px);align-self:start}}
+@media(max-width:420px){.lc-home-partnership-redesign .lc-home-partnership-visual{width:100%;max-width:360px}}
