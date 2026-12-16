@@ -174,14 +174,15 @@ main.lakecare-page :is(th,td) { overflow-wrap: anywhere; }
   --lc-focus: #1f6d78;
 }
 main.lakecare-page { color: var(--lc-body-text); }
+main.lakecare-page :where(h1,h2,h3,h4,h5,h6) {
+  color: var(--lc-heading);
+}
 main.lakecare-page.lakecare-page :is(h1,h2,h3,h4,h5,h6) {
-  color: var(--lc-heading) !important;
   font-family: var(--lc-serif) !important;
   font-weight: 700 !important;
   letter-spacing: -.015em !important;
 }
 main.lakecare-page.lakecare-page :is(p,li,blockquote,figcaption,label,input,select,textarea,legend,summary,dd,dt) {
-  color: var(--lc-body-text);
   font-family: var(--lc-sans) !important;
 }
 main.lakecare-page.lakecare-page :is(button,a) { font-family: var(--lc-sans) !important; }
