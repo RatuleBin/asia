@@ -145,6 +145,24 @@ function lakecare_embedded_modules_admin_notice() {
 }
 add_action('admin_notices', 'lakecare_embedded_modules_admin_notice');
 
+/** Warn administrators when an older separately installed module hides newer theme-bundled settings. */
+function lakecare_bundled_module_update_notices() {
+    if (!is_admin() || !current_user_can('manage_options') || !function_exists('get_file_data')) { return; }
+    $modules = array(
+        array('name' => 'CareFirst Courses', 'running' => defined('CAREFIRST_LMS_VERSION') ? CAREFIRST_LMS_VERSION : '', 'file' => '/companion-plugin/carefirst-courses/carefirst-courses.php', 'zip' => '/companion-plugin/carefirst-courses.zip'),
+        array('name' => 'LakeCare Forms', 'running' => defined('LCF_VERSION') ? LCF_VERSION : '', 'file' => '/companion-plugin/lakecare-forms/lakecare-forms.php', 'zip' => '/companion-plugin/lakecare-forms.zip'),
+    );
+    foreach ($modules as $module) {
+        $source = trailingslashit(get_template_directory()) . ltrim($module['file'], '/');
+        if (!$module['running'] || !is_readable($source)) { continue; }
+        $header = get_file_data($source, array('Version' => 'Version'));
+        $bundled_version = isset($header['Version']) ? $header['Version'] : '';
+        if (!$bundled_version || !version_compare($module['running'], $bundled_version, '<')) { continue; }
+        echo '<div class="notice notice-warning"><p><strong>' . esc_html($module['name']) . ' needs an update.</strong> The active standalone plugin is version ' . esc_html($module['running']) . ', while this theme includes version ' . esc_html($bundled_version) . '. New settings or fixes may not appear until you update the plugin. <a href="' . esc_url(get_template_directory_uri() . $module['zip']) . '">Download the current package</a> and replace the installed plugin from Plugins → Add Plugin → Upload Plugin. Existing plugin settings are stored in WordPress and are retained.</p></div>';
+    }
+}
+add_action('admin_notices', 'lakecare_bundled_module_update_notices', 5);
+
 /** Put the integrated forms and Academy screens one click away on the admin dashboard. */
 function lakecare_modules_dashboard_widget() {
     if (!current_user_can('manage_options')) { return; }
