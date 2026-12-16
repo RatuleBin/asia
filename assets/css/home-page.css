@@ -320,3 +320,6 @@
   .lc-home-partnership-redesign .lc-home-partnership-actions{grid-template-columns:1fr;max-width:none;gap:10px}
   .lc-home-partnership-redesign .lc-home-partnership-button{width:100%}
 }
+
+/* The partnership image should read as a square portrait at every breakpoint. */
+.lc-home-partnership-redesign .lc-home-partnership-visual img{aspect-ratio:1/1;object-fit:cover}
