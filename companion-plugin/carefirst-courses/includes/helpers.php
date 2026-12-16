@@ -13,8 +13,17 @@ function carefirst_lms_substr( $value, $start, $length = null ) {
 /* ---------------------------------------------------------------- options */
 /** URL for the theme's branded student login page, preserving an internal return destination. */
 function carefirst_lms_student_login_url( $redirect_to = '' ) {
-	$url = home_url( '/student-login/' );
-	return $redirect_to ? add_query_arg( 'redirect_to', $redirect_to, $url ) : $url;
+	// The branded page template only resolves if the site has a published page at this slug.
+	// Fall back to WordPress's built-in login instead of sending learners to a 404.
+	$page = get_page_by_path( 'student-login', OBJECT, 'page' );
+	$url  = ( $page instanceof WP_Post && 'publish' === $page->post_status )
+		? get_permalink( $page )
+		: wp_login_url( $redirect_to );
+
+	if ( $redirect_to && $page instanceof WP_Post && 'publish' === $page->post_status ) {
+		$url = add_query_arg( 'redirect_to', $redirect_to, $url );
+	}
+	return $url;
 }
 
 function carefirst_lms_option( $key, $default = '' ) {

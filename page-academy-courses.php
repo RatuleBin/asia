@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) { exit; }
 get_header();
 $academy_platform_available = shortcode_exists('carefirst_courses') && shortcode_exists('carefirst_dashboard');
 $academy_dashboard_url = function_exists('carefirst_lms_dashboard_url') ? carefirst_lms_dashboard_url() : home_url('/student-dashboard/');
-$academy_login_url = add_query_arg('redirect_to', $academy_dashboard_url, home_url('/student-login/'));
+$academy_login_url = function_exists('carefirst_lms_student_login_url') ? carefirst_lms_student_login_url($academy_dashboard_url) : wp_login_url($academy_dashboard_url);
 $academy_student_url = is_user_logged_in() ? $academy_dashboard_url : $academy_login_url;
 $academy_student_label = is_user_logged_in() ? 'Student Dashboard' : 'Student Login';
 $academy_catalog = $academy_platform_available ? trim((string) do_shortcode('[carefirst_courses]')) : '';
