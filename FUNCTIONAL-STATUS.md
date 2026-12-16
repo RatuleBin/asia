@@ -1,38 +1,47 @@
-# LakeCare functionality status
+# LakeCare website functionality review
 
-This inventory distinguishes features present in the repository from features that require a live WordPress environment, client data, or additional development. A feature listed as implemented has not thereby been approved or verified on the live site.
+**Review date:** 2026-12-12
 
-## Implemented in the repository
+**Scope:** Repository-level review of theme templates, navigation, bundled plugins, booking and inquiry code, and documented setup. This is not a live-site or production configuration test. Code being present does not mean a service is enabled, approved, or operational on the hosted site.
 
-| Area | Current implementation |
-| --- | --- |
-| Organization and navigation | LakeCare is presented as the parent organization with four divisions. About Us is the central About page. CARE Next links to CARE Faith Youth and CARE Community Youth only. Legacy About LakeCare URLs redirect to About Us. |
-| CARE Next | Faith and community pathways have separate audiences and inquiry links. Workshop links can prefill the requested workshop topic. Existing CARE Project and Sustainability in Life pages and their content are preserved; the theme does not automatically draft them. |
-| CARE Advocacy and Matters of the Heart | CARE Advocacy lists the client-approved offerings and distinguishes individual service inquiries from organizational partnership inquiries. The supplied Matters of the Heart opening description and Romans 8:29 foundation are present. |
-| CareFirst Academy | The public Academy information page remains available. The embedded Academy course platform is disabled by default; the Academy Courses page shows an unavailable notice and contact route. The embedded platform can be explicitly enabled through `LAKECARE_ENABLE_EMBEDDED_CAREFIRST_COURSES` in `wp-config.php`. |
-| Complimentary course support | The LMS implementation remains in the repository but is not loaded by the theme by default. If explicitly enabled, it supports direct account creation, enrollment, and dashboard access for a published zero-price course marked complimentary. |
-| Course platform | Student accounts, lessons, progress, Stripe Checkout, and enrollment features remain in the bundled source, but are inactive by default in the theme. A separately installed plugin must be deactivated separately if the platform is to remain disabled. |
-| Partnerships and forms | The form templates and implementation remain in the repository, but the embedded contact/intake module is disabled by default. The Contact page shows an unavailable notice. It can be explicitly enabled with `LAKECARE_ENABLE_EMBEDDED_FORMS`; a separately installed plugin must be deactivated separately if forms must stay unavailable. Existing submissions are retained. |
-| Session Booking | The embedded booking module is disabled by default and the Booking page shows an unavailable notice. It can be explicitly enabled with `LAKECARE_ENABLE_EMBEDDED_SESSION_BOOKING`; a separately installed plugin must be deactivated separately if booking must stay unavailable. Existing booking records are retained. |
-| Theme integration | Contact/intake forms, Session Booking, and CareFirst Courses remain bundled as source but do not boot from the theme unless explicitly enabled with their `LAKECARE_ENABLE_EMBEDDED_*` constants. Standalone plugin archives and existing database data remain for compatibility; active standalone plugins must be deactivated separately. |
+## Current review findings
 
-## Requires live WordPress or external service testing
+| Area | Repository finding | Status |
+| --- | --- | --- |
+| LakeCare identity and divisions | Header/footer and About Us present CareFirst Academy, CARE Advocacy, CARE Next, and CARE Media. Search of tracked source found no “Lake Career Consulting” / “LakeCare Consulting” legacy brand wording. Contact page has separate individual-service and organization-partnership routes. | Implemented in theme; browser verification pending |
+| Public navigation | Header has the main division links and a CARE Next submenu with CARE Faith Youth and CARE Community Youth. Footer links to the four divisions, About, Partnerships, Contact, and Privacy Policy. The CARE Project is not linked from navigation. | Static source reviewed; destinations and touch/keyboard behavior not browser-tested |
+| Retired/pending initiatives | The CARE Project URLs redirect to CARE Next; Sustainability in Life URLs redirect to About Us pending placement review. Both former page copies are preserved in private archive PHP files, not page templates. Beyond the Bars remains only in the private CARE Project archive. None are in public navigation or CARE Next pathways. | Implemented in theme; verify redirects on WordPress |
+| Booking page and calls to action | `/booking-now/` has a booking template and displays a clear unavailable state if the shortcode is absent. No general booking CTA was found in the main header/footer or reviewed program templates. Individual-care inquiries use Contact; organizational inquiries use Partnerships. | Booking page exists; scheduler disabled by default in theme unless the standalone plugin is active or the explicit embedded-module constant is enabled |
+| Appointment availability | Booking code rejects Saturday/Sunday both when listing times and when validating a submitted booking. Default hours are Monday–Friday, 09:00–17:00 in the WordPress timezone; administrators can configure hours, interval, buffers, notice, and blocked dates. | Rule present in source; production timezone/settings not verified |
+| Session catalog | The bundled legacy catalog contains 30-Minute Discovery Call (30 min), Guidance Session (90 min), Sozo Inner Healing Session (150 min), Forgiveness Session (90 min), and Next Step Session (90 min). Migration code takes those legacy services out of Published status and seeds new ones as drafts. No client-approved final service names, copy, durations, or prerequisites were supplied in this repository review. | Kept unavailable pending LakeCare approval; do not publish based on legacy metadata |
+| Booking intake and safeguards | Scheduler requests name/email, optional phone/notes, and requires acknowledgement of configured prerequisites. Server-side checks validate prerequisites, weekday, availability, and inputs, and recheck the selected slot before saving. The booking plugin has notifications and confirmation/status email templates. It does not process booking payments. | Implemented in source; live submissions, email delivery, and administrator workflow not tested |
+| Contact, partnership, workshop, and media forms | LakeCare Forms supports categorized inquiries, program/workshop fields, organization, estimated participants, timeline, and partnership goals. Source supports saving entries and sending an automatic visitor confirmation; recipient defaults to WordPress `admin_email`, with settings for recipients and confirmation. Media CTAs use website inquiry categories. | Implemented in source; form module is disabled by default in theme unless a standalone plugin is active or explicitly enabled. Submission delivery/configuration not tested |
+| CareFirst Academy login and courses | Bundled course plugin contains student accounts, complimentary enrollment, Stripe Checkout, account access, progress storage, course dashboard, and WordPress password recovery. Lesson UI supports completion progress and gates the final exam until other lessons are complete. Theme-embedded platform is disabled by default. | Platform code exists; installation, activation, course records, account email, protected access, and student flows require live verification |
+| Complimentary course | Free enrollment code can create/sign in an account, record active enrollment for a published zero-price course marked complimentary, and redirect to the course dashboard. A clearly labeled temporary demo course is added only by an explicit administrator action; it is not approved production curriculum. | Code path present; actual approved course, automatic access, and continuation behavior unverified on site |
+| Paid course payments | Paid enrollment requires a valid Stripe secret unless explicit demo mode is selected. Stripe webhook code handles fulfillment. Demo mode must not be used for live sales. | Requires site/plugin activation, Stripe account keys and webhook setup, followed by test-mode transactions; none verified here |
+| Organizational portal and licensed materials | No functioning organizational login/resource portal was found. Partnerships page explicitly says the secure portal is not currently available and does not provide public curriculum downloads. | Not implemented; requires a separately designed/authorized partner-access system and resource permissions |
+| Terms and confidentiality acceptance | Privacy Policy exists. No approved Terms of Use or standalone confidentiality agreement acceptance workflow was found in the reviewed enrollment/booking flow. | Not implemented; needs client-approved text and legal review before capturing consent |
+| Contact information | Contact and footer use LakeCare page links rather than an unverified direct phone/email. Contact form recipients depend on live WordPress settings. The current recipient address and public contact details cannot be confirmed from source. | Requires site-owner confirmation of desired public contact details and verification of mail settings |
+| Responsive behavior and links | Responsive CSS and internal destinations are present in source, but not exercised in a browser at desktop/tablet/mobile sizes. A complete automated route crawl is not available from this source-only environment. | Static review only; browser/device verification pending |
 
-- Test the full menu, submenu keyboard/touch behavior, navigation, every internal link, and all breakpoints on desktop, tablet, and mobile.
-- Complete complimentary course registration against a real published course, verify account creation and automatic enrollment, and confirm student access.
-- Configure Stripe credentials and webhook signing, then test paid checkout, cancellation, webhook fulfillment, account creation, and confirmation emails in Stripe test mode before any live payment.
-- Configure WordPress outbound email and verify form submissions, booking notices, status emails, password reset, and new student account emails arrive at the intended recipients.
-- Verify database permissions, dashboard access restrictions, course material protection, and administrator management using separate student, partner, and administrator accounts.
-- Confirm the booking plugin install/activation and database initialization on the production WordPress/PHP/database versions.
-- Validate the actual installed theme, page assignments, image loading, typography, colors, and responsive rendering in the target browser/device environment.
+## Validation performed for this review
 
-## Not available or blocked pending client/platform input
+- Searched repository PHP/theme source for legacy “Lake Career Consulting” / “LakeCare Consulting” language; no matches found.
+- Checked booking CTA references and main navigation/footer source; no generic booking button was found there.
+- Ran `node --check` for JavaScript files under `assets/` and `companion-plugin/`; passed.
+- Ran `git diff --check`; passed (worktree was clean during review).
+- PHP lint and live WordPress tests could not be run because PHP/WordPress runtime, database, and site configuration are not available in this environment.
 
-- The organizational partner login and licensed-resource portal are not implemented. The Partnerships page explicitly says access is not currently available; no curriculum download or partner login is advertised.
-- The actual complimentary course record, final course copy, and approved learning materials must be loaded and published in the Academy platform. The zero-price enrollment feature alone does not create or supply the course curriculum.
-- Booking services remain unpublished until LakeCare approves exact session titles, descriptions, durations, availability, and prerequisites. The repository does not contain a client-approved final service list.
-- The website has a Privacy Policy page but no approved Terms of Use or separate confidentiality agreement acceptance workflow. Client-approved policy text and legal review are required before implementing consent capture; the current enrollment form must not be represented as recording those agreements.
-- The contact details supplied in prior theme content were not confirmed as current. Direct phone and email references were removed from the public contact and footer areas; LakeCare should provide verified contact information if it should be displayed.
-- Production imagery, trailers, and finalized promotional copy for How I Got Here and Hear Us Out have not been supplied; these productions remain identified as in development without placeholder artwork.
-- Team photographs, biographies, affiliate marks, and any claims about their accuracy require client verification; this repository cannot establish their current factual accuracy.
-- The current Stripe account, email provider, user-registration configuration, hosting cache rules, and authorized organization roster are environment-specific and cannot be confirmed from source code.
+## Items requiring owner input or live access
+
+1. Approve the final individual session catalog: exact names, descriptions, durations, eligibility/prerequisite wording, and whether any services should be bookable. Until then, keep legacy sessions unpublished.
+2. Confirm whether scheduling should remain unavailable or be activated after approval; confirm the live WordPress timezone, hours, notification recipients, and booking plugin activation.
+3. Provide access to a staging WordPress environment and test accounts for participant, administrator, and (when built) organizational-partner testing. Do not provide secrets in chat; configure them in the hosting/plugin settings.
+4. Configure and test the site email provider and recipient addresses; test form acknowledgements, admin notifications, booking confirmation/status messages, password recovery, and Academy welcome emails.
+5. Connect Stripe test credentials/webhook on staging before testing paid enrollment; only enable production credentials after explicit approval.
+6. Decide on the authorized organizational portal approach and which curriculum/materials partners may access.
+7. Approve Terms/confidentiality language and any intake consent/prerequisite requirements before implementation.
+8. Supply any public phone/email details desired on the Contact page.
+9. Review unapproved CARE Next pages before any final content approval; keep Sustainability in Life and Beyond the Bars placement pending internal review.
+
+**Approval boundary:** The repository review does not grant approval to CARE Next, CARE Faith Youth, or CARE Community Youth and does not constitute final functional approval of any page or workflow.
