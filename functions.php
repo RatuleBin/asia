@@ -48,55 +48,7 @@ function lakecare_restore_default_administrator_caps() {
 }
 add_action('init', 'lakecare_restore_default_administrator_caps', 1);
 
-/** True only on an authorized admin request that is preparing standalone bundled plugins. */
-function lakecare_is_companion_setup_request() {
-    return is_admin() && current_user_can('install_plugins') && current_user_can('activate_plugins') && '1' === (string) get_option('lakecare_bundled_plugins_pending', '0');
-}
-
-/**
- * Load LakeCare Forms from the theme so contact and intake forms do not require
- * a separately installed plugin. If the standalone plugin is active, let it
- * own the bootstrap for this request to avoid duplicate classes and hooks.
- */
-function lakecare_boot_embedded_forms() {
-    if (lakecare_is_companion_setup_request()) { return; }
-    // Forms load by default so the Contact page has its shortcode; hosts may disable
-    // the embedded module explicitly, or define ENABLE_EMBEDDED_FORMS as false.
-    if (defined('LAKECARE_ENABLE_EMBEDDED_FORMS') && true !== LAKECARE_ENABLE_EMBEDDED_FORMS) {
-        $GLOBALS['lakecare_forms_boot_issue'] = 'Embedded forms are explicitly disabled by LAKECARE_ENABLE_EMBEDDED_FORMS.';
-        return;
-    }
-    if (defined('LAKECARE_DISABLE_EMBEDDED_FORMS') && true === LAKECARE_DISABLE_EMBEDDED_FORMS) {
-        $GLOBALS['lakecare_forms_boot_issue'] = 'Embedded forms are explicitly disabled by LAKECARE_DISABLE_EMBEDDED_FORMS.';
-        return;
-    }
-    if (class_exists('LCF_Registry', false)) {
-        return;
-    }
-
-    // Avoid duplicate shortcodes if either legacy standalone form is active.
-    if (class_exists('LakeCare_Contact_Form', false) || class_exists('LakeCare_Intake_Form', false)) {
-        $GLOBALS['lakecare_forms_boot_issue'] = 'A legacy standalone LakeCare contact or intake plugin is active and is blocking the consolidated forms module.';
-        return;
-    }
-
-    $forms_dir = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-forms/';
-    if (!is_readable($forms_dir . 'includes/class-lcf-form.php') || !is_readable($forms_dir . 'includes/class-lcf-registry.php')) {
-        $GLOBALS['lakecare_forms_boot_issue'] = 'LakeCare Forms files are missing from the active theme.';
-        return;
-    }
-
-    if (!defined('LCF_VERSION')) { define('LCF_VERSION', '1.3.2'); }
-    if (!defined('LCF_FILE')) { define('LCF_FILE', $forms_dir . 'lakecare-forms.php'); }
-    if (!defined('LCF_DIR')) { define('LCF_DIR', $forms_dir); }
-    if (!defined('LCF_MENU_SLUG')) { define('LCF_MENU_SLUG', 'lakecare-forms'); }
-    if (!defined('LCF_THEME_MODE')) { define('LCF_THEME_MODE', true); }
-
-    require_once $forms_dir . 'includes/class-lcf-form.php';
-    require_once $forms_dir . 'includes/class-lcf-registry.php';
-    LCF_Registry::instance()->boot();
-}
-add_action('after_setup_theme', 'lakecare_boot_embedded_forms', 20);
+/** LakeCare Forms must be installed and activated as a separate plugin. */
 
 /** Keep a visible Forms admin entry even when the embedded module is disabled or blocked. */
 function lakecare_forms_fallback_admin_menu() {
@@ -107,13 +59,13 @@ add_action('admin_menu', 'lakecare_forms_fallback_admin_menu', 99);
 
 function lakecare_forms_fallback_admin_page() {
     if (!current_user_can('manage_options')) { return; }
-    $issue = isset($GLOBALS['lakecare_forms_boot_issue']) ? $GLOBALS['lakecare_forms_boot_issue'] : 'The consolidated LakeCare Forms module did not register on this request.';
+    $issue = isset($GLOBALS['lakecare_forms_boot_issue']) ? $GLOBALS['lakecare_forms_boot_issue'] : 'LakeCare Forms is a separate plugin and is not active.';
     $zip_path = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-forms.zip';
     ?>
     <div class="wrap">
       <h1>LakeCare Forms</h1>
       <div class="notice notice-warning inline"><p><strong>The forms manager is not active.</strong> <?php echo esc_html($issue); ?></p></div>
-      <p>To avoid duplicate form handlers, deactivate any old standalone LakeCare Contact Form or Care Advocacy Intake plugins, then reload this page. Your saved submissions and settings are retained.</p>
+      <p>Install and activate the LakeCare Forms plugin from Plugins → Add Plugin → Upload Plugin.</p>
       <?php if (is_readable($zip_path) && current_user_can('install_plugins')) : ?>
         <p><a class="button button-primary" href="<?php echo esc_url(get_template_directory_uri() . '/companion-plugin/lakecare-forms.zip'); ?>">Download the current LakeCare Forms plugin</a></p>
       <?php endif; ?>
@@ -122,27 +74,7 @@ function lakecare_forms_fallback_admin_page() {
     <?php
 }
 
-/** Load Session Booking from the theme when its standalone plugin is inactive. */
-function lakecare_boot_embedded_session_booking() {
-    if (lakecare_is_companion_setup_request()) { return; }
-    // Online booking is disabled by default; explicitly opt in from wp-config.php to load it.
-    if (!defined('LAKECARE_ENABLE_EMBEDDED_SESSION_BOOKING') || true !== LAKECARE_ENABLE_EMBEDDED_SESSION_BOOKING) {
-        return;
-    }
-    if (defined('LAKECARE_DISABLE_EMBEDDED_SESSION_BOOKING') && true === LAKECARE_DISABLE_EMBEDDED_SESSION_BOOKING) {
-        return;
-    }
-    if (class_exists('SSB', false)) {
-        return;
-    }
-    $plugin_file = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-session-booking/session-booking.php';
-    if (!is_readable($plugin_file)) {
-        return;
-    }
-    if (!defined('SSB_THEME_MODE')) { define('SSB_THEME_MODE', true); }
-    require_once $plugin_file;
-}
-add_action('after_setup_theme', 'lakecare_boot_embedded_session_booking', 21);
+/** Session Booking must be installed and activated as a separate plugin. */
 
 /** CareFirst Academy runs only as its separately installed WordPress plugin, never embedded by the theme. */
 
@@ -157,7 +89,7 @@ function lakecare_embedded_modules_admin_notice() {
     }
     $forms_zip = trailingslashit(get_template_directory()) . 'companion-plugin/lakecare-forms.zip';
     $courses_zip = trailingslashit(get_template_directory()) . 'companion-plugin/carefirst-courses.zip';
-    echo '<div class="notice notice-info"><p><strong>LakeCare Forms are loaded from the active theme.</strong> Academy is a separate plugin: install and activate CareFirst Courses to manage courses, students, payments, and Academy settings. Theme-loaded forms do not appear as a separate row in this Plugins list.';
+    echo '<div class="notice notice-info"><p><strong>LakeCare modules are managed as separate plugins.</strong> Academy is a separate plugin: install and activate CareFirst Courses to manage courses, students, payments, and Academy settings. Install and activate each module you need from this Plugins list.';
     if (current_user_can('install_plugins') && is_readable($forms_zip) && is_readable($courses_zip)) {
         echo ' Download the plugin packages: <a href="' . esc_url(get_template_directory_uri() . '/companion-plugin/lakecare-forms.zip') . '">LakeCare Forms</a> · <a href="' . esc_url(get_template_directory_uri() . '/companion-plugin/carefirst-courses.zip') . '">CareFirst Courses (standalone)</a>.';
     }
@@ -187,136 +119,10 @@ add_action('admin_notices', 'lakecare_bundled_module_update_notices', 5);
 function lakecare_modules_dashboard_widget() {
     if (!current_user_can('manage_options')) { return; }
     wp_add_dashboard_widget('lakecare_modules_widget', 'LakeCare Website Tools', function () {
-        echo '<p>Manage LakeCare forms and the separately installed Academy plugin:</p><p><a class="button button-primary" href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">Open LakeCare Forms</a> <a class="button" href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">Open CareFirst Academy</a> <a class="button" href="' . esc_url(admin_url('admin.php?page=carefirst-settings')) . '">Academy Settings</a></p><p class="description">CareFirst Courses must be installed and activated separately from Plugins.</p>';
+        echo '<p>Manage LakeCare forms and the separately installed Academy plugin:</p><p><a class="button button-primary" href="' . esc_url(admin_url('admin.php?page=lakecare-forms')) . '">Open LakeCare Forms</a> <a class="button" href="' . esc_url(admin_url('edit.php?post_type=carefirst_course')) . '">Open CareFirst Academy</a> <a class="button" href="' . esc_url(admin_url('admin.php?page=carefirst-settings')) . '">Academy Settings</a></p><p class="description">LakeCare Forms and CareFirst Courses must be installed and activated separately from Plugins.</p>';
     });
 }
 add_action('wp_dashboard_setup', 'lakecare_modules_dashboard_widget');
-
-/** Flag bundled plugin setup after an explicit theme activation; setup runs on the next capable admin request. */
-function lakecare_schedule_bundled_plugin_activation() {
-    update_option('lakecare_bundled_plugins_pending', '1', false);
-}
-add_action('after_switch_theme', 'lakecare_schedule_bundled_plugin_activation', 30);
-
-function lakecare_bundled_plugin_packages() {
-    $root = trailingslashit(get_template_directory());
-    return array(
-        'LakeCare Forms' => array('plugin' => 'lakecare-forms/lakecare-forms.php', 'package' => $root . 'companion-plugin/lakecare-forms.zip'),
-        'Session Booking' => array('plugin' => 'lakecare-session-booking/session-booking.php', 'package' => $root . 'companion-plugin/lakecare-session-booking.zip'),
-    );
-}
-
-/** Save a one-request setup summary for the administrator. */
-function lakecare_store_bundled_setup_result($messages, $ok) {
-    set_transient('lakecare_bundled_setup_result', array('messages' => (array) $messages, 'ok' => (bool) $ok), 10 * MINUTE_IN_SECONDS);
-}
-
-/** Install/upgrade to the theme-bundled package and activate each companion plugin. */
-function lakecare_install_and_activate_bundled_plugins() {
-    if (!lakecare_is_companion_setup_request()) { return; }
-    $lock_key = 'lakecare_bundled_plugin_install_lock';
-    $lock_time = (int) get_option($lock_key, 0);
-    if ($lock_time && (time() - $lock_time) < 600) { return; }
-    if ($lock_time) { delete_option($lock_key); }
-    if (!add_option($lock_key, time(), '', 'no')) { return; }
-    if (!function_exists('get_plugins')) {
-        require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    }
-    require_once ABSPATH . 'wp-admin/includes/file.php';
-    require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-
-    // The consolidated Forms module intentionally refuses to run beside the old standalone forms.
-    $all_plugins = get_plugins();
-    $legacy_forms = array();
-    foreach ($all_plugins as $file => $data) {
-        $name = isset($data['Name']) ? trim($data['Name']) : '';
-        if (in_array($name, array('LakeCare Contact Form', 'LakeCare Care Advocacy Intake Form'), true) && is_plugin_active($file)) {
-            $legacy_forms[] = $file;
-        }
-    }
-    if ($legacy_forms) {
-        deactivate_plugins($legacy_forms, false);
-        delete_option($lock_key);
-        lakecare_store_bundled_setup_result(array('Deactivated legacy LakeCare form plugins to prevent duplicate form handlers. Existing submissions and settings are retained; setup will continue on the next request.'), true);
-        wp_safe_redirect(admin_url('plugins.php?lakecare_companion_setup=retry'));
-        exit;
-    }
-
-    $messages = array();
-    $failed = false;
-    foreach (lakecare_bundled_plugin_packages() as $name => $module) {
-        $plugin_file = $module['plugin'];
-        $package = $module['package'];
-        if (!is_readable($package)) {
-            $messages[] = $name . ': bundled ZIP is missing or unreadable.';
-            $failed = true;
-            continue;
-        }
-
-        $all_plugins = get_plugins();
-        $installed_version = isset($all_plugins[$plugin_file]['Version']) ? $all_plugins[$plugin_file]['Version'] : '';
-        $plugin_path = trailingslashit(WP_PLUGIN_DIR) . $plugin_file;
-        $bundle_header = get_file_data(trailingslashit(get_template_directory()) . 'companion-plugin/' . dirname($plugin_file) . '/' . basename($plugin_file), array('Version' => 'Version'));
-        $bundle_version = isset($bundle_header['Version']) ? $bundle_header['Version'] : '';
-        $needs_install = ! $installed_version;
-        $needs_update = $installed_version && $bundle_version && version_compare($installed_version, $bundle_version, '<');
-
-        if ($needs_install || $needs_update) {
-            $temporary_zip = wp_tempnam(basename($package));
-            if (!$temporary_zip || !copy($package, $temporary_zip)) {
-                $messages[] = $name . ': could not prepare the bundled package.';
-                $failed = true;
-                continue;
-            }
-            $skin = new Automatic_Upgrader_Skin();
-            $upgrader = new Plugin_Upgrader($skin);
-            $local_package = static function ($reply, $requested_package) use ($temporary_zip) {
-                return $requested_package === $temporary_zip ? $temporary_zip : $reply;
-            };
-            add_filter('upgrader_pre_download', $local_package, 10, 2);
-            $installed = $upgrader->install($temporary_zip, array('overwrite_package' => true));
-            remove_filter('upgrader_pre_download', $local_package, 10);
-            if (file_exists($temporary_zip)) { wp_delete_file($temporary_zip); }
-            if (is_wp_error($installed) || !$installed || !file_exists($plugin_path)) {
-                $error = is_wp_error($installed) ? $installed->get_error_message() : 'WordPress could not install the package.';
-                $messages[] = $name . ': ' . $error;
-                $failed = true;
-                continue;
-            }
-            $all_plugins = get_plugins();
-            $messages[] = $name . ' updated to ' . (isset($all_plugins[$plugin_file]['Version']) ? $all_plugins[$plugin_file]['Version'] : $bundle_version) . '.';
-        }
-
-        if (!is_plugin_active($plugin_file)) {
-            $activated = activate_plugin($plugin_file, '', false, false);
-            if (is_wp_error($activated)) {
-                $messages[] = $name . ': activation failed — ' . $activated->get_error_message();
-                $failed = true;
-                continue;
-            }
-        } else {
-            $messages[] = $name . ' is already active.';
-        }
-    }
-
-    delete_option('lakecare_bundled_plugins_pending');
-    delete_option($lock_key);
-    lakecare_store_bundled_setup_result($messages, !$failed);
-    wp_safe_redirect(admin_url('plugins.php?lakecare_companion_setup=complete'));
-    exit;
-}
-add_action('admin_init', 'lakecare_install_and_activate_bundled_plugins', 1);
-
-/** Show the outcome of automatic plugin setup after theme activation. */
-function lakecare_bundled_setup_admin_notice() {
-    if (!is_admin() || !current_user_can('manage_options')) { return; }
-    $result = get_transient('lakecare_bundled_setup_result');
-    if (!is_array($result) || empty($_GET['lakecare_companion_setup'])) { return; }
-    delete_transient('lakecare_bundled_setup_result');
-    $class = !empty($result['ok']) ? 'notice-success' : 'notice-warning';
-    echo '<div class="notice ' . esc_attr($class) . ' is-dismissible"><p><strong>LakeCare plugin setup:</strong><br>' . esc_html(implode(' ', $result['messages'])) . '</p></div>';
-}
-add_action('admin_notices', 'lakecare_bundled_setup_admin_notice');
 
 /**
  * Keep the CareFirst student-only wp-admin redirect from blocking users who
