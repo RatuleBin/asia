@@ -194,24 +194,15 @@ main.lakecare-page :is(a,button,input,select,textarea,[tabindex]):focus-visible 
 }
 
 /* A consistent next step at the end of every page, without publishing unverified contact details. */
-.lc-site-footer .lc-footer-inner{grid-template-columns:minmax(170px,1.15fr) minmax(100px,.7fr) minmax(110px,.75fr) minmax(100px,.7fr) minmax(220px,1.25fr)}
-.lc-site-footer .lc-footer-contact{align-self:stretch}
-.lc-site-footer .lc-footer-contact h2{max-width:18ch;line-height:1.25}
-.lc-site-footer .lc-footer-contact>p{margin:0 0 14px;color:#4e6264;font-size:.94rem;line-height:1.65}
-.lc-site-footer .lc-footer-contact .lc-footer-action{margin-top:18px;margin-bottom:0}
-.lc-site-footer .lc-footer-contact .lc-footer-action a{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:10px;padding:11px 18px;border:1px solid var(--lc-primary);border-radius:999px;background:var(--lc-primary);color:#fff;font-weight:700;text-decoration:none;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
-.lc-site-footer .lc-footer-contact .lc-footer-action a:hover{transform:translateY(-2px);background:var(--lc-teal-dark);box-shadow:0 7px 18px rgba(31,109,120,.2)}
-.lc-site-footer .lc-footer-contact .lc-footer-action-secondary{margin-top:8px}
-.lc-site-footer .lc-footer-contact .lc-footer-action-secondary a{min-height:40px;padding:8px 2px;border:0;background:transparent;color:var(--lc-teal-dark);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.lc-site-footer .lc-footer-contact .lc-footer-action-secondary a:hover{transform:none;background:transparent;box-shadow:none}
+.lc-site-footer .lc-footer-inner{grid-template-columns:minmax(170px,1.15fr) repeat(3,minmax(100px,.8fr))}
 .lc-menu-list a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--lc-primary);text-decoration-thickness:2px;text-underline-offset:6px}
 .lc-menu-list>.menu-item:last-child>a[aria-current="page"]{text-decoration-color:#fff}
 html{scroll-padding-top:132px}
 :target{scroll-margin-top:132px}
-@media(max-width:1080px){.lc-site-footer .lc-footer-inner{grid-template-columns:minmax(150px,1.1fr) repeat(3,minmax(95px,.7fr))}.lc-site-footer .lc-footer-contact{grid-column:1/-1;max-width:none}}
-@media(max-width:760px){.lc-site-footer .lc-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-site-footer .lc-footer-brand,.lc-site-footer .lc-footer-contact{grid-column:1/-1}}
-@media(max-width:460px){.lc-site-footer .lc-footer-inner{grid-template-columns:1fr}.lc-site-footer .lc-footer-brand,.lc-site-footer .lc-footer-contact{grid-column:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.lc-site-footer .lc-footer-contact .lc-footer-action a{transition:none}}
+@media(max-width:1080px){.lc-site-footer .lc-footer-inner{grid-template-columns:minmax(150px,1.1fr) repeat(3,minmax(95px,.7fr))}}
+@media(max-width:760px){.lc-site-footer .lc-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-site-footer .lc-footer-brand{grid-column:1/-1}}
+@media(max-width:460px){.lc-site-footer .lc-footer-inner{grid-template-columns:1fr}.lc-site-footer .lc-footer-brand{grid-column:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 
 /* Normalize primary and secondary CTA geometry across divisions while preserving their semantic colors. */
 main.lakecare-page :is(.lc-home-export-button,.lc-home-partnership-button,.lc-about-us-button,.lc-team-button,.lc-btn,.lc-btn-outline,.care-btn-fill,.care-btn-line,.care-btn-primary,.care-btn-outline,.lc-academy-button,.cm-btn-primary,.cm-btn-secondary,.lc-contact-submit,.care-submit,.care-intake-submit,.cfl-btn) {
