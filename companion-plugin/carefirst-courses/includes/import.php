@@ -30,9 +30,11 @@ function carefirst_lms_import_sample_courses( $demo_only = false ) {
 		if ( get_page_by_path( $c['slug'], OBJECT, 'carefirst_course' ) ) {
 			continue; // Never duplicate.
 		}
+		// Starter outlines contain unapproved placeholder descriptions/prices; keep them
+		// out of the public catalog until an administrator reviews and publishes them.
 		$post_id = wp_insert_post( array(
 			'post_type'    => 'carefirst_course',
-			'post_status'  => 'publish',
+			'post_status'  => $is_demo_course ? 'publish' : 'draft',
 			'post_title'   => $c['title'],
 			'post_name'    => $c['slug'],
 			'post_excerpt' => $c['description'],

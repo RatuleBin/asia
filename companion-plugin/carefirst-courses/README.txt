@@ -4,12 +4,12 @@ Build courses, sell them with Stripe Checkout, enroll students automatically, an
 payments, reviews and progress from the WordPress admin.
 
 Requires: WordPress 6.0+, PHP 7.4+, HTTPS. Works with any theme (the student dashboard is built in).
-Brand: LakeCare primary colour #2A8E9C and secondary colour #646464, headings in Judson and text in Inter. The theme provides the font pair.
+Brand: LakeCare primary teal #1F6D78, dark teal #174F57, slate text #52676A, headings in Judson and text in Inter. The theme provides the font pair.
 
 INSTALL
 1. Plugins > Add New > Upload Plugin > carefirst-courses.zip > Install > Activate.
    (A "Student Dashboard" page is created for you automatically.)
-2. CareFirst Academy > Settings > "Import starter courses" to add the three starter outlines. Their paid placeholder courses publish when imported; use staging or edit prices/content before public launch.
+2. CareFirst Academy > Settings > "Import starter courses" to add the three starter outlines as drafts. They stay out of the public catalog until an administrator replaces the placeholder content/prices, reviews them, and publishes them.
 3. The public course platform is `/academy-courses/`; course details and enrollment stay there rather than on the Academy landing page.
 4. Connect Stripe (below) when you are ready for real payments.
 

@@ -59,7 +59,7 @@ function carefirst_lms_page_settings() {
 
 	if ( isset( $_POST['carefirst_import'] ) && check_admin_referer( 'carefirst_import_sample' ) ) {
 		$n = carefirst_lms_import_sample_courses();
-		printf( '<div class="notice notice-success"><p>%s</p></div>', esc_html( sprintf( _n( '%d course imported.', '%d courses imported.', $n, 'carefirst-courses' ), $n ) ) );
+		printf( '<div class="notice notice-success"><p>%s</p></div>', esc_html( sprintf( _n( '%d course outline imported as a draft. Review its content and pricing before publishing.', '%d course outlines imported as drafts. Review their content and pricing before publishing.', $n, 'carefirst-courses' ), $n ) ) );
 	}
 	if ( isset( $_POST['carefirst_import_complimentary_demo'] ) && check_admin_referer( 'carefirst_import_complimentary_demo' ) ) {
 		$n = carefirst_lms_import_sample_courses( true );
@@ -228,7 +228,7 @@ function carefirst_lms_page_settings() {
 
 		<hr>
 		<h2><?php esc_html_e( 'Starter content', 'carefirst-courses' ); ?></h2>
-		<p><?php esc_html_e( 'Import the 3 starter courses (Faith & Spiritual Growth, Personal Development and Professional Development) with their lessons, cover images and placeholder prices. Import publishes them immediately on the course platform. Existing courses are never duplicated. Their lesson content is empty, so use staging or add approved content and set real prices before public launch.', 'carefirst-courses' ); ?></p>
+		<p><?php esc_html_e( 'Import the 3 starter course outlines (Faith & Spiritual Growth, Personal Development and Professional Development) with their lesson outlines, cover images and placeholder prices. They are imported as drafts and will not appear in the public catalog until an administrator reviews and publishes them. Existing courses are never duplicated. Replace placeholder content and prices with approved information before publishing.', 'carefirst-courses' ); ?></p>
 		<form method="post">
 			<?php wp_nonce_field( 'carefirst_import_sample' ); ?>
 			<input type="hidden" name="carefirst_import" value="1">
