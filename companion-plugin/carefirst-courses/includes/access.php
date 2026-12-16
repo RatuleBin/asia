@@ -106,9 +106,9 @@ add_action( 'login_enqueue_scripts', function () {
 		body.login { background: #f6f8f8; }
 		.login #login h1 a { background-image: url("<?php echo esc_url( $logo ); ?>"); background-size: contain; background-position: center; width: 100%; height: 120px; }
 		.login #loginform, .login #lostpasswordform, .login #registerform { border: 1px solid #dce6e6; border-radius: 12px; box-shadow: 0 12px 32px rgba(22, 57, 64, .08); }
-		.login .button-primary { background: #2a8e9c; border-color: #2a8e9c; }
-		.login .button-primary:hover, .login .button-primary:focus { background: #216f7a; border-color: #216f7a; }
-		.login #nav a, .login #backtoblog a { color: #216f7a; }
+		.login .button-primary { background: #1F6D78; border-color: #1F6D78; }
+		.login .button-primary:hover, .login .button-primary:focus { background: #174F57; border-color: #174F57; }
+		.login #nav a, .login #backtoblog a { color: #174F57; }
 	</style>
 	<?php
 } );
