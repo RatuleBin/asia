@@ -9,7 +9,7 @@ Brand: LakeCare primary teal #1F6D78, dark teal #174F57, slate text #52676A, hea
 INSTALL
 1. Plugins > Add New > Upload Plugin > carefirst-courses.zip > Install > Activate.
    (A "Student Dashboard" page is created for you automatically.)
-2. CareFirst Academy > Settings > "Import starter courses" to add the three starter outlines as drafts. They stay out of the public catalog until an administrator replaces the placeholder content/prices, reviews them, and publishes them.
+2. Open the WordPress admin sidebar > Academy Settings (or CareFirst Academy > Settings). Use "Import starter courses" to add the three starter outlines as drafts. They stay out of the public catalog until an administrator replaces the placeholder content/prices, reviews them, and publishes them.
 3. The public course platform is `/academy-courses/`; it includes free student account registration, course details and course enrollment. Account registration alone does not grant course access.
 4. Connect Stripe (below) when you are ready for real payments. Stripe Checkout displays payment methods enabled for your Stripe account and supported by the selected currency/region.
 

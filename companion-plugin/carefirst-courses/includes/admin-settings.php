@@ -2,6 +2,9 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 add_action( 'admin_menu', function () {
+	// Keep the primary Academy Settings screen easy to find even if a custom
+	// dashboard layout hides the Courses custom-post-type submenu.
+	add_menu_page( __( 'CareFirst Academy Settings', 'carefirst-courses' ), __( 'Academy Settings', 'carefirst-courses' ), carefirst_lms_cap(), 'carefirst-settings', 'carefirst_lms_page_settings', 'dashicons-admin-generic', 27 );
 	$parent = 'edit.php?post_type=carefirst_course';
 	add_submenu_page( $parent, __( 'Students', 'carefirst-courses' ), __( 'Students', 'carefirst-courses' ), carefirst_lms_cap(), 'carefirst-students', 'carefirst_lms_page_students' );
 	add_submenu_page( $parent, __( 'Payments', 'carefirst-courses' ), __( 'Payments', 'carefirst-courses' ), carefirst_lms_cap(), 'carefirst-payments', 'carefirst_lms_page_payments' );
