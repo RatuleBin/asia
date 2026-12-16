@@ -43,8 +43,7 @@ STUDENT DASHBOARD (built in)
 - The "Final exam" unlocks after every other lesson is complete. Progress and study time are saved to the
   database, so it follows the student across devices.
 - Administrators can open every course in Preview mode (progress is not saved).
-- Students never see the black WordPress toolbar and cannot open /wp-admin; after sign-in they land on the dashboard.
-  To turn this off: add_filter( 'carefirst_lms_block_admin', '__return_false' ); and
+- Students have a separate restricted `carefirst_student` WordPress role. Public registration creates only that role; staff/admin/designer accounts retain their existing roles. Students never see the black WordPress toolbar and cannot open /wp-admin; after sign-in they land on the front-end dashboard. To turn this off: add_filter( 'carefirst_lms_block_admin', '__return_false' ); and
   add_filter( 'carefirst_lms_hide_admin_bar', '__return_false' );
 
 DEMO MODE (explicitly enabled for testing only)
@@ -67,6 +66,8 @@ CONNECT STRIPE (about 5 minutes)
    - Events: checkout.session.completed, checkout.session.async_payment_succeeded,
      checkout.session.async_payment_failed, checkout.session.expired, charge.refunded, charge.dispute.created
 4. Copy the "Signing secret" (whsec_...) into "Webhook signing secret" > Save.
+5. CareFirst Academy > Settings > Payment methods: leave all unchecked to use the active payment methods configured in Stripe, or select explicit methods. Availability depends on Stripe account eligibility, currency and customer location; test selections before launch.
+Student/admin email controls are also in Settings: student setup/enrollment emails can be turned off, and paid-sale notifications can be sent to a chosen email address. Reliable WordPress mail delivery (often via an SMTP provider) is required.
 Optional (more secure): put the keys in wp-config.php instead of the database:
    define( 'CAREFIRST_LMS_STRIPE_SECRET', 'sk_live_...' );
    define( 'CAREFIRST_LMS_STRIPE_WEBHOOK_SECRET', 'whsec_...' );

@@ -70,7 +70,11 @@ function carefirst_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 	if ( ! is_email( $email ) ) {
 		return new WP_Error( 'bad_email', __( 'Please enter a valid email address.', 'carefirst-courses' ) );
 	}
+	$user_id  = isset( $buyer['user_id'] ) ? (int) $buyer['user_id'] : 0;
 	$existing = get_user_by( 'email', $email );
+	if ( ! $user_id && $existing ) {
+		return new WP_Error( 'account_exists', __( 'An account already uses this email. Please sign in before purchasing so course access is added to the correct account.', 'carefirst-courses' ), array( 'login' => carefirst_lms_student_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) ) );
+	}
 	if ( $existing && carefirst_lms_user_has_access( $existing->ID, $course_id ) ) {
 		return new WP_Error( 'already', __( 'This email already has access to the course. Please sign in to open your dashboard.', 'carefirst-courses' ), array( 'login' => carefirst_lms_student_login_url( carefirst_lms_dashboard_url( $course->post_name ) ) ) );
 	}
@@ -131,6 +135,12 @@ function carefirst_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 			'description' => wp_strip_all_tags( $course->post_title ),
 		),
 	);
+	// An empty selection lets Stripe use the account's active/dynamic payment methods.
+	$payment_methods = (array) carefirst_lms_option( 'stripe_payment_methods', array() );
+	if ( $payment_methods ) {
+		$params['payment_method_types'] = array_values( $payment_methods );
+	}
+
 	// Remove empty description (Stripe rejects empty strings for some fields).
 	if ( empty( $params['line_items'][0]['price_data']['product_data']['description'] ) ) {
 		unset( $params['line_items'][0]['price_data']['product_data']['description'] );

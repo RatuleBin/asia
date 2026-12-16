@@ -38,6 +38,9 @@ function carefirst_lms_sanitize_settings( $in ) {
 		}
 	}
 	$out['payment_mode'] = ( isset( $in['payment_mode'] ) && 'auto' === $in['payment_mode'] ) ? 'auto' : 'stripe';
+	$allowed_methods = array( 'card', 'cashapp', 'klarna', 'afterpay_clearpay', 'us_bank_account', 'ideal', 'bancontact', 'sepa_debit', 'paypal' );
+	$selected_methods = isset( $in['stripe_payment_methods'] ) ? (array) $in['stripe_payment_methods'] : array();
+	$out['stripe_payment_methods'] = array_values( array_intersect( $allowed_methods, array_map( 'sanitize_key', $selected_methods ) ) );
 	if ( ! empty( $in['clear_stripe'] ) ) {
 		$out['stripe_secret']         = '';
 		$out['stripe_webhook_secret'] = '';
@@ -86,6 +89,7 @@ function carefirst_lms_page_settings() {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'CareFirst Academy settings', 'carefirst-courses' ); ?></h1>
+		<p><?php esc_html_e( 'Student accounts use the restricted Student role and the front-end Student Dashboard. They are not website administrators or designers and cannot manage WordPress, courses, plugins, or site settings. Staff continue to use their separate WordPress staff accounts.', 'carefirst-courses' ); ?></p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'carefirst_lms' ); ?>
 			<h2><?php esc_html_e( 'Stripe', 'carefirst-courses' ); ?></h2>
@@ -132,6 +136,25 @@ function carefirst_lms_page_settings() {
 						</p>
 					</td>
 				</tr>
+				<tr>
+					<th><?php esc_html_e( 'Payment methods', 'carefirst-courses' ); ?></th>
+					<td>
+						<p><?php esc_html_e( 'Choose which Stripe payment methods to request at checkout. Leave all unchecked to use your Stripe Dashboard payment-method settings (recommended). Methods still depend on your Stripe account, currency, and customer location.', 'carefirst-courses' ); ?></p>
+						<?php
+						$method_labels = array(
+							'card' => __( 'Cards', 'carefirst-courses' ), 'cashapp' => __( 'Cash App Pay (US)', 'carefirst-courses' ),
+							'klarna' => __( 'Klarna (eligible markets)', 'carefirst-courses' ), 'afterpay_clearpay' => __( 'Afterpay / Clearpay (eligible markets)', 'carefirst-courses' ),
+							'us_bank_account' => __( 'US bank account', 'carefirst-courses' ), 'ideal' => __( 'iDEAL (Netherlands)', 'carefirst-courses' ),
+							'bancontact' => __( 'Bancontact (Belgium)', 'carefirst-courses' ), 'sepa_debit' => __( 'SEPA Direct Debit (eligible Europe)', 'carefirst-courses' ),
+							'paypal' => __( 'PayPal (if enabled for the Stripe account)', 'carefirst-courses' ),
+						);
+						$selected_methods = (array) carefirst_lms_option( 'stripe_payment_methods', array() );
+						foreach ( $method_labels as $method => $method_label ) : ?>
+							<label style="display:inline-block;margin:0 .8em .5em 0"><input type="checkbox" name="carefirst_lms_settings[stripe_payment_methods][]" value="<?php echo esc_attr( $method ); ?>" <?php checked( in_array( $method, $selected_methods, true ) ); ?>> <?php echo esc_html( $method_label ); ?></label>
+						<?php endforeach; ?>
+						<p class="description"><?php esc_html_e( 'Stripe can reject a method that is unavailable for your account or course currency. Test each selection in Stripe test mode before enabling live sales.', 'carefirst-courses' ); ?></p>
+					</td>
+				</tr>
 				<?php if ( $secret ) : ?>
 				<tr>
 					<th><?php esc_html_e( 'Disconnect', 'carefirst-courses' ); ?></th>
@@ -164,6 +187,7 @@ function carefirst_lms_page_settings() {
 					<td>
 						<label><input type="radio" name="carefirst_lms_settings[send_emails]" value="yes" <?php checked( carefirst_lms_option( 'send_emails', 'yes' ), 'yes' ); ?>> <?php esc_html_e( 'Send enrollment and password emails', 'carefirst-courses' ); ?></label><br>
 						<label><input type="radio" name="carefirst_lms_settings[send_emails]" value="no" <?php checked( carefirst_lms_option( 'send_emails', 'yes' ), 'no' ); ?>> <?php esc_html_e( 'Do not send', 'carefirst-courses' ); ?></label>
+						<p class="description"><?php esc_html_e( 'Controls student password-setup emails and enrollment/access confirmation emails. WordPress mail delivery must be working on your site.', 'carefirst-courses' ); ?></p>
 					</td>
 				</tr>
 				<tr>
@@ -172,6 +196,7 @@ function carefirst_lms_page_settings() {
 						<label><input type="radio" name="carefirst_lms_settings[notify_admin]" value="yes" <?php checked( carefirst_lms_option( 'notify_admin', 'yes' ), 'yes' ); ?>> <?php esc_html_e( 'Yes', 'carefirst-courses' ); ?></label>
 						<label style="margin-left:1em"><input type="radio" name="carefirst_lms_settings[notify_admin]" value="no" <?php checked( carefirst_lms_option( 'notify_admin', 'yes' ), 'no' ); ?>> <?php esc_html_e( 'No', 'carefirst-courses' ); ?></label>
 						<p><input type="email" name="carefirst_lms_settings[notify_email]" class="regular-text" value="<?php echo esc_attr( carefirst_lms_option( 'notify_email', '' ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>"></p>
+						<p class="description"><?php esc_html_e( 'Sends a site-owner notice after a real paid enrollment. Leave blank to use the WordPress Administration Email Address. Manual and demo enrollments do not trigger sales notices.', 'carefirst-courses' ); ?></p>
 					</td>
 				</tr>
 			</table>
