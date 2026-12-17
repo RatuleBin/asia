@@ -1,0 +1,183 @@
+<?php
+/** LakeCare theme recreated from the repository's current WordPress-rendered page files. */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+function lakecare_snapshot_pages() {
+	return array(
+		'home' => array( 'title' => 'LakeCare', 'classes' => array( 'home', 'wp-singular', 'page-template-default', 'page', 'page-id-251', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-251' ) ),
+		'about-us' => array( 'title' => 'About Us', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-1669', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-1669' ) ),
+		'booking-now' => array( 'title' => 'Booking Now', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-26', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-26' ) ),
+		'care-advocacy' => array( 'title' => 'Care Advocacy', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-239', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-239' ) ),
+		'care-community-youth' => array( 'title' => 'CARE Community Youth', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3216', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3216' ) ),
+		'care-faith-youth' => array( 'title' => 'CARE Faith Youth', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3188', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3188' ) ),
+		'care-media' => array( 'title' => 'CARE Media', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-4265', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-4265' ) ),
+		'care-next' => array( 'title' => 'Care Next', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-2276', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-2276' ) ),
+		'carefirst-academy' => array( 'title' => 'Carefirst Academy', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-2555', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-2555' ) ),
+		'contact-us' => array( 'title' => 'Contact Us', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-2597', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-2597' ) ),
+		'lake-care' => array( 'title' => 'Lake Care', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-742', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-742' ) ),
+		'partnership' => array( 'title' => 'Partnership', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-2809', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-2809' ) ),
+		'privacy-policy' => array( 'title' => 'Privacy Policy', 'classes' => array( 'privacy-policy', 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3' ) ),
+		'student-dashboard' => array( 'title' => 'My learning · LakeCare', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-4398', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'cfd-body-page', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13' ) ),
+		'student-login' => array( 'title' => 'Student Login', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-4544', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-4544' ) ),
+	);
+}
+
+function lakecare_snapshot_slug() {
+	if ( is_front_page() ) { return 'home'; }
+	$object = get_queried_object();
+	return ( $object instanceof WP_Post ) ? sanitize_title( $object->post_name ) : '';
+}
+
+function lakecare_snapshot_add_source_body_classes( $classes ) {
+	$slug = lakecare_snapshot_slug();
+	$pages = lakecare_snapshot_pages();
+	if ( isset( $pages[ $slug ]['classes'] ) ) {
+		$classes = array_merge( $classes, $pages[ $slug ]['classes'] );
+	}
+	return array_values( array_unique( $classes ) );
+}
+add_filter( 'body_class', 'lakecare_snapshot_add_source_body_classes', 20 );
+
+function lakecare_snapshot_document_title( $title ) {
+	$slug = lakecare_snapshot_slug();
+	$pages = lakecare_snapshot_pages();
+	if ( ! isset( $pages[ $slug ]['title'] ) ) { return $title; }
+	if ( 'home' === $slug ) { return 'LakeCare'; }
+	if ( 'student-dashboard' === $slug ) { return 'My learning · LakeCare'; }
+	return $pages[ $slug ]['title'] . ' – LakeCare';
+}
+add_filter( 'pre_get_document_title', 'lakecare_snapshot_document_title', 20 );
+
+function lakecare_snapshot_head_assets() {
+	$slug = lakecare_snapshot_slug();
+	$file = get_template_directory() . '/snapshots/' . $slug . '-head.html';
+	if ( ! isset( lakecare_snapshot_pages()[ $slug ] ) || ! is_readable( $file ) ) { return; }
+	$assets = file_get_contents( $file );
+	if ( false !== $assets ) {
+		echo str_replace( '{{LAKECARE_HOME}}', untrailingslashit( home_url( '/' ) ), $assets ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted source HTML extracted from this repository.
+	}
+}
+add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
+
+/** Reuse the current WordPress-registered page scripts where possible, so Elementor gets fresh dependencies. */
+function lakecare_snapshot_enqueue_scripts() {
+	$slug = lakecare_snapshot_slug();
+	$file = get_template_directory() . '/snapshots/scripts.json';
+	if ( ! isset( lakecare_snapshot_pages()[ $slug ] ) || ! is_readable( $file ) ) { return; }
+	$manifest = json_decode( file_get_contents( $file ), true );
+	if ( ! is_array( $manifest ) || empty( $manifest[ $slug ] ) ) { return; }
+	$scripts = wp_scripts();
+	foreach ( $manifest[ $slug ] as $source ) {
+		$source = str_replace( '{{LAKECARE_HOME}}', untrailingslashit( home_url( '/' ) ), $source );
+		$source_path = wp_parse_url( $source, PHP_URL_PATH );
+		$handle = '';
+		foreach ( $scripts->registered as $registered_handle => $registered_script ) {
+			$registered_path = wp_parse_url( $registered_script->src, PHP_URL_PATH );
+			if ( $registered_path && $source_path && $registered_path === $source_path ) {
+				$handle = $registered_handle;
+				break;
+			}
+		}
+		if ( $handle ) {
+			wp_enqueue_script( $handle );
+			continue;
+		}
+		$handle = 'lakecare_snapshot_' . substr( md5( $source ), 0, 12 );
+		wp_register_script( $handle, $source, array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		wp_enqueue_script( $handle );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_scripts', 99 );
+
+/** Replace a matching root DIV, including nested DIVs, with fresh shortcode output. */
+function lakecare_snapshot_replace_div( $html, $class, $replacement ) {
+	$tags = array();
+	if ( ! preg_match_all( '/<\/?div\b[^>]*>/i', $html, $tags, PREG_OFFSET_CAPTURE ) ) { return $html; }
+	$depth = 0;
+	$start = null;
+	foreach ( $tags[0] as $tag ) {
+		$token = $tag[0];
+		$offset = $tag[1];
+		$has_class = preg_match( '/class=["\']([^"\']*)["\']/i', $token, $class_match ) && in_array( $class, preg_split( '/\s+/', trim( $class_match[1] ) ), true );
+		if ( null === $start && ! preg_match( '/^<\/div/i', $token ) && $has_class ) {
+			$start = $offset;
+			$depth = 1;
+			continue;
+		}
+		if ( null === $start ) { continue; }
+		if ( preg_match( '/^<\/div/i', $token ) ) { --$depth; } elseif ( ! preg_match( '/\/>$/', $token ) ) { ++$depth; }
+		if ( 0 === $depth ) {
+			return substr( $html, 0, $start ) . $replacement . substr( $html, $offset + strlen( $token ) );
+		}
+	}
+	return $html;
+}
+
+function lakecare_snapshot_content( $slug ) {
+	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
+	if ( ! is_readable( $file ) ) { return ''; }
+	$html = file_get_contents( $file );
+	if ( false === $html ) { return ''; }
+	$html = str_replace( '{{LAKECARE_HOME}}', untrailingslashit( home_url( '/' ) ), $html );
+	if ( 'contact-us' === $slug && shortcode_exists( 'care_contact_form' ) ) {
+		$form = do_shortcode( '[care_contact_form]' );
+		$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
+	}
+	if ( 'booking-now' === $slug && shortcode_exists( 'session_booking' ) ) {
+		$booking = do_shortcode( '[session_booking]' );
+		$html = preg_replace_callback( '~<div\b[^>]*class="[^"]*\bssb-app\b[^"]*"[^>]*></div>~i', static function () use ( $booking ) { return $booking; }, $html, 1 );
+	}
+	if ( 'student-dashboard' === $slug && shortcode_exists( 'carefirst_dashboard' ) ) {
+		$dashboard = do_shortcode( '[carefirst_dashboard]' );
+		$html = preg_replace_callback( '~<div\b(?=[^>]*id="cfd-app")[^>]*>\s*</div>~i', static function () use ( $dashboard ) { return $dashboard; }, $html, 1 );
+	}
+	if ( 'carefirst-academy' === $slug && shortcode_exists( 'carefirst_courses' ) ) {
+		$html = lakecare_snapshot_replace_div( $html, 'cfl-wrap', do_shortcode( '[carefirst_courses]' ) );
+	}
+	// The plugin adds its own live enrollment root via wp_footer.
+	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
+	return $html;
+}
+
+function lakecare_snapshot_template( $template ) {
+	$slug = lakecare_snapshot_slug();
+	if ( isset( lakecare_snapshot_pages()[ $slug ] ) && is_readable( get_template_directory() . '/snapshots/' . $slug . '.html' ) ) {
+		return get_template_directory() . '/page-snapshot.php';
+	}
+	return $template;
+}
+add_filter( 'template_include', 'lakecare_snapshot_template', 99 );
+
+/** Create missing WordPress page records so the imported snapshot routes work on a fresh site. */
+function lakecare_snapshot_provision_pages() {
+	$pages = lakecare_snapshot_pages();
+	foreach ( $pages as $slug => $page ) {
+		if ( 'home' === $slug ) { $existing = get_page_by_path( 'home', OBJECT, 'page' ); }
+		else { $existing = get_page_by_path( $slug, OBJECT, 'page' ); }
+		if ( $existing ) {
+			$id = (int) $existing->ID;
+		} else {
+			$id = wp_insert_post( array(
+				'post_type' => 'page',
+				'post_status' => 'publish',
+				'post_title' => $page['title'],
+				'post_name' => $slug,
+				'post_content' => '',
+			), true );
+			if ( is_wp_error( $id ) ) { continue; }
+		}
+		if ( 'home' === $slug && ! get_option( 'page_on_front' ) ) {
+			update_option( 'show_on_front', 'page' );
+			update_option( 'page_on_front', (int) $id );
+		}
+	}
+	flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'lakecare_snapshot_provision_pages' );
+
+function lakecare_snapshot_theme_setup() {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+}
+add_action( 'after_setup_theme', 'lakecare_snapshot_theme_setup' );
