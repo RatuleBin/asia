@@ -1,4 +1,6 @@
 /* Inline CSS extracted from snapshots/home*.html. */
+/* Snapshot content must remain visible even if Elementor's entrance-animation JS is unavailable. */
+body.home .elementor-invisible { visibility: visible !important; }
 :root {
 				--wpforms-field-border-radius: 3px;
 --wpforms-field-border-style: solid;
