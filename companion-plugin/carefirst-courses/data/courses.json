@@ -1,0 +1,292 @@
+[
+  {
+    "slug": "faith-spiritual-growth",
+    "title": "Faith & Spiritual Growth",
+    "shortTitle": "Faith & Spiritual Growth",
+    "instructor": "CareFirst Academy Team",
+    "description": "Grow deeper in your faith with a guided journey through the heart and the freedom found in Christ.",
+    "image": "faith-spiritual-growth.jpg",
+    "eyebrow": "Start here",
+    "price": 39,
+    "modules": [
+      {
+        "id": "lessons",
+        "title": "Lessons",
+        "description": "",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "The Hidden Heart",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-2",
+            "title": "The Open Heart",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-3",
+            "title": "The Clean Heart",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-4",
+            "title": "CARE Law 101: The Law of Legalism",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-5",
+            "title": "CARE Law 102: Living Free in Christ",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "personal-development",
+    "title": "Personal Development",
+    "shortTitle": "Personal Development",
+    "instructor": "CareFirst Academy Team",
+    "description": "Discover the purpose you were made for and build a clear plan to start living it.",
+    "image": "personal-development.jpg",
+    "eyebrow": "",
+    "price": 39,
+    "modules": [
+      {
+        "id": "lessons",
+        "title": "Lessons",
+        "description": "",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Born To",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "professional-development",
+    "title": "Professional Development",
+    "shortTitle": "Professional Development",
+    "instructor": "CareFirst Academy Team",
+    "description": "Everything you need to find, win and keep the job: from career readiness to interviews and growing in your role.",
+    "image": "professional-development.jpg",
+    "eyebrow": "",
+    "price": 49,
+    "modules": [
+      {
+        "id": "lessons",
+        "title": "Lessons",
+        "description": "",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Foundational Career Readiness",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-2",
+            "title": "Unique You",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-3",
+            "title": "The Calling Card",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-4",
+            "title": "Marketing U",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-5",
+            "title": "Interview: The Value Fit",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          },
+          {
+            "id": "lesson-6",
+            "title": "Keep the Job",
+            "type": "video",
+            "meta": "",
+            "minutes": 15,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [],
+            "quiz": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "the-matter-at-hand-beyond-performance",
+    "title": "The Matter at Hand",
+    "shortTitle": "The Matter at Hand",
+    "instructor": "CareFirst Academy Team",
+    "description": "DEMO CONTENT — Temporary sample material for testing complimentary enrollment, account creation, course access, and lesson progress. This is not the approved CARE curriculum. Replace this description and lessons with client-approved material before public launch.",
+    "image": "faith-spiritual-growth.jpg",
+    "eyebrow": "DEMO — Replace with approved content",
+    "price": 0,
+    "complimentary": true,
+    "demo_course": true,
+    "modules": [
+      {
+        "id": "demo-orientation",
+        "title": "Sample course orientation",
+        "description": "Temporary module for verifying the complimentary enrollment pathway.",
+        "lessons": [
+          {
+            "id": "demo-welcome",
+            "title": "Welcome — demo content",
+            "type": "document",
+            "meta": "Temporary sample lesson",
+            "minutes": 3,
+            "kind": "lesson",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [
+              {
+                "title": "What this sample is for",
+                "paragraphs": [
+                  "This temporary lesson lets the team verify that complimentary enrollment creates or recognizes a student account, grants course access, opens the student dashboard, and saves lesson progress.",
+                  "This is demonstration copy only. It is not CARE teaching, counseling, or spiritual-care guidance. Replace it with client-approved course material before public launch."
+                ],
+                "points": [
+                  "Test guest account creation and the welcome/password setup email.",
+                  "Confirm the student lands in the dashboard with this course available.",
+                  "Open this lesson and confirm progress is saved."
+                ]
+              }
+            ],
+            "quiz": []
+          },
+          {
+            "id": "demo-check",
+            "title": "Sample completion check",
+            "type": "document",
+            "meta": "One-question test",
+            "minutes": 1,
+            "kind": "check",
+            "videoUrl": "",
+            "fileUrl": "",
+            "allowDownload": false,
+            "sections": [
+              {
+                "title": "Test the knowledge-check interaction",
+                "paragraphs": [
+                  "Answer the sample question to verify the course interaction."
+                ],
+                "points": []
+              }
+            ],
+            "quiz": [
+              {
+                "question": "What is this temporary course designed to test?",
+                "answers": [
+                  "The complimentary enrollment and course access flow",
+                  "A real CARE curriculum"
+                ],
+                "correct": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
