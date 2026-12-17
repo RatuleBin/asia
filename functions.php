@@ -62,12 +62,27 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 	return str_replace( '{{LAKECARE_HOME}}', $home, $content );
 }
 
+/** Remove snapshot style blocks after their CSS has been collected into per-page theme assets. */
+function lakecare_snapshot_remove_style_blocks( $html ) {
+	return preg_replace( '~<style\\b[^>]*>.*?</style\\s*>~is', '', $html );
+}
+
+function lakecare_snapshot_enqueue_inline_css() {
+	$slug = lakecare_snapshot_slug();
+	$css = get_template_directory() . '/assets/css/snapshots/' . $slug . '.css';
+	if ( isset( lakecare_snapshot_pages()[ $slug ] ) && is_readable( $css ) ) {
+		wp_enqueue_style( 'lakecare-snapshot-inline-' . $slug, get_template_directory_uri() . '/assets/css/snapshots/' . $slug . '.css', array(), filemtime( $css ) );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_inline_css', 5 );
+
 function lakecare_snapshot_head_assets() {
 	$slug = lakecare_snapshot_slug();
 	$file = get_template_directory() . '/snapshots/' . $slug . '-head.html';
 	if ( ! isset( lakecare_snapshot_pages()[ $slug ] ) || ! is_readable( $file ) ) { return; }
 	$assets = file_get_contents( $file );
 	if ( false !== $assets ) {
+		$assets = lakecare_snapshot_remove_style_blocks( $assets );
 		echo lakecare_snapshot_rewrite_urls( $assets ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted source HTML extracted from this repository.
 	}
 }
@@ -132,6 +147,7 @@ function lakecare_snapshot_content( $slug ) {
 	if ( ! is_readable( $file ) ) { return ''; }
 	$html = file_get_contents( $file );
 	if ( false === $html ) { return ''; }
+	$html = lakecare_snapshot_remove_style_blocks( $html );
 	$html = lakecare_snapshot_rewrite_urls( $html );
 	if ( 'contact-us' === $slug && shortcode_exists( 'care_contact_form' ) ) {
 		$form = do_shortcode( '[care_contact_form]' );

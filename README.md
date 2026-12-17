@@ -1,6 +1,6 @@
 # LakeCare Fresh WordPress Theme
 
-This standalone theme was assembled from the latest rendered page files tracked on the repository's `main` branch. It preserves the captured page markup and the exact stylesheet fragments and stylesheet links from those files. It does not redesign or rewrite the captured page copy.
+This standalone theme was assembled from the latest rendered page files tracked on the repository's `main` branch. It preserves the captured page markup and copy. CSS contained in each page's snapshot `<style>` blocks is extracted into a page-specific stylesheet under `assets/css/snapshots/` and enqueued only for that page. External stylesheet links remain as captured.
 
 ## Install
 1. Use the provided `lakecare-theme.zip` package, or package the repository-root theme files into a theme ZIP.
