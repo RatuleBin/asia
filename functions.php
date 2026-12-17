@@ -233,46 +233,6 @@ function lakecare_snapshot_provision_pages() {
 }
 add_action( 'after_switch_theme', 'lakecare_snapshot_provision_pages' );
 
-/** Flush WordPress caches and supported page-cache plugin caches after theme changes. */
-function lakecare_snapshot_clear_caches() {
-	if ( function_exists( 'wp_cache_flush' ) ) {
-		wp_cache_flush();
-	}
-	// Remove only expired transients; do not delete arbitrary plugin/application data.
-	if ( function_exists( 'delete_expired_transients' ) ) {
-		delete_expired_transients( true );
-	}
-
-	// Call each cache plugin only when its public API is available (i.e. it is loaded).
-	if ( defined( 'LSCWP_V' ) ) {
-		do_action( 'litespeed_purge_all' );
-	}
-	if ( function_exists( 'rocket_clean_domain' ) ) {
-		rocket_clean_domain();
-	}
-	if ( function_exists( 'w3tc_flush_all' ) ) {
-		w3tc_flush_all();
-	}
-	if ( function_exists( 'wp_cache_clear_cache' ) ) {
-		wp_cache_clear_cache();
-	}
-	if ( class_exists( 'autoptimizeCache' ) && is_callable( array( 'autoptimizeCache', 'clearall' ) ) ) {
-		autoptimizeCache::clearall();
-	}
-}
-add_action( 'after_switch_theme', 'lakecare_snapshot_clear_caches', 20 );
-
-/** Also clear caches when this active theme (or its parent theme) is upgraded. */
-function lakecare_snapshot_clear_caches_after_theme_update( $upgrader, $hook_extra ) {
-	if ( empty( $hook_extra['type'] ) || 'theme' !== $hook_extra['type'] || empty( $hook_extra['themes'] ) ) {
-		return;
-	}
-	$updated_themes = (array) $hook_extra['themes'];
-	if ( in_array( get_stylesheet(), $updated_themes, true ) || in_array( get_template(), $updated_themes, true ) ) {
-		lakecare_snapshot_clear_caches();
-	}
-}
-add_action( 'upgrader_process_complete', 'lakecare_snapshot_clear_caches_after_theme_update', 10, 2 );
 
 function lakecare_snapshot_theme_setup() {
 	add_theme_support( 'title-tag' );
