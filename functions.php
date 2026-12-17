@@ -56,10 +56,37 @@ function lakecare_snapshot_asset_origin() {
 function lakecare_snapshot_rewrite_urls( $content ) {
 	$home = untrailingslashit( home_url( '/' ) );
 	$assets = lakecare_snapshot_asset_origin();
-	// The repository exports were rendered on the Hostinger source site. Keep its uploaded
-	// Elementor/plugin asset URLs; those generated files are not tracked in this repository.
+	$theme_uri = get_template_directory_uri();
+	// Keep the Elementskit glyph font available locally with the theme's bundled CSS.
+	$content = str_replace(
+		'{{LAKECARE_HOME}}/wp-content/plugins/elementskit-lite/modules/elementskit-icon-pack/assets/css/ekiticons.css?ver=4.1.0',
+		$theme_uri . '/assets/css/vendor/elementskit/css/ekiticons.css',
+		$content
+	);
+	// Serve captured media from the theme when a bundled copy exists. Plugin CSS and other
+	// runtime assets remain on the source asset origin because companion plugins provide them.
+	$content = preg_replace_callback(
+		'~(?:\{\{LAKECARE_HOME\}\}|https?://olive-koala-859332\.hostingersite\.com)/wp-content/uploads/(\d{4}/\d{2}/[^?"\'<>\s,]+)~i',
+		static function ( $match ) use ( $theme_uri ) {
+			$relative = $match[1];
+			$local = get_template_directory() . '/assets/images/uploads/' . $relative;
+			return is_file( $local ) ? $theme_uri . '/assets/images/uploads/' . $relative : $match[0];
+		},
+		$content
+	);
 	$content = str_replace( '{{LAKECARE_HOME}}/wp-content/', $assets . '/wp-content/', $content );
 	return str_replace( '{{LAKECARE_HOME}}', $home, $content );
+}
+
+/** Use the bundled full-size image for responsive markup if only that captured variant is packaged. */
+function lakecare_snapshot_localize_img_srcset( $html ) {
+	return preg_replace_callback( '~<img\\b[^>]*>~i', static function ( $match ) {
+		$tag = $match[0];
+		if ( preg_match( '~\\bsrc=["\\']([^"\\']*?/assets/images/uploads/[^"\\']+)["\\']~i', $tag ) ) {
+			$tag = preg_replace( '~\\s+srcset=["\\'][^"\\']*["\\']~i', '', $tag );
+		}
+		return $tag;
+	}, $html );
 }
 
 /** Remove snapshot style blocks after their CSS has been collected into per-page theme assets. */
@@ -149,6 +176,7 @@ function lakecare_snapshot_content( $slug ) {
 	if ( false === $html ) { return ''; }
 	$html = lakecare_snapshot_remove_style_blocks( $html );
 	$html = lakecare_snapshot_rewrite_urls( $html );
+	$html = lakecare_snapshot_localize_img_srcset( $html );
 	if ( 'contact-us' === $slug && shortcode_exists( 'care_contact_form' ) ) {
 		$form = do_shortcode( '[care_contact_form]' );
 		$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
@@ -204,6 +232,47 @@ function lakecare_snapshot_provision_pages() {
 	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'lakecare_snapshot_provision_pages' );
+
+/** Flush WordPress caches and supported page-cache plugin caches after theme changes. */
+function lakecare_snapshot_clear_caches() {
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		wp_cache_flush();
+	}
+	// Remove only expired transients; do not delete arbitrary plugin/application data.
+	if ( function_exists( 'delete_expired_transients' ) ) {
+		delete_expired_transients( true );
+	}
+
+	// Call each cache plugin only when its public API is available (i.e. it is loaded).
+	if ( defined( 'LSCWP_V' ) ) {
+		do_action( 'litespeed_purge_all' );
+	}
+	if ( function_exists( 'rocket_clean_domain' ) ) {
+		rocket_clean_domain();
+	}
+	if ( function_exists( 'w3tc_flush_all' ) ) {
+		w3tc_flush_all();
+	}
+	if ( function_exists( 'wp_cache_clear_cache' ) ) {
+		wp_cache_clear_cache();
+	}
+	if ( class_exists( 'autoptimizeCache' ) && is_callable( array( 'autoptimizeCache', 'clearall' ) ) ) {
+		autoptimizeCache::clearall();
+	}
+}
+add_action( 'after_switch_theme', 'lakecare_snapshot_clear_caches', 20 );
+
+/** Also clear caches when this active theme (or its parent theme) is upgraded. */
+function lakecare_snapshot_clear_caches_after_theme_update( $upgrader, $hook_extra ) {
+	if ( empty( $hook_extra['type'] ) || 'theme' !== $hook_extra['type'] || empty( $hook_extra['themes'] ) ) {
+		return;
+	}
+	$updated_themes = (array) $hook_extra['themes'];
+	if ( in_array( get_stylesheet(), $updated_themes, true ) || in_array( get_template(), $updated_themes, true ) ) {
+		lakecare_snapshot_clear_caches();
+	}
+}
+add_action( 'upgrader_process_complete', 'lakecare_snapshot_clear_caches_after_theme_update', 10, 2 );
 
 function lakecare_snapshot_theme_setup() {
 	add_theme_support( 'title-tag' );
