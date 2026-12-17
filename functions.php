@@ -80,10 +80,10 @@ function lakecare_snapshot_rewrite_urls( $content ) {
 
 /** Use the bundled full-size image for responsive markup if only that captured variant is packaged. */
 function lakecare_snapshot_localize_img_srcset( $html ) {
-	return preg_replace_callback( '~<img\\b[^>]*>~i', static function ( $match ) {
+	return preg_replace_callback( '~<img\b[^>]*>~i', static function ( $match ) {
 		$tag = $match[0];
-		if ( preg_match( '~\\bsrc=["\\']([^"\\']*?/assets/images/uploads/[^"\\']+)["\\']~i', $tag ) ) {
-			$tag = preg_replace( '~\\s+srcset=["\\'][^"\\']*["\\']~i', '', $tag );
+		if ( preg_match( '~\bsrc=["\x27]([^"\x27]*?/assets/images/uploads/[^"\x27]+)["\x27]~i', $tag ) ) {
+			$tag = preg_replace( '~\s+srcset=["\x27][^"\x27]*["\x27]~i', '', $tag );
 		}
 		return $tag;
 	}, $html );
@@ -91,7 +91,7 @@ function lakecare_snapshot_localize_img_srcset( $html ) {
 
 /** Remove snapshot style blocks after their CSS has been collected into per-page theme assets. */
 function lakecare_snapshot_remove_style_blocks( $html ) {
-	return preg_replace( '~<style\\b[^>]*>.*?</style\\s*>~is', '', $html );
+	return preg_replace( '~<style\b[^>]*>.*?</style\s*>~is', '', $html );
 }
 
 function lakecare_snapshot_enqueue_inline_css() {
