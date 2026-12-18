@@ -5,6 +5,7 @@
 	document.querySelectorAll('form[data-lakecare-form]').forEach(function (form) {
 		form.addEventListener('submit', function (event) {
 			event.preventDefault();
+			if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
 			var button = form.querySelector('[type="submit"]');
 			var status = form.querySelector('[role="status"]');
 			if (!status) {

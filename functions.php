@@ -316,7 +316,7 @@ function lakecare_forms_catalog() {
 	return array(
 		'care-media' => array( 'label' => 'CARE Media inquiry', 'page' => 'CARE Media', 'owner' => 'theme', 'form_id' => 'cmInquiryForm' ),
 		'partnership' => array( 'label' => 'Partnership inquiry', 'page' => 'Partnership', 'owner' => 'theme', 'form_id' => 'lcPartnerForm' ),
-		'contact-us' => array( 'label' => 'Contact inquiry', 'page' => 'Contact Us', 'owner' => 'LakeCare Forms plugin', 'form_id' => 'careCustomContactForm' ),
+		'contact-us' => array( 'label' => 'Contact inquiry (plugin + fallback)', 'page' => 'Contact Us', 'owner' => 'LakeCare Forms plugin (native) / theme fallback', 'form_id' => 'careCustomContactForm', 'theme_fallback' => true ),
 		'booking-now' => array( 'label' => 'Session booking', 'page' => 'Booking Now', 'owner' => 'Session Booking plugin', 'form_id' => '' ),
 		'carefirst-academy' => array( 'label' => 'Course/enrollment forms', 'page' => 'Carefirst Academy', 'owner' => 'CareFirst Academy plugin', 'form_id' => '' ),
 		'student-dashboard' => array( 'label' => 'Student dashboard forms', 'page' => 'Student Dashboard', 'owner' => 'CareFirst Academy plugin', 'form_id' => '' ),
@@ -331,7 +331,7 @@ function lakecare_forms_get_settings() {
 	return array(
 		'recipient' => isset( $settings['recipient'] ) ? sanitize_email( $settings['recipient'] ) : sanitize_email( get_option( 'admin_email' ) ),
 		'success_message' => isset( $settings['success_message'] ) ? sanitize_text_field( $settings['success_message'] ) : 'Thank you. Your inquiry has been received.',
-		'enabled' => array_merge( array( 'care-media' => 1, 'partnership' => 1 ), $enabled ),
+		'enabled' => array_merge( array( 'care-media' => 1, 'partnership' => 1, 'contact-us' => 1 ), $enabled ),
 	);
 }
 
@@ -370,7 +370,7 @@ function lakecare_forms_sanitize_settings( $input ) {
 	$requested_enabled = isset( $input['enabled'] ) && is_array( $input['enabled'] ) ? $input['enabled'] : array();
 	$enabled = array();
 	foreach ( $catalog as $key => $form ) {
-		if ( 'theme' === $form['owner'] ) { $enabled[ $key ] = ! empty( $requested_enabled[ $key ] ) ? 1 : 0; }
+		if ( 'theme' === $form['owner'] || ! empty( $form['theme_fallback'] ) ) { $enabled[ $key ] = ! empty( $requested_enabled[ $key ] ) ? 1 : 0; }
 	}
 	$recipient = isset( $input['recipient'] ) && is_string( $input['recipient'] ) ? sanitize_email( $input['recipient'] ) : '';
 	$message = isset( $input['success_message'] ) && is_string( $input['success_message'] ) ? sanitize_text_field( $input['success_message'] ) : '';
@@ -387,7 +387,7 @@ function lakecare_forms_settings_page() {
 	$catalog = lakecare_forms_catalog();
 	?>
 	<div class="wrap"><h1>LakeCare Forms</h1>
-	<p>Manage theme-owned inquiry forms here. Booking, course, contact-plugin, and login forms are listed for reference and remain managed by their own plugin or WordPress.</p>
+	<p>Manage theme-owned inquiries and the Contact Us fallback here. Provider-native booking/course forms remain with their plugins; student login and reset credentials remain exclusively with WordPress authentication.</p>
 	<form method="post" action="options.php">
 		<?php settings_fields( 'lakecare_forms_group' ); ?>
 		<table class="form-table" role="presentation">
@@ -395,7 +395,7 @@ function lakecare_forms_settings_page() {
 			<tr><th scope="row"><label for="lakecare-forms-success">Success message</label></th><td><input id="lakecare-forms-success" class="regular-text" type="text" name="lakecare_forms_settings[success_message]" value="<?php echo esc_attr( $settings['success_message'] ); ?>"></td></tr>
 		</table>
 		<h2>Forms across the site</h2><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Enabled / settings</th></tr></thead><tbody>
-		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'theme' === $form['owner'] ) : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> Enabled</label><?php else : ?>Configure in the listed provider; submissions are not copied to the theme inbox.<?php endif; ?></td></tr><?php endforeach; ?>
+		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'theme' === $form['owner'] || ! empty( $form['theme_fallback'] ) ) : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> <?php echo ! empty( $form['theme_fallback'] ) ? 'Fallback enabled' : 'Enabled'; ?></label><?php else : ?>Provider-managed; inbox adapter not available.<?php endif; ?></td></tr><?php endforeach; ?>
 		</tbody></table>
 		<?php submit_button( 'Save form settings' ); ?>
 	</form><p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=lakecare-forms-inbox' ) ); ?>">Open submission inbox</a></p></div>
@@ -417,8 +417,8 @@ function lakecare_forms_inbox_page() {
 	}
 	$entries = get_posts( array( 'post_type' => 'lakecare_form_entry', 'post_status' => 'private', 'numberposts' => 100, 'orderby' => 'date', 'order' => 'DESC' ) );
 	?>
-	<div class="wrap"><h1>LakeCare Form Inbox</h1><p>Only the theme-owned CARE Media and Partnership inquiry forms are stored here. Plugin forms and login credentials remain outside this inbox.</p><table class="widefat striped"><thead><tr><th>Received</th><th>Form</th><th>Submission</th><th></th></tr></thead><tbody>
-	<?php if ( ! $entries ) : ?><tr><td colspan="4">No submissions yet.</td></tr><?php else : foreach ( $entries as $entry ) : $data = get_post_meta( $entry->ID, '_lakecare_form_data', true ); $data = is_array( $data ) ? $data : array(); $form = isset( $data['_form_label'] ) ? $data['_form_label'] : 'Inquiry'; $name = isset( $data['name'] ) ? $data['name'] : ( isset( $data['contact_name'] ) ? $data['contact_name'] : ( isset( $data['organization_name'] ) ? $data['organization_name'] : '' ) ); ?>
+	<div class="wrap"><h1>LakeCare Form Inbox</h1><p>CARE Media, Partnership, and the Contact Us fallback are stored here. Provider-native bookings and course actions remain with their plugins; student login/reset data is never copied here.</p><table class="widefat striped"><thead><tr><th>Received</th><th>Form</th><th>Submission</th><th></th></tr></thead><tbody>
+	<?php if ( ! $entries ) : ?><tr><td colspan="4">No submissions yet.</td></tr><?php else : foreach ( $entries as $entry ) : $data = get_post_meta( $entry->ID, '_lakecare_form_data', true ); $data = is_array( $data ) ? $data : array(); $form = isset( $data['_form_label'] ) ? $data['_form_label'] : 'Inquiry'; $name = isset( $data['name'] ) ? $data['name'] : ( isset( $data['full_name'] ) ? $data['full_name'] : ( isset( $data['contact_name'] ) ? $data['contact_name'] : ( isset( $data['organization_name'] ) ? $data['organization_name'] : '' ) ) ); ?>
 	<tr><td><?php echo esc_html( get_the_date( 'Y-m-d H:i', $entry ) ); ?></td><td><?php echo esc_html( $form ); ?></td><td><?php echo esc_html( $name ); ?></td><td><a href="<?php echo esc_url( admin_url( 'options-general.php?page=lakecare-forms-inbox&view=' . $entry->ID ) ); ?>">View</a> | <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_delete_entry&entry=' . $entry->ID ), 'lakecare_delete_entry_' . $entry->ID ) ); ?>" onclick="return confirm('Delete this submission?');">Delete</a></td></tr>
 	<?php endforeach; endif; ?></tbody></table></div>
 	<?php
@@ -439,20 +439,20 @@ function lakecare_forms_ajax_submit() {
 	if ( ! check_ajax_referer( 'lakecare_form_submit', 'nonce', false ) ) { wp_send_json_error( array( 'message' => 'The form security token expired. Refresh the page and try again.' ), 403 ); }
 	$key = isset( $_POST['form_key'] ) ? sanitize_key( wp_unslash( $_POST['form_key'] ) ) : '';
 	$catalog = lakecare_forms_catalog();
-	if ( ! isset( $catalog[ $key ] ) || 'theme' !== $catalog[ $key ]['owner'] || ! lakecare_forms_is_enabled( $key ) ) { wp_send_json_error( array( 'message' => 'This form is currently unavailable.' ), 403 ); }
+	if ( ! isset( $catalog[ $key ] ) || ( 'theme' !== $catalog[ $key ]['owner'] && empty( $catalog[ $key ]['theme_fallback'] ) ) || ! lakecare_forms_is_enabled( $key ) ) { wp_send_json_error( array( 'message' => 'This form is currently unavailable.' ), 403 ); }
 	if ( ! empty( $_POST['website_hp'] ) ) { wp_send_json_success( array( 'message' => 'Thank you. Your inquiry has been received.' ) ); }
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 	$rate_key = 'lc_form_rate_' . substr( wp_hash( $ip . '|' . $key ), 0, 24 );
 	if ( get_transient( $rate_key ) ) { wp_send_json_error( array( 'message' => 'Please wait a moment before sending another inquiry.' ), 429 ); }
-	$allowed = 'care-media' === $key ? array( 'name', 'email', 'category', 'message' ) : array( 'organization_name', 'contact_name', 'contact_email', 'partnership_track', 'program_interest', 'participant_count', 'implementation_timeline', 'partnership_goals' );
+	$allowed = 'care-media' === $key ? array( 'name', 'email', 'category', 'message' ) : ( 'contact-us' === $key ? array( 'full_name', 'organization_name', 'email_address', 'phone_number', 'inquiry_type', 'message' ) : array( 'organization_name', 'contact_name', 'contact_email', 'partnership_track', 'program_interest', 'participant_count', 'implementation_timeline', 'partnership_goals' ) );
 	$data = array();
 	foreach ( $allowed as $field ) {
 		if ( ! isset( $_POST[ $field ] ) || is_array( $_POST[ $field ] ) ) { $data[ $field ] = ''; continue; }
 		$value = wp_unslash( $_POST[ $field ] );
 		$data[ $field ] = in_array( $field, array( 'message', 'partnership_goals' ), true ) ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
 	}
-	$email_key = 'care-media' === $key ? 'email' : 'contact_email';
-	$required = 'care-media' === $key ? array( 'name', 'email', 'message' ) : array( 'organization_name', 'contact_name', 'contact_email', 'program_interest', 'partnership_goals' );
+	$email_key = 'care-media' === $key ? 'email' : ( 'contact-us' === $key ? 'email_address' : 'contact_email' );
+	$required = 'care-media' === $key ? array( 'name', 'email', 'message' ) : ( 'contact-us' === $key ? array( 'full_name', 'email_address', 'inquiry_type', 'message' ) : array( 'organization_name', 'contact_name', 'contact_email', 'program_interest', 'partnership_goals' ) );
 	foreach ( $required as $field ) { if ( '' === trim( $data[ $field ] ) ) { wp_send_json_error( array( 'message' => 'Please complete all required fields.' ), 400 ); } }
 	if ( ! is_email( $data[ $email_key ] ) ) { wp_send_json_error( array( 'message' => 'Please enter a valid email address.' ), 400 ); }
 	set_transient( $rate_key, 1, MINUTE_IN_SECONDS );
@@ -470,7 +470,7 @@ add_action( 'wp_ajax_nopriv_lakecare_form_submit', 'lakecare_forms_ajax_submit' 
 
 function lakecare_forms_enqueue_frontend() {
 	$slug = lakecare_snapshot_slug();
-	$key = 'care-media' === $slug ? 'care-media' : ( 'partnership' === $slug ? 'partnership' : '' );
+	$key = 'care-media' === $slug ? 'care-media' : ( 'partnership' === $slug ? 'partnership' : ( 'contact-us' === $slug ? 'contact-us' : '' ) );
 	if ( ! $key ) { return; }
 	$file = get_template_directory() . '/assets/js/lakecare-form-submit.js';
 	if ( ! is_readable( $file ) ) { return; }
@@ -485,17 +485,17 @@ function lakecare_forms_enqueue_frontend() {
 add_action( 'wp_enqueue_scripts', 'lakecare_forms_enqueue_frontend', 110 );
 
 function lakecare_forms_integrate_snapshot_markup( $html, $slug ) {
-	$key = 'care-media' === $slug ? 'care-media' : ( 'partnership' === $slug ? 'partnership' : '' );
+	$key = 'care-media' === $slug ? 'care-media' : ( 'partnership' === $slug ? 'partnership' : ( 'contact-us' === $slug ? 'contact-us' : '' ) );
 	if ( ! $key ) { return $html; }
 	$catalog = lakecare_forms_catalog();
 	$form_id = $catalog[ $key ]['form_id'];
-	$form_pattern = '~<form\\b(?=[^>]*\\bid="' . preg_quote( $form_id, '~' ) . '")[^>]*>.*?</form>~is';
+	$form_pattern = '~<form\b(?=[^>]*\bid="' . preg_quote( $form_id, '~' ) . '")[^>]*>.*?</form>~is';
 	if ( ! lakecare_forms_is_enabled( $key ) ) {
 		return preg_replace( $form_pattern, '<div class="lakecare-form-disabled" role="status">This form is temporarily unavailable.</div>', $html, 1 );
 	}
 	return preg_replace_callback( $form_pattern, static function ( $match ) use ( $key ) {
-		$form = preg_replace( '/\\s+onsubmit="[^"]*"/i', '', $match[0] );
-		$form = preg_replace( '/<form\\b/i', '<form data-lakecare-form="' . esc_attr( $key ) . '"', $form, 1 );
+		$form = preg_replace( '/\s+onsubmit="[^"]*"/i', '', $match[0] );
+		$form = preg_replace( '/<form\b/i', '<form data-lakecare-form="' . esc_attr( $key ) . '"', $form, 1 );
 		$trap = '<div class="lakecare-hp" aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave this field empty<input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>';
 		return preg_replace( '~</form>~i', $trap . '</form>', $form, 1 );
 	}, $html, 1 );
