@@ -3,7 +3,11 @@
 
 	function mountHomeHero() {
 		var widget = document.querySelector('.elementor-251 .elementor-element-4a7c74d');
-		if (!widget || widget.dataset.lakecareSingleHero === 'ready') return;
+		if (!widget) return;
+		if (widget.dataset.lakecareSingleHero === 'ready') {
+			if (typeof widget.lakecareHeroRefresh === 'function') widget.lakecareHeroRefresh();
+			return;
+		}
 		var carousel = widget.querySelector('.e-n-carousel');
 		var wrapper = carousel && carousel.querySelector('.swiper-wrapper');
 		var slides = wrapper ? Array.prototype.filter.call(wrapper.children, function (child) {
@@ -47,6 +51,30 @@
 			});
 			slides[index].removeAttribute('aria-hidden');
 			slides[index].inert = false;
+		}
+
+		widget.lakecareHeroRefresh = function () { showSlide(index, false); };
+		function layoutWasOverridden() {
+			var expected = 'translate3d(-' + (index * 100) + '%, 0, 0)';
+			return wrapper.style.getPropertyValue('transform') !== expected ||
+				wrapper.style.getPropertyPriority('transform') !== 'important' ||
+				slides.some(function (slide) {
+					return slide.style.getPropertyValue('display') !== 'block' ||
+						slide.style.getPropertyPriority('display') !== 'important';
+				});
+		}
+		if (window.MutationObserver) {
+			var refreshQueued = false;
+			var observer = new MutationObserver(function () {
+				if (!layoutWasOverridden() || refreshQueued) return;
+				refreshQueued = true;
+				window.requestAnimationFrame(function () {
+					refreshQueued = false;
+					showSlide(index, false);
+				});
+			});
+			observer.observe(wrapper, { attributes: true, attributeFilter: ['style'] });
+			slides.forEach(function (slide) { observer.observe(slide, { attributes: true, attributeFilter: ['style'] }); });
 		}
 
 		function restart() {
