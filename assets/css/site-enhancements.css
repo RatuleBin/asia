@@ -166,6 +166,77 @@ textarea:focus-visible {
 	outline-color: var(--lakecare-color-accent);
 }
 
+/* CareFirst Academy course catalog layout safeguards for the live plugin-rendered cards. */
+.elementor-2555 .elementor-element-b015c37,
+.elementor-2555 .elementor-element-b015c37 > .elementor-widget-container,
+.elementor-2555 .cfl-wrap {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.elementor-2555 .cfl-wrap {
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.elementor-2555 .cfl-grid {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	align-items: stretch;
+	gap: clamp(18px, 2.4vw, 32px) !important;
+}
+
+.elementor-2555 .cfl-card {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+	height: 100%;
+}
+
+.elementor-2555 .cfl-card-img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.elementor-2555 .cfl-card-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.elementor-2555 .cfl-card-foot {
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+	.elementor-2555 .cfl-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.elementor-2555 .cfl-grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+	}
+
+	.elementor-2555 .cfl-card-foot {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.elementor-2555 .cfl-card-foot .cfl-btn {
+		width: 100%;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto !important;
