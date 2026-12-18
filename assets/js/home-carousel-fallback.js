@@ -120,14 +120,7 @@
 		}
 
 		if (options.autoplay) {
-			var play = function () {
-				window.clearInterval(timer);
-				timer = window.setInterval(function () { goTo(index + 1); }, options.autoplay);
-			};
-			var pause = function () { window.clearInterval(timer); };
-			root.addEventListener('mouseenter', pause);
-			root.addEventListener('mouseleave', play);
-			play();
+			timer = window.setInterval(function () { goTo(index + 1); }, options.autoplay);
 		}
 
 		window.addEventListener('resize', update);
