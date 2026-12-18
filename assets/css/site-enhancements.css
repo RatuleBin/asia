@@ -270,6 +270,13 @@ textarea:focus-visible {
 	}
 }
 
+/* About Us content must remain visible when Elementor entrance animations fail to initialize. */
+body.page-id-1669 .elementor-invisible {
+	visibility: visible !important;
+	opacity: 1 !important;
+	transform: none !important;
+}
+
 /* Keep Academy cards stable when provider styles load late or omit catalog layout rules. */
 body.page-id-2555 .cfl-wrap,
 body.page-id-2555 .elementor-2555 .cfl-wrap {
