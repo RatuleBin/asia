@@ -255,7 +255,13 @@ function lakecare_snapshot_content( $slug ) {
 		$html = preg_replace_callback( '~<div\b(?=[^>]*id="cfd-app")[^>]*>\s*</div>~i', static function () use ( $dashboard ) { return $dashboard; }, $html, 1 );
 	}
 	if ( 'carefirst-academy' === $slug && shortcode_exists( 'carefirst_courses' ) ) {
-		$html = lakecare_snapshot_replace_div( $html, 'cfl-wrap', do_shortcode( '[carefirst_courses]' ) );
+		$courses = trim( do_shortcode( '[carefirst_courses]' ) );
+		// A registered shortcode can still fail (or return only an empty wrapper). Keep the
+		// captured, usable catalog unless the provider returned actual course cards/actions.
+		$has_course_cards = $courses && preg_match( '~class=["\x27][^"\x27]*\bcfl-wrap\b~i', $courses )
+			&& preg_match( '~class=["\x27][^"\x27]*\bcfl-card\b~i', $courses )
+			&& preg_match( '~data-carefirst-enroll=["\x27][^"\x27]+["\x27]~i', $courses );
+		if ( $has_course_cards ) { $html = lakecare_snapshot_replace_div( $html, 'cfl-wrap', $courses ); }
 	}
 	// The plugin adds its own live enrollment root via wp_footer.
 	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
