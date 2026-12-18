@@ -166,6 +166,28 @@ textarea:focus-visible {
 	outline-color: var(--lakecare-color-accent);
 }
 
+/* Booking controls always lead to the live booking app; retain a useful message if the plugin UI cannot initialize. */
+#lakecare-booking-form {
+	scroll-margin-top: 100px;
+}
+
+.lakecare-booking-loading,
+.lakecare-booking-unavailable {
+	max-width: 980px;
+	margin: 24px auto;
+	padding: 20px 24px;
+	border: 1px solid var(--lakecare-color-border);
+	border-radius: 12px;
+	background: var(--lakecare-color-surface);
+	color: var(--lakecare-color-text);
+}
+
+.lakecare-booking-loading a,
+.lakecare-booking-unavailable a {
+	color: var(--lakecare-color-teal);
+	font-weight: 600;
+}
+
 /* CareFirst Academy course catalog layout safeguards for the live plugin-rendered cards. */
 .elementor-2555 .elementor-element-b015c37,
 .elementor-2555 .elementor-element-b015c37 > .elementor-widget-container,

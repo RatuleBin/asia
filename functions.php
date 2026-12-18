@@ -231,9 +231,20 @@ function lakecare_snapshot_content( $slug ) {
 			$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
 		}
 	}
-	if ( 'booking-now' === $slug && shortcode_exists( 'session_booking' ) ) {
-		$booking = do_shortcode( '[session_booking]' );
-		$html = preg_replace_callback( '~<div\b[^>]*class="[^"]*\bssb-app\b[^"]*"[^>]*></div>~i', static function () use ( $booking ) { return $booking; }, $html, 1 );
+	if ( 'booking-now' === $slug ) {
+		$booking = shortcode_exists( 'session_booking' ) ? trim( do_shortcode( '[session_booking]' ) ) : '';
+		$has_booking_root = $booking && preg_match( '~<div\\b(?=[^>]*class="[^"]*\\bssb-app\\b)[^>]*>~i', $booking );
+		if ( $has_booking_root ) {
+			$booking = preg_replace_callback( '~<div\\b(?=[^>]*class="[^"]*\\bssb-app\\b)[^>]*>~i', static function ( $match ) {
+				$root = $match[0];
+				if ( ! preg_match( '~\\bid="~i', $root ) ) { $root = preg_replace( '~<div\\b~i', '<div id="lakecare-booking-form"', $root, 1 ); }
+				return $root . '<div class="lakecare-booking-loading" role="status">Loading the booking calendar… If it does not appear, <a href="mailto:info@lakecareerconsulting.com">contact our team</a>.</div><noscript><p>Enable JavaScript to use the online booking calendar. For help, contact <a href="mailto:info@lakecareerconsulting.com">our team</a>.</p></noscript>';
+			}, $booking, 1 );
+		} else {
+			$booking = '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecareerconsulting.com">info@lakecareerconsulting.com</a> and our team will help schedule your session.</p></div>';
+		}
+		$html = preg_replace_callback( '~<div\\b[^>]*class="[^"]*\\bssb-app\\b[^"]*"[^>]*></div>~i', static function () use ( $booking ) { return $booking; }, $html, 1 );
+		$html = str_replace( 'href="#"', 'href="#lakecare-booking-form"', $html );
 	}
 	if ( 'student-dashboard' === $slug && shortcode_exists( 'carefirst_dashboard' ) ) {
 		$dashboard = do_shortcode( '[carefirst_dashboard]' );
