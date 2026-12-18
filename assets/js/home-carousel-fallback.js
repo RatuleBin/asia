@@ -2,7 +2,13 @@
 	'use strict';
 
 	function startCarousel(root, options) {
-		if (!root || root.classList.contains('swiper-initialized') || root.swiper) return;
+		if (!root) return;
+		var existingSwiper = root.swiper;
+		if (existingSwiper && typeof existingSwiper.destroy === 'function') {
+			existingSwiper.destroy(true, true);
+		}
+		// A wrapper can be marked initialized even when its captured autoplay settings never start.
+		root.classList.remove('swiper-initialized');
 		var wrapper = root.querySelector('.swiper-wrapper');
 		if (!wrapper) return;
 
@@ -135,7 +141,7 @@
 	}
 
 	function scheduleInit() {
-		// Give Elementor/ElementsKit their normal handlers first; only take over when they did not initialize.
+		// Let companion handlers finish setup, then hand off these captured carousels to the local controller.
 		window.setTimeout(init, 500);
 	}
 
