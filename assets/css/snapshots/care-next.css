@@ -193,7 +193,7 @@ img.wp-smiley, img.emoji {
             overflow: hidden !important;
             display: flex !important;
             flex-direction: column !important;
-            box-shadow: 0 8px 28px rgba(46, 64, 83, 0.05) !important;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05) !important;
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
