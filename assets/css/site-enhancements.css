@@ -1,10 +1,115 @@
-/* Smooth scrolling for in-page navigation, with reduced-motion support. */
+/* LakeCare design system: Judson display, Inter body, muted teal and slate palette. */
+:root,
+.elementor-kit-13 {
+	--lakecare-font-body: "Inter", Arial, sans-serif;
+	--lakecare-font-heading: "Judson", Georgia, serif;
+	--lakecare-color-primary: #2E4053;
+	--lakecare-color-secondary: #E4F1FE;
+	--lakecare-color-text: #4F5269;
+	--lakecare-color-accent: #8AB7BD;
+	--lakecare-color-teal: #137A87;
+	--lakecare-color-surface: #F3F6F8;
+	--lakecare-color-border: #E7E7E7;
+	--lakecare-color-white: #FFFFFF;
+
+	/* Align widgets using Elementor's existing site-kit variables to the same palette. */
+	--e-global-color-primary: var(--lakecare-color-primary) !important;
+	--e-global-color-secondary: var(--lakecare-color-secondary) !important;
+	--e-global-color-text: var(--lakecare-color-text) !important;
+	--e-global-color-accent: var(--lakecare-color-accent) !important;
+	--e-global-color-4fe7a6d: var(--lakecare-color-surface) !important;
+	--e-global-color-9f7d253: var(--lakecare-color-teal) !important;
+	--e-global-color-f984164: var(--lakecare-color-border) !important;
+	--e-global-color-5c190b7: var(--lakecare-color-white) !important;
+}
+
 html {
 	scroll-behavior: smooth;
+}
+
+body,
+button,
+input,
+select,
+textarea,
+.elementor,
+.elementor-widget,
+.elementskit,
+.ekit-wid-con {
+	font-family: var(--lakecare-font-body) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.elementor-heading-title,
+.ekit-heading--title,
+.elementskit-section-title {
+	font-family: var(--lakecare-font-heading) !important;
+}
+
+body {
+	color: var(--lakecare-color-text);
+}
+
+a:not(.elementor-button):not(.wp-block-button__link) {
+	color: var(--lakecare-color-teal);
+}
+
+a:not(.elementor-button):not(.wp-block-button__link):hover,
+a:not(.elementor-button):not(.wp-block-button__link):focus-visible {
+	color: var(--lakecare-color-primary);
+}
+
+.elementor-button,
+.wp-block-button__link,
+button[type="submit"],
+input[type="submit"] {
+	font-family: var(--lakecare-font-body) !important;
+	background-color: var(--lakecare-color-teal) !important;
+	color: var(--lakecare-color-white) !important;
+	border-color: var(--lakecare-color-teal) !important;
+	border-radius: 30px;
+	transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.elementor-button:hover,
+.elementor-button:focus-visible,
+.wp-block-button__link:hover,
+.wp-block-button__link:focus-visible,
+button[type="submit"]:hover,
+button[type="submit"]:focus-visible,
+input[type="submit"]:hover,
+input[type="submit"]:focus-visible {
+	background-color: var(--lakecare-color-primary) !important;
+	color: var(--lakecare-color-white) !important;
+	border-color: var(--lakecare-color-primary) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+	border-color: var(--lakecare-color-border);
+	font-family: var(--lakecare-font-body) !important;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline-color: var(--lakecare-color-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto !important;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
 	}
 }

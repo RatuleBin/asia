@@ -103,20 +103,6 @@ function lakecare_snapshot_enqueue_inline_css() {
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_inline_css', 5 );
 
-/** Add small global interaction enhancements without changing captured page styling. */
-function lakecare_snapshot_enqueue_site_enhancements() {
-	$file = get_template_directory() . '/assets/css/site-enhancements.css';
-	if ( is_readable( $file ) ) {
-		wp_enqueue_style(
-			'lakecare-snapshot-site-enhancements',
-			get_template_directory_uri() . '/assets/css/site-enhancements.css',
-			array(),
-			(string) filemtime( $file )
-		);
-	}
-}
-add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_site_enhancements', 6 );
-
 function lakecare_snapshot_head_assets() {
 	$slug = lakecare_snapshot_slug();
 	$file = get_template_directory() . '/snapshots/' . $slug . '-head.html';
@@ -136,6 +122,15 @@ function lakecare_snapshot_head_assets() {
 	}
 }
 add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
+
+/** Load the global brand layer after captured/plugin styles on every front-end template. */
+function lakecare_snapshot_output_site_enhancements() {
+	$file = get_template_directory() . '/assets/css/site-enhancements.css';
+	if ( ! is_readable( $file ) ) { return; }
+	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) filemtime( $file ) );
+	echo '<link rel="stylesheet" id="lakecare-site-enhancements-css" href="' . esc_url( $url ) . '" media="all" />' . "\n";
+}
+add_action( 'wp_head', 'lakecare_snapshot_output_site_enhancements', 100 );
 
 /** Reuse the current WordPress-registered page scripts where possible, so Elementor gets fresh dependencies. */
 function lakecare_snapshot_enqueue_scripts() {
