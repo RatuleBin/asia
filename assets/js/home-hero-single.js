@@ -19,6 +19,7 @@
 		var index = 0;
 		var interval;
 		var duration = 650;
+		var expectedTrackTransform = '';
 
 		carousel.style.setProperty('overflow', 'hidden', 'important');
 		carousel.style.setProperty('width', '100%', 'important');
@@ -45,6 +46,7 @@
 			index = (nextIndex + slides.length) % slides.length;
 			wrapper.style.setProperty('transition', animate ? 'transform ' + duration + 'ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none', 'important');
 			wrapper.style.setProperty('transform', 'translate3d(-' + (index * 100) + '%, 0, 0)', 'important');
+			expectedTrackTransform = wrapper.style.getPropertyValue('transform');
 			slides.forEach(function (slide) {
 				slide.setAttribute('aria-hidden', 'true');
 				slide.inert = true;
@@ -55,12 +57,15 @@
 
 		widget.lakecareHeroRefresh = function () { showSlide(index, false); };
 		function layoutWasOverridden() {
-			var expected = 'translate3d(-' + (index * 100) + '%, 0, 0)';
-			return wrapper.style.getPropertyValue('transform') !== expected ||
+			return wrapper.style.getPropertyValue('transform') !== expectedTrackTransform ||
 				wrapper.style.getPropertyPriority('transform') !== 'important' ||
+				wrapper.style.getPropertyValue('display') !== 'flex' ||
+				wrapper.style.getPropertyPriority('display') !== 'important' ||
 				slides.some(function (slide) {
 					return slide.style.getPropertyValue('display') !== 'block' ||
-						slide.style.getPropertyPriority('display') !== 'important';
+						slide.style.getPropertyPriority('display') !== 'important' ||
+						slide.style.getPropertyPriority('flex') !== 'important' ||
+						slide.style.getPropertyPriority('width') !== 'important';
 				});
 		}
 		if (window.MutationObserver) {
