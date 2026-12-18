@@ -578,6 +578,7 @@ function lakecare_forms_ajax_submit() {
 	$required = 'care-media' === $key ? array( 'name', 'email', 'message' ) : ( 'contact-us' === $key ? array( 'full_name', 'email_address', 'inquiry_type', 'message' ) : array( 'organization_name', 'contact_name', 'contact_email', 'program_interest', 'partnership_goals' ) );
 	foreach ( $required as $field ) { if ( '' === trim( $data[ $field ] ) ) { wp_send_json_error( array( 'message' => 'Please complete all required fields.' ), 400 ); } }
 	if ( ! is_email( $data[ $email_key ] ) ) { wp_send_json_error( array( 'message' => 'Please enter a valid email address.' ), 400 ); }
+	if ( 'care-media' === $key && ! in_array( $data['category'], array( 'Media & Press Inquiries', 'Creative Collaborations', 'Production Partnerships', 'Story Submissions', 'General Inquiries' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid inquiry category.' ), 400 ); }
 	set_transient( $rate_key, 1, MINUTE_IN_SECONDS );
 	$data['_form_label'] = $catalog[ $key ]['label'];
 	$entry_id = wp_insert_post( array( 'post_type' => 'lakecare_form_entry', 'post_status' => 'private', 'post_title' => $catalog[ $key ]['label'] . ' — ' . current_time( 'Y-m-d H:i:s' ), 'post_content' => '', 'meta_input' => array( '_lakecare_form_data' => $data ) ), true );
