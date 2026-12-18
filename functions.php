@@ -216,13 +216,13 @@ function lakecare_snapshot_replace_div( $html, $class, $replacement ) {
 /** Remove underscore/hyphen separators from displayed snapshot copy without touching markup, attributes, CSS, or scripts. */
 function lakecare_snapshot_clean_visible_content( $html ) {
 	$protected = array();
-	$html = preg_replace_callback( '~<(script|style|pre|code)\\b[^>]*>.*?</\\1\\s*>~is', static function ( $match ) use ( &$protected ) {
+	$html = preg_replace_callback( '~<(script|style|pre|code)\b[^>]*>.*?</\1\s*>~is', static function ( $match ) use ( &$protected ) {
 		$token = 'LCPROTECTEDTOKEN' . count( $protected ) . 'X';
 		$protected[ $token ] = $match[0];
 		return $token;
 	}, $html );
 	$html = preg_replace_callback( '~>([^<>]+)<~s', static function ( $match ) {
-		return '>' . str_replace( array( '_', '-' ), ' ', $match[1] ) . '<';
+		return '>' . preg_replace( '/\s*—\s*/u', ', ', str_replace( array( '_', '-' ), ' ', $match[1] ) ) . '<';
 	}, $html );
 	foreach ( $protected as $token => $content ) { $html = str_replace( $token, $content, $html ); }
 	return $html;
@@ -583,7 +583,7 @@ function lakecare_forms_ajax_submit() {
 	if ( 'contact-us' === $key && ! in_array( $data['inquiry_type'], array( 'Program Partnership', 'Curriculum and Course Inquiry', 'Request a Workshop', 'Speaking Engagement', 'CareFirst Academy', 'General Inquiry' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid contact topic.' ), 400 ); }
 	set_transient( $rate_key, 1, MINUTE_IN_SECONDS );
 	$data['_form_label'] = $catalog[ $key ]['label'];
-	$entry_id = wp_insert_post( array( 'post_type' => 'lakecare_form_entry', 'post_status' => 'private', 'post_title' => $catalog[ $key ]['label'] . ' — ' . current_time( 'Y-m-d H:i:s' ), 'post_content' => '', 'meta_input' => array( '_lakecare_form_data' => $data ) ), true );
+	$entry_id = wp_insert_post( array( 'post_type' => 'lakecare_form_entry', 'post_status' => 'private', 'post_title' => $catalog[ $key ]['label'] . ': ' . current_time( 'Y-m-d H:i:s' ), 'post_content' => '', 'meta_input' => array( '_lakecare_form_data' => $data ) ), true );
 	if ( is_wp_error( $entry_id ) ) { wp_send_json_error( array( 'message' => 'We could not save your inquiry. Please try again later.' ), 500 ); }
 	$settings = lakecare_forms_get_settings();
 	$body = '';
