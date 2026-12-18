@@ -28,6 +28,30 @@
 		syncButtons();
 	});
 
+	// Contact Us topic buttons are shortcuts for the authoritative select field.
+	document.querySelectorAll('#careCustomContactForm').forEach(function (form) {
+		var topic = form.querySelector('#inquiry_type');
+		var buttons = form.querySelectorAll('[data-contact-topic]');
+		if (!topic || !buttons.length) return;
+		function syncTopics() {
+			buttons.forEach(function (button) {
+				var selected = button.getAttribute('data-contact-topic') === topic.value;
+				button.classList.toggle('is-selected', selected);
+				button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+			});
+		}
+		buttons.forEach(function (button) {
+			button.addEventListener('click', function () {
+				topic.value = button.getAttribute('data-contact-topic');
+				topic.dispatchEvent(new Event('change', { bubbles: true }));
+				syncTopics();
+			});
+		});
+		topic.addEventListener('change', syncTopics);
+		form.addEventListener('reset', function () { window.setTimeout(syncTopics, 0); });
+		syncTopics();
+	});
+
 	document.querySelectorAll('form[data-lakecare-form]').forEach(function (form) {
 		form.addEventListener('submit', function (event) {
 			event.preventDefault();
