@@ -629,3 +629,20 @@ body :is(footer, .site-footer, .elementor-location-footer) a:hover,
 body :is(footer, .site-footer, .elementor-location-footer) a:focus-visible {
 	color: #EBF6F7 !important;
 }
+
+/* Keep copy legible on the theme's intentionally dark surfaces. Limit these
+   overrides to known dark areas so light cards and form fields stay dark-on-light. */
+body :is(.care-journey-cta, .cp-contact-card) :is(h1, h2, h3, h4, h5, h6, p, li, dd, dt, blockquote, a:not(.care-btn-fill)),
+body .cfl-modal h2,
+body .cfr-modal-head :is(.cfr-modal-title, .cfr-eyebrow) {
+	color: #fff !important;
+}
+body :is(.care-journey-cta, .cp-contact-card) a:not(.care-btn-fill):is(:hover, :focus-visible) {
+	color: #fff !important;
+	text-decoration: underline;
+}
+
+/* The Home carousel uses photographs; its dark overlay supports white copy. */
+body .elementor-251 .elementor-element-4a7c74d .swiper-slide :is(h1, h2, h3, h4, h5, h6, p, li, .elementor-heading-title, .elementor-widget-text-editor, .elementor-icon-list-text) {
+	color: #fff !important;
+}
