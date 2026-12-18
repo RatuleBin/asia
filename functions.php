@@ -213,6 +213,21 @@ function lakecare_snapshot_replace_div( $html, $class, $replacement ) {
 	return $html;
 }
 
+/** Remove underscore/hyphen separators from displayed snapshot copy without touching markup, attributes, CSS, or scripts. */
+function lakecare_snapshot_clean_visible_content( $html ) {
+	$protected = array();
+	$html = preg_replace_callback( '~<(script|style|pre|code)\\b[^>]*>.*?</\\1\\s*>~is', static function ( $match ) use ( &$protected ) {
+		$token = 'LCPROTECTEDTOKEN' . count( $protected ) . 'X';
+		$protected[ $token ] = $match[0];
+		return $token;
+	}, $html );
+	$html = preg_replace_callback( '~>([^<>]+)<~s', static function ( $match ) {
+		return '>' . str_replace( array( '_', '-' ), ' ', $match[1] ) . '<';
+	}, $html );
+	foreach ( $protected as $token => $content ) { $html = str_replace( $token, $content, $html ); }
+	return $html;
+}
+
 function lakecare_snapshot_content( $slug ) {
 	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
 	if ( ! is_readable( $file ) ) { return ''; }
@@ -268,6 +283,7 @@ function lakecare_snapshot_content( $slug ) {
 	// The plugin adds its own live enrollment root via wp_footer.
 	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
 	$html = lakecare_forms_integrate_snapshot_markup( $html, $slug );
+	$html = lakecare_snapshot_clean_visible_content( $html );
 	return $html;
 }
 
