@@ -14,7 +14,7 @@ function lakecare_snapshot_pages() {
 		'care-next' => array( 'title' => 'Care Next', 'classes' => array( 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-2276', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-2276' ) ),
 		'carefirst-academy' => array( 'title' => 'Carefirst Academy', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-2555', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-2555' ) ),
 		'contact-us' => array( 'title' => 'Contact Us', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-2597', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-2597' ) ),
-		'lake-care' => array( 'title' => 'Lake Care', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-742', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-742' ) ),
+		'lake-care' => array( 'title' => 'LakeCare', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-742', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-742' ) ),
 		'partnership' => array( 'title' => 'Partnership', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-2809', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13', 'elementor-page', 'elementor-page-2809' ) ),
 		'privacy-policy' => array( 'title' => 'Privacy Policy', 'classes' => array( 'privacy-policy', 'wp-singular', 'page-template', 'page-template-elementor_header_footer', 'page', 'page-id-3', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-template-full-width', 'elementor-kit-13', 'elementor-page', 'elementor-page-3' ) ),
 		'student-dashboard' => array( 'title' => 'My learning · LakeCare', 'classes' => array( 'wp-singular', 'page-template-default', 'page', 'page-id-4398', 'wp-embed-responsive', 'wp-theme-hello-elementor', 'cfd-body-page', 'gutenkit', 'gutenkit-frontend', 'hello-elementor-default', 'elementor-default', 'elementor-kit-13' ) ),
@@ -226,8 +226,12 @@ function lakecare_snapshot_content( $slug ) {
 		// Only replace the captured working markup when the plugin returned an actual form
 		// with user-facing controls; a partial wrapper must not blank the contact section.
 		$has_form = is_string( $form ) && preg_match( '~<form\b~i', $form );
-		$has_controls = is_string( $form ) && preg_match( '~<(?:input|select|textarea)\b~i', $form );
-		if ( $has_form && $has_controls ) {
+		$control_count = is_string( $form ) ? preg_match_all( '~<(?:input|select|textarea)\b~i', $form, $unused_controls ) : 0;
+		$has_contact_fields = is_string( $form ) && $control_count >= 4
+			&& preg_match( '~<label\b~i', $form )
+			&& preg_match( '~<textarea\b~i', $form )
+			&& preg_match( '~<input\b[^>]*type=["\x27]email~i', $form );
+		if ( $has_form && $has_contact_fields ) {
 			$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
 		}
 	}
@@ -238,10 +242,10 @@ function lakecare_snapshot_content( $slug ) {
 			$booking = preg_replace_callback( '~<div\\b(?=[^>]*class="[^"]*\\bssb-app\\b)[^>]*>~i', static function ( $match ) {
 				$root = $match[0];
 				if ( ! preg_match( '~\\bid="~i', $root ) ) { $root = preg_replace( '~<div\\b~i', '<div id="lakecare-booking-form"', $root, 1 ); }
-				return $root . '<div class="lakecare-booking-loading" role="status">Loading the booking calendar… If it does not appear, <a href="mailto:info@lakecareerconsulting.com">contact our team</a>.</div><noscript><p>Enable JavaScript to use the online booking calendar. For help, contact <a href="mailto:info@lakecareerconsulting.com">our team</a>.</p></noscript>';
+				return $root . '<div class="lakecare-booking-loading" role="status">Loading the booking calendar… If it does not appear, <a href="mailto:info@lakecare.com">contact our team</a>.</div><noscript><p>Enable JavaScript to use the online booking calendar. For help, contact <a href="mailto:info@lakecare.com">our team</a>.</p></noscript>';
 			}, $booking, 1 );
 		} else {
-			$booking = '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecareerconsulting.com">info@lakecareerconsulting.com</a> and our team will help schedule your session.</p></div>';
+			$booking = '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>';
 		}
 		$html = preg_replace_callback( '~<div\\b[^>]*class="[^"]*\\bssb-app\\b[^"]*"[^>]*></div>~i', static function () use ( $booking ) { return $booking; }, $html, 1 );
 		$html = str_replace( 'href="#"', 'href="#lakecare-booking-form"', $html );
