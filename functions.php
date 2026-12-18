@@ -213,21 +213,6 @@ function lakecare_snapshot_replace_div( $html, $class, $replacement ) {
 	return $html;
 }
 
-/** Remove underscore/hyphen separators from displayed snapshot copy without touching markup, attributes, CSS, or scripts. */
-function lakecare_snapshot_clean_visible_content( $html ) {
-	$protected = array();
-	$html = preg_replace_callback( '~<(script|style|pre|code)\\b[^>]*>.*?</\\1\\s*>~is', static function ( $match ) use ( &$protected ) {
-		$token = 'LCPROTECTEDTOKEN' . count( $protected ) . 'X';
-		$protected[ $token ] = $match[0];
-		return $token;
-	}, $html );
-	$html = preg_replace_callback( '~>([^<>]+)<~s', static function ( $match ) {
-		return '>' . str_replace( array( '_', '-' ), ' ', $match[1] ) . '<';
-	}, $html );
-	foreach ( $protected as $token => $content ) { $html = str_replace( $token, $content, $html ); }
-	return $html;
-}
-
 function lakecare_snapshot_content( $slug ) {
 	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
 	if ( ! is_readable( $file ) ) { return ''; }
@@ -238,7 +223,8 @@ function lakecare_snapshot_content( $slug ) {
 	$html = lakecare_snapshot_localize_img_srcset( $html );
 	// Keep the About page readable if Elementor's entrance-animation scripts fail to initialize.
 	if ( 'about-us' === $slug ) { $html = preg_replace( '/\\belementor-invisible\\b/', '', $html ); }
-	if ( 'contact-us' === $slug && shortcode_exists( 'care_contact_form' ) ) {
+	$plugin_contact_form = false;
+	if ( 'contact-us' === $slug && lakecare_forms_is_enabled( 'contact-us' ) && shortcode_exists( 'care_contact_form' ) ) {
 		$form = do_shortcode( '[care_contact_form]' );
 		// Only replace the captured working markup when the plugin returned an actual form
 		// with user-facing controls; a partial wrapper must not blank the contact section.
@@ -249,7 +235,8 @@ function lakecare_snapshot_content( $slug ) {
 			&& preg_match( '~<textarea\b~i', $form )
 			&& preg_match( '~<input\b[^>]*type=["\x27]email~i', $form );
 		if ( $has_form && $has_contact_fields ) {
-			$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
+			$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1, $replaced );
+			$plugin_contact_form = 1 === $replaced;
 		}
 	}
 	if ( 'booking-now' === $slug ) {
@@ -292,8 +279,7 @@ function lakecare_snapshot_content( $slug ) {
 	}
 	// The plugin adds its own live enrollment root via wp_footer.
 	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
-	$html = lakecare_forms_integrate_snapshot_markup( $html, $slug );
-	$html = lakecare_snapshot_clean_visible_content( $html );
+	$html = lakecare_forms_integrate_snapshot_markup( $html, $slug, $plugin_contact_form );
 	return $html;
 }
 
@@ -369,7 +355,7 @@ function lakecare_forms_get_settings() {
 		'success_message' => isset( $settings['success_message'] ) ? sanitize_text_field( $settings['success_message'] ) : 'Thank you. Your inquiry has been received.',
 		'confirmation_enabled' => isset( $settings['confirmation_enabled'] ) ? (int) (bool) $settings['confirmation_enabled'] : 1,
 		'confirmation_subject' => isset( $settings['confirmation_subject'] ) ? sanitize_text_field( $settings['confirmation_subject'] ) : 'We received your message',
-		'confirmation_message' => isset( $settings['confirmation_message'] ) ? sanitize_textarea_field( $settings['confirmation_message'] ) : 'Hello {name},\n\nThank you for contacting LakeCare. We received your message and will respond as soon as we can.',
+		'confirmation_message' => isset( $settings['confirmation_message'] ) ? sanitize_textarea_field( $settings['confirmation_message'] ) : "Hello {name},\n\nThank you for contacting LakeCare. We received your message and will respond as soon as we can.",
 		'smtp_enabled' => ! empty( $settings['smtp_enabled'] ),
 		'smtp_host' => isset( $settings['smtp_host'] ) ? sanitize_text_field( $settings['smtp_host'] ) : '',
 		'smtp_port' => isset( $settings['smtp_port'] ) ? absint( $settings['smtp_port'] ) : 587,
@@ -467,7 +453,7 @@ function lakecare_forms_sanitize_settings( $input ) {
 		'success_message' => $message ? $message : 'Thank you. Your inquiry has been received.',
 		'confirmation_enabled' => ! empty( $input['confirmation_enabled'] ) ? 1 : 0,
 		'confirmation_subject' => isset( $input['confirmation_subject'] ) ? sanitize_text_field( $input['confirmation_subject'] ) : 'We received your message',
-		'confirmation_message' => $confirmation ? $confirmation : 'Hello {name},\n\nThank you for contacting LakeCare. We received your message and will respond as soon as we can.',
+		'confirmation_message' => $confirmation ? $confirmation : "Hello {name},\n\nThank you for contacting LakeCare. We received your message and will respond as soon as we can.",
 		'smtp_enabled' => ! empty( $input['smtp_enabled'] ) ? 1 : 0,
 		'smtp_host' => isset( $input['smtp_host'] ) ? sanitize_text_field( $input['smtp_host'] ) : '',
 		'smtp_port' => isset( $input['smtp_port'] ) ? absint( $input['smtp_port'] ) : 587,
@@ -580,10 +566,10 @@ function lakecare_forms_ajax_submit() {
 	if ( ! is_email( $data[ $email_key ] ) ) { wp_send_json_error( array( 'message' => 'Please enter a valid email address.' ), 400 ); }
 	if ( 'care-media' === $key && ! in_array( $data['category'], array( 'Media & Press Inquiries', 'Creative Collaborations', 'Production Partnerships', 'Story Submissions', 'General Inquiries' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid inquiry category.' ), 400 ); }
 	if ( 'contact-us' === $key && ! in_array( $data['inquiry_type'], array( 'Program Partnership', 'Curriculum and Course Inquiry', 'Request a Workshop', 'Speaking Engagement', 'CareFirst Academy', 'General Inquiry' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid contact topic.' ), 400 ); }
-	set_transient( $rate_key, 1, MINUTE_IN_SECONDS );
 	$data['_form_label'] = $catalog[ $key ]['label'];
 	$entry_id = wp_insert_post( array( 'post_type' => 'lakecare_form_entry', 'post_status' => 'private', 'post_title' => $catalog[ $key ]['label'] . ' — ' . current_time( 'Y-m-d H:i:s' ), 'post_content' => '', 'meta_input' => array( '_lakecare_form_data' => $data ) ), true );
-	if ( is_wp_error( $entry_id ) ) { wp_send_json_error( array( 'message' => 'We could not save your inquiry. Please try again later.' ), 500 ); }
+	if ( is_wp_error( $entry_id ) || ! $entry_id ) { wp_send_json_error( array( 'message' => 'We could not save your inquiry. Please try again later.' ), 500 ); }
+	set_transient( $rate_key, 1, MINUTE_IN_SECONDS );
 	$settings = lakecare_forms_get_settings();
 	$body = '';
 	foreach ( $data as $label => $value ) { if ( 0 !== strpos( $label, '_' ) ) { $body .= ucwords( str_replace( '_', ' ', $label ) ) . ":\n" . $value . "\n\n"; } }
@@ -616,7 +602,7 @@ function lakecare_forms_enqueue_frontend() {
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_forms_enqueue_frontend', 110 );
 
-function lakecare_forms_integrate_snapshot_markup( $html, $slug ) {
+function lakecare_forms_integrate_snapshot_markup( $html, $slug, $plugin_contact_form = false ) {
 	$key = 'care-media' === $slug ? 'care-media' : ( 'partnership' === $slug ? 'partnership' : ( 'contact-us' === $slug ? 'contact-us' : '' ) );
 	if ( ! $key ) { return $html; }
 	$catalog = lakecare_forms_catalog();
@@ -625,9 +611,12 @@ function lakecare_forms_integrate_snapshot_markup( $html, $slug ) {
 	if ( ! lakecare_forms_is_enabled( $key ) ) {
 		return preg_replace( $form_pattern, '<div class="lakecare-form-disabled" role="status">This form is temporarily unavailable.</div>', $html, 1 );
 	}
+	// A valid plugin form owns its submission handler and nonce. Do not attach the theme handler.
+	if ( 'contact-us' === $key && $plugin_contact_form ) { return $html; }
 	return preg_replace_callback( $form_pattern, static function ( $match ) use ( $key ) {
 		$form = preg_replace( '/\s+onsubmit="[^"]*"/i', '', $match[0] );
 		$form = preg_replace( '/<form\b/i', '<form data-lakecare-form="' . esc_attr( $key ) . '"', $form, 1 );
+		if ( preg_match( '~\bname=["\x27]website_hp["\x27]~i', $form ) ) { return $form; }
 		$trap = '<div class="lakecare-hp" aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave this field empty<input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>';
 		return preg_replace( '~</form>~i', $trap . '</form>', $form, 1 );
 	}, $html, 1 );

@@ -223,3 +223,15 @@
 		animation: none !important;
 	}
 }
+
+/* A static first slide is preferable to automatic motion when JS is unavailable. */
+@media (prefers-reduced-motion: reduce) {
+	.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide {
+		animation: none !important;
+		transition: none !important;
+	}
+	.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:first-child {
+		visibility: visible;
+		opacity: 1;
+	}
+}

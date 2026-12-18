@@ -53,8 +53,10 @@
 	});
 
 	document.querySelectorAll('form[data-lakecare-form]').forEach(function (form) {
+		var submitting = false;
 		form.addEventListener('submit', function (event) {
 			event.preventDefault();
+			if (submitting) return;
 			if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
 			var button = form.querySelector('[type="submit"]');
 			var status = form.querySelector('[role="status"]');
@@ -66,6 +68,7 @@
 			status.setAttribute('role', 'status');
 			status.setAttribute('aria-live', 'polite');
 			status.setAttribute('aria-atomic', 'true');
+			submitting = true;
 			var originalText = button ? button.textContent : '';
 			if (button) { button.disabled = true; button.textContent = 'Sending…'; }
 			status.textContent = '';
@@ -94,6 +97,7 @@
 					status.classList.add('is-error');
 				})
 				.finally(function () {
+					submitting = false;
 					if (button) { button.disabled = false; button.textContent = originalText; }
 				});
 		});

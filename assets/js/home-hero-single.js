@@ -19,29 +19,32 @@
 		var index = 0;
 		var interval;
 		var duration = 650;
+		var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
-		carousel.style.setProperty('overflow', 'hidden', 'important');
-		carousel.style.setProperty('width', '100%', 'important');
-		wrapper.style.setProperty('display', 'grid', 'important');
-		wrapper.style.setProperty('width', '100%', 'important');
-		wrapper.style.setProperty('max-width', '100%', 'important');
-		wrapper.style.setProperty('transform', 'none', 'important');
+		function restoreLayout() {
+			carousel.style.setProperty('overflow', 'hidden', 'important');
+			carousel.style.setProperty('width', '100%', 'important');
+			wrapper.style.setProperty('display', 'grid', 'important');
+			wrapper.style.setProperty('width', '100%', 'important');
+			wrapper.style.setProperty('max-width', '100%', 'important');
+			wrapper.style.setProperty('transform', 'none', 'important');
 
-		slides.forEach(function (slide) {
-			slide.style.setProperty('display', 'block', 'important');
-			slide.style.setProperty('width', '100%', 'important');
-			slide.style.setProperty('max-width', '100%', 'important');
-			slide.style.setProperty('min-width', '0', 'important');
-			slide.style.setProperty('flex', 'none', 'important');
-			slide.style.setProperty('grid-area', '1 / 1', 'important');
-			slide.style.setProperty('transition', 'opacity ' + duration + 'ms ease', 'important');
-			slide.style.setProperty('transform', 'none', 'important');
-			slide.style.setProperty('animation', 'none', 'important');
-			slide.style.setProperty('visibility', 'visible', 'important');
-			slide.style.setProperty('opacity', '1', 'important');
-		});
+			slides.forEach(function (slide) {
+				slide.style.setProperty('display', 'block', 'important');
+				slide.style.setProperty('width', '100%', 'important');
+				slide.style.setProperty('max-width', '100%', 'important');
+				slide.style.setProperty('min-width', '0', 'important');
+				slide.style.setProperty('flex', 'none', 'important');
+				slide.style.setProperty('grid-area', '1 / 1', 'important');
+				slide.style.setProperty('transition', reducedMotion && reducedMotion.matches ? 'none' : 'opacity ' + duration + 'ms ease', 'important');
+				slide.style.setProperty('transform', 'none', 'important');
+				slide.style.setProperty('animation', 'none', 'important');
+			});
 
-		function showSlide(nextIndex, animate) {
+		}
+
+		function showSlide(nextIndex) {
+			restoreLayout();
 			index = (nextIndex + slides.length) % slides.length;
 			wrapper.style.setProperty('transform', 'none', 'important');
 			slides.forEach(function (slide, slideIndex) {
@@ -89,11 +92,14 @@
 
 		function restart() {
 			window.clearInterval(interval);
-			interval = window.setInterval(function () { showSlide(index + 1, true); }, 3000);
+			if (!reducedMotion || !reducedMotion.matches) {
+				interval = window.setInterval(function () { showSlide(index + 1); }, 3000);
+			}
 		}
 
 		showSlide(0, false);
 		restart();
+		if (reducedMotion && reducedMotion.addEventListener) reducedMotion.addEventListener('change', function () { showSlide(index); restart(); });
 		/* Elementor/Swiper may initialize after the snapshot markup is ready; reassert our
 		   one-slide track after their startup pass so they cannot restore multi-card widths. */
 		[150, 600, 1500].forEach(function (delay) {
@@ -103,6 +109,12 @@
 		var previous = widget.querySelector('.elementor-swiper-button-prev');
 		if (next) next.addEventListener('click', function () { showSlide(index + 1, true); restart(); });
 		if (previous) previous.addEventListener('click', function () { showSlide(index - 1, true); restart(); });
+		[next, previous].forEach(function (control) {
+			if (!control) return;
+			control.addEventListener('keydown', function (event) {
+				if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); control.click(); }
+			});
+		});
 	}
 
 	if (document.readyState === 'loading') {

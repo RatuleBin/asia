@@ -684,3 +684,20 @@ body .lc-academy-platform-hero-image figcaption {
 body .care-journey-cta a.care-btn-fill {
 	color: var(--lakecare-color-primary-dark) !important;
 }
+
+/* Feedback keeps its semantic colors despite the global paragraph defaults. */
+body p.lakecare-form-feedback.is-success { color: #0B535C !important; }
+body p.lakecare-form-feedback.is-error { color: #912018 !important; }
+
+/* Topic shortcuts must visibly reflect their selected state. */
+body .cm-inquiry-actions.cm-inquiry-actions button.cm-btn-secondary,
+body #careCustomContactForm button.care-inquiry-choice:not(.is-selected) {
+	background: var(--lakecare-color-primary-light) !important;
+	border-color: var(--lakecare-color-primary) !important;
+	color: var(--lakecare-color-primary-dark) !important;
+}
+body .cm-inquiry-actions.cm-inquiry-actions button.cm-btn-secondary:is(:hover, :focus-visible),
+body #careCustomContactForm button.care-inquiry-choice:not(.is-selected):is(:hover, :focus-visible) {
+	background: var(--lakecare-color-primary-dark) !important;
+	color: #fff !important;
+}
