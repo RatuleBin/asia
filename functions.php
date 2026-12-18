@@ -253,7 +253,8 @@ function lakecare_snapshot_content( $slug ) {
 		}
 	}
 	if ( 'booking-now' === $slug ) {
-		$booking = shortcode_exists( 'session_booking' ) ? trim( do_shortcode( '[session_booking]' ) ) : '';
+		$booking_enabled = lakecare_forms_is_enabled( 'booking-now' );
+		$booking = $booking_enabled && shortcode_exists( 'session_booking' ) ? trim( do_shortcode( '[session_booking]' ) ) : '';
 		$has_booking_root = $booking && preg_match( '~<div\b(?=[^>]*class="[^"]*\bssb-app\b)[^>]*>~i', $booking );
 		if ( $has_booking_root ) {
 			$booking = preg_replace_callback( '~<div\b(?=[^>]*class="[^"]*\bssb-app\b)[^>]*>~i', static function ( $match ) {
@@ -262,23 +263,32 @@ function lakecare_snapshot_content( $slug ) {
 				return $root . '<div class="lakecare-booking-loading" role="status">Loading the booking calendar… If it does not appear, <a href="mailto:info@lakecare.com">contact our team</a>.</div><noscript><p>Enable JavaScript to use the online booking calendar. For help, contact <a href="mailto:info@lakecare.com">our team</a>.</p></noscript>';
 			}, $booking, 1 );
 		} else {
-			$booking = '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>';
+			$booking = ! $booking_enabled
+				? '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily paused.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>'
+			: '<div id="lakecare-booking-form" class="lakecare-booking-unavailable" role="status"><strong>Online booking is temporarily unavailable.</strong><p>Please email <a href="mailto:info@lakecare.com">info@lakecare.com</a> and our team will help schedule your session.</p></div>';
 		}
 		$html = preg_replace_callback( '~<div\b[^>]*class="[^"]*\bssb-app\b[^"]*"[^>]*></div>~i', static function () use ( $booking ) { return $booking; }, $html, 1 );
 		$html = str_replace( 'href="#"', 'href="#lakecare-booking-form"', $html );
 	}
-	if ( 'student-dashboard' === $slug && shortcode_exists( 'carefirst_dashboard' ) ) {
-		$dashboard = do_shortcode( '[carefirst_dashboard]' );
-		$html = preg_replace_callback( '~<div\b(?=[^>]*id="cfd-app")[^>]*>\s*</div>~i', static function () use ( $dashboard ) { return $dashboard; }, $html, 1 );
+	if ( 'student-dashboard' === $slug ) {
+		if ( ! lakecare_forms_is_enabled( 'student-dashboard' ) ) {
+			$html = preg_replace( '~<div\b(?=[^>]*id="cfd-app")[^>]*>\s*</div>~i', '<div class="lakecare-form-disabled" role="status">The student dashboard is temporarily unavailable. Please contact LakeCare for help.</div>', $html, 1 );
+		} elseif ( shortcode_exists( 'carefirst_dashboard' ) ) {
+			$dashboard = do_shortcode( '[carefirst_dashboard]' );
+			$html = preg_replace_callback( '~<div\b(?=[^>]*id="cfd-app")[^>]*>\s*</div>~i', static function () use ( $dashboard ) { return $dashboard; }, $html, 1 );
+		}
 	}
-	if ( 'carefirst-academy' === $slug && shortcode_exists( 'carefirst_courses' ) ) {
-		$courses = trim( do_shortcode( '[carefirst_courses]' ) );
-		// A registered shortcode can still fail (or return only an empty wrapper). Keep the
-		// captured, usable catalog unless the provider returned actual course cards/actions.
-		$has_course_cards = $courses && preg_match( '~class=["\x27][^"\x27]*\bcfl-wrap\b~i', $courses )
-			&& preg_match( '~class=["\x27][^"\x27]*\bcfl-card\b~i', $courses )
-			&& preg_match( '~data-carefirst-enroll=["\x27][^"\x27]+["\x27]~i', $courses );
-		if ( $has_course_cards ) { $html = lakecare_snapshot_replace_div( $html, 'cfl-wrap', $courses ); }
+	if ( 'carefirst-academy' === $slug ) {
+		if ( ! lakecare_forms_is_enabled( 'carefirst-academy' ) ) {
+			$html = lakecare_snapshot_replace_div( $html, 'cfl-wrap', '<div class="lakecare-form-disabled" role="status">Course enrollment is temporarily unavailable. Please contact LakeCare for help.</div>' );
+		} elseif ( shortcode_exists( 'carefirst_courses' ) ) {
+			$courses = trim( do_shortcode( '[carefirst_courses]' ) );
+			// Keep the captured, usable catalog unless the local LMS returns real course actions.
+			$has_course_cards = $courses && preg_match( '~class=["\\x27][^"\\x27]*\\bcfl-wrap\\b~i', $courses )
+				&& preg_match( '~class=["\\x27][^"\\x27]*\\bcfl-card\\b~i', $courses )
+				&& preg_match( '~data-carefirst-enroll=["\\x27][^"\\x27]+["\\x27]~i', $courses );
+			if ( $has_course_cards ) { $html = lakecare_snapshot_replace_div( $html, 'cfl-wrap', $courses ); }
+		}
 	}
 	// The plugin adds its own live enrollment root via wp_footer.
 	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
@@ -367,7 +377,7 @@ function lakecare_forms_get_settings() {
 		'smtp_auth' => ! empty( $settings['smtp_auth'] ),
 		'smtp_username' => isset( $settings['smtp_username'] ) ? sanitize_text_field( $settings['smtp_username'] ) : '',
 		'smtp_password' => isset( $settings['smtp_password'] ) ? (string) $settings['smtp_password'] : '',
-		'enabled' => array_merge( array( 'care-media' => 1, 'partnership' => 1, 'contact-us' => 1 ), $enabled ),
+		'enabled' => array_merge( array( 'care-media' => 1, 'partnership' => 1, 'contact-us' => 1, 'booking-now' => 1, 'carefirst-academy' => 1, 'student-dashboard' => 1 ), $enabled ),
 	);
 }
 
@@ -433,7 +443,7 @@ function lakecare_forms_sanitize_settings( $input ) {
 	$requested_enabled = isset( $input['enabled'] ) && is_array( $input['enabled'] ) ? $input['enabled'] : array();
 	$enabled = array();
 	foreach ( $catalog as $key => $form ) {
-		if ( 'theme' === $form['owner'] || ! empty( $form['theme_fallback'] ) ) { $enabled[ $key ] = ! empty( $requested_enabled[ $key ] ) ? 1 : 0; }
+		if ( 'student-login' !== $key ) { $enabled[ $key ] = ! empty( $requested_enabled[ $key ] ) ? 1 : 0; }
 	}
 	$current = get_option( 'lakecare_forms_settings', array() );
 	$current = is_array( $current ) ? $current : array();
@@ -469,23 +479,23 @@ function lakecare_forms_settings_page() {
 	?>
 	<div class="wrap"><h1>LakeCare Forms</h1>
 	<?php if ( isset( $_GET['lakecare_mail_test'] ) ) : ?><div class="notice <?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'Test email sent. Check the configured inbox.' : 'Test email could not be sent. Check SMTP settings and the WordPress mail log.'; ?></p></div><?php endif; ?>
-	<p>Manage theme-owned inquiries and the Contact Us fallback here. All configured inbox submissions are stored in WordPress. Booking and course workflows remain local WordPress features until their internal submission hooks are available; no external service is called. Student login and reset credentials remain exclusively with WordPress authentication.</p>
+	<p>Manage page availability, the LakeCare inbox, notification email, confirmation messages, and SMTP delivery here. All configured inbox submissions are stored in WordPress. Booking and course workflows remain local WordPress features until their internal submission hooks are available; no external service is called. Student login and reset credentials remain exclusively with WordPress authentication.</p>
 	<form method="post" action="options.php">
 		<?php settings_fields( 'lakecare_forms_group' ); ?>
-		<table class="form-table" role="presentation">
+		<h2>Email and confirmations</h2><table class="form-table" role="presentation">
 			<tr><th scope="row"><label for="lakecare-forms-recipient">Notification email</label></th><td><input id="lakecare-forms-recipient" class="regular-text" type="email" name="lakecare_forms_settings[recipient]" value="<?php echo esc_attr( $settings['recipient'] ); ?>" required><p class="description">New theme-owned inquiries are saved to the inbox and emailed here.</p></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-sender-name">Sender name</label></th><td><input id="lakecare-forms-sender-name" class="regular-text" type="text" name="lakecare_forms_settings[sender_name]" value="<?php echo esc_attr( $settings['sender_name'] ); ?>"></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-sender-email">Sender email</label></th><td><input id="lakecare-forms-sender-email" class="regular-text" type="email" name="lakecare_forms_settings[sender_email]" value="<?php echo esc_attr( $settings['sender_email'] ); ?>"></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-success">Success message</label></th><td><input id="lakecare-forms-success" class="regular-text" type="text" name="lakecare_forms_settings[success_message]" value="<?php echo esc_attr( $settings['success_message'] ); ?>"></td></tr>
 			<tr><th scope="row">Confirmation email</th><td><label><input type="checkbox" name="lakecare_forms_settings[confirmation_enabled]" value="1" <?php checked( $settings['confirmation_enabled'] ); ?>> Send submitters a receipt for supported inquiry forms</label><p><input class="regular-text" type="text" name="lakecare_forms_settings[confirmation_subject]" value="<?php echo esc_attr( $settings['confirmation_subject'] ); ?>" aria-label="Confirmation subject"></p><textarea class="large-text" rows="5" name="lakecare_forms_settings[confirmation_message]"><?php echo esc_textarea( $settings['confirmation_message'] ); ?></textarea><p class="description">Use {name} and {form} placeholders. Login and password-reset messages are never copied or sent through this inbox.</p></td></tr>
-			<tr><th scope="row">SMTP delivery</th><td><label><input type="checkbox" name="lakecare_forms_settings[smtp_enabled]" value="1" <?php checked( $settings['smtp_enabled'] ); ?>> Send WordPress mail through configured SMTP</label>
+			</table><h2>SMTP delivery</h2><table class="form-table" role="presentation"><tr><th scope="row">SMTP delivery</th><td><label><input type="checkbox" name="lakecare_forms_settings[smtp_enabled]" value="1" <?php checked( $settings['smtp_enabled'] ); ?>> Send WordPress mail through configured SMTP</label>
 				<p><input class="regular-text" type="text" name="lakecare_forms_settings[smtp_host]" value="<?php echo esc_attr( $settings['smtp_host'] ); ?>" placeholder="SMTP host" aria-label="SMTP host"> <input type="number" min="1" max="65535" name="lakecare_forms_settings[smtp_port]" value="<?php echo esc_attr( $settings['smtp_port'] ); ?>" aria-label="SMTP port" style="width:100px"></p>
 				<p><select name="lakecare_forms_settings[smtp_encryption]" aria-label="SMTP encryption"><option value="tls" <?php selected( $settings['smtp_encryption'], 'tls' ); ?>>TLS</option><option value="ssl" <?php selected( $settings['smtp_encryption'], 'ssl' ); ?>>SSL</option><option value="none" <?php selected( $settings['smtp_encryption'], 'none' ); ?>>None</option></select> <label><input type="checkbox" name="lakecare_forms_settings[smtp_auth]" value="1" <?php checked( $settings['smtp_auth'] ); ?>> Authentication</label></p>
 				<p><input class="regular-text" type="text" autocomplete="username" name="lakecare_forms_settings[smtp_username]" value="<?php echo esc_attr( $settings['smtp_username'] ); ?>" placeholder="SMTP username" aria-label="SMTP username"> <input class="regular-text" type="password" autocomplete="new-password" name="lakecare_forms_settings[smtp_password]" value="" placeholder="Leave blank to keep saved password" aria-label="SMTP password"></p>
 				<p class="description">SMTP password is stored in WordPress options. Use a restricted mail account and TLS; protect database backups.</p></td></tr>
 		</table>
-		<h2>Forms across the site</h2><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Enabled / settings</th></tr></thead><tbody>
-		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'theme' === $form['owner'] || ! empty( $form['theme_fallback'] ) ) : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> <?php echo ! empty( $form['theme_fallback'] ) ? 'Fallback enabled' : 'Enabled'; ?></label><?php else : ?>Local WordPress workflow; no external service is used. Internal inbox capture is not enabled for this form because this theme has no confirmed local submission hook.<?php endif; ?></td></tr><?php endforeach; ?>
+		<h2>Form availability by page</h2><p class="description">Use these controls to show or pause each public form workflow. Student sign in remains a protected WordPress authentication flow.</p><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Availability and handling</th></tr></thead><tbody>
+		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'student-login' === $key ) : ?>WordPress authentication only; never stored in the inbox.<?php else : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> Available</label><p class="description"><?php echo 'theme' === $form['owner'] ? 'Submission saved to the LakeCare inbox with notification and confirmation settings.' : ( ! empty( $form['theme_fallback'] ) ? 'Fallback submissions go to the LakeCare inbox; a complete local form keeps its native handler.' : 'Availability managed here; submission follows the installed local WordPress workflow.' ); ?></p><?php endif; ?></td></tr><?php endforeach; ?>
 		</tbody></table>
 		<?php submit_button( 'Save form settings' ); ?>
 	</form><p><a class="button button-secondary" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_forms_test_mail' ), 'lakecare_forms_test_mail' ) ); ?>">Send test email</a> <a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=lakecare-forms-inbox' ) ); ?>">Open submission inbox</a></p></div>
