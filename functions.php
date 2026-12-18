@@ -338,7 +338,19 @@ function lakecare_forms_get_settings() {
 	$enabled = isset( $settings['enabled'] ) && is_array( $settings['enabled'] ) ? $settings['enabled'] : array();
 	return array(
 		'recipient' => isset( $settings['recipient'] ) ? sanitize_email( $settings['recipient'] ) : sanitize_email( get_option( 'admin_email' ) ),
+		'sender_name' => isset( $settings['sender_name'] ) ? sanitize_text_field( $settings['sender_name'] ) : get_bloginfo( 'name' ),
+		'sender_email' => isset( $settings['sender_email'] ) ? sanitize_email( $settings['sender_email'] ) : sanitize_email( get_option( 'admin_email' ) ),
 		'success_message' => isset( $settings['success_message'] ) ? sanitize_text_field( $settings['success_message'] ) : 'Thank you. Your inquiry has been received.',
+		'confirmation_enabled' => isset( $settings['confirmation_enabled'] ) ? (int) (bool) $settings['confirmation_enabled'] : 1,
+		'confirmation_subject' => isset( $settings['confirmation_subject'] ) ? sanitize_text_field( $settings['confirmation_subject'] ) : 'We received your message',
+		'confirmation_message' => isset( $settings['confirmation_message'] ) ? sanitize_textarea_field( $settings['confirmation_message'] ) : 'Hello {name},\n\nThank you for contacting LakeCare. We received your message and will respond as soon as we can.',
+		'smtp_enabled' => ! empty( $settings['smtp_enabled'] ),
+		'smtp_host' => isset( $settings['smtp_host'] ) ? sanitize_text_field( $settings['smtp_host'] ) : '',
+		'smtp_port' => isset( $settings['smtp_port'] ) ? absint( $settings['smtp_port'] ) : 587,
+		'smtp_encryption' => isset( $settings['smtp_encryption'] ) && in_array( $settings['smtp_encryption'], array( 'tls', 'ssl', 'none' ), true ) ? $settings['smtp_encryption'] : 'tls',
+		'smtp_auth' => ! empty( $settings['smtp_auth'] ),
+		'smtp_username' => isset( $settings['smtp_username'] ) ? sanitize_text_field( $settings['smtp_username'] ) : '',
+		'smtp_password' => isset( $settings['smtp_password'] ) ? (string) $settings['smtp_password'] : '',
 		'enabled' => array_merge( array( 'care-media' => 1, 'partnership' => 1, 'contact-us' => 1 ), $enabled ),
 	);
 }
@@ -372,6 +384,33 @@ function lakecare_forms_register_setting() {
 }
 add_action( 'admin_init', 'lakecare_forms_register_setting' );
 
+/** Configure the WordPress mailer using the site-owned SMTP settings, when enabled. */
+function lakecare_forms_configure_smtp( $mailer ) {
+	$settings = lakecare_forms_get_settings();
+	if ( empty( $settings['smtp_enabled'] ) || '' === $settings['smtp_host'] ) { return; }
+	$mailer->isSMTP();
+	$mailer->Host = $settings['smtp_host'];
+	$mailer->Port = $settings['smtp_port'] ? $settings['smtp_port'] : 587;
+	$mailer->SMTPAuth = ! empty( $settings['smtp_auth'] );
+	if ( $mailer->SMTPAuth ) {
+		$mailer->Username = $settings['smtp_username'];
+		$mailer->Password = $settings['smtp_password'];
+	}
+	$mailer->SMTPSecure = 'none' === $settings['smtp_encryption'] ? '' : $settings['smtp_encryption'];
+}
+add_action( 'phpmailer_init', 'lakecare_forms_configure_smtp' );
+
+function lakecare_forms_mail_from( $email ) {
+	$settings = lakecare_forms_get_settings();
+	return $settings['sender_email'] ? $settings['sender_email'] : $email;
+}
+add_filter( 'wp_mail_from', 'lakecare_forms_mail_from' );
+function lakecare_forms_mail_from_name( $name ) {
+	$settings = lakecare_forms_get_settings();
+	return $settings['sender_name'] ? $settings['sender_name'] : $name;
+}
+add_filter( 'wp_mail_from_name', 'lakecare_forms_mail_from_name' );
+
 function lakecare_forms_sanitize_settings( $input ) {
 	$input = is_array( $input ) ? $input : array();
 	$catalog = lakecare_forms_catalog();
@@ -380,11 +419,29 @@ function lakecare_forms_sanitize_settings( $input ) {
 	foreach ( $catalog as $key => $form ) {
 		if ( 'theme' === $form['owner'] || ! empty( $form['theme_fallback'] ) ) { $enabled[ $key ] = ! empty( $requested_enabled[ $key ] ) ? 1 : 0; }
 	}
+	$current = get_option( 'lakecare_forms_settings', array() );
+	$current = is_array( $current ) ? $current : array();
 	$recipient = isset( $input['recipient'] ) && is_string( $input['recipient'] ) ? sanitize_email( $input['recipient'] ) : '';
+	$sender_email = isset( $input['sender_email'] ) && is_string( $input['sender_email'] ) ? sanitize_email( $input['sender_email'] ) : '';
 	$message = isset( $input['success_message'] ) && is_string( $input['success_message'] ) ? sanitize_text_field( $input['success_message'] ) : '';
+	$confirmation = isset( $input['confirmation_message'] ) && is_string( $input['confirmation_message'] ) ? sanitize_textarea_field( $input['confirmation_message'] ) : '';
+	$encryption = isset( $input['smtp_encryption'] ) && in_array( $input['smtp_encryption'], array( 'tls', 'ssl', 'none' ), true ) ? $input['smtp_encryption'] : 'tls';
+	$password = isset( $input['smtp_password'] ) && is_string( $input['smtp_password'] ) && '' !== $input['smtp_password'] ? sanitize_text_field( $input['smtp_password'] ) : ( isset( $current['smtp_password'] ) ? $current['smtp_password'] : '' );
 	return array(
 		'recipient' => $recipient ? $recipient : sanitize_email( get_option( 'admin_email' ) ),
+		'sender_name' => isset( $input['sender_name'] ) ? sanitize_text_field( $input['sender_name'] ) : get_bloginfo( 'name' ),
+		'sender_email' => $sender_email ? $sender_email : sanitize_email( get_option( 'admin_email' ) ),
 		'success_message' => $message ? $message : 'Thank you. Your inquiry has been received.',
+		'confirmation_enabled' => ! empty( $input['confirmation_enabled'] ) ? 1 : 0,
+		'confirmation_subject' => isset( $input['confirmation_subject'] ) ? sanitize_text_field( $input['confirmation_subject'] ) : 'We received your message',
+		'confirmation_message' => $confirmation ? $confirmation : 'Hello {name},\n\nThank you for contacting LakeCare. We received your message and will respond as soon as we can.',
+		'smtp_enabled' => ! empty( $input['smtp_enabled'] ) ? 1 : 0,
+		'smtp_host' => isset( $input['smtp_host'] ) ? sanitize_text_field( $input['smtp_host'] ) : '',
+		'smtp_port' => isset( $input['smtp_port'] ) ? absint( $input['smtp_port'] ) : 587,
+		'smtp_encryption' => $encryption,
+		'smtp_auth' => ! empty( $input['smtp_auth'] ) ? 1 : 0,
+		'smtp_username' => isset( $input['smtp_username'] ) ? sanitize_text_field( $input['smtp_username'] ) : '',
+		'smtp_password' => $password,
 		'enabled' => $enabled,
 	);
 }
@@ -395,18 +452,27 @@ function lakecare_forms_settings_page() {
 	$catalog = lakecare_forms_catalog();
 	?>
 	<div class="wrap"><h1>LakeCare Forms</h1>
+	<?php if ( isset( $_GET['lakecare_mail_test'] ) ) : ?><div class="notice <?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'Test email sent. Check the configured inbox.' : 'Test email could not be sent. Check SMTP settings and the WordPress mail log.'; ?></p></div><?php endif; ?>
 	<p>Manage theme-owned inquiries and the Contact Us fallback here. All configured inbox submissions are stored in WordPress. Booking and course workflows remain local WordPress features until their internal submission hooks are available; no external service is called. Student login and reset credentials remain exclusively with WordPress authentication.</p>
 	<form method="post" action="options.php">
 		<?php settings_fields( 'lakecare_forms_group' ); ?>
 		<table class="form-table" role="presentation">
 			<tr><th scope="row"><label for="lakecare-forms-recipient">Notification email</label></th><td><input id="lakecare-forms-recipient" class="regular-text" type="email" name="lakecare_forms_settings[recipient]" value="<?php echo esc_attr( $settings['recipient'] ); ?>" required><p class="description">New theme-owned inquiries are saved to the inbox and emailed here.</p></td></tr>
+			<tr><th scope="row"><label for="lakecare-forms-sender-name">Sender name</label></th><td><input id="lakecare-forms-sender-name" class="regular-text" type="text" name="lakecare_forms_settings[sender_name]" value="<?php echo esc_attr( $settings['sender_name'] ); ?>"></td></tr>
+			<tr><th scope="row"><label for="lakecare-forms-sender-email">Sender email</label></th><td><input id="lakecare-forms-sender-email" class="regular-text" type="email" name="lakecare_forms_settings[sender_email]" value="<?php echo esc_attr( $settings['sender_email'] ); ?>"></td></tr>
 			<tr><th scope="row"><label for="lakecare-forms-success">Success message</label></th><td><input id="lakecare-forms-success" class="regular-text" type="text" name="lakecare_forms_settings[success_message]" value="<?php echo esc_attr( $settings['success_message'] ); ?>"></td></tr>
+			<tr><th scope="row">Confirmation email</th><td><label><input type="checkbox" name="lakecare_forms_settings[confirmation_enabled]" value="1" <?php checked( $settings['confirmation_enabled'] ); ?>> Send submitters a receipt for supported inquiry forms</label><p><input class="regular-text" type="text" name="lakecare_forms_settings[confirmation_subject]" value="<?php echo esc_attr( $settings['confirmation_subject'] ); ?>" aria-label="Confirmation subject"></p><textarea class="large-text" rows="5" name="lakecare_forms_settings[confirmation_message]"><?php echo esc_textarea( $settings['confirmation_message'] ); ?></textarea><p class="description">Use {name} and {form} placeholders. Login and password-reset messages are never copied or sent through this inbox.</p></td></tr>
+			<tr><th scope="row">SMTP delivery</th><td><label><input type="checkbox" name="lakecare_forms_settings[smtp_enabled]" value="1" <?php checked( $settings['smtp_enabled'] ); ?>> Send WordPress mail through configured SMTP</label>
+				<p><input class="regular-text" type="text" name="lakecare_forms_settings[smtp_host]" value="<?php echo esc_attr( $settings['smtp_host'] ); ?>" placeholder="SMTP host" aria-label="SMTP host"> <input type="number" min="1" max="65535" name="lakecare_forms_settings[smtp_port]" value="<?php echo esc_attr( $settings['smtp_port'] ); ?>" aria-label="SMTP port" style="width:100px"></p>
+				<p><select name="lakecare_forms_settings[smtp_encryption]" aria-label="SMTP encryption"><option value="tls" <?php selected( $settings['smtp_encryption'], 'tls' ); ?>>TLS</option><option value="ssl" <?php selected( $settings['smtp_encryption'], 'ssl' ); ?>>SSL</option><option value="none" <?php selected( $settings['smtp_encryption'], 'none' ); ?>>None</option></select> <label><input type="checkbox" name="lakecare_forms_settings[smtp_auth]" value="1" <?php checked( $settings['smtp_auth'] ); ?>> Authentication</label></p>
+				<p><input class="regular-text" type="text" autocomplete="username" name="lakecare_forms_settings[smtp_username]" value="<?php echo esc_attr( $settings['smtp_username'] ); ?>" placeholder="SMTP username" aria-label="SMTP username"> <input class="regular-text" type="password" autocomplete="new-password" name="lakecare_forms_settings[smtp_password]" value="" placeholder="Leave blank to keep saved password" aria-label="SMTP password"></p>
+				<p class="description">SMTP password is stored in WordPress options. Use a restricted mail account and TLS; protect database backups.</p></td></tr>
 		</table>
 		<h2>Forms across the site</h2><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Enabled / settings</th></tr></thead><tbody>
 		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'theme' === $form['owner'] || ! empty( $form['theme_fallback'] ) ) : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> <?php echo ! empty( $form['theme_fallback'] ) ? 'Fallback enabled' : 'Enabled'; ?></label><?php else : ?>Local WordPress workflow; no external service is used. Internal inbox capture is not enabled for this form because this theme has no confirmed local submission hook.<?php endif; ?></td></tr><?php endforeach; ?>
 		</tbody></table>
 		<?php submit_button( 'Save form settings' ); ?>
-	</form><p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=lakecare-forms-inbox' ) ); ?>">Open submission inbox</a></p></div>
+	</form><p><a class="button button-secondary" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=lakecare_forms_test_mail' ), 'lakecare_forms_test_mail' ) ); ?>">Send test email</a> <a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=lakecare-forms-inbox' ) ); ?>">Open submission inbox</a></p></div>
 	<?php
 }
 
@@ -443,6 +509,17 @@ function lakecare_forms_delete_entry() {
 }
 add_action( 'admin_post_lakecare_delete_entry', 'lakecare_forms_delete_entry' );
 
+function lakecare_forms_send_test_email() {
+	if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'Access denied.' ); }
+	check_admin_referer( 'lakecare_forms_test_mail' );
+	$settings = lakecare_forms_get_settings();
+	$sent = wp_mail( $settings['recipient'], '[' . get_bloginfo( 'name' ) . '] LakeCare Forms test', 'This is a test message from the LakeCare Forms backend.' );
+	$url = add_query_arg( 'lakecare_mail_test', $sent ? 'sent' : 'failed', admin_url( 'options-general.php?page=lakecare-forms' ) );
+	wp_safe_redirect( $url );
+	exit;
+}
+add_action( 'admin_post_lakecare_forms_test_mail', 'lakecare_forms_send_test_email' );
+
 function lakecare_forms_ajax_submit() {
 	if ( ! check_ajax_referer( 'lakecare_form_submit', 'nonce', false ) ) { wp_send_json_error( array( 'message' => 'The form security token expired. Refresh the page and try again.' ), 403 ); }
 	$key = isset( $_POST['form_key'] ) ? sanitize_key( wp_unslash( $_POST['form_key'] ) ) : '';
@@ -470,7 +547,14 @@ function lakecare_forms_ajax_submit() {
 	$settings = lakecare_forms_get_settings();
 	$body = '';
 	foreach ( $data as $label => $value ) { if ( 0 !== strpos( $label, '_' ) ) { $body .= ucwords( str_replace( '_', ' ', $label ) ) . ":\n" . $value . "\n\n"; } }
-	wp_mail( $settings['recipient'], '[' . get_bloginfo( 'name' ) . '] ' . $catalog[ $key ]['label'], $body, array( 'Reply-To: ' . $data[ $email_key ] ) );
+	$headers = array( 'Reply-To: ' . sanitize_email( $data[ $email_key ] ) );
+	$notification_sent = wp_mail( $settings['recipient'], '[' . get_bloginfo( 'name' ) . '] ' . $catalog[ $key ]['label'], $body, $headers );
+	if ( ! $notification_sent ) { error_log( '[LakeCare Forms] Notification email failed for entry ' . absint( $entry_id ) ); }
+	if ( ! empty( $settings['confirmation_enabled'] ) ) {
+		$submitter_name = isset( $data['name'] ) ? $data['name'] : ( isset( $data['full_name'] ) ? $data['full_name'] : ( isset( $data['contact_name'] ) ? $data['contact_name'] : '' ) );
+		$confirmation = strtr( $settings['confirmation_message'], array( '{name}' => $submitter_name, '{form}' => $catalog[ $key ]['label'] ) );
+		wp_mail( $data[ $email_key ], $settings['confirmation_subject'], $confirmation );
+	}
 	wp_send_json_success( array( 'message' => $settings['success_message'] ) );
 }
 add_action( 'wp_ajax_lakecare_form_submit', 'lakecare_forms_ajax_submit' );
