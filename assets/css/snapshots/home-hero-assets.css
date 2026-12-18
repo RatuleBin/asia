@@ -28,19 +28,25 @@
 	background-size: cover;
 }
 
-/* CSS-driven rotation keeps all captured slides visible without depending on Swiper initialization. */
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel {
+/* Show exactly one hero slide in the viewport while rotating without Swiper initialization. */
+.elementor-251 .elementor-element-4a7c74d .e-n-carousel,
+.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper {
 	width: 100%;
 	height: auto;
-	overflow: hidden;
+	max-width: 100%;
+	overflow: hidden !important;
 }
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-wrapper {
+	display: flex !important;
 	width: 400% !important;
-	max-width: none;
+	max-width: none !important;
 	animation: lakecare-home-hero-rotation 16s infinite ease-in-out;
 }
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide {
+	box-sizing: border-box;
 	width: 25% !important;
+	min-width: 0;
+	max-width: 25%;
 	flex: 0 0 25% !important;
 	height: auto;
 	display: block !important;
