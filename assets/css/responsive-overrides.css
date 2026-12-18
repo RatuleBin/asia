@@ -1,0 +1,146 @@
+/* Shared responsive safeguards for captured Elementor pages and standalone plugin views. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+img,
+video,
+iframe,
+svg {
+	max-width: 100%;
+}
+
+img,
+video {
+	height: auto;
+}
+
+html,
+body {
+	max-width: 100%;
+	overflow-x: clip;
+}
+
+.elementor-widget-wrap,
+.elementor-widget-container,
+.elementor-container,
+.elementor-section,
+.elementor-element,
+.e-con,
+.e-con-inner {
+	min-width: 0;
+}
+
+.elementor-widget-image img,
+.elementor img {
+	max-width: 100%;
+}
+
+/* Keep embedded forms, course tables, and dashboard panels within the viewport. */
+form,
+input,
+select,
+textarea,
+button,
+.elementor-button,
+.wp-block-button__link {
+	max-width: 100%;
+}
+
+@media (max-width: 767px) {
+	body {
+		font-size: 16px;
+	}
+
+	.elementor-section > .elementor-container {
+		width: 100% !important;
+		max-width: 100% !important;
+		flex-wrap: wrap;
+	}
+
+	.elementor-section .elementor-column {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	.elementor-section .elementor-column-gap-default > .elementor-row > .elementor-column > .elementor-element-populated,
+	.elementor-section .elementor-column > .elementor-element-populated {
+		padding-left: clamp(16px, 5vw, 28px);
+		padding-right: clamp(16px, 5vw, 28px);
+	}
+
+	.elementor-heading-title,
+	h1 {
+		font-size: clamp(30px, 8vw, 42px) !important;
+		line-height: 1.12 !important;
+	}
+
+	h2 {
+		font-size: clamp(26px, 6.8vw, 36px) !important;
+		line-height: 1.18 !important;
+	}
+
+	h3 {
+		font-size: clamp(22px, 5.8vw, 30px) !important;
+		line-height: 1.22 !important;
+	}
+
+	.elementor-widget-text-editor,
+	.elementor-widget-text-editor p,
+	.elementor-widget-container p {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	.elementor-button,
+	.wp-block-button__link {
+		white-space: normal;
+	}
+
+	.elementor-widget-button .elementor-button {
+		max-width: 100%;
+	}
+
+	/* Prevent wide plugin tables from forcing the entire page to scroll sideways. */
+	table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.elementor-widget-video iframe,
+	.elementor-video iframe {
+		width: 100%;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	.elementor-section > .elementor-container {
+		max-width: min(100% - 40px, 960px);
+	}
+
+	.elementor-section .elementor-column {
+		min-width: 0;
+	}
+
+	.elementor-heading-title,
+	h1 {
+		font-size: clamp(34px, 5vw, 52px);
+	}
+
+	.elementor-section .elementor-column > .elementor-element-populated {
+		padding-left: clamp(16px, 3vw, 30px);
+		padding-right: clamp(16px, 3vw, 30px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+	}
+}

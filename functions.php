@@ -129,6 +129,11 @@ function lakecare_snapshot_output_site_enhancements() {
 	if ( ! is_readable( $file ) ) { return; }
 	$url = get_template_directory_uri() . '/assets/css/site-enhancements.css?ver=' . rawurlencode( (string) filemtime( $file ) );
 	echo '<link rel="stylesheet" id="lakecare-site-enhancements-css" href="' . esc_url( $url ) . '" media="all" />' . "\n";
+	$responsive_file = get_template_directory() . '/assets/css/responsive-overrides.css';
+	if ( is_readable( $responsive_file ) ) {
+		$responsive_url = get_template_directory_uri() . '/assets/css/responsive-overrides.css?ver=' . rawurlencode( (string) filemtime( $responsive_file ) );
+		echo '<link rel="stylesheet" id="lakecare-responsive-overrides-css" href="' . esc_url( $responsive_url ) . '" media="all" />' . "\n";
+	}
 }
 add_action( 'wp_head', 'lakecare_snapshot_output_site_enhancements', 100 );
 
