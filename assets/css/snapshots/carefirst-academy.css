@@ -88,9 +88,9 @@ img.wp-smiley, img.emoji {
     margin: 50px 0px 100px 0px;
 }
 
-/* CareFirst Academy: uses the site's own brand (Elementor kit): navy #137A87, teal #137A87, text #4F5269, light blue #E4F1FE, page bg #F3F6F8. Inter headings, Inter text, pill buttons. */
-:root{--cfl-primary:#137A87;--cfl-deep:#4F5269;--cfl-ink:#137A87;--cfl-muted:#4F5269;--cfl-tint:#E4F1FE;--cfl-line:rgba(19,122,135,.14)}
-.cfr-board,.cfr-modal-overlay,.cfr-fab,.cfr-overlay,.cfr-cardreviews,.cfr-mount,.cfr-lightbox{--cfr-ink:#137A87;--cfr-primary:#137A87;--cfr-deep:#4F5269;--cfr-muted:#4F5269;--cfr-bg:#F3F6F8;--cfr-line:rgba(19,122,135,.14)}
+/* CareFirst Academy follows the source site's Judson and Inter typography and slate, light blue, and teal palette. */
+:root{--cfl-primary:#137A87;--cfl-deep:#2E4053;--cfl-ink:#2E4053;--cfl-muted:#4F5269;--cfl-tint:#E4F1FE;--cfl-line:rgba(46,64,83,.14)}
+.cfr-board,.cfr-modal-overlay,.cfr-fab,.cfr-overlay,.cfr-cardreviews,.cfr-mount,.cfr-lightbox{--cfr-ink:#2E4053;--cfr-primary:#137A87;--cfr-deep:#2E4053;--cfr-muted:#4F5269;--cfr-bg:#F3F6F8;--cfr-line:rgba(46,64,83,.14)}
 
 /* ===== Buttons (the site's pill style; kit hover = navy) ===== */
 body .cfl-btn,body .cfl-btn:visited,body .cfr-btn:not(.cfr-btn-ghost){background:#137A87!important;color:#fff!important;border:0;border-radius:30px;padding:.9rem 1.7rem;font:500 .95rem/1 Inter,sans-serif;letter-spacing:0;box-shadow:0 6px 16px rgba(19,122,135,.28)}
