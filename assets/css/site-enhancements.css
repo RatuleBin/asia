@@ -1,12 +1,12 @@
-/* LakeCare design system: Inter typography, primary teal, and secondary slate palette. */
+/* LakeCare source brand: Judson headings, Inter text, slate primary, pale blue secondary, muted teal accent. */
 :root,
 .elementor-kit-13 {
 	--lakecare-font-body: "Inter", Arial, sans-serif;
-	--lakecare-font-heading: "Inter", Arial, sans-serif;
-	--lakecare-color-primary: #137A87;
-	--lakecare-color-secondary: #4F5269;
+	--lakecare-font-heading: "Judson", Georgia, serif;
+	--lakecare-color-primary: #2E4053;
+	--lakecare-color-secondary: #E4F1FE;
 	--lakecare-color-text: #4F5269;
-	--lakecare-color-accent: #4F5269;
+	--lakecare-color-accent: #8AB7BD;
 	--lakecare-color-tint: #E4F1FE;
 	--lakecare-color-teal: #137A87;
 	--lakecare-color-surface: #F3F6F8;
@@ -23,28 +23,28 @@
 	--cn-font-title: var(--lakecare-font-heading);
 	--cm-font-sans: var(--lakecare-font-body);
 	--cm-font-display: var(--lakecare-font-heading);
-	--lc-ink: var(--lakecare-color-secondary);
+	--lc-ink: var(--lakecare-color-primary);
 	--lc-muted: var(--lakecare-color-text);
 	--lc-teal: var(--lakecare-color-teal);
-	--lc-teal-dark: var(--lakecare-color-secondary);
+	--lc-teal-dark: var(--lakecare-color-primary);
 	--lc-teal-soft: var(--lakecare-color-tint);
 	--lc-bg-light: var(--lakecare-color-surface);
 	--lc-bg-tint: var(--lakecare-color-tint);
 	--lc-surface: var(--lakecare-color-white);
 	--lc-border: var(--lakecare-color-border);
 	--cn-primary: var(--lakecare-color-teal);
-	--cn-primary-dark: var(--lakecare-color-secondary);
+	--cn-primary-dark: var(--lakecare-color-primary);
 	--cn-primary-light: var(--lakecare-color-accent);
 	--cn-primary-tint: var(--lakecare-color-tint);
-	--cn-ink: var(--lakecare-color-secondary);
+	--cn-ink: var(--lakecare-color-primary);
 	--cn-muted: var(--lakecare-color-text);
 	--cn-surface: var(--lakecare-color-surface);
 	--cn-border: var(--lakecare-color-border);
 	--cm-accent: var(--lakecare-color-teal);
-	--cm-accent-dark: var(--lakecare-color-secondary);
+	--cm-accent-dark: var(--lakecare-color-primary);
 	--cm-accent-soft: var(--lakecare-color-tint);
-	--cm-ink: var(--lakecare-color-secondary);
-	--cm-charcoal: var(--lakecare-color-secondary);
+	--cm-ink: var(--lakecare-color-primary);
+	--cm-charcoal: var(--lakecare-color-primary);
 	--cm-earth: var(--lakecare-color-accent);
 	--cm-muted: var(--lakecare-color-text);
 	--cm-bg: var(--lakecare-color-surface);
@@ -52,17 +52,17 @@
 	--cm-surface-warm: var(--lakecare-color-surface);
 	--cm-border: var(--lakecare-color-border);
 	--color-primary: var(--lakecare-color-teal);
-	--color-primary-dark: var(--lakecare-color-secondary);
+	--color-primary-dark: var(--lakecare-color-primary);
 	--color-primary-light: var(--lakecare-color-accent);
 	--color-primary-tint: var(--lakecare-color-tint);
-	--color-text-main: var(--lakecare-color-secondary);
+	--color-text-main: var(--lakecare-color-primary);
 	--color-text-muted: var(--lakecare-color-text);
 	--color-bg-page: var(--lakecare-color-surface);
 	--color-bg-surface: var(--lakecare-color-white);
 	--color-border: var(--lakecare-color-border);
 	--color-primary-glow: rgba(19, 122, 135, 0.2);
 	--primary: var(--lakecare-color-teal);
-	--primary-dark: var(--lakecare-color-secondary);
+	--primary-dark: var(--lakecare-color-primary);
 	--primary-light: var(--lakecare-color-accent);
 	--primary-tint: var(--lakecare-color-tint);
 	--bg-main: var(--lakecare-color-surface);
@@ -70,10 +70,10 @@
 	--border: var(--lakecare-color-border);
 	--slate-500: var(--lakecare-color-accent);
 	--slate-600: var(--lakecare-color-text);
-	--slate-700: var(--lakecare-color-secondary);
-	--slate-900: var(--lakecare-color-secondary);
-	--wpforms-button-background-color: var(--lakecare-color-teal);
-	--wpforms-button-border-color: var(--lakecare-color-teal);
+	--slate-700: var(--lakecare-color-primary);
+	--slate-900: var(--lakecare-color-primary);
+	--wpforms-button-background-color: var(--lakecare-color-accent);
+	--wpforms-button-border-color: var(--lakecare-color-accent);
 	--wpforms-button-text-color: var(--lakecare-color-white);
 	--wpforms-page-break-color: var(--lakecare-color-teal);
 
@@ -134,9 +134,9 @@ a:not(.elementor-button):not(.wp-block-button__link):focus-visible {
 button[type="submit"],
 input[type="submit"] {
 	font-family: var(--lakecare-font-body) !important;
-	background-color: var(--lakecare-color-teal) !important;
+	background-color: var(--lakecare-color-accent) !important;
 	color: var(--lakecare-color-white) !important;
-	border-color: var(--lakecare-color-teal) !important;
+	border-color: var(--lakecare-color-accent) !important;
 	border-radius: 30px;
 	transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
@@ -392,43 +392,37 @@ body :is(h1, .elementor h1, .elementor-widget-heading h1) {
 	font-size: clamp(2.25rem, 4vw, 3.25rem) !important;
 	font-weight: 700 !important;
 	line-height: 1.12 !important;
-	color: var(--lakecare-color-primary) !important;
 }
 body :is(h2, .elementor h2, .elementor-widget-heading h2) {
 	font-size: clamp(1.875rem, 3.2vw, 2.5rem) !important;
 	font-weight: 700 !important;
 	line-height: 1.2 !important;
-	color: var(--lakecare-color-primary) !important;
 }
 body :is(h3, .elementor h3, .elementor-widget-heading h3) {
 	font-size: clamp(1.5rem, 2.4vw, 1.875rem) !important;
 	font-weight: 600 !important;
 	line-height: 1.25 !important;
-	color: var(--lakecare-color-primary) !important;
 }
 body :is(h4, .elementor h4, .elementor-widget-heading h4) {
 	font-size: 1.25rem !important;
 	line-height: 1.35 !important;
-	color: var(--lakecare-color-primary) !important;
 }
 body :is(h5, .elementor h5, .elementor-widget-heading h5) {
 	font-size: 1.125rem !important;
 	line-height: 1.4 !important;
-	color: var(--lakecare-color-primary) !important;
 }
 body :is(h6, .elementor h6, .elementor-widget-heading h6) {
 	font-size: 1rem !important;
 	line-height: 1.45 !important;
-	color: var(--lakecare-color-primary) !important;
 }
 
 body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)) {
 	box-sizing: border-box;
 	min-height: var(--lakecare-control-height) !important;
 	padding: 12px var(--lakecare-control-padding-x) !important;
-	border: 1px solid var(--lakecare-color-teal) !important;
+	border: 1px solid var(--lakecare-color-accent) !important;
 	border-radius: var(--lakecare-control-radius) !important;
-	background: var(--lakecare-color-teal) !important;
+	background: var(--lakecare-color-accent) !important;
 	color: var(--lakecare-color-white) !important;
 	font: 600 1rem/1.25 var(--lakecare-font-body) !important;
 	letter-spacing: 0 !important;
@@ -456,7 +450,7 @@ body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
 	font-size: var(--lakecare-text-base) !important;
 }
 body :is(input, select, textarea):focus-visible {
-	border-color: var(--lakecare-color-teal) !important;
+	border-color: var(--lakecare-color-accent) !important;
 	box-shadow: var(--lakecare-focus-ring) !important;
 	outline: none !important;
 }
@@ -468,11 +462,13 @@ body :is(input, select, textarea):focus-visible {
 }
 
 /* Final typography pass overrides page/widget inline styles while preserving icon fonts. */
-body :not(i):not(svg):not(path):not([class*="icon"]):not([class*="fa-"]) {
+body :not(i):not(svg):not(path):not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(.elementor-heading-title):not(.ekit-heading--title):not(.elementskit-section-title):not([class*="icon"]):not([class*="fa-"]) {
 	font-family: var(--lakecare-font-body) !important;
 }
 body :is(p, li, label, .elementor-widget-text-editor, .elementor-icon-list-text, .elementor-widget-text-editor p) {
 	font-size: var(--lakecare-text-base) !important;
 	line-height: 1.65 !important;
-	color: var(--lakecare-color-secondary) !important;
 }
+
+/* Source site typography: Judson display headings, Inter everywhere else. */
+body :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, .ekit-heading--title, .elementskit-section-title) { font-family: var(--lakecare-font-heading) !important; }
