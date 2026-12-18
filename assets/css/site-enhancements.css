@@ -595,3 +595,37 @@ body :is(main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-eleme
 body :is(main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .site-main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .elementor-widget-text-editor a, .elementor-icon-list-item a):hover {
 	color: var(--lakecare-color-primary-dark) !important;
 }
+
+/* Keep button labels legible even when captured page/widget rules set their own text color. */
+body :is(button, input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn) {
+	background-color: var(--lakecare-color-primary) !important;
+	border-color: var(--lakecare-color-primary) !important;
+	color: #FFFFFF !important;
+}
+body :is(button, .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn) > *,
+body :is(button, .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn) :is(span, i, svg) {
+	color: inherit !important;
+}
+body :is(.cm-btn-secondary, .care-inquiry-choice:not(.is-selected), .cfr-btn-ghost) {
+	background-color: #FFFFFF !important;
+	border-color: rgba(19, 122, 135, .42) !important;
+	color: var(--lakecare-color-primary) !important;
+}
+body :is(.cm-btn-secondary, .care-inquiry-choice:not(.is-selected), .cfr-btn-ghost) :is(span, i, svg) {
+	color: inherit !important;
+}
+body :is(.cm-btn-secondary, .care-inquiry-choice:not(.is-selected), .cfr-btn-ghost):hover,
+body :is(.cm-btn-secondary, .care-inquiry-choice:not(.is-selected), .cfr-btn-ghost):focus-visible {
+	background-color: var(--lakecare-color-primary-light) !important;
+	border-color: var(--lakecare-color-primary) !important;
+	color: var(--lakecare-color-primary-dark) !important;
+}
+
+/* Footer copy and links use white for contrast against the dark footer surface. */
+body :is(footer, .site-footer, .elementor-location-footer) :is(p, li, span, a, h1, h2, h3, h4, h5, h6, .elementor-heading-title, .elementor-icon-list-text, .elementor-widget-text-editor) {
+	color: #FFFFFF !important;
+}
+body :is(footer, .site-footer, .elementor-location-footer) a:hover,
+body :is(footer, .site-footer, .elementor-location-footer) a:focus-visible {
+	color: #EBF6F7 !important;
+}
