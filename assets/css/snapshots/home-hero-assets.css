@@ -54,14 +54,17 @@
 	display: block !important;
 	visibility: hidden;
 	opacity: 0;
-	animation: lakecare-home-hero-fallback 12s steps(1, end) infinite;
+	transition: opacity 650ms ease;
+	animation: lakecare-home-hero-fallback 12s linear infinite;
 }
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:nth-child(1) { animation-delay: 0s; }
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:nth-child(2) { animation-delay: 3s; }
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:nth-child(3) { animation-delay: 6s; }
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:nth-child(4) { animation-delay: 9s; }
 @keyframes lakecare-home-hero-fallback {
-	0%, 24.99% { visibility: visible; opacity: 1; }
+	0% { visibility: visible; opacity: 0; }
+	4%, 20% { visibility: visible; opacity: 1; }
+	24.99% { visibility: visible; opacity: 0; }
 	25%, 100% { visibility: hidden; opacity: 0; }
 }
 
