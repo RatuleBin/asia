@@ -223,7 +223,13 @@ function lakecare_snapshot_content( $slug ) {
 	$html = lakecare_snapshot_localize_img_srcset( $html );
 	if ( 'contact-us' === $slug && shortcode_exists( 'care_contact_form' ) ) {
 		$form = do_shortcode( '[care_contact_form]' );
-		$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
+		// Only replace the captured working markup when the plugin returned an actual form
+		// with user-facing controls; a partial wrapper must not blank the contact section.
+		$has_form = is_string( $form ) && preg_match( '~<form\b~i', $form );
+		$has_controls = is_string( $form ) && preg_match( '~<(?:input|select|textarea)\b~i', $form );
+		if ( $has_form && $has_controls ) {
+			$html = preg_replace_callback( '~<form\b(?=[^>]*id="careCustomContactForm")[^>]*>.*?</form>~is', static function () use ( $form ) { return $form; }, $html, 1 );
+		}
 	}
 	if ( 'booking-now' === $slug && shortcode_exists( 'session_booking' ) ) {
 		$booking = do_shortcode( '[session_booking]' );
