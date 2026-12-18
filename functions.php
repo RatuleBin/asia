@@ -139,7 +139,9 @@ function lakecare_snapshot_enqueue_scripts() {
 			continue;
 		}
 		$handle = 'lakecare_snapshot_' . substr( md5( $source ), 0, 12 );
-		wp_register_script( $handle, $source, array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		// Captured widget scripts often expect jQuery even when the source-site handle
+		// registration (which normally declares that dependency) is unavailable here.
+		wp_register_script( $handle, $source, array( 'jquery' ), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_script( $handle );
 	}
 }
