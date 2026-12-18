@@ -221,6 +221,8 @@ function lakecare_snapshot_content( $slug ) {
 	$html = lakecare_snapshot_remove_style_blocks( $html );
 	$html = lakecare_snapshot_rewrite_urls( $html );
 	$html = lakecare_snapshot_localize_img_srcset( $html );
+	// Keep the About page readable if Elementor's entrance-animation scripts fail to initialize.
+	if ( 'about-us' === $slug ) { $html = preg_replace( '/\\belementor-invisible\\b/', '', $html ); }
 	if ( 'contact-us' === $slug && shortcode_exists( 'care_contact_form' ) ) {
 		$form = do_shortcode( '[care_contact_form]' );
 		// Only replace the captured working markup when the plugin returned an actual form
