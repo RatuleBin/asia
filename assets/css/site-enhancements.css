@@ -232,10 +232,21 @@ textarea:focus-visible {
 }
 
 .elementor-2555 .cfl-card-foot {
+	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
 	flex-wrap: wrap;
+}
+
+.elementor-2555 .cfl-card-foot .cfl-btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	visibility: visible !important;
+	opacity: 1 !important;
+	pointer-events: auto;
+	white-space: normal;
 }
 
 @media (max-width: 1024px) {
