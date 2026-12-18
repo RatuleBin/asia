@@ -60,13 +60,16 @@
 			var status = form.querySelector('[role="status"]');
 			if (!status) {
 				status = document.createElement('p');
-				status.setAttribute('role', 'status');
-				status.setAttribute('aria-live', 'polite');
 				form.appendChild(status);
 			}
+			status.classList.add('lakecare-form-feedback');
+			status.setAttribute('role', 'status');
+			status.setAttribute('aria-live', 'polite');
+			status.setAttribute('aria-atomic', 'true');
 			var originalText = button ? button.textContent : '';
 			if (button) { button.disabled = true; button.textContent = 'Sending…'; }
 			status.textContent = '';
+			status.classList.remove('is-success', 'is-error');
 
 			var payload = new FormData(form);
 			payload.set('action', 'lakecare_form_submit');
@@ -74,14 +77,22 @@
 			payload.set('form_key', form.getAttribute('data-lakecare-form') || LakeCareFormConfig.formKey);
 
 			window.fetch(LakeCareFormConfig.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: payload })
-				.then(function (response) { return response.json().then(function (data) { return { ok: response.ok, data: data }; }); })
+				.then(function (response) {
+					return response.json().catch(function () { return null; }).then(function (data) { return { ok: response.ok, data: data }; });
+				})
 				.then(function (result) {
 					var message = result.data && result.data.data && result.data.data.message;
-					if (!result.ok || !result.data.success) throw new Error(message || 'We could not send your inquiry. Please try again.');
+					if (!result.ok || !result.data || !result.data.success) throw new Error(message || 'We could not send your inquiry. Please try again.');
 					form.reset();
 					status.textContent = message || LakeCareFormConfig.successMessage || 'Thank you. Your inquiry has been received.';
+					status.classList.add('is-success');
 				})
-				.catch(function (error) { status.textContent = error.message || 'We could not send your inquiry. Please try again.'; })
+				.catch(function (error) {
+					status.setAttribute('role', 'alert');
+					status.setAttribute('aria-live', 'assertive');
+					status.textContent = error.message && error.message !== 'Failed to fetch' ? error.message : 'We could not connect to send your inquiry. Please check your connection and try again.';
+					status.classList.add('is-error');
+				})
 				.finally(function () {
 					if (button) { button.disabled = false; button.textContent = originalText; }
 				});
