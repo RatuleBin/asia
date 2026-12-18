@@ -208,28 +208,32 @@ add_filter( 'template_include', 'lakecare_snapshot_template', 99 );
 
 /** Create missing WordPress page records so the imported snapshot routes work on a fresh site. */
 function lakecare_snapshot_provision_pages() {
-	$pages = lakecare_snapshot_pages();
-	foreach ( $pages as $slug => $page ) {
-		if ( 'home' === $slug ) { $existing = get_page_by_path( 'home', OBJECT, 'page' ); }
-		else { $existing = get_page_by_path( $slug, OBJECT, 'page' ); }
-		if ( $existing ) {
-			$id = (int) $existing->ID;
-		} else {
-			$id = wp_insert_post( array(
-				'post_type' => 'page',
-				'post_status' => 'publish',
-				'post_title' => $page['title'],
-				'post_name' => $slug,
-				'post_content' => '',
-			), true );
-			if ( is_wp_error( $id ) ) { continue; }
+	try {
+		$pages = lakecare_snapshot_pages();
+		foreach ( $pages as $slug => $page ) {
+			if ( 'home' === $slug ) { $existing = get_page_by_path( 'home', OBJECT, 'page' ); }
+			else { $existing = get_page_by_path( $slug, OBJECT, 'page' ); }
+			if ( $existing ) {
+				$id = (int) $existing->ID;
+			} else {
+				$id = wp_insert_post( array(
+					'post_type' => 'page',
+					'post_status' => 'publish',
+					'post_title' => $page['title'],
+					'post_name' => $slug,
+					'post_content' => '',
+				), true );
+				if ( is_wp_error( $id ) ) { continue; }
+			}
+			if ( 'home' === $slug && ! get_option( 'page_on_front' ) ) {
+				update_option( 'show_on_front', 'page' );
+				update_option( 'page_on_front', (int) $id );
+			}
 		}
-		if ( 'home' === $slug && ! get_option( 'page_on_front' ) ) {
-			update_option( 'show_on_front', 'page' );
-			update_option( 'page_on_front', (int) $id );
-		}
+		flush_rewrite_rules();
+	} catch ( Throwable $error ) {
+		error_log( '[LakeCare Fresh] Theme activation page setup failed: ' . $error->getMessage() );
 	}
-	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'lakecare_snapshot_provision_pages' );
 
