@@ -646,3 +646,34 @@ body :is(.care-journey-cta, .cp-contact-card) a:not(.care-btn-fill):is(:hover, :
 body .elementor-251 .elementor-element-4a7c74d .swiper-slide :is(h1, h2, h3, h4, h5, h6, p, li, .elementor-heading-title, .elementor-widget-text-editor, .elementor-icon-list-text) {
 	color: #fff !important;
 }
+
+/* Footer contact details use the light teal accent; the section heading stays white. */
+body .elementor-location-footer .elementor-element-5dd43543 .elementor-icon-list-item a,
+body .elementor-location-footer .elementor-element-5dd43543 .elementor-icon-list-item .elementor-icon-list-text,
+body .elementor-location-footer .elementor-element-5dd43543 .elementor-icon-list-item .elementor-icon-list-icon,
+body .elementor-location-footer .elementor-element-5dd43543 .elementor-icon-list-item svg {
+	color: #AEE7E8 !important;
+	fill: currentColor !important;
+}
+body .elementor-location-footer .elementor-element-5dd43543 .elementor-icon-list-item a:hover,
+body .elementor-location-footer .elementor-element-5dd43543 .elementor-icon-list-item a:focus-visible {
+	color: #FFFFFF !important;
+}
+
+/* Give the footer Privacy Policy action a distinct, high-contrast warm accent. */
+body .elementor-location-footer .elementor-element-7c48447f .elementor-button {
+	background: #F4D37A !important;
+	border: 1px solid #F4D37A !important;
+	color: #0F172A !important;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .18) !important;
+}
+body .elementor-location-footer .elementor-element-7c48447f .elementor-button :is(span, i, svg) {
+	color: #0F172A !important;
+}
+body .elementor-location-footer .elementor-element-7c48447f .elementor-button:hover,
+body .elementor-location-footer .elementor-element-7c48447f .elementor-button:focus-visible {
+	background: #FFE7A3 !important;
+	border-color: #FFE7A3 !important;
+	color: #0F172A !important;
+	transform: translateY(-2px);
+}
