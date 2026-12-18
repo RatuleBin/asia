@@ -426,6 +426,13 @@ function lakecare_forms_configure_smtp( $mailer ) {
 }
 add_action( 'phpmailer_init', 'lakecare_forms_configure_smtp' );
 
+function lakecare_forms_log_mail_failure( $error ) {
+	if ( is_wp_error( $error ) ) {
+		error_log( '[LakeCare Forms] wp_mail transport error: ' . sanitize_text_field( $error->get_error_message() ) );
+	}
+}
+add_action( 'wp_mail_failed', 'lakecare_forms_log_mail_failure' );
+
 function lakecare_forms_mail_from( $email ) {
 	$settings = lakecare_forms_get_settings();
 	return $settings['sender_email'] ? $settings['sender_email'] : $email;
@@ -478,7 +485,7 @@ function lakecare_forms_settings_page() {
 	$catalog = lakecare_forms_catalog();
 	?>
 	<div class="wrap"><h1>LakeCare Forms</h1>
-	<?php if ( isset( $_GET['lakecare_mail_test'] ) ) : ?><div class="notice <?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'Test email sent. Check the configured inbox.' : 'Test email could not be sent. Check SMTP settings and the WordPress mail log.'; ?></p></div><?php endif; ?>
+	<?php if ( isset( $_GET['lakecare_mail_test'] ) ) : ?><div class="notice <?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo 'sent' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'Test email sent to the configured notification inbox. Check inbox and spam folders.' : ( 'smtp_missing' === sanitize_key( wp_unslash( $_GET['lakecare_mail_test'] ) ) ? 'SMTP is enabled but the SMTP host is blank. Add the authorized mail host before testing.' : 'Test email could not be sent. Check the SMTP host, port, encryption, credentials, and WordPress mail log.' ); ?></p></div><?php endif; ?>
 	<p>Manage page availability, the LakeCare inbox, notification email, confirmation messages, and SMTP delivery here. All configured inbox submissions are stored in WordPress. Booking and course workflows remain local WordPress features until their internal submission hooks are available; no external service is called. Student login and reset credentials remain exclusively with WordPress authentication.</p>
 	<form method="post" action="options.php">
 		<?php settings_fields( 'lakecare_forms_group' ); ?>
@@ -492,7 +499,7 @@ function lakecare_forms_settings_page() {
 				<p><input class="regular-text" type="text" name="lakecare_forms_settings[smtp_host]" value="<?php echo esc_attr( $settings['smtp_host'] ); ?>" placeholder="SMTP host" aria-label="SMTP host"> <input type="number" min="1" max="65535" name="lakecare_forms_settings[smtp_port]" value="<?php echo esc_attr( $settings['smtp_port'] ); ?>" aria-label="SMTP port" style="width:100px"></p>
 				<p><select name="lakecare_forms_settings[smtp_encryption]" aria-label="SMTP encryption"><option value="tls" <?php selected( $settings['smtp_encryption'], 'tls' ); ?>>TLS</option><option value="ssl" <?php selected( $settings['smtp_encryption'], 'ssl' ); ?>>SSL</option><option value="none" <?php selected( $settings['smtp_encryption'], 'none' ); ?>>None</option></select> <label><input type="checkbox" name="lakecare_forms_settings[smtp_auth]" value="1" <?php checked( $settings['smtp_auth'] ); ?>> Authentication</label></p>
 				<p><input class="regular-text" type="text" autocomplete="username" name="lakecare_forms_settings[smtp_username]" value="<?php echo esc_attr( $settings['smtp_username'] ); ?>" placeholder="SMTP username" aria-label="SMTP username"> <input class="regular-text" type="password" autocomplete="new-password" name="lakecare_forms_settings[smtp_password]" value="" placeholder="Leave blank to keep saved password" aria-label="SMTP password"></p>
-				<p class="description">SMTP password is stored in WordPress options. Use a restricted mail account and TLS; protect database backups.</p></td></tr>
+				<p class="description">Use your authorized mailbox SMTP host (TLS on 587 or SSL on 465) and a sender address on a domain that host permits. SMTP passwords are stored in WordPress options; use a restricted mail account and protect database backups.</p><p class="description"><strong>Spam prevention:</strong> publish the SPF and DKIM records supplied by your mail host in your domain DNS, and add a DMARC policy. A successful test only confirms the server accepted the message; it cannot guarantee inbox placement.</p></td></tr>
 		</table>
 		<h2>Form availability by page</h2><p class="description">Use these controls to show or pause each public form workflow. Student sign in remains a protected WordPress authentication flow.</p><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Availability and handling</th></tr></thead><tbody>
 		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'student-login' === $key ) : ?>WordPress authentication only; never stored in the inbox.<?php else : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> Available</label><p class="description"><?php echo 'theme' === $form['owner'] ? 'Submission saved to the LakeCare inbox with notification and confirmation settings.' : ( ! empty( $form['theme_fallback'] ) ? 'Fallback submissions go to the LakeCare inbox; a complete local form keeps its native handler.' : 'Availability managed here; submission follows the installed local WordPress workflow.' ); ?></p><?php endif; ?></td></tr><?php endforeach; ?>
@@ -539,6 +546,11 @@ function lakecare_forms_send_test_email() {
 	if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'Access denied.' ); }
 	check_admin_referer( 'lakecare_forms_test_mail' );
 	$settings = lakecare_forms_get_settings();
+	if ( ! empty( $settings['smtp_enabled'] ) && '' === $settings['smtp_host'] ) {
+		$url = add_query_arg( 'lakecare_mail_test', 'smtp_missing', admin_url( 'options-general.php?page=lakecare-forms' ) );
+		wp_safe_redirect( $url );
+		exit;
+	}
 	$sent = wp_mail( $settings['recipient'], '[' . get_bloginfo( 'name' ) . '] LakeCare Forms test', 'This is a test message from the LakeCare Forms backend.' );
 	$url = add_query_arg( 'lakecare_mail_test', $sent ? 'sent' : 'failed', admin_url( 'options-general.php?page=lakecare-forms' ) );
 	wp_safe_redirect( $url );
