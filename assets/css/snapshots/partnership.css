@@ -98,12 +98,12 @@ html {
     --color-primary-light: #EBF5F6;
     --color-primary-tint: #F3FAFB;
     --color-primary-glow: rgba(19, 122, 135, 0.15);
-    --color-text-main: #2E4053;
+    --color-text-main: #137A87;
     --color-text-muted: #627589;
     --color-bg-page: #FAFCFC;
     --color-bg-surface: #FFFFFF;
     --color-border: #E2E8F0;
-    --font-title: 'Judson', Georgia, serif;
+    --font-title: 'Inter', Arial, sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --radius-lg: 20px;
     --radius-md: 12px;

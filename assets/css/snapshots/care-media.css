@@ -100,7 +100,7 @@ img.wp-smiley, img.emoji {
       --cm-accent: #137A87;
       --cm-accent-dark: #0B535C;
       --cm-accent-soft: rgba(19, 122, 135, 0.09);
-      --cm-font-display: 'Judson', Georgia, serif;
+      --cm-font-display: 'Inter', Arial, sans-serif;
       --cm-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
       font-family: var(--cm-font-sans) !important;

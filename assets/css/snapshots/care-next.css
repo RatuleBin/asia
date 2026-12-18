@@ -92,12 +92,12 @@ img.wp-smiley, img.emoji {
             --cn-primary: #137A87;
             --cn-primary-dark: #0E5B65;
             --cn-primary-light: #EBF5F6;
-            --cn-ink: #2E4053;
+            --cn-ink: #137A87;
             --cn-muted: #5A6B7C;
             --cn-border: #DCE6EB;
             --cn-bg: #F7FAFB;
             --cn-surface: #FFFFFF;
-            --cn-font-title: 'Judson', Georgia, serif;
+            --cn-font-title: 'Inter', Arial, sans-serif;
             --cn-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
             font-family: var(--cn-font-body) !important;
