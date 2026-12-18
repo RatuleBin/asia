@@ -749,3 +749,9 @@ body .lc-academy-platform-hero-image figcaption {
 body .care-journey-cta a.care-btn-fill {
 	color: var(--lakecare-color-primary-dark) !important;
 }
+
+/* Keep Elementor entrance-animation copy readable if plugin initialization is delayed or blocked. */
+body:is(.page-id-26, .page-id-3216, .page-id-742) .elementor-invisible {
+	visibility: visible !important;
+}
+#content[tabindex="-1"] { scroll-margin-top: 6rem; }
