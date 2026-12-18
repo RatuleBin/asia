@@ -581,3 +581,17 @@ body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
 .lakecare-form-feedback{margin:16px 0 0;padding:12px 16px;border-radius:10px;font-weight:600;line-height:1.5}
 .lakecare-form-feedback.is-success{border:1px solid #137A87;background:#EBF6F7;color:#0B535C}
 .lakecare-form-feedback.is-error{border:1px solid #B42318;background:#FEF3F2;color:#912018}
+
+/* Consistent, high-contrast text colors across every captured page and widget. */
+body :is(p, li, dd, dt, blockquote, figcaption, label, .elementor-widget-text-editor, .elementor-icon-list-text, .elementor-tab-content, .elementor-accordion .elementor-tab-content, .elementor-toggle .elementor-tab-content, .wp-block-post-content, .entry-content) {
+	color: var(--lakecare-color-secondary) !important;
+}
+body :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, .ekit-heading--title, .elementskit-section-title, .widget-title) {
+	color: var(--lakecare-color-heading) !important;
+}
+body :is(main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .site-main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .elementor-widget-text-editor a, .elementor-icon-list-item a) {
+	color: var(--lakecare-color-primary) !important;
+}
+body :is(main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .site-main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .elementor-widget-text-editor a, .elementor-icon-list-item a):hover {
+	color: var(--lakecare-color-primary-dark) !important;
+}
