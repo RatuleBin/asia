@@ -110,7 +110,15 @@ function lakecare_snapshot_head_assets() {
 	$assets = file_get_contents( $file );
 	if ( false !== $assets ) {
 		$assets = lakecare_snapshot_remove_style_blocks( $assets );
-		echo lakecare_snapshot_rewrite_urls( $assets ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted source HTML extracted from this repository.
+		$assets = lakecare_snapshot_rewrite_urls( $assets );
+		if ( 'home' === $slug ) {
+			$hero_css = get_template_directory() . '/assets/css/snapshots/home-hero-assets.css';
+			if ( is_readable( $hero_css ) ) {
+				$hero_css_url = get_template_directory_uri() . '/assets/css/snapshots/home-hero-assets.css?ver=' . rawurlencode( (string) filemtime( $hero_css ) );
+				$assets .= "\n<link rel='stylesheet' id='lakecare-home-hero-assets-css' href='" . esc_url( $hero_css_url ) . "' media='all' />\n";
+			}
+		}
+		echo $assets; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted repository HTML; generated asset URL is escaped above.
 	}
 }
 add_action( 'wp_head', 'lakecare_snapshot_head_assets', 99 );
