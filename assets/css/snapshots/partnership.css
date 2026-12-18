@@ -338,7 +338,7 @@ html {
     justify-content: space-between;
     gap: 24px;
     flex-wrap: wrap;
-    box-shadow: 0 8px 24px rgba(46, 64, 83, 0.04) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04) !important;
   }
 
   .lc-access-copy h2 {
@@ -566,7 +566,7 @@ html {
     border-top: 4px solid var(--color-primary) !important;
     border-radius: var(--radius-lg) !important;
     padding: 48px 42px !important;
-    box-shadow: 0 14px 36px rgba(46, 64, 83, 0.06) !important;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06) !important;
     max-width: 880px !important;
     margin: 0 auto !important;
   }

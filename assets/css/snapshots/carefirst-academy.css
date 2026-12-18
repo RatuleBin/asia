@@ -89,14 +89,14 @@ img.wp-smiley, img.emoji {
 }
 
 /* CareFirst Academy follows the source site's Judson and Inter typography and slate, light blue, and teal palette. */
-:root{--cfl-primary:#137A87;--cfl-deep:#2E4053;--cfl-ink:#2E4053;--cfl-muted:#4F5269;--cfl-tint:#E4F1FE;--cfl-line:rgba(46,64,83,.14)}
-.cfr-board,.cfr-modal-overlay,.cfr-fab,.cfr-overlay,.cfr-cardreviews,.cfr-mount,.cfr-lightbox{--cfr-ink:#2E4053;--cfr-primary:#137A87;--cfr-deep:#2E4053;--cfr-muted:#4F5269;--cfr-bg:#F3F6F8;--cfr-line:rgba(46,64,83,.14)}
+:root{--cfl-primary:#137A87;--cfl-deep:#0F172A;--cfl-ink:#0F172A;--cfl-muted:#334155;--cfl-tint:#EBF6F7;--cfl-line:rgba(15,23,42,.14)}
+.cfr-board,.cfr-modal-overlay,.cfr-fab,.cfr-overlay,.cfr-cardreviews,.cfr-mount,.cfr-lightbox{--cfr-ink:#0F172A;--cfr-primary:#137A87;--cfr-deep:#0F172A;--cfr-muted:#334155;--cfr-bg:#F8FAFC;--cfr-line:rgba(15,23,42,.14)}
 
 /* ===== Buttons (the site's pill style; kit hover = navy) ===== */
 body .cfl-btn,body .cfl-btn:visited,body .cfr-btn:not(.cfr-btn-ghost){background:#137A87!important;color:#fff!important;border:0;border-radius:30px;padding:.9rem 1.7rem;font:500 .95rem/1 Inter,sans-serif;letter-spacing:0;box-shadow:0 6px 16px rgba(19,122,135,.28)}
 body .cfl-btn:hover,body .cfl-btn:focus-visible,body .cfr-btn:not(.cfr-btn-ghost):hover{background:#137A87!important;color:#fff!important;box-shadow:0 10px 22px rgba(19,122,135,.3)}
 body .cfr-btn-ghost{background:#fff!important;color:#137A87!important;border:1px solid rgba(19,122,135,.22)!important;border-radius:30px}
-body .cfr-btn-ghost:hover{background:#E4F1FE!important;color:#137A87!important;border-color:#137A87!important}
+body .cfr-btn-ghost:hover{background:#EBF6F7!important;color:#137A87!important;border-color:#137A87!important}
 
 /* ===== Course cards ===== */
 body .cfl-grid{gap:2rem}
@@ -106,23 +106,23 @@ body .cfl-card{isolation:isolate}
 body .cfl-card-img{aspect-ratio:16/9;transition:transform .5s ease}
 body .cfl-card:hover .cfl-card-img{transform:scale(1.03)}
 body .cfl-card-body{padding:1.6rem 1.6rem 1.4rem;background:#fff;position:relative;z-index:1}
-body .cfl-badge{background:#E4F1FE;color:#4F5269;border:1px solid rgba(19,122,135,.2)}
+body .cfl-badge{background:#EBF6F7;color:#334155;border:1px solid rgba(19,122,135,.2)}
 body .cfl-card-body h3{font-family:Inter,Arial,sans-serif;font-weight:500;font-size:1.65rem;letter-spacing:-.5px;line-height:1.2;color:#137A87;margin-bottom:.5rem}
-body .cfl-card-body p{font-family:Inter,sans-serif;color:#4F5269;line-height:1.6}
-body .cfl-meta{color:#4F5269!important}
+body .cfl-card-body p{font-family:Inter,sans-serif;color:#334155;line-height:1.6}
+body .cfl-meta{color:#334155!important}
 body .cfl-features li::before{border-color:#137A87}
 body .cfl-card-foot{margin-top:auto;padding-top:1.2rem;border-top:1px dashed rgba(19,122,135,.3)}
 body .cfl-card-foot strong{font-family:Inter,Arial,sans-serif;font-weight:500;font-size:2.1rem;color:#137A87}
-body .cfl-card-foot strong::after{content:"one-time";display:block;margin-top:.25rem;font:600 .65rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4F5269;opacity:.75}
+body .cfl-card-foot strong::after{content:"one-time";display:block;margin-top:.25rem;font:600 .65rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#334155;opacity:.75}
 
 /* ===== Check reviews button: neutralise the kit's navy button hover ===== */
-body .cfl-card button.cfr-cardreviews{background:#F3F6F8!important;color:#137A87!important;border:1px solid rgba(19,122,135,.14)!important;border-radius:14px!important;padding:.8rem 1rem!important;font-family:Inter,sans-serif;box-shadow:none;transform:none}
+body .cfl-card button.cfr-cardreviews{background:#F8FAFC!important;color:#137A87!important;border:1px solid rgba(19,122,135,.14)!important;border-radius:14px!important;padding:.8rem 1rem!important;font-family:Inter,sans-serif;box-shadow:none;transform:none}
 body .cfl-card button.cfr-cardreviews *{color:inherit}
 body .cfl-card button.cfr-cardreviews .cfr-stars{color:transparent}
-body .cfl-card button.cfr-cardreviews .cfr-cardreviews-n{color:#4F5269!important}
+body .cfl-card button.cfr-cardreviews .cfr-cardreviews-n{color:#334155!important}
 body .cfl-card button.cfr-cardreviews .cfr-cardreviews-cta{color:#137A87!important}
-body .cfl-card button.cfr-cardreviews:hover,body .cfl-card button.cfr-cardreviews:focus-visible{background:#E4F1FE!important;color:#137A87!important;border-color:#137A87!important;box-shadow:0 6px 16px rgba(19,122,135,.14)}
-body .cfl-card button.cfr-cardreviews:hover .cfr-cardreviews-cta{color:#4F5269!important;text-decoration:underline}
+body .cfl-card button.cfr-cardreviews:hover,body .cfl-card button.cfr-cardreviews:focus-visible{background:#EBF6F7!important;color:#137A87!important;border-color:#137A87!important;box-shadow:0 6px 16px rgba(19,122,135,.14)}
+body .cfl-card button.cfr-cardreviews:hover .cfr-cardreviews-cta{color:#334155!important;text-decoration:underline}
 body .cfl-card button.cfr-cardreviews:hover .cfr-cardreviews-n{color:#137A87!important}
 
 /* ===== Close buttons: reset the kit's 30px button padding so they are true circles ===== */
@@ -134,7 +134,7 @@ body .cfr-modal-x:hover{background:rgba(255,255,255,.34)!important;color:#fff!im
 body .cfr-modal-x svg,body button.cfr-iconbtn svg{display:block;width:1.15rem;height:1.15rem;stroke:currentColor}
 body .cfl-close:focus-visible,body .cfr-modal-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
 body button.cfr-iconbtn:not(.cfr-modal-x){background:#fff!important;color:#137A87!important;border:1px solid rgba(19,122,135,.18)!important}
-body button.cfr-iconbtn:not(.cfr-modal-x):hover{background:#E4F1FE!important;color:#137A87!important;border-color:#137A87!important}
+body button.cfr-iconbtn:not(.cfr-modal-x):hover{background:#EBF6F7!important;color:#137A87!important;border-color:#137A87!important}
 
 /* ===== Enroll popup ===== */
 body .cfl-overlay{background:rgba(30,43,57,.6);backdrop-filter:blur(6px)}
@@ -143,12 +143,12 @@ body .cfl-modal h2{margin:0;padding:1.9rem 4rem 1.5rem 2rem;background:linear-gr
 body .cfl-modal>*:not(h2):not(.cfl-close){margin-left:2rem;margin-right:2rem}
 body .cfl-modal h2+*{margin-top:1.6rem}
 body .cfl-modal>*:last-child{margin-bottom:1.8rem}
-body .cfl-field span{color:#4F5269}
-body .cfl-field input{background:#F3F6F8;border:1.5px solid rgba(19,122,135,.18);border-radius:.8rem;padding:.95rem 1rem;color:#137A87;font-family:Inter,sans-serif}
+body .cfl-field span{color:#334155}
+body .cfl-field input{background:#F8FAFC;border:1.5px solid rgba(19,122,135,.18);border-radius:.8rem;padding:.95rem 1rem;color:#137A87;font-family:Inter,sans-serif}
 body .cfl-field input:hover{border-color:rgba(19,122,135,.5)}
 body .cfl-field input:focus{background:#fff;border-color:#137A87;box-shadow:0 0 0 4px rgba(19,122,135,.16)}
 body .cfl-modal .cfl-btn-block{padding:1.05rem 1.3rem;font-size:1rem}
-body .cfl-note{margin-top:1.1rem;padding:.8rem 1rem;border-radius:.8rem;background:#F3F6F8;color:#4F5269;text-align:left;font-size:.8rem}
+body .cfl-note{margin-top:1.1rem;padding:.8rem 1rem;border-radius:.8rem;background:#F8FAFC;color:#334155;text-align:left;font-size:.8rem}
 body .cfl-error{border:1px solid #f3c6c0}
 
 /* ===== Reviews popup ===== */
@@ -157,7 +157,7 @@ body .cfr-modal{border-radius:1.4rem;box-shadow:0 40px 100px rgba(30,43,57,.45)}
 body .cfr-modal-head{background:linear-gradient(135deg,#137A87 0%,#137A87 100%);border-bottom:0;padding:1.5rem 1.7rem}
 body .cfr-modal-head .cfr-eyebrow{color:rgba(255,255,255,.8);font-family:Inter,sans-serif}
 body .cfr-modal-head .cfr-modal-title{color:#fff;font-family:Inter,Arial,sans-serif;font-weight:500;font-size:1.75rem;letter-spacing:-.5px}
-body .cfr-modal-body{background:#F3F6F8}
+body .cfr-modal-body{background:#F8FAFC}
 body .cfr-split .cfr-summary,body .cfr-summary{border-radius:1.1rem;background:#fff;box-shadow:0 6px 20px rgba(19,122,135,.06)}
 body .cfr-avg{color:#137A87;font-family:Inter,Arial,sans-serif;font-weight:500}
 body .cfr-textarea,body .cfr-input{border-radius:.8rem;border:1.5px solid rgba(19,122,135,.18);font-family:Inter,sans-serif}
