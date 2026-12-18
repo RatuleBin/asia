@@ -2,6 +2,32 @@
 	'use strict';
 	if (!window.LakeCareFormConfig) return;
 
+	// CARE Media quick-action buttons and the category select share one value.
+	document.querySelectorAll('#cmInquiryForm').forEach(function (form) {
+		var category = form.querySelector('#cmTopic');
+		var actions = document.querySelector('.cm-inquiry-actions');
+		if (!category || !actions) return;
+		var buttons = actions.querySelectorAll('[data-cm-category]');
+		function syncButtons() {
+			buttons.forEach(function (button) {
+				var selected = button.getAttribute('data-cm-category') === category.value;
+				button.classList.toggle('cm-btn-primary', selected);
+				button.classList.toggle('cm-btn-secondary', !selected);
+				button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+			});
+		}
+		buttons.forEach(function (button) {
+			button.addEventListener('click', function () {
+				category.value = button.getAttribute('data-cm-category');
+				category.dispatchEvent(new Event('change', { bubbles: true }));
+				category.focus({ preventScroll: true });
+			});
+		});
+		category.addEventListener('change', syncButtons);
+		form.addEventListener('reset', function () { window.setTimeout(syncButtons, 0); });
+		syncButtons();
+	});
+
 	document.querySelectorAll('form[data-lakecare-form]').forEach(function (form) {
 		form.addEventListener('submit', function (event) {
 			event.preventDefault();
