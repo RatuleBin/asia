@@ -18,9 +18,14 @@
 		var pagination = options.pagination ? parent.querySelector('.swiper-pagination') : null;
 		var dots = [];
 
-		root.style.overflow = 'hidden';
+		root.style.width = '100%';
+		root.style.maxWidth = '100%';
+		root.style.height = 'auto';
+		root.style.overflowX = 'hidden';
+		root.style.overflowY = 'visible';
 		wrapper.style.display = 'flex';
 		wrapper.style.flexWrap = 'nowrap';
+		wrapper.style.alignItems = 'stretch';
 		wrapper.style.transition = 'transform 500ms ease';
 		wrapper.style.willChange = 'transform';
 		slides.forEach(function (slide) {
@@ -62,9 +67,14 @@
 		function update() {
 			perView = visibleSlides();
 			if (index > maxIndex()) index = 0;
-			var width = root.clientWidth / perView;
+			var width = root.clientWidth;
+			if (!width && root.getBoundingClientRect) width = root.getBoundingClientRect().width;
+			if (!width && parent && parent.clientWidth) width = parent.clientWidth;
+			if (!width) width = window.innerWidth || document.documentElement.clientWidth || 1;
+			width = width / perView;
 			slides.forEach(function (slide, position) {
 				slide.style.width = width + 'px';
+				slide.style.height = 'auto';
 				slide.setAttribute('aria-hidden', position < index || position >= index + perView ? 'true' : 'false');
 			});
 			wrapper.style.transform = 'translate3d(' + (-index * width) + 'px, 0, 0)';
