@@ -358,3 +358,107 @@ body.page-id-2555 .elementor-2555 .cfl-card-foot .cfl-btn {
 		transition-duration: 0.01ms !important;
 	}
 }
+
+/* Site-wide visual contract: one type scale, palette, and control geometry on every page. */
+:root,
+.elementor-kit-13 {
+	--lakecare-text-xs: 0.875rem;
+	--lakecare-text-sm: 0.9375rem;
+	--lakecare-text-base: 1rem;
+	--lakecare-text-lg: 1.125rem;
+	--lakecare-text-xl: 1.25rem;
+	--lakecare-text-2xl: 1.5rem;
+	--lakecare-text-3xl: 2rem;
+	--lakecare-text-4xl: 2.75rem;
+	--lakecare-control-height: 48px;
+	--lakecare-control-radius: 999px;
+	--lakecare-control-padding-x: 22px;
+	--lakecare-focus-ring: 0 0 0 3px rgba(19, 122, 135, .25);
+}
+
+body {
+	font-size: var(--lakecare-text-base) !important;
+	line-height: 1.65;
+	color: var(--lakecare-color-text) !important;
+	background-color: var(--lakecare-color-white);
+}
+
+body :is(p, li, label, input, select, textarea, .elementor-widget-text-editor) {
+	font-family: var(--lakecare-font-body) !important;
+}
+
+body :is(h1, .elementor h1, .elementor-widget-heading h1) {
+	font-size: clamp(2.25rem, 4vw, 3.25rem) !important;
+	line-height: 1.12 !important;
+	color: var(--lakecare-color-primary) !important;
+}
+body :is(h2, .elementor h2, .elementor-widget-heading h2) {
+	font-size: clamp(1.875rem, 3.2vw, 2.5rem) !important;
+	line-height: 1.2 !important;
+	color: var(--lakecare-color-primary) !important;
+}
+body :is(h3, .elementor h3, .elementor-widget-heading h3) {
+	font-size: clamp(1.5rem, 2.4vw, 1.875rem) !important;
+	line-height: 1.25 !important;
+	color: var(--lakecare-color-primary) !important;
+}
+body :is(h4, .elementor h4, .elementor-widget-heading h4) {
+	font-size: 1.25rem !important;
+	line-height: 1.35 !important;
+	color: var(--lakecare-color-primary) !important;
+}
+body :is(h5, .elementor h5, .elementor-widget-heading h5) {
+	font-size: 1.125rem !important;
+	line-height: 1.4 !important;
+	color: var(--lakecare-color-primary) !important;
+}
+body :is(h6, .elementor h6, .elementor-widget-heading h6) {
+	font-size: 1rem !important;
+	line-height: 1.45 !important;
+	color: var(--lakecare-color-primary) !important;
+}
+
+body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)) {
+	box-sizing: border-box;
+	min-height: var(--lakecare-control-height) !important;
+	padding: 12px var(--lakecare-control-padding-x) !important;
+	border: 1px solid var(--lakecare-color-teal) !important;
+	border-radius: var(--lakecare-control-radius) !important;
+	background: var(--lakecare-color-teal) !important;
+	color: var(--lakecare-color-white) !important;
+	font: 600 1rem/1.25 var(--lakecare-font-body) !important;
+	letter-spacing: 0 !important;
+	text-align: center;
+	text-decoration: none;
+	box-shadow: none;
+	transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)):hover,
+body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)):focus-visible {
+	border-color: var(--lakecare-color-primary) !important;
+	background: var(--lakecare-color-primary) !important;
+	color: var(--lakecare-color-white) !important;
+}
+body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn):focus-visible {
+	outline: 3px solid var(--lakecare-color-accent) !important;
+	outline-offset: 3px;
+}
+body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+	min-height: var(--lakecare-control-height);
+	border: 1px solid var(--lakecare-color-border) !important;
+	border-radius: 10px !important;
+	background-color: var(--lakecare-color-white) !important;
+	color: var(--lakecare-color-primary) !important;
+	font-size: var(--lakecare-text-base) !important;
+}
+body :is(input, select, textarea):focus-visible {
+	border-color: var(--lakecare-color-teal) !important;
+	box-shadow: var(--lakecare-focus-ring) !important;
+	outline: none !important;
+}
+@media (max-width: 600px) {
+	:root { --lakecare-control-height: 46px; --lakecare-control-padding-x: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn) { transition: none !important; }
+}
