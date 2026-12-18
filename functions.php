@@ -115,8 +115,13 @@ function lakecare_snapshot_head_assets() {
 			$hero_css = get_template_directory() . '/assets/css/snapshots/home-hero-assets.css';
 			if ( is_readable( $hero_css ) ) {
 				$hero_css_url = get_template_directory_uri() . '/assets/css/snapshots/home-hero-assets.css?ver=' . rawurlencode( (string) filemtime( $hero_css ) );
-				$assets .= "\n<link rel='stylesheet' id='lakecare-home-hero-assets-css' href='" . esc_url( $hero_css_url ) . "' media='all' />\n";
+			$assets .= "\n<link rel='stylesheet' id='lakecare-home-hero-assets-css' href='" . esc_url( $hero_css_url ) . "' media='all' />\n";
+			$hero_script = get_template_directory() . '/assets/js/home-hero-single.js';
+			if ( is_readable( $hero_script ) ) {
+				$hero_script_url = get_template_directory_uri() . '/assets/js/home-hero-single.js?ver=' . rawurlencode( (string) filemtime( $hero_script ) );
+				$assets .= "<script id='lakecare-home-hero-single-js' src='" . esc_url( $hero_script_url ) . "' defer></script>\n";
 			}
+		}
 		}
 		echo $assets; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted repository HTML; generated asset URL is escaped above.
 	}

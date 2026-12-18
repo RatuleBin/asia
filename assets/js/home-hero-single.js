@@ -6,7 +6,9 @@
 		if (!widget || widget.dataset.lakecareSingleHero === 'ready') return;
 		var carousel = widget.querySelector('.e-n-carousel');
 		var wrapper = carousel && carousel.querySelector('.swiper-wrapper');
-		var slides = wrapper ? Array.prototype.slice.call(wrapper.querySelectorAll(':scope > .swiper-slide')) : [];
+		var slides = wrapper ? Array.prototype.filter.call(wrapper.children, function (child) {
+			return child.classList && child.classList.contains('swiper-slide');
+		}) : [];
 		if (!wrapper || !slides.length) return;
 
 		widget.dataset.lakecareSingleHero = 'ready';
@@ -59,6 +61,11 @@
 			});
 		});
 		restart();
+		/* Elementor/Swiper may initialize after the snapshot markup is ready; reassert our
+		   one-slide track after their startup pass so they cannot restore multi-card widths. */
+		[150, 600, 1500].forEach(function (delay) {
+			window.setTimeout(function () { showSlide(index, false); }, delay);
+		});
 		var next = widget.querySelector('.elementor-swiper-button-next');
 		var previous = widget.querySelector('.elementor-swiper-button-prev');
 		if (next) next.addEventListener('click', function () { showSlide(index + 1, true); restart(); });
