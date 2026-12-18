@@ -31,6 +31,8 @@
 		root.style.overflowX = 'hidden';
 		root.style.overflowY = 'visible';
 		wrapper.style.display = 'flex';
+		wrapper.style.width = '100%';
+		wrapper.style.maxWidth = '100%';
 		wrapper.style.flexWrap = 'nowrap';
 		wrapper.style.alignItems = 'stretch';
 		wrapper.style.transition = 'transform 500ms ease';
@@ -83,13 +85,14 @@
 				var isVisible = position >= index && position < index + perView;
 				slide.style.width = width + 'px';
 				slide.style.height = 'auto';
+				slide.style.display = isVisible ? '' : 'none';
 				slide.classList.toggle('swiper-slide-active', position === index);
 				slide.classList.toggle('swiper-slide-visible', isVisible);
 				slide.classList.toggle('swiper-slide-prev', position === index - 1 || (options.loop && index === 0 && position === slides.length - 1));
 				slide.classList.toggle('swiper-slide-next', position === index + 1 || (options.loop && index === slides.length - 1 && position === 0));
 				slide.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
 			});
-			wrapper.style.transform = 'translate3d(' + (-index * width) + 'px, 0, 0)';
+			wrapper.style.transform = 'none';
 			renderPagination();
 			if (dots.length) {
 				dots.forEach(function (dot, position) {
