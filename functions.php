@@ -395,7 +395,7 @@ function lakecare_forms_settings_page() {
 	$catalog = lakecare_forms_catalog();
 	?>
 	<div class="wrap"><h1>LakeCare Forms</h1>
-	<p>Manage theme-owned inquiries and the Contact Us fallback here. Provider-native booking/course forms remain with their plugins; student login and reset credentials remain exclusively with WordPress authentication.</p>
+	<p>Manage theme-owned inquiries and the Contact Us fallback here. All configured inbox submissions are stored in WordPress. Booking and course workflows remain local WordPress features until their internal submission hooks are available; no external service is called. Student login and reset credentials remain exclusively with WordPress authentication.</p>
 	<form method="post" action="options.php">
 		<?php settings_fields( 'lakecare_forms_group' ); ?>
 		<table class="form-table" role="presentation">
@@ -403,7 +403,7 @@ function lakecare_forms_settings_page() {
 			<tr><th scope="row"><label for="lakecare-forms-success">Success message</label></th><td><input id="lakecare-forms-success" class="regular-text" type="text" name="lakecare_forms_settings[success_message]" value="<?php echo esc_attr( $settings['success_message'] ); ?>"></td></tr>
 		</table>
 		<h2>Forms across the site</h2><table class="widefat striped"><thead><tr><th>Form</th><th>Page</th><th>Managed by</th><th>Enabled / settings</th></tr></thead><tbody>
-		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'theme' === $form['owner'] || ! empty( $form['theme_fallback'] ) ) : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> <?php echo ! empty( $form['theme_fallback'] ) ? 'Fallback enabled' : 'Enabled'; ?></label><?php else : ?>Provider-managed; inbox adapter not available.<?php endif; ?></td></tr><?php endforeach; ?>
+		<?php foreach ( $catalog as $key => $form ) : ?><tr><td><?php echo esc_html( $form['label'] ); ?></td><td><?php echo esc_html( $form['page'] ); ?></td><td><?php echo esc_html( $form['owner'] ); ?></td><td><?php if ( 'theme' === $form['owner'] || ! empty( $form['theme_fallback'] ) ) : ?><label><input type="checkbox" name="lakecare_forms_settings[enabled][<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( ! empty( $settings['enabled'][ $key ] ) ); ?>> <?php echo ! empty( $form['theme_fallback'] ) ? 'Fallback enabled' : 'Enabled'; ?></label><?php else : ?>Local WordPress workflow; no external service is used. Internal inbox capture is not enabled for this form because this theme has no confirmed local submission hook.<?php endif; ?></td></tr><?php endforeach; ?>
 		</tbody></table>
 		<?php submit_button( 'Save form settings' ); ?>
 	</form><p><a class="button button-secondary" href="<?php echo esc_url( admin_url( 'options-general.php?page=lakecare-forms-inbox' ) ); ?>">Open submission inbox</a></p></div>
