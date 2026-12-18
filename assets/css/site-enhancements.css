@@ -1,12 +1,13 @@
-/* LakeCare design system: Judson display, Inter body, muted teal and slate palette. */
+/* LakeCare design system: Inter typography, primary teal, and secondary slate palette. */
 :root,
 .elementor-kit-13 {
 	--lakecare-font-body: "Inter", Arial, sans-serif;
-	--lakecare-font-heading: "Judson", Georgia, serif;
-	--lakecare-color-primary: #2E4053;
-	--lakecare-color-secondary: #E4F1FE;
+	--lakecare-font-heading: "Inter", Arial, sans-serif;
+	--lakecare-color-primary: #137A87;
+	--lakecare-color-secondary: #4F5269;
 	--lakecare-color-text: #4F5269;
-	--lakecare-color-accent: #8AB7BD;
+	--lakecare-color-accent: #4F5269;
+	--lakecare-color-tint: #E4F1FE;
 	--lakecare-color-teal: #137A87;
 	--lakecare-color-surface: #F3F6F8;
 	--lakecare-color-border: #E7E7E7;
@@ -22,28 +23,28 @@
 	--cn-font-title: var(--lakecare-font-heading);
 	--cm-font-sans: var(--lakecare-font-body);
 	--cm-font-display: var(--lakecare-font-heading);
-	--lc-ink: var(--lakecare-color-primary);
+	--lc-ink: var(--lakecare-color-secondary);
 	--lc-muted: var(--lakecare-color-text);
 	--lc-teal: var(--lakecare-color-teal);
-	--lc-teal-dark: var(--lakecare-color-primary);
-	--lc-teal-soft: var(--lakecare-color-secondary);
+	--lc-teal-dark: var(--lakecare-color-secondary);
+	--lc-teal-soft: var(--lakecare-color-tint);
 	--lc-bg-light: var(--lakecare-color-surface);
-	--lc-bg-tint: var(--lakecare-color-secondary);
+	--lc-bg-tint: var(--lakecare-color-tint);
 	--lc-surface: var(--lakecare-color-white);
 	--lc-border: var(--lakecare-color-border);
 	--cn-primary: var(--lakecare-color-teal);
-	--cn-primary-dark: var(--lakecare-color-primary);
+	--cn-primary-dark: var(--lakecare-color-secondary);
 	--cn-primary-light: var(--lakecare-color-accent);
-	--cn-primary-tint: var(--lakecare-color-secondary);
-	--cn-ink: var(--lakecare-color-primary);
+	--cn-primary-tint: var(--lakecare-color-tint);
+	--cn-ink: var(--lakecare-color-secondary);
 	--cn-muted: var(--lakecare-color-text);
 	--cn-surface: var(--lakecare-color-surface);
 	--cn-border: var(--lakecare-color-border);
 	--cm-accent: var(--lakecare-color-teal);
-	--cm-accent-dark: var(--lakecare-color-primary);
-	--cm-accent-soft: var(--lakecare-color-secondary);
-	--cm-ink: var(--lakecare-color-primary);
-	--cm-charcoal: var(--lakecare-color-primary);
+	--cm-accent-dark: var(--lakecare-color-secondary);
+	--cm-accent-soft: var(--lakecare-color-tint);
+	--cm-ink: var(--lakecare-color-secondary);
+	--cm-charcoal: var(--lakecare-color-secondary);
 	--cm-earth: var(--lakecare-color-accent);
 	--cm-muted: var(--lakecare-color-text);
 	--cm-bg: var(--lakecare-color-surface);
@@ -51,26 +52,26 @@
 	--cm-surface-warm: var(--lakecare-color-surface);
 	--cm-border: var(--lakecare-color-border);
 	--color-primary: var(--lakecare-color-teal);
-	--color-primary-dark: var(--lakecare-color-primary);
+	--color-primary-dark: var(--lakecare-color-secondary);
 	--color-primary-light: var(--lakecare-color-accent);
-	--color-primary-tint: var(--lakecare-color-secondary);
-	--color-text-main: var(--lakecare-color-primary);
+	--color-primary-tint: var(--lakecare-color-tint);
+	--color-text-main: var(--lakecare-color-secondary);
 	--color-text-muted: var(--lakecare-color-text);
 	--color-bg-page: var(--lakecare-color-surface);
 	--color-bg-surface: var(--lakecare-color-white);
 	--color-border: var(--lakecare-color-border);
 	--color-primary-glow: rgba(19, 122, 135, 0.2);
 	--primary: var(--lakecare-color-teal);
-	--primary-dark: var(--lakecare-color-primary);
+	--primary-dark: var(--lakecare-color-secondary);
 	--primary-light: var(--lakecare-color-accent);
-	--primary-tint: var(--lakecare-color-secondary);
+	--primary-tint: var(--lakecare-color-tint);
 	--bg-main: var(--lakecare-color-surface);
 	--bg-card: var(--lakecare-color-white);
 	--border: var(--lakecare-color-border);
 	--slate-500: var(--lakecare-color-accent);
 	--slate-600: var(--lakecare-color-text);
-	--slate-700: var(--lakecare-color-primary);
-	--slate-900: var(--lakecare-color-primary);
+	--slate-700: var(--lakecare-color-secondary);
+	--slate-900: var(--lakecare-color-secondary);
 	--wpforms-button-background-color: var(--lakecare-color-teal);
 	--wpforms-button-border-color: var(--lakecare-color-teal);
 	--wpforms-button-text-color: var(--lakecare-color-white);
@@ -148,9 +149,9 @@ button[type="submit"]:hover,
 button[type="submit"]:focus-visible,
 input[type="submit"]:hover,
 input[type="submit"]:focus-visible {
-	background-color: var(--lakecare-color-primary) !important;
+	background-color: var(--lakecare-color-secondary) !important;
 	color: var(--lakecare-color-white) !important;
-	border-color: var(--lakecare-color-primary) !important;
+	border-color: var(--lakecare-color-secondary) !important;
 }
 
 input:not([type="checkbox"]):not([type="radio"]),
@@ -301,10 +302,10 @@ body.page-id-2555 .elementor-2555 .cfl-card {
 	min-width: 0 !important;
 	max-width: 100% !important;
 	overflow: hidden;
-	border: 1px solid rgba(46, 64, 83, .14) !important;
+	border: 1px solid rgba(19, 122, 135, .14) !important;
 	border-radius: 20px !important;
 	background: #fff !important;
-	box-shadow: 0 10px 30px rgba(46, 64, 83, .09) !important;
+	box-shadow: 0 10px 30px rgba(19, 122, 135, .09) !important;
 }
 
 body.page-id-2555 .cfl-card-img,
@@ -389,16 +390,19 @@ body :is(p, li, label, input, select, textarea, .elementor-widget-text-editor) {
 
 body :is(h1, .elementor h1, .elementor-widget-heading h1) {
 	font-size: clamp(2.25rem, 4vw, 3.25rem) !important;
+	font-weight: 700 !important;
 	line-height: 1.12 !important;
 	color: var(--lakecare-color-primary) !important;
 }
 body :is(h2, .elementor h2, .elementor-widget-heading h2) {
 	font-size: clamp(1.875rem, 3.2vw, 2.5rem) !important;
+	font-weight: 700 !important;
 	line-height: 1.2 !important;
 	color: var(--lakecare-color-primary) !important;
 }
 body :is(h3, .elementor h3, .elementor-widget-heading h3) {
 	font-size: clamp(1.5rem, 2.4vw, 1.875rem) !important;
+	font-weight: 600 !important;
 	line-height: 1.25 !important;
 	color: var(--lakecare-color-primary) !important;
 }
@@ -436,7 +440,7 @@ body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler)
 body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)):hover,
 body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn:not(.cfr-btn-ghost)):focus-visible {
 	border-color: var(--lakecare-color-primary) !important;
-	background: var(--lakecare-color-primary) !important;
+	background: var(--lakecare-color-secondary) !important;
 	color: var(--lakecare-color-white) !important;
 }
 body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn):focus-visible {
@@ -461,4 +465,14 @@ body :is(input, select, textarea):focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
 	body :is(button:not(.cfl-close):not(.cfr-iconbtn):not(.elementskit-menu-toggler), input[type="button"], input[type="submit"], input[type="reset"], .elementor-button, .wp-block-button__link, .wp-element-button, a.button, .cfl-btn, .cfr-btn) { transition: none !important; }
+}
+
+/* Final typography pass overrides page/widget inline styles while preserving icon fonts. */
+body :not(i):not(svg):not(path):not([class*="icon"]):not([class*="fa-"]) {
+	font-family: var(--lakecare-font-body) !important;
+}
+body :is(p, li, label, .elementor-widget-text-editor, .elementor-icon-list-text, .elementor-widget-text-editor p) {
+	font-size: var(--lakecare-text-base) !important;
+	line-height: 1.65 !important;
+	color: var(--lakecare-color-secondary) !important;
 }

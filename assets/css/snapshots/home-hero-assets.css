@@ -140,7 +140,7 @@
 	text-align: center;
 }
 .elementor-251 #xs_testi_8 .elementor-element-3f26b95 .elementor-heading-title {
-	color: #2E4053;
+	color: #137A87;
 	font-size: clamp(32px, 4vw, 46px);
 	line-height: 1.12;
 }
@@ -191,8 +191,8 @@
 	border-top: 1px solid #E7E7E7;
 }
 .elementor-251 .elementor-element-24fd2e8e .elementskit-author-name {
-	color: #2E4053;
-	font-family: var(--lakecare-font-heading, "Judson", Georgia, serif);
+	color: #137A87;
+	font-family: var(--lakecare-font-heading, "Inter", Arial, sans-serif);
 	font-size: 18px;
 	font-weight: 700;
 }

@@ -3,7 +3,7 @@
 This standalone theme was assembled from the latest rendered page files tracked on the repository's `main` branch. It preserves the captured page markup and copy. CSS contained in each page's snapshot `<style>` blocks is extracted into a page-specific stylesheet under `assets/css/snapshots/` and enqueued only for that page. The Home stylesheet also keeps Elementor entrance-animation elements visible if frontend JavaScript does not initialize. External stylesheet links remain as captured.
 
 ## Brand consistency
-All pages share the LakeCare design tokens from the captured Elementor site kit: Judson headings, Inter body text, slate primary/text colors, teal actions, pale blue/surface colors, and a consistent form/button treatment. The shared stylesheet is loaded after captured page and plugin CSS, while preserving intentional contrast such as white text over dark hero imagery. Smooth anchor scrolling respects reduced-motion preferences.
+All pages share the LakeCare design tokens from the captured Elementor site kit: Inter throughout, primary teal (#137A87), secondary slate (#4F5269), pale blue/surface colors, and a consistent form/button treatment. The shared stylesheet is loaded after captured page and plugin CSS, while preserving intentional contrast such as white text over dark hero imagery. Smooth anchor scrolling respects reduced-motion preferences.
 
 ## Install
 1. Use the provided `lakecare-theme.zip` package, or package the repository-root theme files into a theme ZIP.
