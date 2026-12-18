@@ -155,22 +155,6 @@ function lakecare_snapshot_enqueue_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_scripts', 99 );
 
-/** Keep the Home page's two captured carousels moving when companion script handlers are unavailable. */
-function lakecare_snapshot_enqueue_home_carousel_fallback() {
-	if ( 'home' !== lakecare_snapshot_slug() ) { return; }
-	$file = get_template_directory() . '/assets/js/home-carousel-fallback.js';
-	if ( is_readable( $file ) ) {
-		wp_enqueue_script(
-			'lakecare-home-carousel-fallback',
-			get_template_directory_uri() . '/assets/js/home-carousel-fallback.js',
-			array(),
-			(string) filemtime( $file ),
-			true
-		);
-	}
-}
-add_action( 'wp_enqueue_scripts', 'lakecare_snapshot_enqueue_home_carousel_fallback', 100 );
-
 /** Replace a matching root DIV, including nested DIVs, with fresh shortcode output. */
 function lakecare_snapshot_replace_div( $html, $class, $replacement ) {
 	$tags = array();

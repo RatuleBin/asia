@@ -28,21 +28,24 @@
 	background-size: cover;
 }
 
-/* If the front-end JavaScript is blocked, rotate the captured slides with CSS instead. */
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel:not(.lakecare-carousel-js) {
+/* CSS-driven rotation keeps all captured slides visible without depending on Swiper initialization. */
+.elementor-251 .elementor-element-4a7c74d .e-n-carousel {
 	width: 100%;
 	height: auto;
 	overflow: hidden;
 }
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel:not(.lakecare-carousel-js) .swiper-wrapper {
+.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-wrapper {
 	width: 400% !important;
 	max-width: none;
 	animation: lakecare-home-hero-rotation 16s infinite ease-in-out;
 }
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel:not(.lakecare-carousel-js) .swiper-slide {
+.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide {
 	width: 25% !important;
 	flex: 0 0 25% !important;
 	height: auto;
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
 }
 @keyframes lakecare-home-hero-rotation {
 	0%, 22% { transform: translateX(0); }
@@ -52,18 +55,21 @@
 	100% { transform: translateX(0); }
 }
 
-.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper:not(.lakecare-carousel-js) {
+.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper {
 	width: 100%;
 	overflow: hidden;
 }
-.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper:not(.lakecare-carousel-js) .swiper-wrapper {
+.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper .swiper-wrapper {
 	width: 500% !important;
 	max-width: none;
 	animation: lakecare-testimonial-rotation 20s infinite ease-in-out;
 }
-.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper:not(.lakecare-carousel-js) .swiper-slide {
+.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper .swiper-slide {
 	width: 20% !important;
 	flex: 0 0 20% !important;
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
 }
 @keyframes lakecare-testimonial-rotation {
 	0%, 18% { transform: translateX(0); }
@@ -74,11 +80,11 @@
 	100% { transform: translateX(0); }
 }
 @media (min-width: 768px) {
-	.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper:not(.lakecare-carousel-js) .swiper-wrapper {
+	.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper .swiper-wrapper {
 		width: 250% !important;
 		animation-name: lakecare-testimonial-rotation-tablet;
 	}
-	.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper:not(.lakecare-carousel-js) .swiper-slide {
+	.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper .swiper-slide {
 		width: 40% !important;
 		flex: 0 0 40% !important;
 	}
@@ -91,11 +97,11 @@
 	100% { transform: translateX(0); }
 }
 @media (min-width: 1024px) {
-	.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper:not(.lakecare-carousel-js) .swiper-wrapper {
+	.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper .swiper-wrapper {
 		width: 166.6667% !important;
 		animation-name: lakecare-testimonial-rotation-desktop;
 	}
-	.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper:not(.lakecare-carousel-js) .swiper-slide {
+	.elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper .swiper-slide {
 		width: 20% !important;
 		flex: 0 0 20% !important;
 	}
