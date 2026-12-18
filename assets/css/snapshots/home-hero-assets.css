@@ -28,8 +28,7 @@
 	background-size: cover;
 }
 
-/* Stack hero slides in one viewport and reveal only one at a time; this is
-   independent of Swiper's inline width and transform styles. */
+/* No-JavaScript fallback: show one hero card. The home hero controller rotates cards. */
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel,
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper {
 	width: 100%;
@@ -38,7 +37,7 @@
 	overflow: hidden !important;
 }
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-wrapper {
-	display: grid !important;
+	display: block !important;
 	width: 100% !important;
 	max-width: 100% !important;
 	transform: none !important;
@@ -46,24 +45,16 @@
 }
 .elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide {
 	box-sizing: border-box;
-	grid-area: 1 / 1;
 	width: 100% !important;
 	min-width: 0;
 	max-width: 100% !important;
 	flex: none !important;
 	height: auto;
-	display: block !important;
-	visibility: hidden;
-	opacity: 0;
-	animation: lakecare-home-hero-single-slide 16s steps(1, end) infinite;
+	display: none !important;
+	animation: none !important;
 }
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:nth-child(1) { animation-delay: 0s; }
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:nth-child(2) { animation-delay: 4s; }
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:nth-child(3) { animation-delay: 8s; }
-.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:nth-child(4) { animation-delay: 12s; }
-@keyframes lakecare-home-hero-single-slide {
-	0%, 24.99% { visibility: visible; opacity: 1; }
-	25%, 100% { visibility: hidden; opacity: 0; }
+.elementor-251 .elementor-element-4a7c74d .e-n-carousel .swiper-slide:first-child {
+	display: block !important;
 }
 
 .elementor-251 .elementor-element-24fd2e8e .ekit-main-swiper {
