@@ -47,6 +47,18 @@
 				syncTopics();
 			});
 		});
+		var params = new URLSearchParams(window.location.search);
+		var requestedTopic = params.get('inquiry_type');
+		if (requestedTopic === 'Workshop Request') requestedTopic = 'Request a Workshop';
+		if (Array.prototype.some.call(topic.options, function (option) { return option.value === requestedTopic; })) {
+			topic.value = requestedTopic;
+			topic.dispatchEvent(new Event('change', { bubbles: true }));
+		}
+		var workshop = params.get('workshop');
+		var messageField = form.querySelector('#message');
+		if (workshop && messageField && !messageField.value) {
+			messageField.value = 'I am interested in ' + workshop + '. Please contact me with more information.';
+		}
 		topic.addEventListener('change', syncTopics);
 		form.addEventListener('reset', function () { window.setTimeout(syncTopics, 0); });
 		syncTopics();

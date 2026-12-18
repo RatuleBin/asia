@@ -116,11 +116,6 @@ function lakecare_snapshot_head_assets() {
 			if ( is_readable( $hero_css ) ) {
 				$hero_css_url = get_template_directory_uri() . '/assets/css/snapshots/home-hero-assets.css?ver=' . rawurlencode( (string) filemtime( $hero_css ) );
 			$assets .= "\n<link rel='stylesheet' id='lakecare-home-hero-assets-css' href='" . esc_url( $hero_css_url ) . "' media='all' />\n";
-			$hero_script = get_template_directory() . '/assets/js/home-hero-single.js';
-			if ( is_readable( $hero_script ) ) {
-				$hero_script_url = get_template_directory_uri() . '/assets/js/home-hero-single.js?ver=' . rawurlencode( (string) filemtime( $hero_script ) );
-				$assets .= "<script id='lakecare-home-hero-single-js' src='" . esc_url( $hero_script_url ) . "' defer></script>\n";
-			}
 		}
 		}
 		echo $assets; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted repository HTML; generated asset URL is escaped above.
@@ -228,6 +223,22 @@ function lakecare_snapshot_clean_visible_content( $html ) {
 	return $html;
 }
 
+/** Ensure the captured header's skip link always lands on a real, focusable content target. */
+function lakecare_snapshot_ensure_content_target( $html ) {
+	$html = preg_replace_callback( '~<[a-z][a-z0-9]*\\b(?=[^>]*\\bid=["\\x27]content["\\x27])[^>]*>~i', static function ( $match ) {
+		if ( preg_match( '~\\btabindex=["\\x27]~i', $match[0] ) ) { return $match[0]; }
+		return substr( $match[0], 0, -1 ) . ' tabindex="-1">';
+	}, $html, 1, $target_count );
+	if ( $target_count ) { return $html; }
+	$html = preg_replace_callback( '~<div\\b(?=[^>]*data-elementor-type=["\\x27]wp-page["\\x27])[^>]*>~i', static function ( $match ) {
+		return preg_replace( '~<div\\b~i', '<div id="content" tabindex="-1"', $match[0], 1 );
+	}, $html, 1 );
+	if ( ! preg_match( '~\\bid=["\\x27]content["\\x27]~i', $html ) ) {
+		$html = preg_replace( '~(?=<div\\b(?=[^>]*id=["\\x27]cfd-app["\\x27]))~i', '<span id="content" tabindex="-1"></span>', $html, 1 );
+	}
+	return $html;
+}
+
 function lakecare_snapshot_content( $slug ) {
 	$file = get_template_directory() . '/snapshots/' . $slug . '.html';
 	if ( ! is_readable( $file ) ) { return ''; }
@@ -293,6 +304,18 @@ function lakecare_snapshot_content( $slug ) {
 	// The plugin adds its own live enrollment root via wp_footer.
 	if ( function_exists( 'carefirst_lms_cap' ) ) { $html = preg_replace( '/<div\b[^>]*id=["\']cfl-root["\'][^>]*>\s*<\/div>/i', '', $html, 1 ); }
 	$html = lakecare_forms_integrate_snapshot_markup( $html, $slug );
+	if ( 'student-login' === $slug ) {
+		$login_url = esc_url( wp_login_url() );
+		$reset_url = esc_url( wp_lostpassword_url( home_url( '/student-dashboard/' ) ) );
+		$html = preg_replace_callback( '~<form\\b[^>]*class="[^"]*elementor-login[^"]*"[^>]*>~i', static function ( $match ) use ( $login_url ) {
+			$tag = preg_replace( '~\\saction="[^"]*"~i', ' action="' . $login_url . '"', $match[0], 1 );
+			return $tag;
+		}, $html, 1 );
+		$html = preg_replace_callback( '~<a\\b[^>]*class="[^"]*elementor-lost-password[^"]*"[^>]*>~i', static function ( $match ) use ( $reset_url ) {
+			return preg_replace( '~\\bhref="[^"]*"~i', ' href="' . $reset_url . '"', $match[0], 1 );
+		}, $html, 1 );
+	}
+	$html = lakecare_snapshot_ensure_content_target( $html );
 	$html = lakecare_snapshot_clean_visible_content( $html );
 	return $html;
 }
@@ -580,7 +603,7 @@ function lakecare_forms_ajax_submit() {
 	foreach ( $required as $field ) { if ( '' === trim( $data[ $field ] ) ) { wp_send_json_error( array( 'message' => 'Please complete all required fields.' ), 400 ); } }
 	if ( ! is_email( $data[ $email_key ] ) ) { wp_send_json_error( array( 'message' => 'Please enter a valid email address.' ), 400 ); }
 	if ( 'care-media' === $key && ! in_array( $data['category'], array( 'Media & Press Inquiries', 'Creative Collaborations', 'Production Partnerships', 'Story Submissions', 'General Inquiries' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid inquiry category.' ), 400 ); }
-	if ( 'contact-us' === $key && ! in_array( $data['inquiry_type'], array( 'Program Partnership', 'Curriculum and Course Inquiry', 'Request a Workshop', 'Speaking Engagement', 'CareFirst Academy', 'General Inquiry' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid contact topic.' ), 400 ); }
+	if ( 'contact-us' === $key && ! in_array( $data['inquiry_type'], array( 'Program Partnership', 'Curriculum and Course Inquiry', 'Request a Workshop', 'Speaking Engagement', 'CareFirst Academy', 'CARE Next Program Inquiry', 'General Inquiry' ), true ) ) { wp_send_json_error( array( 'message' => 'Please choose a valid contact topic.' ), 400 ); }
 	set_transient( $rate_key, 1, MINUTE_IN_SECONDS );
 	$data['_form_label'] = $catalog[ $key ]['label'];
 	$entry_id = wp_insert_post( array( 'post_type' => 'lakecare_form_entry', 'post_status' => 'private', 'post_title' => $catalog[ $key ]['label'] . ': ' . current_time( 'Y-m-d H:i:s' ), 'post_content' => '', 'meta_input' => array( '_lakecare_form_data' => $data ) ), true );
