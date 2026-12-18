@@ -589,10 +589,10 @@ body :is(p, li, dd, dt, blockquote, figcaption, label, .elementor-widget-text-ed
 body :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, .ekit-heading--title, .elementskit-section-title, .widget-title) {
 	color: var(--lakecare-color-heading) !important;
 }
-body :is(main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .site-main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .elementor-widget-text-editor a, .elementor-icon-list-item a) {
+body :where(main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .site-main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .elementor-widget-text-editor a, .elementor-icon-list-item a) {
 	color: var(--lakecare-color-primary) !important;
 }
-body :is(main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .site-main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .elementor-widget-text-editor a, .elementor-icon-list-item a):hover {
+body :where(main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .site-main a:not(.elementor-button):not(.wp-block-button__link):not(.wp-element-button):not(.care-submit):not(.care-inquiry-choice), .elementor-widget-text-editor a, .elementor-icon-list-item a):hover {
 	color: var(--lakecare-color-primary-dark) !important;
 }
 
@@ -676,4 +676,76 @@ body .elementor-location-footer .elementor-element-7c48447f .elementor-button:fo
 	border-color: #FFE7A3 !important;
 	color: #0F172A !important;
 	transform: translateY(-2px);
+}
+
+/* Page snapshots define their own custom properties on their wrappers. Rebind
+   those local aliases to the shared brand tokens rather than only on :root. */
+body :is(.care-advocacy-modern, .care-community-2027, .care-faith-2027, .care-media-wrapper, .lakecare-next-wrapper, .lakecare-home-wrapper, .lc-partner, .care-privacy-2026) {
+	--font-heading: var(--lakecare-font-heading);
+	--font-title: var(--lakecare-font-heading);
+	--font-body: var(--lakecare-font-body);
+	--lc-font-serif: var(--lakecare-font-heading);
+	--lc-font-sans: var(--lakecare-font-body);
+	--cn-font-title: var(--lakecare-font-heading);
+	--cn-font-body: var(--lakecare-font-body);
+	--cm-font-display: var(--lakecare-font-heading);
+	--cm-font-sans: var(--lakecare-font-body);
+	--primary: var(--lakecare-color-primary);
+	--primary-dark: var(--lakecare-color-primary-dark);
+	--primary-light: var(--lakecare-color-primary-light);
+	--primary-tint: var(--lakecare-color-tint);
+	--slate-900: var(--lakecare-color-heading);
+	--slate-700: var(--lakecare-color-text);
+	--slate-600: var(--lakecare-color-muted);
+	--slate-500: var(--lakecare-color-quiet);
+	--bg-main: var(--lakecare-color-surface);
+	--bg-card: var(--lakecare-color-white);
+	--border: var(--lakecare-color-border);
+	--color-primary: var(--lakecare-color-primary);
+	--color-primary-dark: var(--lakecare-color-primary-dark);
+	--color-primary-light: var(--lakecare-color-primary-light);
+	--color-primary-tint: var(--lakecare-color-tint);
+	--color-text-main: var(--lakecare-color-heading);
+	--color-text-muted: var(--lakecare-color-text);
+	--color-bg-page: var(--lakecare-color-surface);
+	--color-bg-surface: var(--lakecare-color-white);
+	--color-border: var(--lakecare-color-border);
+	--lc-teal: var(--lakecare-color-primary);
+	--lc-teal-dark: var(--lakecare-color-primary-dark);
+	--lc-teal-soft: var(--lakecare-color-primary-light);
+	--lc-ink: var(--lakecare-color-heading);
+	--lc-muted: var(--lakecare-color-text);
+	--lc-bg-light: var(--lakecare-color-surface);
+	--lc-bg-tint: var(--lakecare-color-tint);
+	--lc-surface: var(--lakecare-color-white);
+	--lc-border: var(--lakecare-color-border);
+	--cn-primary: var(--lakecare-color-primary);
+	--cn-primary-dark: var(--lakecare-color-primary-dark);
+	--cn-primary-light: var(--lakecare-color-primary-light);
+	--cn-ink: var(--lakecare-color-heading);
+	--cn-muted: var(--lakecare-color-text);
+	--cn-bg: var(--lakecare-color-surface);
+	--cn-surface: var(--lakecare-color-white);
+	--cn-border: var(--lakecare-color-border);
+	--cm-bg: var(--lakecare-color-surface);
+	--cm-surface: var(--lakecare-color-white);
+	--cm-surface-warm: var(--lakecare-color-surface);
+	--cm-charcoal: var(--lakecare-color-heading);
+	--cm-ink: var(--lakecare-color-heading);
+	--cm-muted: var(--lakecare-color-text);
+	--cm-earth: var(--lakecare-color-primary);
+	--cm-border: var(--lakecare-color-border);
+	--cm-accent: var(--lakecare-color-primary);
+	--cm-accent-dark: var(--lakecare-color-primary-dark);
+	--cm-accent-soft: var(--lakecare-color-tint);
+}
+
+/* Preserve contrast for filled links and image captions within the palette. */
+body :is(a.care-btn-fill, a.care-btn-primary, a.cm-btn-primary, a.cn-btn:not(.cn-btn-outline), a.lc-btn-primary),
+body :is(a.care-btn-fill, a.care-btn-primary, a.cm-btn-primary, a.cn-btn:not(.cn-btn-outline), a.lc-btn-primary):is(:hover, :focus-visible),
+body .lc-academy-platform-hero-image figcaption {
+	color: #fff !important;
+}
+body .care-journey-cta a.care-btn-fill {
+	color: var(--lakecare-color-primary-dark) !important;
 }
