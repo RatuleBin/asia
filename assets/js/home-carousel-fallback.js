@@ -16,6 +16,7 @@
 			return node.classList.contains('swiper-slide');
 		});
 		if (slides.length < 2) return;
+		root.classList.add('lakecare-carousel-js');
 
 		var parent = root.closest(options.parentSelector) || root.parentElement;
 		var index = 0;
