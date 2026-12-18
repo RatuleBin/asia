@@ -576,3 +576,8 @@ body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
 @media (prefers-reduced-motion: reduce) {
 	body :is(button, input[type="button"], input[type="submit"], .elementor-button, .wp-block-button__link, .cfl-btn) { transition: none !important; }
 }
+
+/* Clear accessible confirmation and validation feedback for theme-owned forms. */
+.lakecare-form-feedback{margin:16px 0 0;padding:12px 16px;border-radius:10px;font-weight:600;line-height:1.5}
+.lakecare-form-feedback.is-success{border:1px solid #137A87;background:#EBF6F7;color:#0B535C}
+.lakecare-form-feedback.is-error{border:1px solid #B42318;background:#FEF3F2;color:#912018}
